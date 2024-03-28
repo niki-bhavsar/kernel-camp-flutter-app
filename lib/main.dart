@@ -1,10 +1,9 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-
-import 'app/app_setup.dart';
-import 'app/kernel_camp_app.dart';
+import 'package:kernel_camp/app/app.dart';
 
 void main() async {
-  await AppSetup.start();
+  await App().preLaunchSetup();
 
   runApp(const LocalizationApp(
     child: KernelCampApp(),

@@ -31,21 +31,23 @@ dependencies:
   flutter:
     sdk: flutter
 
-  # The following adds the Cupertino Icons font to your application.
-  # Use with the CupertinoIcons class for iOS style icons.
-  # cupertino_icons: ^1.0.6
+  ## region architecture packages
+  easy_localization: ^3.0.5 # https://pub.dev/packages/easy_localization
+  flutter_bloc: ^8.1.5  # https://pub.dev/packages/flutter_bloc
+  go_router: ^13.2.1  # https://pub.dev/packages/go_router
+  logging: ^1.2.0 # https://pub.dev/packages/logging
+  shared_preferences: ^2.2.2  # https://pub.dev/packages/shared_preferences
+  http: ^1.2.1 # https://pub.dev/packages/http
+  get_it: ^7.6.7 #https://pub.dev/packages/get_it/install
+  ## endregion
 
-  # https://pub.dev/packages/flutter_bloc
-  flutter_bloc: ^8.1.4
+  device_info_plus: ^10.0.1 # https://pub.dev/packages/device_info_plus
+  package_info_plus: ^6.0.0 # https://pub.dev/packages/package_info_plus
 
-  # https://pub.dev/packages/easy_localization
-  easy_localization: ^3.0.5
-
-  # https://pub.dev/packages/shared_preferences
-  shared_preferences: ^2.2.2
-
-  # https://pub.dev/packages/go_router
-  go_router: ^13.2.0
+  ## region UI packages
+  # lottie: ^3.1.0 # https://pub.dev/packages/lottie/install
+  flutter_svg: ^2.0.10+1 # https://pub.dev/packages/flutter_svg
+  ## endregion
 
 dev_dependencies:
   flutter_test:
@@ -56,7 +58,7 @@ dev_dependencies:
   # activated in the `analysis_options.yaml` file located at the root of your
   # package. See that file for information about deactivating specific lint
   # rules and activating additional ones.
-  flutter_lints: ^3.0.0
+  flutter_lints: ^3.0.1
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
@@ -86,5 +88,3 @@ flutter:
           weight: 600
         - asset: assets/fonts/GoogleSans-Regular.ttf
           weight: 400
-        - asset: assets/fonts/GoogleSans-Italic.ttf
-          style: italic

@@ -1,0 +1,84 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:kernel_camp/app/routes.dart';
+import 'package:kernel_camp/screens/authentication_journey/bloc/login_state.dart';
+import 'package:kernel_camp/theme/assets.dart';
+import 'package:kernel_camp/util/keyboard_util.dart';
+import 'package:kernel_camp/widget/progress.dart';
+import 'package:kernel_camp/widget/space.dart';
+
+import 'bloc/login_event.dart';
+import 'login_bloc.dart';
+import 'widget/login_form_view.dart';
+
+class LoginPage extends StatelessWidget {
+  const LoginPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Center(
+        child: Container(
+          constraints: const BoxConstraints(maxWidth: 800),
+          child: BlocProvider(
+            create: (_) => LoginBloc(),
+            child: BlocConsumer<LoginBloc, LoginState>(
+              listenWhen: (previous, current) {
+                return current is LoginSuccessState;
+              },
+              listener: (context, state) {
+                context.navigateAndReplace(AppRoute.dashboard);
+              },
+              builder: (context, state) {
+                return ProgressView(
+                  isLoading: state is LoginLoadingState,
+                  child: const _LoginView(),
+                );
+              },
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _LoginView extends StatelessWidget {
+  const _LoginView();
+
+  @override
+  Widget build(BuildContext context) {
+    final shortestSide = MediaQuery.of(context).size.shortestSide;
+    return Card(
+      elevation: shortestSide > 1024 ? 4 : 0,
+      child: ListView(
+        padding: EdgeInsets.all(shortestSide > 1024 ? 64.0 : 32), // 32,
+        shrinkWrap: true,
+        children: [
+          const VerticalSpace(),
+          SvgPicture.asset(
+            Assets.appLogoSquare,
+            height: 156,
+          ),
+          const VerticalSpace(),
+          Text(
+            "Login to your account",
+            style: Theme.of(context).textTheme.titleLarge,
+          ),
+          const VerticalSpace(),
+          const LoginFormView(),
+          const VerticalSpace(),
+          FilledButton(
+            onPressed: () {
+              KeyboardUtil.hideKeyboard(context);
+              context.read<LoginBloc>().add(LoginClickEvent());
+            },
+            child: Text("Login".toUpperCase()),
+          ),
+          const VerticalSpace(),
+        ],
+      ),
+    );
+  }
+}
