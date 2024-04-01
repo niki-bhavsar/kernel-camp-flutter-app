@@ -18,8 +18,6 @@ class LoginBloc extends Bloc<LoginEvent, LoginState> {
 
   LoginBloc() : super(LoginInitialState()) {
     on<LoginClickEvent>(_handleLoginClickEvent);
-    emailTextController.text = "dhaval.patel@kernelequity.com";
-    passwordTextController.text = "Dhaval@123#";
   }
 
   void _handleLoginClickEvent(

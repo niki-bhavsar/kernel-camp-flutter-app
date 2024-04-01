@@ -1,4 +1,4 @@
-name: Deploy Production Build
+name: Deploy Production Android Build
 
 on:
   workflow_dispatch:
