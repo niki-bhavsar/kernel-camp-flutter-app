@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 class AppTypography {
   static const String defaultFont = "GoogleSans";
 
-  static TextTheme textTheme = TextTheme(
+  static const TextTheme textTheme = TextTheme(
     displayLarge: TextStyle(
       fontSize: 57,
       letterSpacing: 0,

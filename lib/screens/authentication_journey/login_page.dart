@@ -49,36 +49,56 @@ class _LoginView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final shortestSide = MediaQuery.of(context).size.shortestSide;
-    return Card(
-      elevation: shortestSide > 1024 ? 4 : 0,
-      child: ListView(
-        padding: EdgeInsets.all(shortestSide > 1024 ? 64.0 : 32), // 32,
-        shrinkWrap: true,
-        children: [
-          const VerticalSpace(),
-          SvgPicture.asset(
-            Assets.appLogoSquare,
-            height: 156,
-          ),
-          const VerticalSpace(),
-          Text(
-            "Login to your account",
-            style: Theme.of(context).textTheme.titleLarge,
-          ),
-          const VerticalSpace(),
-          const LoginFormView(),
-          const VerticalSpace(),
-          FilledButton(
-            onPressed: () {
-              KeyboardUtil.hideKeyboard(context);
-              context.read<LoginBloc>().add(LoginClickEvent());
-            },
-            child: Text("Login".toUpperCase()),
-          ),
-          const VerticalSpace(),
-        ],
-      ),
+    return LayoutBuilder(
+      builder: (context, constrains) {
+        if(constrains.maxWidth >= 600) {
+          return const Card(
+            elevation: 4,
+            margin: EdgeInsets.all(64),
+            child: _LoginLayout(isLargeScreen: true),
+          );
+        }else {
+          return const _LoginLayout(isLargeScreen: false);
+        }
+      },
     );
   }
 }
+
+class _LoginLayout extends StatelessWidget {
+  final bool isLargeScreen;
+
+  const _LoginLayout({this.isLargeScreen = false});
+
+  @override
+  Widget build(BuildContext context) {
+    return ListView(
+      padding: EdgeInsets.all(isLargeScreen ? 64.0 : 32), // 32,
+      shrinkWrap: true,
+      children: [
+        const VerticalSpace(),
+        SvgPicture.asset(
+          Assets.appLogoSquare,
+          height: 156,
+        ),
+        const VerticalSpace(),
+        Text(
+          "Login to your account",
+          style: Theme.of(context).textTheme.titleLarge,
+        ),
+        const VerticalSpace(),
+        const LoginFormView(),
+        const VerticalSpace(),
+        FilledButton(
+          onPressed: () {
+            KeyboardUtil.hideKeyboard(context);
+            context.read<LoginBloc>().add(LoginClickEvent());
+          },
+          child: Text("Login".toUpperCase()),
+        ),
+        const VerticalSpace(),
+      ],
+    );
+  }
+}
+

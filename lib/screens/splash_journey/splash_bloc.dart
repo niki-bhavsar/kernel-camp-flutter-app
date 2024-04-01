@@ -1,5 +1,4 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:get_it/get_it.dart';
 import 'package:kernel_camp/app/app.dart';
 import 'package:kernel_camp/app/routes.dart';
 import 'package:kernel_camp/data/preference/session_pref.dart';
@@ -27,8 +26,4 @@ class SplashBloc extends Bloc<SplashEvent, SplashState> {
     emit(SplashFetchedState(route: route));
   }
 
-  /// Check if user is logged in
-  Future<bool> _isLoggedIn() async {
-    return false;
-  }
 }

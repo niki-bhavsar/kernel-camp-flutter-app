@@ -15,3 +15,7 @@ For help getting started with Flutter development, view the
 [online documentation](https://docs.flutter.dev/), which offers tutorials,
 samples, guidance on mobile development, and a full API reference.
 
+flutter build apk --flavor dev --dart-define-from-file=.env/prod.json --release
+
+flutter build web --dart-define-from-file=.env/prod.json
+python3 -m http.server 8000

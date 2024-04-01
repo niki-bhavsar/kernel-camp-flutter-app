@@ -5,13 +5,13 @@ import 'typography.dart';
 
 class AppTheme {
   static ThemeData theme = ThemeData(
-    useMaterial3: true,
-    colorScheme: lightColorScheme,
-    fontFamily: AppTypography.defaultFont,
-    textTheme: AppTypography.textTheme,
-    filledButtonTheme: _filledButtonTheme,
-    inputDecorationTheme: _inputDecorationTheme,
-  );
+      useMaterial3: true,
+      colorScheme: lightColorScheme,
+      fontFamily: AppTypography.defaultFont,
+      textTheme: AppTypography.textTheme,
+      filledButtonTheme: _filledButtonTheme,
+      inputDecorationTheme: _inputDecorationTheme,
+      visualDensity: VisualDensity.standard);
 
   static ThemeData darkTheme = ThemeData(
     useMaterial3: true,
@@ -22,16 +22,16 @@ class AppTheme {
     inputDecorationTheme: _inputDecorationTheme,
   );
 
-  static FilledButtonThemeData _filledButtonTheme = FilledButtonThemeData(
+  static final FilledButtonThemeData _filledButtonTheme = FilledButtonThemeData(
     style: ButtonStyle(
       shape: MaterialStateProperty.all<RoundedRectangleBorder>(
-        RoundedRectangleBorder(borderRadius: _borderRadius),
+        const RoundedRectangleBorder(borderRadius: _defaultBorderRadius),
       ),
       padding: MaterialStateProperty.all<EdgeInsetsGeometry>(
-        const EdgeInsets.all(24), //28
+        const EdgeInsets.all(20), //28
       ),
       textStyle: MaterialStateProperty.all<TextStyle>(
-        TextStyle(
+        const TextStyle(
           fontWeight: FontWeight.w600,
           fontSize: 14,
           letterSpacing: 1.5,
@@ -40,12 +40,16 @@ class AppTheme {
     ),
   );
 
-  static InputDecorationTheme _inputDecorationTheme = InputDecorationTheme(
+  static const InputDecorationTheme _inputDecorationTheme =
+      InputDecorationTheme(
     border: OutlineInputBorder(
-      borderRadius: BorderRadius.all(Radius.circular(8.0)),
+      borderRadius: _defaultBorderRadius,
     ),
     filled: true,
+    isDense: true,
   );
 
-  static final BorderRadius _borderRadius = BorderRadius.circular(8.0);
+  static const BorderRadius _defaultBorderRadius = BorderRadius.all(
+    Radius.circular(8.0),
+  );
 }
