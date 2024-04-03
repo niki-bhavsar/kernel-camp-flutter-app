@@ -38,7 +38,8 @@ dependencies:
   logging: ^1.2.0 # https://pub.dev/packages/logging
   shared_preferences: ^2.2.2  # https://pub.dev/packages/shared_preferences
   http: ^1.2.1 # https://pub.dev/packages/http
-  get_it: ^7.6.7 #https://pub.dev/packages/get_it/install
+  get_it: ^7.6.7 # https://pub.dev/packages/get_it/install
+  url_launcher: ^6.2.5  # https://pub.dev/packages/url_launcher
   ## endregion
 
   ## region firebase packages https://firebase.flutter.dev/

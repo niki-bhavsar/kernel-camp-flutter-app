@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:kernel_camp/screens/authentication_journey/bloc/login_state.dart';
@@ -25,12 +26,12 @@ class _LoginFormViewState extends State<LoginFormView> {
       child: Column(
         children: [
           TextFormField(
-            decoration: const InputDecoration(
-              prefixIcon: Padding(
+            decoration: InputDecoration(
+              prefixIcon: const Padding(
                 padding: EdgeInsets.symmetric(horizontal: 16.0),
                 child: Icon(Icons.email_outlined),
               ),
-              labelText: 'Email',
+              labelText: 'authJourney_loginScreen_loginForm_hintEmail'.tr(),
             ),
             onSaved: (String? value) {},
             style: Theme.of(context).textTheme.titleMedium,
@@ -39,6 +40,7 @@ class _LoginFormViewState extends State<LoginFormView> {
             keyboardType: TextInputType.emailAddress,
             autovalidateMode: loginBloc.autoValidateMode,
             validator: _emailValidator,
+            autofillHints: const [AutofillHints.email],
           ),
           const VerticalSpace(),
           TextFormField(
@@ -60,7 +62,7 @@ class _LoginFormViewState extends State<LoginFormView> {
                   },
                 ),
               ),
-              labelText: "Password",
+              labelText: 'authJourney_loginScreen_loginForm_hintPassword'.tr(),
             ),
             onSaved: (String? value) {},
             style: Theme.of(context).textTheme.titleMedium,
@@ -77,11 +79,10 @@ class _LoginFormViewState extends State<LoginFormView> {
                   children: [
                     const VerticalSpace(),
                     Text(
-                      "The email or password you entered is incorrect.",
-                      style: Theme.of(context)
-                          .textTheme
-                          .labelMedium
-                          ?.copyWith(color: Theme.of(context).colorScheme.error),
+                      'authJourney_loginScreen_loginForm_errorInvalidCredential'
+                          .tr(),
+                      style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                          color: Theme.of(context).colorScheme.error),
                     ),
                   ],
                 );
@@ -97,16 +98,16 @@ class _LoginFormViewState extends State<LoginFormView> {
 
   String? _emailValidator(String? text) {
     if (TextUtil.isBlank(text)) {
-      return "Please enter email";
+      return 'authJourney_loginScreen_loginForm_errorEmptyEmail'.tr();
     } else if (!TextUtil.isValidEmail(text)) {
-      return "Please enter valid email";
+      return 'authJourney_loginScreen_loginForm_errorInvalidEmail'.tr();
     }
     return null;
   }
 
   String? _passwordValidator(String? text) {
     if (TextUtil.isBlank(text)) {
-      return "Please enter password";
+      return 'authJourney_loginScreen_loginForm_errorEmptyPassword'.tr();
     }
     return null;
   }

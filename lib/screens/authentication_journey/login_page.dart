@@ -1,7 +1,10 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:get_it/get_it.dart';
 import 'package:kernel_camp/app/routes.dart';
+import 'package:kernel_camp/data/repository/auth_repository.dart';
 import 'package:kernel_camp/screens/authentication_journey/bloc/login_state.dart';
 import 'package:kernel_camp/theme/assets.dart';
 import 'package:kernel_camp/util/keyboard_util.dart';
@@ -19,24 +22,23 @@ class LoginPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       body: Center(
-        child: Container(
-          constraints: const BoxConstraints(maxWidth: 800),
-          child: BlocProvider(
-            create: (_) => LoginBloc(),
-            child: BlocConsumer<LoginBloc, LoginState>(
-              listenWhen: (previous, current) {
-                return current is LoginSuccessState;
-              },
-              listener: (context, state) {
-                context.navigateAndReplace(AppRoute.dashboard);
-              },
-              builder: (context, state) {
-                return ProgressView(
-                  isLoading: state is LoginLoadingState,
-                  child: const _LoginView(),
-                );
-              },
-            ),
+        child: BlocProvider(
+          create: (_) => LoginBloc(
+            authRepository: GetIt.instance.get<AuthRepository>(),
+          ),
+          child: BlocConsumer<LoginBloc, LoginState>(
+            listenWhen: (previous, current) {
+              return current is LoginSuccessState;
+            },
+            listener: (context, state) {
+              context.navigateAndReplace(AppRoute.dashboard);
+            },
+            builder: (context, state) {
+              return ProgressView(
+                isLoading: state is LoginLoadingState,
+                child: const _LoginView(),
+              );
+            },
           ),
         ),
       ),
@@ -51,13 +53,16 @@ class _LoginView extends StatelessWidget {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constrains) {
-        if(constrains.maxWidth >= 600) {
-          return const Card(
-            elevation: 4,
-            margin: EdgeInsets.all(64),
-            child: _LoginLayout(isLargeScreen: true),
+        if (constrains.maxWidth >= 600) {
+          return Container(
+            constraints: const BoxConstraints(maxWidth: 800),
+            child: const Card(
+              elevation: 4,
+              margin: EdgeInsets.all(64),
+              child: _LoginLayout(isLargeScreen: true),
+            ),
           );
-        }else {
+        } else {
           return const _LoginLayout(isLargeScreen: false);
         }
       },
@@ -83,7 +88,7 @@ class _LoginLayout extends StatelessWidget {
         ),
         const VerticalSpace(),
         Text(
-          "Login to your account",
+          'authJourney_loginScreen_title'.tr(),
           style: Theme.of(context).textTheme.titleLarge,
         ),
         const VerticalSpace(),
@@ -94,11 +99,12 @@ class _LoginLayout extends StatelessWidget {
             KeyboardUtil.hideKeyboard(context);
             context.read<LoginBloc>().add(LoginClickEvent());
           },
-          child: Text("Login".toUpperCase()),
+          child: Text(
+            'authJourney_loginScreen_button_labelLogin'.tr().toUpperCase(),
+          ),
         ),
         const VerticalSpace(),
       ],
     );
   }
 }
-

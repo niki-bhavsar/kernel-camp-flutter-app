@@ -17,7 +17,7 @@ jobs:
         uses: ./.github/actions/setup-environment
 
       - name: 🛠️ Build with Android
-        run: flutter build apk --debug --flavor production
+        run: dart analyze --fatal-infos
 
       #- name: 🛠️ Build with Web
       #  run: flutter build web

@@ -1,3 +1,22 @@
 {
-  "app_name":"Kernel Camp"
+  "app_name":"Kernel Camp",
+  "dialog_button_labelCancel":"Cancel",
+  "dialog_button_labelOK":"Okay",
+  "authJourney_loginScreen_title":"Login to your account",
+  "authJourney_loginScreen_button_labelLogin":"Login",
+  "authJourney_loginScreen_loginForm_hintEmail":"Email",
+  "authJourney_loginScreen_loginForm_errorEmptyEmail":"Please enter email",
+  "authJourney_loginScreen_loginForm_errorInvalidEmail":"Please enter valid email",
+  "authJourney_loginScreen_loginForm_hintPassword":"Password",
+  "authJourney_loginScreen_loginForm_errorEmptyPassword":"Please enter password",
+  "authJourney_loginScreen_loginForm_errorInvalidCredential":"The email or password you entered is incorrect.",
+  "settingsJourney_settingsScreen_title":"Settings",
+  "settingsJourney_settingsScreen_menuManageProfile":"Manage Profile",
+  "settingsJourney_settingsScreen_menuManageNotifications":"Manage Notifications",
+  "settingsJourney_settingsScreen_menuHolidays":"Holidays",
+  "settingsJourney_settingsScreen_menuAboutKernel":"About Kernel Camp",
+  "settingsJourney_settingsScreen_menuPrivacyPolicy":"Privacy Policy",
+  "settingsJourney_settingsScreen_menuLogout":"Logout",
+  "settingsJourney_logoutDialog_title":"Logout",
+  "settingsJourney_logoutDialog_message":"Are you sure you want to logout?"
 }

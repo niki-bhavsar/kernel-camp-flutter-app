@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:get_it/get_it.dart';
 import 'package:kernel_camp/data/entity/model/call_result.dart';
 import 'package:kernel_camp/data/repository/auth_repository.dart';
 
@@ -14,12 +13,10 @@ class LoginBloc extends Bloc<LoginEvent, LoginState> {
   final TextEditingController emailTextController = TextEditingController();
   final TextEditingController passwordTextController = TextEditingController();
 
-  final AuthRepository authRepository = GetIt.instance.get<AuthRepository>();
+  final AuthRepository authRepository;
 
-  LoginBloc() : super(LoginInitialState()) {
+  LoginBloc({required this.authRepository}) : super(LoginInitialState()) {
     on<LoginClickEvent>(_handleLoginClickEvent);
-    emailTextController.text = "dhaval.patel@kernelequity.com";
-    passwordTextController.text = "Dhaval@123#";
   }
 
   void _handleLoginClickEvent(

@@ -3,7 +3,7 @@ import 'package:flutter_adaptive_scaffold/flutter_adaptive_scaffold.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:kernel_camp/screens/dashboard_journey/home/home_page.dart';
 import 'package:kernel_camp/screens/employee_journey/employee_page.dart';
-import 'package:kernel_camp/screens/settings_journey/settings_page.dart';
+import 'package:kernel_camp/screens/setting_journey/setting_page.dart';
 import 'package:kernel_camp/theme/assets.dart';
 
 class DashboardPage extends StatefulWidget {
@@ -52,7 +52,7 @@ class _DashboardPageState extends State<DashboardPage> {
     if (_selectedTab == 1) {
       return const EmployeePage();
     } else if (_selectedTab == 2) {
-      return const SettingsPage();
+      return const SettingPage();
     } else {
       return const HomePage();
     }
