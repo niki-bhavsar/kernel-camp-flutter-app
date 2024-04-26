@@ -31,7 +31,7 @@ class SettingPage extends StatelessWidget {
     ),
     SettingMenu(
       title: 'settingsJourney_settingsScreen_menuHolidays'.tr(),
-      icon: Assets.icBeachAcess,
+      icon: Assets.icBeachAccess,
       onTap: (context) {},
     ),
     SettingMenu(

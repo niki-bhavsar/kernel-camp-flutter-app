@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:kernel_camp/data/entity/login_entity.dart';
 import 'package:kernel_camp/data/entity/model/call_result.dart';
 import 'package:kernel_camp/data/repository/auth_repository.dart';
 
@@ -17,6 +18,8 @@ class LoginBloc extends Bloc<LoginEvent, LoginState> {
 
   LoginBloc({required this.authRepository}) : super(LoginInitialState()) {
     on<LoginClickEvent>(_handleLoginClickEvent);
+    emailTextController.text = "dhaval.patel@kernelequity.com";
+    passwordTextController.text = "Dhaval@0683";
   }
 
   void _handleLoginClickEvent(
@@ -29,7 +32,7 @@ class LoginBloc extends Bloc<LoginEvent, LoginState> {
       final email = emailTextController.text.trim();
       final password = passwordTextController.text.trim();
       final result = await authRepository.login(email, password);
-      if (result is Failure) {
+      if (result is Failure<LoginEntity>) {
         emit(LoginErrorState(error: result.cause));
       } else if (result is Success) {
         emit(LoginSuccessState());

@@ -1,15 +1,18 @@
+sealed class CallResult<T> {}
 
-sealed class CallResult {}
-
-class Success<T> extends CallResult {
+class Success<T> extends CallResult<T> {
   T data;
+
   Success(this.data);
 }
 
-class Failure extends CallResult {
+class Failure<T> extends CallResult<T> {
   String cause;
-  Failure(this.cause);
+  int code;
+
+  Failure(this.cause, {this.code = 0});
+
+  bool isAuthError() => code == 401;
 }
 
-class NetworkError extends CallResult {
-}
+class NetworkError<T> extends CallResult<T> {}

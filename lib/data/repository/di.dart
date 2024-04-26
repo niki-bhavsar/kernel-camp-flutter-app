@@ -1,6 +1,8 @@
 import 'package:get_it/get_it.dart';
+import 'package:kernel_camp/data/repository/contact_repository.dart';
 import 'package:kernel_camp/data/repository/setting_repository.dart';
 import 'package:kernel_camp/data/service/auth_service.dart';
+import 'package:kernel_camp/data/service/contact_service.dart';
 
 import 'auth_repository.dart';
 
@@ -13,6 +15,9 @@ _registerServiceModules(GetIt getIt) {
   getIt.registerLazySingleton<AuthService>(
     () => AuthService(),
   );
+  getIt.registerLazySingleton<ContactService>(
+    () => ContactService(),
+  );
 }
 
 _registerRepositoryModules(GetIt getIt) {
@@ -22,6 +27,10 @@ _registerRepositoryModules(GetIt getIt) {
 
   getIt.registerLazySingleton<SettingRepository>(
     () => SettingRepositoryImpl(getIt.get()),
+  );
+
+  getIt.registerLazySingleton<ContactRepository>(
+    () => ContactRepositoryImpl(getIt.get(), getIt.get()),
   );
 }
 

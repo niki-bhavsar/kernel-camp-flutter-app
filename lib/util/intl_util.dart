@@ -1,0 +1,58 @@
+import 'package:intl/intl.dart';
+
+class IntlUtil {
+  /// date format = 04/24/1992
+  static DateTime? parseBirthDate(String? date) {
+    if (date == null || date.isEmpty) return null;
+    try {
+      DateFormat format = DateFormat("MM/dd/yyyy");
+      return format.parse(date);
+    } catch (ex) {
+      return null;
+    }
+  }
+
+  /// date format = 24 April
+  static String? formatBirthDate(DateTime? datetime) {
+    if (datetime == null) return null;
+    DateFormat format = DateFormat("dd MMMM");
+    return format.format(datetime);
+  }
+
+  /// Work Anniversary format = 2023-10-2023
+  static DateTime? parseWorkAnniversary(String? date) {
+    if (date == null || date.isEmpty) return null;
+    DateFormat format = DateFormat("yyyy-MM-dd");
+    try {
+      return format.parse(date);
+    } catch (ex) {
+      return null;
+    }
+  }
+
+  /// Work Anniversary format = 2023-10-2023
+  static String? formatWorkAnniversary(DateTime? datetime) {
+    if (datetime == null) return null;
+    DateFormat format = DateFormat("dd MMMM, yyyy");
+    return format.format(datetime);
+  }
+}
+
+extension DateHelpers on DateTime {
+  bool get isToday {
+    final now = DateTime.now();
+    return now.day == day && now.month == month && now.year == year;
+  }
+
+  bool get isYesterday {
+    final yesterday = DateTime.now().subtract(const Duration(days: 1));
+    return yesterday.day == day &&
+        yesterday.month == month &&
+        yesterday.year == year;
+  }
+
+  bool get isSameDayOfYear {
+    final now = DateTime.now();
+    return now.day == day && now.month == month;
+  }
+}
