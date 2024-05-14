@@ -1,5 +1,12 @@
 import 'package:flutter/material.dart';
 
+const appCustomLightGray = Color(0xff979797);
+const appCustomBlackColor = Color(0xff000000);
+const appCustomDarkGray = Color(0xff606060);
+const appCustomWhiteColor = Color(0xffffffff);
+const appCustomGreenColor = Color(0xff49672e);
+const appCustomGrayColor = Color(0xff525252);
+
 const lightColorScheme = ColorScheme(
   brightness: Brightness.light,
   primary: Color(0xFF3E6A00),
@@ -7,7 +14,7 @@ const lightColorScheme = ColorScheme(
   primaryContainer: Color(0xFFBDF37F),
   onPrimaryContainer: Color(0xFF0F2000),
   secondary: Color(0xFF416913),
-  onSecondary: Color(0xFFFFFFFF),
+  onSecondary: Color(0xF3F3F3F3),
   secondaryContainer: Color(0xFFC0F18C),
   onSecondaryContainer: Color(0xFF0E2000),
   tertiary: Color(0xFF416913),
@@ -18,11 +25,9 @@ const lightColorScheme = ColorScheme(
   errorContainer: Color(0xFFFFDAD6),
   onError: Color(0xFFFFFFFF),
   onErrorContainer: Color(0xFF410002),
-  background: Color(0xFFFDFCF5),
-  onBackground: Color(0xFF1B1C18),
   surface: Color(0xFFFDFCF5),
   onSurface: Color(0xFF1B1C18),
-  surfaceVariant: Color(0xFFE1E4D5),
+  surfaceContainerHighest: Color(0xFFE1E4D5),
   onSurfaceVariant: Color(0xFF44483D),
   outline: Color(0xFF75796C),
   onInverseSurface: Color(0xFFF2F1E9),
@@ -52,11 +57,9 @@ const darkColorScheme = ColorScheme(
   errorContainer: Color(0xFF93000A),
   onError: Color(0xFF690005),
   onErrorContainer: Color(0xFFFFDAD6),
-  background: Color(0xFF1B1C18),
-  onBackground: Color(0xFFE3E3DB),
   surface: Color(0xFF1B1C18),
   onSurface: Color(0xFFE3E3DB),
-  surfaceVariant: Color(0xFF44483D),
+  surfaceContainerHighest: Color(0xFF44483D),
   onSurfaceVariant: Color(0xFFC5C8BA),
   outline: Color(0xFF8E9285),
   onInverseSurface: Color(0xFF1B1C18),

@@ -17,6 +17,7 @@ abstract interface class ContactRepository {
 
 base class ContactRepositoryImpl implements ContactRepository {
   final ContactService contactService;
+
   final SessionPref sessionPref;
 
   ContactRepositoryImpl(this.contactService, this.sessionPref);
@@ -73,4 +74,6 @@ base class ContactRepositoryImpl implements ContactRepository {
       return Failure('Something went wrong: $ex $stacktrace');
     }
   }
+
+
 }

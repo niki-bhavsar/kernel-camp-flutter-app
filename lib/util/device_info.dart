@@ -2,9 +2,10 @@ import 'dart:io';
 
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:logging/logging.dart';
 
 class DeviceInfo {
-  static String getPlatform()  {
+  static String getPlatform() {
     if (kIsWeb) {
       return "Web";
     } else {
@@ -52,15 +53,15 @@ class DeviceInfo {
 
   static Future printDeviceInfo() async {
     DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
-     if (kIsWeb) {
-    WebBrowserInfo webBrowserInfo = await deviceInfo.webBrowserInfo;
-    print(webBrowserInfo.data);
+    if (kIsWeb) {
+      WebBrowserInfo webBrowserInfo = await deviceInfo.webBrowserInfo;
+      Logger.root.info(webBrowserInfo.data);
     } else if (Platform.isAndroid) {
       AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
-      print(androidInfo.data);
+      Logger.root.info(androidInfo.data);
     } else if (Platform.isIOS) {
       IosDeviceInfo iosInfo = await deviceInfo.iosInfo;
-      print(iosInfo.data);
+      Logger.root.info(iosInfo.data);
     }
   }
 }

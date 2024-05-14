@@ -22,6 +22,10 @@ class Assets {
   static const String icSettings = '$_baseImagePath/ic_settings.svg';
   static const String icSettingsFilled = '$_baseImagePath/ic_settings_filled.svg';
   static const String icTune = '$_baseImagePath/ic_tune.svg';
+  static const String icFilter = '$_baseImagePath/ic_filter.svg';
+  static const String icFilterRed = '$_baseImagePath/ic_filter_red.svg';
+  static const String icMap = '$_baseImagePath/ic_map.svg';
+  static const String icCalendar = '$_baseImagePath/ic_calendar.svg';
 
   static const String _baseLottiePath = 'assets/lottie';
   static const String animBalloons = '$_baseLottiePath/ballons.json';

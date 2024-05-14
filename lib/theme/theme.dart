@@ -24,13 +24,13 @@ class AppTheme {
 
   static final FilledButtonThemeData _filledButtonTheme = FilledButtonThemeData(
     style: ButtonStyle(
-      shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+      shape: WidgetStateProperty.all<RoundedRectangleBorder>(
         const RoundedRectangleBorder(borderRadius: _defaultBorderRadius),
       ),
-      padding: MaterialStateProperty.all<EdgeInsetsGeometry>(
+      padding: WidgetStateProperty.all<EdgeInsetsGeometry>(
         const EdgeInsets.all(20), //28
       ),
-      textStyle: MaterialStateProperty.all<TextStyle>(
+      textStyle: WidgetStateProperty.all<TextStyle>(
         const TextStyle(
           fontWeight: FontWeight.w600,
           fontSize: 14,

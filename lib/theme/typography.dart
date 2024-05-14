@@ -30,7 +30,7 @@ class AppTypography {
       fontWeight: FontWeight.w600,
     ),
     headlineSmall: TextStyle(
-      fontSize: 234,
+      fontSize: 24,
       letterSpacing: 0,
       fontWeight: FontWeight.w600,
     ),
@@ -38,6 +38,16 @@ class AppTypography {
       fontSize: 22,
       letterSpacing: 0,
       fontWeight: FontWeight.w600,
+    ),
+    titleMedium: TextStyle(
+      fontSize: 16,
+      letterSpacing: 0,
+      fontWeight: FontWeight.w600,
+    ),
+    titleSmall: TextStyle(
+      fontSize: 12,
+      letterSpacing: 0,
+      fontWeight: FontWeight.w400,
     ),
   );
 }

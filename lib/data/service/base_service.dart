@@ -14,8 +14,6 @@ class BaseService {
       );
     }
 
-    print("Status: ${response.statusCode}");
-    print("Response: ${response.body}");
     final baseEntity = baseEntityFromMap(response.body);
     if (baseEntity.status == 0) {
       throw HttpException(

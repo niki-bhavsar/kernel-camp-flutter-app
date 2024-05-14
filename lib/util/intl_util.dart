@@ -12,6 +12,19 @@ class IntlUtil {
     }
   }
 
+  /// date format =  April
+  static String? getMonth(DateTime? datetime) {
+    if (datetime == null) return null;
+    DateFormat format = DateFormat("MMM");
+    return format.format(datetime);
+  }
+  /// date format =  April
+  static String? getWeekDay(DateTime? datetime) {
+    if (datetime == null) return null;
+    DateFormat format = DateFormat("EEEE");
+    return format.format(datetime);
+  }
+
   /// date format = 24 April
   static String? formatBirthDate(DateTime? datetime) {
     if (datetime == null) return null;
@@ -28,6 +41,12 @@ class IntlUtil {
     } catch (ex) {
       return null;
     }
+  }
+
+  static  int daysBetween(DateTime from, DateTime to) {
+    from = DateTime(from.year, from.month, from.day);
+    to = DateTime(to.year, to.month, to.day);
+    return (to.difference(from).inHours / 24).round();
   }
 
   /// Work Anniversary format = 2023-10-2023

@@ -4,7 +4,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:kernel_camp/screens/authentication_journey/bloc/login_state.dart';
 import 'package:kernel_camp/util/text_util.dart';
 import 'package:kernel_camp/widget/space.dart';
-
 import '../login_bloc.dart';
 
 class LoginFormView extends StatefulWidget {

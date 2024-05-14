@@ -18,6 +18,7 @@ class KernelCampApp extends StatelessWidget {
     return MaterialApp.router(
       routerConfig: AppRouter.appRoutes,
       title: 'Kernel Camp',
+      debugShowCheckedModeBanner: false,
       localizationsDelegates: context.localizationDelegates,
       supportedLocales: context.supportedLocales,
       locale: context.locale,

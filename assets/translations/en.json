@@ -18,5 +18,6 @@
   "settingsJourney_settingsScreen_menuPrivacyPolicy":"Privacy Policy",
   "settingsJourney_settingsScreen_menuLogout":"Logout",
   "settingsJourney_logoutDialog_title":"Logout",
-  "settingsJourney_logoutDialog_message":"Are you sure you want to logout?"
+  "settingsJourney_logoutDialog_message":"Are you sure you want to logout?",
+  "holidayJourney_holidayScreen_title":"Office Holidays"
 }

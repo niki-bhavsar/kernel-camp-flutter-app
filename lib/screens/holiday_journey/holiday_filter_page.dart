@@ -1,0 +1,174 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:kernel_camp/theme/assets.dart';
+import 'package:kernel_camp/theme/colors.dart';
+
+class HolidayFilterPage extends StatefulWidget {
+  final Map<String, String> filter;
+
+  const HolidayFilterPage({
+    required this.filter,
+    super.key,
+  });
+
+  @override
+  State<HolidayFilterPage> createState() => _HolidayFilterPageState();
+}
+
+Map<String, String> locationMap = {'1' : 'Nashville Office', '2' : 'Baroda Office'};
+List<String> yearArray = List.generate(4, (i) => (DateTime.now().year - i).toString());
+
+String getLocationName(String id) {
+  return locationMap[id] ?? "";
+}
+
+String getLocationId(String location) {
+  return locationMap.entries.firstWhere((element) => element.value ==  location).key;
+}
+
+class _HolidayFilterPageState extends State<HolidayFilterPage> {
+
+
+  @override
+  Widget build(BuildContext context) {
+    final locationArray = locationMap.values.toList();
+    return Column(mainAxisSize: MainAxisSize.min, children: <Widget>[
+      Container(
+        alignment: Alignment.topLeft,
+        padding: const EdgeInsets.all(20),
+        child: Text('Filters',
+            style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                fontWeight: FontWeight.w600, color: appCustomGreenColor)),
+      ),
+      Container(
+          alignment: Alignment.topLeft,
+          padding: const EdgeInsets.only(left: 20),
+          child: Row(
+            children: <Widget>[
+              SvgPicture.asset(
+                Assets.icMap,
+                width: 24,
+                height: 24,
+              ),
+              Text('By Location',
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                      fontWeight: FontWeight.w500, color: appCustomGrayColor))
+            ],
+          )),
+      Container(
+        alignment: Alignment.topLeft,
+        padding: const EdgeInsets.only(left: 20),
+        child: Wrap(
+          spacing: 10,
+          alignment: WrapAlignment.start,
+          children: List<Widget>.generate(
+            locationMap.length,
+            (int index) {
+              final id = getLocationId(locationArray[index]);
+              return ChoiceChip(
+                selectedColor: appCustomGreenColor,
+                label: Text(locationArray[index],
+                    style: Theme.of(context)
+                        .textTheme
+                        .titleSmall
+                        ?.copyWith(fontWeight: FontWeight.w400)),
+                selected: widget.filter["officeId"] == id,
+                onSelected: (bool selected) {
+                  setState(() {
+                    widget.filter["officeId"] = id;
+                  });
+                },
+              );
+            },
+          ).toList(),
+        ),
+      ),
+      Container(
+          padding: const EdgeInsets.only(left: 20, top: 24),
+          child: Row(
+            children: <Widget>[
+              SvgPicture.asset(
+                Assets.icCalendar,
+                width: 24,
+                height: 24,
+              ),
+              Text('By Year',
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                      fontWeight: FontWeight.w500, color: appCustomGrayColor))
+            ],
+          )),
+      Container(
+        alignment: Alignment.topLeft,
+        padding: const EdgeInsets.only(left: 20),
+        child: Wrap(
+          spacing: 10,
+          alignment: WrapAlignment.start,
+          children: List<Widget>.generate(
+            yearArray.length,
+            (int index) {
+              return ChoiceChip(
+                selectedColor: appCustomGreenColor,
+                label: Text(yearArray[index],
+                    style: Theme.of(context)
+                        .textTheme
+                        .titleSmall
+                        ?.copyWith(fontWeight: FontWeight.w400)),
+                selected: widget.filter["year"] == yearArray[index],
+                onSelected: (bool selected) {
+                  setState(() {
+                    widget.filter["year"] = yearArray[index];
+                  });
+                },
+              );
+            },
+          ).toList(),
+        ),
+      ),
+      const Divider(
+        color: appCustomBlackColor,
+        thickness: 1,
+      ),
+      Container(
+        padding: const EdgeInsets.symmetric(horizontal: 16),
+        child: Row(
+          children: <Widget>[
+            Expanded(
+              flex: 1,
+              child: OutlinedButton(
+                  style: OutlinedButton.styleFrom(
+                    shape: const RoundedRectangleBorder(
+                        borderRadius: BorderRadius.all(Radius.circular(8))),
+                  ),
+                  onPressed: () {
+                    widget.filter.clear();
+                  },
+                  child: Text('RESET',
+                      style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                          fontWeight: FontWeight.w400,
+                          color: appCustomGreenColor))),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              flex: 1,
+              child: OutlinedButton(
+                style: OutlinedButton.styleFrom(
+                  backgroundColor: appCustomGreenColor,
+                  shape: const RoundedRectangleBorder(
+                      borderRadius: BorderRadius.all(Radius.circular(8))),
+                ),
+                onPressed: () {
+                  Navigator.pop(context, widget.filter);
+                },
+                child: Text('SUBMIT',
+                    style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                        fontWeight: FontWeight.w400,
+                        color: appCustomWhiteColor)),
+              ),
+            ),
+          ],
+        ),
+      ),
+      const SizedBox(height: 16)
+    ]);
+  }
+}
