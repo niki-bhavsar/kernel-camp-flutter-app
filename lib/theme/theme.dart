@@ -1,17 +1,20 @@
 import 'package:flutter/material.dart';
-
 import 'colors.dart';
 import 'typography.dart';
 
 class AppTheme {
   static ThemeData theme = ThemeData(
-      useMaterial3: true,
-      colorScheme: lightColorScheme,
-      fontFamily: AppTypography.defaultFont,
-      textTheme: AppTypography.textTheme,
-      filledButtonTheme: _filledButtonTheme,
-      inputDecorationTheme: _inputDecorationTheme,
-      visualDensity: VisualDensity.standard);
+    useMaterial3: true,
+    colorScheme: lightColorScheme,
+    fontFamily: AppTypography.defaultFont,
+    textTheme: AppTypography.textTheme,
+    filledButtonTheme: _filledButtonTheme,
+    inputDecorationTheme: _inputDecorationTheme,
+    visualDensity: VisualDensity.standard,
+    floatingActionButtonTheme: const FloatingActionButtonThemeData(
+        backgroundColor: appCustomGreenColor
+    )
+  );
 
   static ThemeData darkTheme = ThemeData(
     useMaterial3: true,

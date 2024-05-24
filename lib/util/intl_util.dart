@@ -11,6 +11,12 @@ class IntlUtil {
       return null;
     }
   }
+  static String? convertDateToSting(DateTime? pickedDate) {
+    if (pickedDate == null) return null;
+    DateFormat format = DateFormat("yyyy-MM-dd");
+    return format.format(pickedDate);
+
+  }
 
   /// date format =  April
   static String? getMonth(DateTime? datetime) {
@@ -29,6 +35,13 @@ class IntlUtil {
   static String? formatBirthDate(DateTime? datetime) {
     if (datetime == null) return null;
     DateFormat format = DateFormat("dd MMMM");
+    return format.format(datetime);
+  }
+
+  /// date format = 24 April
+  static String? timetrackerFormat(DateTime? datetime) {
+    if (datetime == null) return null;
+    DateFormat format = DateFormat("MMMM dd yyyy");
     return format.format(datetime);
   }
 

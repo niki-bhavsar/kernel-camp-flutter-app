@@ -50,13 +50,16 @@ base class ContactRepositoryImpl implements ContactRepository {
   Future<CallResult<Contact>> getProfile() async {
     try {
       final contact = await contactService.getProfile();
-      sessionPref.setLoggedIn(true);
-      sessionPref.setAuthToken(contact.authToken ?? "");
+      //sessionPref.setLoggedIn(true);
+      //sessionPref.setAuthToken(contact.authToken ?? "");
       sessionPref.setUserId(contact.id ?? "");
       sessionPref.setUserName(contact.fullName());
       sessionPref.setUserDepartment(contact.department ?? "");
       return Success(contact);
     } on HttpException catch (ex) {
+      if(ex.code == 401) {
+        sessionPref.clear();
+      }
       return Failure(ex.cause, code: ex.code);
     } catch (ex, stacktrace) {
       return Failure('Something went wrong: $ex $stacktrace');

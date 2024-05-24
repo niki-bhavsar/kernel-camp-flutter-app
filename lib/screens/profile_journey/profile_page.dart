@@ -9,6 +9,7 @@ import 'package:kernel_camp/screens/profile_journey/bloc/profile_state.dart';
 import 'package:kernel_camp/screens/profile_journey/profile_bloc.dart';
 import 'package:kernel_camp/screens/profile_journey/widget/profile_card.dart';
 import 'package:kernel_camp/theme/assets.dart';
+import 'package:kernel_camp/theme/colors.dart';
 import 'package:kernel_camp/util/intl_util.dart';
 import 'package:kernel_camp/widget/progress.dart';
 import 'package:kernel_camp/widget/state_view.dart';
@@ -86,7 +87,7 @@ class _ProfileScaffold extends StatelessWidget {
                 onPressed: () {
                   // Add your onPressed code here!
                 },
-                child: const Icon(Icons.person_add_outlined),
+                child: const Icon(Icons.person_add_outlined, color: appCustomWhiteColor,),
               ),
               body: Builder(
                 builder: (con) {

@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 registerSharedPrefModules(GetIt getIt) async {
   final SharedPreferences prefs = await SharedPreferences.getInstance();
+  prefs.reload();
   getIt.registerLazySingleton<SessionPref>(
     () => SessionPrefImpl(prefs),
   );

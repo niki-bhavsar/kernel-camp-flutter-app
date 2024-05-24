@@ -22,12 +22,14 @@ class SettingPage extends StatelessWidget {
     SettingMenu(
       title: 'settingsJourney_settingsScreen_menuManageProfile'.tr(),
       icon: Assets.icSettings,
-      onTap: (context) {},
+      onTap: (context) {
+      },
     ),
     SettingMenu(
       title: 'settingsJourney_settingsScreen_menuManageNotifications'.tr(),
       icon: Assets.icNotification,
-      onTap: (context) {},
+      onTap: (context) {
+      },
     ),
     SettingMenu(
       title: 'settingsJourney_settingsScreen_menuHolidays'.tr(),

@@ -41,6 +41,8 @@ dependencies:
   shared_preferences: ^2.2.3
   url_launcher: ^6.2.6
   intl: ^0.19.0
+  sticky_headers: ^0.3.0
+#  dropdown_search: ^5.0.6
   ## endregion
 
   ## region firebase packages https://firebase.flutter.dev/
@@ -61,6 +63,7 @@ dependencies:
   cached_network_image: ^3.3.1
   flutter_svg: ^2.0.10+1
   flutter_adaptive_scaffold: ^0.1.10
+  dropdown_search: ^5.0.6
   ## endregion
 
 dev_dependencies:

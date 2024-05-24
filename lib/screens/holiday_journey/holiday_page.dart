@@ -10,7 +10,6 @@ import 'package:kernel_camp/theme/colors.dart';
 import 'package:kernel_camp/util/intl_util.dart';
 import 'package:kernel_camp/widget/progress.dart';
 import 'package:kernel_camp/widget/state_view.dart';
-
 import 'bloc/holiday_event.dart';
 import 'bloc/holiday_state.dart';
 import 'holiday_bloc.dart';
@@ -19,7 +18,6 @@ import 'holiday_filter_page.dart';
 
 class HolidayPage extends StatelessWidget {
   final Map<String, String> _filter = {};
-
   HolidayPage({super.key});
 
   @override
@@ -42,7 +40,6 @@ class _HolidayScaffold extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    String filterImageName = Assets.icFilter;
     return Scaffold(
       appBar: AppBar(
         title: const Text('Office Holidays'),
@@ -55,19 +52,18 @@ class _HolidayScaffold extends StatelessWidget {
                 final newFilter = result as Map<String, String>;
                 filter.clear();
                 filter.addAll(newFilter);
-                filterImageName = Assets.icFilterRed;
 
                 if (!context.mounted) return;
                 context.read<HolidayBloc>().add(HolidayFetchEvent(
                     filters: filter
                 ));
-
               }
             },
             icon: SvgPicture.asset(
-              filterImageName,
+              Assets.icFilter,
               width: 24,
               height: 24,
+              colorFilter: const ColorFilter.mode(appCustomGreenColor,BlendMode.dstIn),
             ),
           ),
         ],
@@ -124,7 +120,8 @@ class _HolidayList extends StatelessWidget {
           Container(
               alignment: Alignment.topLeft,
               padding: const EdgeInsets.only(left: 20),
-              child: SelectedFilter(filter: filter)),
+              child: SelectedFilter(filter: filter)
+          ),
         Expanded(
           child: ListView.separated(
             padding: const EdgeInsets.symmetric(horizontal: 1),
@@ -258,6 +255,13 @@ class SelectedFilter extends StatelessWidget {
 
           return InputChip(
             label: Text(value),
+            labelStyle: Theme.of(context).textTheme.titleSmall?.copyWith(
+                fontWeight: FontWeight.w400, color: appCustomGreenColor),
+            deleteIcon:SvgPicture.asset(
+              Assets.icDelete,
+              width: 16,
+              height: 16,
+            ),
             onDeleted: () {
               filter.remove(item.key);
               context.read<HolidayBloc>().add(HolidayFetchEvent(

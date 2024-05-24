@@ -17,6 +17,10 @@ abstract interface class SessionPref {
 
   String getUserName();
 
+  setUserImage(String image);
+
+  String getUserImage();
+
   setUserDepartment(String designation);
 
   getUserDepartment();
@@ -30,6 +34,7 @@ class SessionPrefImpl implements SessionPref {
 
   static const String _userId = 'session.user_id';
   static const String _userName = 'session.user_name';
+  static const String _userImage = 'session.user_image';
   static const String _userDepartment = 'session.user_department';
 
   final SharedPreferences prefs;
@@ -79,6 +84,16 @@ class SessionPrefImpl implements SessionPref {
   @override
   String getUserName() {
     return prefs.getString(_userName) ?? "";
+  }
+
+  @override
+  setUserImage(String image) {
+    prefs.setString(_userImage, image);
+  }
+
+  @override
+  String getUserImage() {
+    return prefs.getString(_userImage) ?? "";
   }
 
   @override

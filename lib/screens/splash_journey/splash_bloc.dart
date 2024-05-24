@@ -23,12 +23,13 @@ class SplashBloc extends Bloc<SplashEvent, SplashState> {
     await App().postLaunchSetup();
 
     // Check if user is logged in or not
-    final isLoggedIn = sessionPref.isLoggedIn();
-    final route = isLoggedIn ? AppRoute.dashboard : AppRoute.login;
-
+    bool isLoggedIn = sessionPref.isLoggedIn();
     if (isLoggedIn) {
       await GetIt.instance.get<ContactRepository>().getProfile();
     }
+
+    isLoggedIn = sessionPref.isLoggedIn();
+    final route = isLoggedIn ? AppRoute.dashboard : AppRoute.login;
 
     emit(SplashFetchedState(route: route));
   }

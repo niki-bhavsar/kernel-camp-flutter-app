@@ -57,7 +57,6 @@ class _DashboardPageState extends State<DashboardPage> {
       return const HomePage();
     }
   }
-
 }
 
 class _NavigationIcon extends StatelessWidget {

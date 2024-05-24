@@ -15,20 +15,24 @@ class HolidayFilterPage extends StatefulWidget {
   State<HolidayFilterPage> createState() => _HolidayFilterPageState();
 }
 
-Map<String, String> locationMap = {'1' : 'Nashville Office', '2' : 'Baroda Office'};
-List<String> yearArray = List.generate(4, (i) => (DateTime.now().year - i).toString());
+Map<String, String> locationMap = {
+  '1': 'Nashville Office',
+  '2': 'Baroda Office'
+};
+List<String> yearArray =
+    List.generate(4, (i) => (DateTime.now().year - i).toString());
 
 String getLocationName(String id) {
   return locationMap[id] ?? "";
 }
 
 String getLocationId(String location) {
-  return locationMap.entries.firstWhere((element) => element.value ==  location).key;
+  return locationMap.entries
+      .firstWhere((element) => element.value == location)
+      .key;
 }
 
 class _HolidayFilterPageState extends State<HolidayFilterPage> {
-
-
   @override
   Widget build(BuildContext context) {
     final locationArray = locationMap.values.toList();
@@ -66,12 +70,17 @@ class _HolidayFilterPageState extends State<HolidayFilterPage> {
             (int index) {
               final id = getLocationId(locationArray[index]);
               return ChoiceChip(
+                checkmarkColor: Colors.white,
                 selectedColor: appCustomGreenColor,
-                label: Text(locationArray[index],
-                    style: Theme.of(context)
-                        .textTheme
-                        .titleSmall
-                        ?.copyWith(fontWeight: FontWeight.w400)),
+                label: Text(
+                  locationArray[index],
+                  style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                        fontWeight: FontWeight.w400,
+                        color: widget.filter["officeId"] == id
+                            ? Colors.white
+                            : Theme.of(context).primaryColor,
+                      ),
+                ),
                 selected: widget.filter["officeId"] == id,
                 onSelected: (bool selected) {
                   setState(() {
@@ -92,9 +101,13 @@ class _HolidayFilterPageState extends State<HolidayFilterPage> {
                 width: 24,
                 height: 24,
               ),
-              Text('By Year',
-                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.w500, color: appCustomGrayColor))
+              Text(
+                'By Year',
+                style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                      fontWeight: FontWeight.w500,
+                      color: appCustomGrayColor,
+                ),
+              )
             ],
           )),
       Container(
@@ -108,11 +121,15 @@ class _HolidayFilterPageState extends State<HolidayFilterPage> {
             (int index) {
               return ChoiceChip(
                 selectedColor: appCustomGreenColor,
+                checkmarkColor: Colors.white,
                 label: Text(yearArray[index],
                     style: Theme.of(context)
                         .textTheme
                         .titleSmall
-                        ?.copyWith(fontWeight: FontWeight.w400)),
+                        ?.copyWith(fontWeight: FontWeight.w400,
+                      color: widget.filter["year"] == yearArray[index] ? Colors.white : Theme.of(context).primaryColor,
+
+                    )),
                 selected: widget.filter["year"] == yearArray[index],
                 onSelected: (bool selected) {
                   setState(() {
@@ -124,9 +141,13 @@ class _HolidayFilterPageState extends State<HolidayFilterPage> {
           ).toList(),
         ),
       ),
-      const Divider(
-        color: appCustomBlackColor,
-        thickness: 1,
+      const Padding(
+        // alignment: Alignment.topLeft,
+        padding: EdgeInsets.only(left: 20, right: 20),
+        child: Divider(
+          color: appCustomLightGray,
+          thickness: 1,
+        ),
       ),
       Container(
         padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -144,7 +165,7 @@ class _HolidayFilterPageState extends State<HolidayFilterPage> {
                   },
                   child: Text('RESET',
                       style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                          fontWeight: FontWeight.w400,
+                          fontWeight: FontWeight.w500,
                           color: appCustomGreenColor))),
             ),
             const SizedBox(width: 10),
@@ -161,7 +182,7 @@ class _HolidayFilterPageState extends State<HolidayFilterPage> {
                 },
                 child: Text('SUBMIT',
                     style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                        fontWeight: FontWeight.w400,
+                        fontWeight: FontWeight.w500,
                         color: appCustomWhiteColor)),
               ),
             ),
