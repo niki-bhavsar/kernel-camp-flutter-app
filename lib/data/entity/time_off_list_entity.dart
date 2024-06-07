@@ -2,6 +2,8 @@ import 'dart:convert';
 import 'package:kernel_camp/data/entity/model/time_off.dart';
 import 'package:kernel_camp/data/entity/model/leave_info.dart';
 
+import 'model/manager.dart';
+
 TimeOffListEntity timeOffListEntityFromJson(String str) =>
     TimeOffListEntity.fromJson(json.decode(str));
 
@@ -10,14 +12,14 @@ class TimeOffListEntity {
   final int? status;
   final List<TimeOff> timeOffList;
   final LeaveInfo? leaveInfo;
-  // final List<Manager>? managers;
+  final List<Manager>? managers;
 
   TimeOffListEntity({
     required this.message,
     required this.status,
     required this.timeOffList,
     required this.leaveInfo,
-    // required this.managers,
+    required this.managers,
   });
 
   factory TimeOffListEntity.fromRawJson(String str) =>
@@ -31,8 +33,6 @@ class TimeOffListEntity {
             ? []
             : List<TimeOff>.from(json["values"].map((x) => TimeOff.fromJson(x))),
         leaveInfo: json["attrs"]["leave_info"] == null ? null : LeaveInfo.fromJson(json["attrs"]["leave_info"]),
-
-        // managers: (json["attrs"]["leave_info"]) == null ? []
-        //   : List<Manager>.from((json["attrs"]["leave_info"]).map((x) => TimeOff.fromJson(x))),
+          managers: json["attrs"]["managers"] == null ? [] : List<Manager>.from(json["attrs"]["managers"].map((x) => Manager.fromJson(x)))
       );
 }

@@ -1,20 +1,35 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get_it/get_it.dart';
 import 'package:kernel_camp/app/routes.dart';
+import 'package:kernel_camp/data/entity/model/dashboard.dart';
+import 'package:kernel_camp/data/repository/dashboard_repository.dart';
+import 'package:kernel_camp/screens/dashboard_journey/home/bloc/home_event.dart';
 import 'package:kernel_camp/screens/dashboard_journey/home/home_overview_card.dart';
-
 import '../../../data/preference/session_pref.dart';
 import '../../../theme/assets.dart';
 import '../../../theme/colors.dart';
+import '../../../util/intl_util.dart';
 import '../../../widget/circle_profile_avatar.dart';
+import '../../../widget/progress.dart';
+import '../../../widget/state_view.dart';
+import 'bloc/home_state.dart';
+import 'home_bloc.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return _HomeScaffold();
+    return BlocProvider(
+      create: (_) =>
+      HomeBloc(
+        dashboardRepository: GetIt.instance.get<DashboardRepository>(),
+      )
+        ..add(HomeFetchEvent()),
+      child: _HomeScaffold(),
+    );
   }
 }
 
@@ -25,13 +40,53 @@ class _HomeScaffold extends StatelessWidget {
       appBar: AppBar(
         title: const Text('Dashboard'),
         centerTitle: false,
+        actions: [
+          IconButton(
+            onPressed: () {},
+            icon: SvgPicture.asset(
+              Assets.icNotificationActive,
+              width: 24,
+              height: 24,
+              colorFilter: const ColorFilter.mode(
+                appCustomGreenColor,
+                BlendMode.dstIn,
+              ),
+            ),
+          ),
+        ],
       ),
-      body: _HomeView(),
+      body: BlocConsumer<HomeBloc, HomeState>(
+        listener: (context, state) {
+          if (state is HomeErrorState && state.isAuthError) {
+            context.navigateAndReplace(AppRoute.login);
+          }
+        },
+        builder: (context, state) {
+          if (state is HomeResultState) {
+            return _HomeView(
+              dashboardData: state.dashboardData.dashboardData,
+            );
+          } else if (state is HomeErrorState) {
+            return StateView(
+              title: "Something went wrong!",
+              message: state.error,
+            );
+          }
+          return ProgressView(
+            isLoading: state is HomeLoadingState,
+            child: const SizedBox(),
+          );
+        },
+      ),
+
     );
   }
 }
 
 class _HomeView extends StatelessWidget {
+  final Dashboard? dashboardData;
+  const _HomeView({required this.dashboardData});
+
   @override
   Widget build(BuildContext context) {
     var sessionPref = GetIt.instance.get<SessionPref>();
@@ -90,7 +145,7 @@ class _HomeView extends StatelessWidget {
                         ),
                       ),
                       Text(
-                        "Monday, May 13, 2024",
+                      IntlUtil.convertToString(DateTime.now()) ?? "", // "Monday, May 13, 2024",
                         style: Theme.of(context).textTheme.titleSmall?.copyWith(
                               fontWeight: FontWeight.w400,
                               color: appCustomDarkGray,
@@ -126,7 +181,7 @@ class _HomeView extends StatelessWidget {
                   child: HomeOverviewCard(
                     cardColor: appCustomPinkColor,
                     countColor: appCustomRedColor,
-                    cardCount: "0.0",
+                    cardCount: dashboardData?.timeTracker.toString() ?? "",
                     cardImage: Assets.icTimeCard,
                     cardText: "Time Card",
                     onTap: (){
@@ -140,7 +195,7 @@ class _HomeView extends StatelessWidget {
                   child: HomeOverviewCard(
                     cardColor: appCustomLightGreenColor,
                     countColor: appCustomGreenColor,
-                    cardCount: "1.0/12.0",
+                    cardCount:"${dashboardData?.leaveInfo?.totalAvailable.toString() ?? ""}/${dashboardData?.leaveInfo?.totalLeaves.toString() ?? ""}",
                     cardImage: Assets.icTimeOff,
                     cardText: "Time Off",
                     onTap: () {

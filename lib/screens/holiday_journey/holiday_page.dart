@@ -150,9 +150,9 @@ class _HolidayCard extends StatelessWidget {
     DateTime todayDate = DateTime.now();
 
     if(holiday.holidayDate.compareTo(todayDate) > 0){
-      dateColor = Theme.of(context).colorScheme.primaryContainer;
+      dateColor = appCustomLightGreenColor;
     }else{
-      dateColor = Theme.of(context).colorScheme.errorContainer;
+      dateColor = appCustomPinkColor;
     }
     return Card(
       color: appCustomWhiteColor,
@@ -177,7 +177,6 @@ class _HolidayCard extends StatelessWidget {
               ?.copyWith(fontWeight: FontWeight.w300, color: appCustomDarkGray),
         ),
         leading: Container(
-
           decoration: BoxDecoration(
             border: Border.all(color: appCustomWhiteColor, width: 1),
             color: dateColor,

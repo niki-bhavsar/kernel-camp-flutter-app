@@ -9,6 +9,7 @@ import 'package:kernel_camp/screens/timetracker_journey/timetracker_page.dart';
 import 'package:kernel_camp/screens/addtimecard_journey/addtimecard_page.dart';
 import 'package:kernel_camp/screens/timeofftracker_journey/timeofftracker_page.dart';
 
+
 enum AppRoute {
   initialRoute(route: "/"),
   splash(route: "splash"),
@@ -18,7 +19,8 @@ enum AppRoute {
   holiday(route: "holiday"),
   timeTracker(route: "time_tracker"),
   addTimeCard(route: "add_time_card"),
-  timeOffTracker(route: "time_off_tracker");
+  timeOffTracker(route: "time_off_tracker"),
+  addTimeOff(route: "add_time_off");
 
   final String route;
 
@@ -76,16 +78,21 @@ class AppRouter {
       path: AppRoute.timeOffTracker.route,
       builder: (context, state) =>  TimeOffTrackerPage(),
     ),
+    // GoRoute(
+    //   name: AppRoute.addTimeOff.route,
+    //   path: AppRoute.addTimeOff.route,
+    //   builder: (context, state) =>  AddTimeOffPage(),
+    // ),
   ];
 }
 
 extension AppRoutesExtension on BuildContext {
-  navigate(AppRoute route) {
-    go("/${route.route}");
+  Future<dynamic> navigate(AppRoute route) async{
+    return go("/${route.route}");
   }
 
-  void navigateAndPush(AppRoute route) {
-    push(namedLocation(
+  Future<dynamic> navigateAndPush(AppRoute route) async {
+    return push(namedLocation(
       route.route,
     ));
   }

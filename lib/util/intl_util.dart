@@ -17,6 +17,13 @@ class IntlUtil {
     return format.format(pickedDate);
 
   }
+  // "Monday, May 13, 2024",
+  static String? convertToString(DateTime? date) {
+    if (date == null) return null;
+    DateFormat format = DateFormat("EEEE, MMM dd, yyyy");
+    return format.format(date);
+
+  }
 
   /// date format =  April
   static String? getMonth(DateTime? datetime) {
@@ -24,7 +31,7 @@ class IntlUtil {
     DateFormat format = DateFormat("MMM");
     return format.format(datetime);
   }
-  /// date format =  April
+
   static String? getWeekDay(DateTime? datetime) {
     if (datetime == null) return null;
     DateFormat format = DateFormat("EEEE");

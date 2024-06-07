@@ -3,18 +3,17 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:kernel_camp/data/entity/model/call_result.dart';
 import 'package:kernel_camp/data/entity/model/time_off.dart';
 import 'package:kernel_camp/data/entity/time_off_list_entity.dart';
-import 'package:kernel_camp/data/repository/setting_repository.dart';
+import 'package:kernel_camp/data/repository/timeoff_repository.dart';
 import 'bloc/timeofftracker_event.dart';
 import 'bloc/timeofftracker_state.dart';
 
 class TimeOffTrackerBloc
     extends Bloc<TimeOffTrackerEvent, TimeOffTrackerState> {
-  final SettingRepository settingRepository;
+  final TimeOffRepository timeOffRepository;
 
-  // Map<String, String> filter = {};
   TimeOffListEntity? entity;
 
-  TimeOffTrackerBloc({required this.settingRepository})
+  TimeOffTrackerBloc({required this.timeOffRepository})
       : super(TimeOffTrackerInitialState()) {
     on<TimeOffTrackerFetchEvent>(_handleTimeOffTrackerFetchEvent);
     on<TimeOffTrackerFilterEvent>(_handleTimeOffTrackerFilterEvent);
@@ -26,7 +25,7 @@ class TimeOffTrackerBloc
   ) async {
     emit(TimeOffTrackerLoadingState());
 
-    final result = await settingRepository.getTimeOffList();
+    final result = await timeOffRepository.getTimeOffList();
 
     if (result is Failure<TimeOffListEntity>) {
       final error = TimeOffTrackerErrorState(
@@ -73,7 +72,8 @@ class TimeOffTrackerBloc
         message: entity?.message,
         status: entity?.status,
         timeOffList: newFilteredList ?? [],
-        leaveInfo: entity?.leaveInfo
+        leaveInfo: entity?.leaveInfo,
+          managers: entity?.managers
       );
 
     emit(TimeOffTrackerResultState(timeOffList: newEntity));

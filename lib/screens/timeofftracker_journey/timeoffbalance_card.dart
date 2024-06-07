@@ -6,25 +6,22 @@ class TimeOffBalanceCard extends StatefulWidget {
   final int availableLeave;
   final double totalLeave;
   final String cardText;
-  final Color  cardColor;
+  final Color cardColor;
   final String cardImage;
 
-  const TimeOffBalanceCard({
-    super.key,
-    required this.cardImage,
-    required this.cardText,
-    required this.cardColor,
-    required this.availableLeave,
-    required  this.totalLeave
-  });
+  const TimeOffBalanceCard(
+      {super.key,
+      required this.cardImage,
+      required this.cardText,
+      required this.cardColor,
+      required this.availableLeave,
+      required this.totalLeave});
 
   @override
   State<TimeOffBalanceCard> createState() => _TimeOffBalanceCardState();
-
 }
 
 class _TimeOffBalanceCardState extends State<TimeOffBalanceCard> {
-
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -38,9 +35,8 @@ class _TimeOffBalanceCardState extends State<TimeOffBalanceCard> {
         children: <Widget>[
           Expanded(
             child: Container(
-              alignment: Alignment.topLeft,
               padding: const EdgeInsets.only(left: 10),
-              child:  Column(
+              child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const SizedBox(height: 10),
@@ -51,17 +47,16 @@ class _TimeOffBalanceCardState extends State<TimeOffBalanceCard> {
                   ),
                   Text(
                     widget.cardText,
-                    style: Theme.of(context)
-                        .textTheme
-                        .titleMedium
-                        ?.copyWith(fontWeight: FontWeight.w600, color: appCustomWhiteColor,),
+                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                          fontWeight: FontWeight.w600,
+                          color: appCustomWhiteColor,
+                        ),
                   ),
                   Text(
                     "${widget.totalLeave} Leaves",
-                    style: Theme.of(context)
-                        .textTheme
-                        .titleSmall
-                        ?.copyWith(fontWeight: FontWeight.w300, color: appCustomWhiteColor),
+                    style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                        fontWeight: FontWeight.w300,
+                        color: appCustomWhiteColor),
                   ),
                 ],
               ),
@@ -69,16 +64,13 @@ class _TimeOffBalanceCardState extends State<TimeOffBalanceCard> {
           ),
           Expanded(
               child: Container(
-                alignment: Alignment.center,
-                child:Text(
-                  "${widget.availableLeave}",
-                  style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                      fontWeight: FontWeight.w600,
-                      color: appCustomWhiteColor
-                  ),
-                ) ,
-              )
-          )
+            alignment: Alignment.center,
+            child: Text(
+              "${widget.availableLeave}",
+              style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                  fontWeight: FontWeight.w600, color: appCustomWhiteColor),
+            ),
+          ))
         ],
       ),
     );

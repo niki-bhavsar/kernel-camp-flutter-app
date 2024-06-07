@@ -86,7 +86,6 @@ class TimeOff {
     timeoffId: json["timeoff_id"],
     tskIds: json["tsk_ids"],
     tskUserId: json["tsk_user_id"],
-    // workflow: List<WorkFlow>.from(json["workflow"]),//json["workflow"],
      workflow: json["workflow"] == null ? [] : List<WorkFlow>.from(json["workflow"].map((x) => WorkFlow.fromJson(x)))
   );
 }

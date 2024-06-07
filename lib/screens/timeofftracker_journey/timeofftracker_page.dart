@@ -2,8 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:kernel_camp/data/entity/model/leave_info.dart';
+import 'package:kernel_camp/data/entity/model/manager.dart';
 import 'package:kernel_camp/data/entity/model/time_off.dart';
 import 'package:kernel_camp/data/entity/time_off_list_entity.dart';
+import 'package:kernel_camp/data/repository/timeoff_repository.dart';
+import 'package:kernel_camp/screens/addtimeoff_journey/addtimeoff_page.dart';
 import 'package:kernel_camp/theme/assets.dart';
 import 'package:kernel_camp/theme/colors.dart';
 import 'package:kernel_camp/screens/timeofftracker_journey/timeofftracker_filter_page.dart';
@@ -12,7 +15,6 @@ import 'package:kernel_camp/screens/timeofftracker_journey/timeofftracker_bloc.d
 import 'package:kernel_camp/screens/timeofftracker_journey/bloc/timeofftracker_event.dart';
 import 'package:kernel_camp/screens/timeofftracker_journey/bloc/timeofftracker_state.dart';
 import 'package:get_it/get_it.dart';
-import 'package:kernel_camp/data/repository/setting_repository.dart';
 import 'package:kernel_camp/widget/progress.dart';
 import 'package:kernel_camp/widget/state_view.dart';
 import 'package:kernel_camp/app/routes.dart';
@@ -27,7 +29,7 @@ class TimeOffTrackerPage extends StatelessWidget {
      return BlocProvider(
        create: (_) =>
        TimeOffTrackerBloc(
-         settingRepository: GetIt.instance.get<SettingRepository>(),
+         timeOffRepository: GetIt.instance.get<TimeOffRepository>(),
        )..add(TimeOffTrackerFetchEvent()),
        child: _TimeOffTrackerScaffold(_filter),
      );
@@ -36,10 +38,12 @@ class TimeOffTrackerPage extends StatelessWidget {
 
 class _TimeOffTrackerScaffold extends StatelessWidget {
   final Map<String, String> filter;
+
   const _TimeOffTrackerScaffold(this.filter);
 
   @override
   Widget build(BuildContext context) {
+    List<Manager>? managerArray ;
     return Scaffold(
       appBar: AppBar(
         title: const Text('Time Off Tracker'),
@@ -76,6 +80,7 @@ class _TimeOffTrackerScaffold extends StatelessWidget {
         },
         builder: (context, state) {
           if (state is TimeOffTrackerResultState) {
+            managerArray = state.timeOffList.managers;
             return _TimeOffTrackerLeaveBalanceView(
               filter: filter,
               timeOffList: state.timeOffList,
@@ -93,7 +98,15 @@ class _TimeOffTrackerScaffold extends StatelessWidget {
         },
       ),
       floatingActionButton: FloatingActionButton(
-        onPressed: () {  },
+        onPressed: () {
+          // context.navigateAndPush(AppRoute.addTimeOff);
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => AddTimeOffPage(managerArray: managerArray),
+            ),
+          );
+        },
         child: const Icon(
           Icons.add,
           color: appCustomWhiteColor,
@@ -101,6 +114,7 @@ class _TimeOffTrackerScaffold extends StatelessWidget {
       ),
     );
   }
+
   Future _modalBottomSheetMenu(BuildContext context) {
     return showModalBottomSheet<void>(
       context: context,
@@ -121,10 +135,11 @@ class _TimeOffTrackerLeaveBalanceView extends StatelessWidget{
     LeaveInfo? leaveInfo = timeOffList.leaveInfo;
     return Column(
       mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
         Container(
             alignment: Alignment.topLeft,
-            padding: const EdgeInsets.only(left: 20),
+            padding: const EdgeInsets.symmetric(horizontal: 20),
             child: Text(
               "Leave Balance",
               style: Theme.of(context)
@@ -133,9 +148,12 @@ class _TimeOffTrackerLeaveBalanceView extends StatelessWidget{
                   ?.copyWith(fontWeight: FontWeight.w600, color: appCustomDarkGray),
             )
         ),
-        Padding(
-          padding:const EdgeInsets.only(left: 20, right: 20) ,
-          child: Row(
+        Container(
+          padding:const EdgeInsets.symmetric(horizontal: 20) ,
+          child:
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
             children: <Widget>[
               Expanded(
                   flex: 1,
@@ -185,7 +203,7 @@ class _TimeOffTrackerList extends StatelessWidget {
       children: <Widget>[
         Container(
             alignment: Alignment.topLeft,
-            padding: const EdgeInsets.only(left: 20),
+            padding: const EdgeInsets.symmetric(horizontal: 20),
             child: Text(
               "Leave Request",
               style: Theme.of(context)
@@ -194,18 +212,18 @@ class _TimeOffTrackerList extends StatelessWidget {
                   ?.copyWith(fontWeight: FontWeight.w600, color: appCustomDarkGray),
             )
         ),
-            Expanded(
+        Expanded(
             child: ListView.separated(
-                padding: const EdgeInsets.symmetric(horizontal: 1),
-                itemCount: timeOffList?.length ?? 0,
-                itemBuilder: (BuildContext context, int index) {
-                  return _TimeOffTrackerCard(timeOff: timeOffList?[index]);
+              padding: const EdgeInsets.symmetric(horizontal: 1),
+              itemCount: timeOffList?.length ?? 0,
+              itemBuilder: (BuildContext context, int index) {
+                return _TimeOffTrackerCard(timeOff: timeOffList?[index]);
               },
-               separatorBuilder: (context, index) {
-                  return const SizedBox(height: 1);
-              },
+              separatorBuilder: (context, index) {
+                return const SizedBox(height: 1);
+                },
             )
-            )
+        )
       ],
     );
   }
@@ -223,7 +241,7 @@ class _TimeOffTrackerCard extends StatelessWidget {
       elevation: 1.0,
       margin: const EdgeInsets.symmetric(horizontal: 15, vertical: 8),
       child:Container(
-        padding: const EdgeInsets.only(top: 5, bottom: 5),
+        padding: const EdgeInsets.symmetric(vertical: 5),
         child:ListTile(
         visualDensity: const VisualDensity(vertical: 3),
         // to expand

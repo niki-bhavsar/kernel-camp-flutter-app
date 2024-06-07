@@ -1,54 +1,52 @@
 import 'package:flutter/material.dart';
 import 'package:kernel_camp/theme/colors.dart';
 
-
 class TimeOffTrackerFilterPage extends StatefulWidget {
   final Map<String, String> filter;
+
   const TimeOffTrackerFilterPage({
     required this.filter,
     super.key,
   });
 
   @override
-  State<TimeOffTrackerFilterPage> createState() => _TimeOffTrackerFilterPageState();
+  State<TimeOffTrackerFilterPage> createState() =>
+      _TimeOffTrackerFilterPageState();
 }
 
-List<String> leaveArray = ['Upcoming','Past'];
-List<String> statusArray = ['Approved','Cancelled','Declined', 'Pending'];
-List<String> typeArray = ['Full Day','Half Day'];
-
+List<String> leaveArray = ['Upcoming', 'Past'];
+List<String> statusArray = ['Approved', 'Cancelled', 'Declined', 'Pending'];
+List<String> typeArray = ['Full Day', 'Half Day'];
 
 class _TimeOffTrackerFilterPageState extends State<TimeOffTrackerFilterPage> {
-
   @override
   Widget build(BuildContext context) {
-
-    return Column(mainAxisSize: MainAxisSize.min, children: <Widget>[
-      Container(
-        alignment: Alignment.topLeft,
-        padding: const EdgeInsets.all(20),
-        child: Text('Filters',
-            style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                fontWeight: FontWeight.w600, color: appCustomGreenColor)),
-      ),
-      Container(
-          alignment: Alignment.topLeft,
-          padding: const EdgeInsets.only(left: 20),
-          child: Text(
-              'Show Leave',
-              style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.w500, color: appCustomGrayColor)
+    return Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          Container(
+            padding: const EdgeInsets.all(20),
+            child: Text('Filters',
+                style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w600, color: appCustomGreenColor)
+            ),
           ),
-      ),
-      Container(
-        alignment: Alignment.topLeft,
-        padding: const EdgeInsets.only(left: 20),
-        child: Wrap(
-          spacing: 10,
-          alignment: WrapAlignment.start,
-          children: List<Widget>.generate(
-            leaveArray.length,
-            (int index) {
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 20),
+            child: Text('Show Leave',
+                style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w500, color: appCustomGrayColor)
+            ),
+          ),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 20),
+            child: Wrap(
+              spacing: 10,
+              alignment: WrapAlignment.start,
+              children: List<Widget>.generate(
+                leaveArray.length,
+                    (int index) {
               return ChoiceChip(
                 selectedColor: appCustomGreenColor,
                 label: Text(leaveArray[index],
@@ -68,17 +66,14 @@ class _TimeOffTrackerFilterPageState extends State<TimeOffTrackerFilterPage> {
         ),
       ),
       Container(
-          alignment: Alignment.topLeft,
           padding: const EdgeInsets.only(left: 20, top: 20),
-          child: Text(
-              'Leave Status',
+          child: Text('Leave Status',
               style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.w500, color: appCustomGrayColor)
+                  fontWeight: FontWeight.w500, color: appCustomGrayColor)
           )
       ),
       Container(
-        alignment: Alignment.topLeft,
-        padding: const EdgeInsets.only(left: 20),
+        padding: const EdgeInsets.symmetric(horizontal: 20),
         child: Wrap(
           spacing: 10,
           alignment: WrapAlignment.start,
@@ -104,29 +99,28 @@ class _TimeOffTrackerFilterPageState extends State<TimeOffTrackerFilterPage> {
         ),
       ),
       Container(
-          alignment: Alignment.topLeft,
           padding: const EdgeInsets.only(left: 20, top: 20),
-          child: Text(
-              'Leave Type',
+          child: Text('Leave Type',
               style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.w500, color: appCustomGrayColor))
+                  fontWeight: FontWeight.w500, color: appCustomGrayColor)
+          )
       ),
       Container(
-        alignment: Alignment.topLeft,
-        padding: const EdgeInsets.only(left: 20),
+        padding: const EdgeInsets.symmetric(horizontal: 20),
         child: Wrap(
           spacing: 10,
           alignment: WrapAlignment.start,
           children: List<Widget>.generate(
             typeArray.length,
-                (int index) {
+            (int index) {
               return ChoiceChip(
                 selectedColor: appCustomGreenColor,
                 label: Text(typeArray[index],
                     style: Theme.of(context)
                         .textTheme
                         .titleSmall
-                        ?.copyWith(fontWeight: FontWeight.w400)),
+                        ?.copyWith(fontWeight: FontWeight.w400)
+                ),
                 selected: widget.filter["type"] == typeArray[index],
                 onSelected: (bool selected) {
                   setState(() {
@@ -139,9 +133,8 @@ class _TimeOffTrackerFilterPageState extends State<TimeOffTrackerFilterPage> {
         ),
       ),
       const Padding(
-        // alignment: Alignment.topLeft,
-        padding: EdgeInsets.only(left: 20, right: 20),
-        child:  Divider(
+        padding: EdgeInsets.symmetric(horizontal: 20),
+        child: Divider(
           color: appCustomLightGray,
           thickness: 1,
         ),
@@ -155,7 +148,9 @@ class _TimeOffTrackerFilterPageState extends State<TimeOffTrackerFilterPage> {
               child: OutlinedButton(
                   style: OutlinedButton.styleFrom(
                     shape: const RoundedRectangleBorder(
-                        borderRadius: BorderRadius.all(Radius.circular(8))),
+                        borderRadius: BorderRadius.all(Radius.circular(8)
+                        )
+                    ),
                   ),
                   onPressed: () {
                     widget.filter.clear();
@@ -173,7 +168,9 @@ class _TimeOffTrackerFilterPageState extends State<TimeOffTrackerFilterPage> {
                 style: OutlinedButton.styleFrom(
                   backgroundColor: appCustomGreenColor,
                   shape: const RoundedRectangleBorder(
-                      borderRadius: BorderRadius.all(Radius.circular(8))),
+                      borderRadius: BorderRadius.all(Radius.circular(8)
+                      )
+                  ),
                 ),
                 onPressed: () {
                   Navigator.pop(context, widget.filter);

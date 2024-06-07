@@ -6,8 +6,8 @@ class AddTimeCardInitialState extends AddTimeCardState {}
 class AddTimeCardLoadingState extends AddTimeCardState {}
 
 class AddTimeCardResultState extends AddTimeCardState {
-
-  AddTimeCardResultState();
+  final bool isAddTimeCardEntry;
+  AddTimeCardResultState({required this.isAddTimeCardEntry});
 }
 
 class AddTimeCardErrorState extends AddTimeCardState {

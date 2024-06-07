@@ -5,7 +5,6 @@ import 'package:get_it/get_it.dart';
 import 'package:kernel_camp/app/routes.dart';
 import 'package:kernel_camp/data/entity/model/project.dart';
 import 'package:kernel_camp/data/entity/model/time_card.dart';
-import 'package:kernel_camp/data/repository/setting_repository.dart';
 import 'package:kernel_camp/screens/timetracker_journey/bloc/timetracker_event.dart';
 import 'package:kernel_camp/screens/timetracker_journey/bloc/timetracker_state.dart';
 import 'package:kernel_camp/screens/timetracker_journey/timetracker_bloc.dart';
@@ -15,6 +14,8 @@ import 'package:kernel_camp/theme/colors.dart';
 import 'package:kernel_camp/widget/progress.dart';
 import 'package:kernel_camp/widget/state_view.dart';
 import 'package:sticky_headers/sticky_headers.dart';
+
+import '../../data/repository/timecard_repository.dart';
 
 class TimeTrackerPage extends StatelessWidget {
   final Map<String, String> _filter = {};
@@ -26,7 +27,7 @@ class TimeTrackerPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (_) => TimetrackerBloc(
-        settingRepository: GetIt.instance.get<SettingRepository>(),
+        timeCardRepository: GetIt.instance.get<TimeCardRepository>(),
       )..add(TimetrackerFetchEvent(filters: _filter)),
       child: _TimeTrackerScaffold(_filter, selectedProject),
     );
@@ -95,7 +96,14 @@ class _TimeTrackerScaffold extends StatelessWidget {
         },
       ),
       floatingActionButton: FloatingActionButton(
-        onPressed: () => context.navigateAndPush(AppRoute.addTimeCard),
+        onPressed: () async {
+          await context.navigateAndPush(AppRoute.addTimeCard);
+          if (context.mounted) {
+            context
+                .read<TimetrackerBloc>()
+                .add(TimetrackerFetchEvent(filters: filter));
+          }
+        },
         child: const Icon(
           Icons.add,
           color: appCustomWhiteColor,
@@ -136,9 +144,9 @@ class _TimeTrackerList extends StatelessWidget {
 
     return Column(
       mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
         Container(
-          alignment: Alignment.topLeft,
           padding: const EdgeInsets.only(left: 20),
           child: SelectedFilter(filter: filter),
         ),
@@ -153,7 +161,6 @@ class _TimeTrackerList extends StatelessWidget {
                 for (var timecard in timeCards) {
                   total += timecard.taskHours;
                 }
-
                 return StickyHeader(
                   header: Container(
                       color: Colors.white,

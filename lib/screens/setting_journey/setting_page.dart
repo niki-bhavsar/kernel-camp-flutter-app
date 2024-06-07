@@ -10,6 +10,7 @@ import 'package:kernel_camp/screens/setting_journey/bloc/setting_event.dart';
 import 'package:kernel_camp/screens/setting_journey/bloc/setting_state.dart';
 import 'package:kernel_camp/screens/setting_journey/setting_bloc.dart';
 import 'package:kernel_camp/theme/assets.dart';
+import 'package:kernel_camp/theme/colors.dart';
 import 'package:kernel_camp/util/url_launcher_util.dart';
 import 'package:kernel_camp/widget/progress.dart';
 
@@ -158,6 +159,7 @@ class _SettingMenuCard extends StatelessWidget {
         ),
         trailing: const Icon(Icons.navigate_next_rounded),
         leading: CircleAvatar(
+          backgroundColor: appCustomLightGreenColor,
           child: Padding(
             padding: const EdgeInsets.all(8.0),
             child: SvgPicture.asset(

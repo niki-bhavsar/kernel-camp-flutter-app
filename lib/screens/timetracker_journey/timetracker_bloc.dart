@@ -2,18 +2,18 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:kernel_camp/data/entity/model/call_result.dart';
 import 'package:kernel_camp/data/entity/model/project.dart';
 import 'package:kernel_camp/data/entity/model/time_card.dart';
-import 'package:kernel_camp/data/repository/setting_repository.dart';
+import 'package:kernel_camp/data/repository/timecard_repository.dart';
 import 'package:kernel_camp/screens/timetracker_journey/bloc/timetracker_event.dart';
 import 'package:kernel_camp/screens/timetracker_journey/bloc/timetracker_state.dart';
 import 'package:kernel_camp/util/intl_util.dart';
 
 class TimetrackerBloc extends Bloc<TimetrackerEvent, TimetrackerState> {
-  final SettingRepository settingRepository;
+  final TimeCardRepository timeCardRepository;
   List<Project> projects = [];
   Map<String, List<TimeCard>> timeCards = {};
   Project? selectedProject;
 
-  TimetrackerBloc({required this.settingRepository})
+  TimetrackerBloc({required this.timeCardRepository})
       : super(TimetrackerInitialState()) {
     on<TimetrackerFetchProjectsEvent>(_handleFetchProjectsEvent);
     on<TimetrackerFetchEvent>(_handleFetchTimeTrackerCardEvent);
@@ -25,7 +25,7 @@ class TimetrackerBloc extends Bloc<TimetrackerEvent, TimetrackerState> {
   ) async {
     emit(TimetrackerLoadingState());
 
-    final result = await settingRepository.getProjects();
+    final result = await timeCardRepository.getProjects();
 
     if (result is Failure<List<Project>>) {
       final error = TimetrackerErrorState(
@@ -48,7 +48,7 @@ class TimetrackerBloc extends Bloc<TimetrackerEvent, TimetrackerState> {
 
     final filters = event.filters;
 
-    final result = await settingRepository.getTimeCardData(
+    final result = await timeCardRepository.getTimeCardData(
       filters["start_date"] ?? "",
       filters["end_date"] ?? "",
       filters["project_id"] ?? "",

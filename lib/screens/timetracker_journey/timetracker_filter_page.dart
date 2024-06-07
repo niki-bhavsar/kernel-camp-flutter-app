@@ -5,7 +5,6 @@ import 'package:get_it/get_it.dart';
 import 'package:kernel_camp/app/routes.dart';
 import 'package:kernel_camp/data/entity/model/project.dart';
 import 'package:kernel_camp/data/preference/session_pref.dart';
-import 'package:kernel_camp/data/repository/setting_repository.dart';
 import 'package:kernel_camp/screens/timetracker_journey/bloc/timetracker_event.dart';
 import 'package:kernel_camp/screens/timetracker_journey/bloc/timetracker_state.dart';
 import 'package:kernel_camp/screens/timetracker_journey/timetracker_bloc.dart';
@@ -13,6 +12,8 @@ import 'package:kernel_camp/theme/colors.dart';
 import 'package:kernel_camp/util/intl_util.dart';
 import 'package:kernel_camp/widget/progress.dart';
 import 'package:kernel_camp/widget/state_view.dart';
+
+import '../../data/repository/timecard_repository.dart';
 
 class TimetrackerFilterPage extends StatefulWidget {
   final Map<String, String> filter;
@@ -31,7 +32,7 @@ class _TimetrackerFilterPageState extends State<TimetrackerFilterPage> {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (_) => TimetrackerBloc(
-        settingRepository: GetIt.instance.get<SettingRepository>(),
+        timeCardRepository: GetIt.instance.get<TimeCardRepository>(),
       )..add(TimetrackerFetchProjectsEvent()),
       child: BlocConsumer<TimetrackerBloc, TimetrackerState>(
         listener: (context, state) {
@@ -110,7 +111,6 @@ class _TimetrackerFilterPageViewState extends State<TimetrackerFilterPageView> {
                     fontWeight: FontWeight.w600, color: appCustomGreenColor)),
           ),
           Padding(
-            // alignment: Alignment.topLeft,
             padding: const EdgeInsets.only(left: 20, right: 20),
             child: TextFormField(
               controller: nameController,
@@ -123,7 +123,6 @@ class _TimetrackerFilterPageViewState extends State<TimetrackerFilterPageView> {
             ),
           ),
           Padding(
-              // alignment: Alignment.topLeft,
               padding: const EdgeInsets.only(left: 20, right: 20, top: 20),
               child: Row(
                 children: <Widget>[
