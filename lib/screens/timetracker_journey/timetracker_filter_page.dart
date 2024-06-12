@@ -84,21 +84,23 @@ class _TimetrackerFilterPageViewState extends State<TimetrackerFilterPageView> {
   DateTime endDate = DateTime.now();
 
   @override
-  Widget build(BuildContext context) {
+  void didChangeDependencies() {
     var sessionPref = GetIt.instance.get<SessionPref>();
     var bloc = context.read<TimetrackerBloc>();
     bloc.selectedProject = null;
     nameController.text = sessionPref.getUserName();
     startDatePickerController.text = widget.filter["start_date"] ?? "";
     endDatePickerController.text = widget.filter["end_date"] ?? "";
-    Project? filterSelectedProject;
-    filterSelectedProject = null;
     if (widget.filter.containsKey("project_id")) {
-      filterSelectedProject = bloc.projects.firstWhere(
-          (project) => project.projectId == widget.filter["project_id"]);
-      bloc.selectedProject = filterSelectedProject;
+      bloc.selectedProject = bloc.projects.firstWhere(
+              (project) => project.projectId == widget.filter["project_id"]);
     }
+    super.didChangeDependencies();
+  }
 
+  @override
+  Widget build(BuildContext context) {
+    var bloc = context.read<TimetrackerBloc>();
     return Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -163,6 +165,7 @@ class _TimetrackerFilterPageViewState extends State<TimetrackerFilterPageView> {
               padding: const EdgeInsets.only(
                   left: 20, right: 20, top: 20, bottom: 30),
               child: DropdownSearch<Project>(
+                key: UniqueKey(),
                   popupProps: const PopupProps.dialog(
                       showSearchBox: true,
                       showSelectedItems: false,
@@ -194,7 +197,7 @@ class _TimetrackerFilterPageViewState extends State<TimetrackerFilterPageView> {
                   onChanged: (Project? project) async {
                     bloc.selectedProject = project;
                   },
-                  selectedItem: filterSelectedProject)),
+                  selectedItem: bloc.selectedProject)),
           const Padding(
             // alignment: Alignment.topLeft,
             padding: EdgeInsets.only(left: 20, right: 20),
@@ -218,8 +221,10 @@ class _TimetrackerFilterPageViewState extends State<TimetrackerFilterPageView> {
                         widget.filter.clear();
                         startDatePickerController.text = "";
                         endDatePickerController.text = "";
-                        filterSelectedProject = null;
                         bloc.selectedProject = null;
+                        setState(() {
+
+                        });
                       },
                       child: Text('RESET',
                           style: Theme.of(context)
