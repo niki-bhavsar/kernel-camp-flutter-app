@@ -8,6 +8,7 @@ import 'package:kernel_camp/screens/splash_journey/splash_page.dart';
 import 'package:kernel_camp/screens/timetracker_journey/timetracker_page.dart';
 import 'package:kernel_camp/screens/addtimecard_journey/addtimecard_page.dart';
 import 'package:kernel_camp/screens/timeofftracker_journey/timeofftracker_page.dart';
+import 'package:kernel_camp/screens/calendar_journey/calendar_page.dart';
 
 
 enum AppRoute {
@@ -20,7 +21,8 @@ enum AppRoute {
   timeTracker(route: "time_tracker"),
   addTimeCard(route: "add_time_card"),
   timeOffTracker(route: "time_off_tracker"),
-  addTimeOff(route: "add_time_off");
+  addTimeOff(route: "add_time_off"),
+  calendarView(route: "calendarView");
 
   final String route;
 
@@ -78,11 +80,12 @@ class AppRouter {
       path: AppRoute.timeOffTracker.route,
       builder: (context, state) =>  TimeOffTrackerPage(),
     ),
-    // GoRoute(
-    //   name: AppRoute.addTimeOff.route,
-    //   path: AppRoute.addTimeOff.route,
-    //   builder: (context, state) =>  AddTimeOffPage(),
-    // ),
+    GoRoute(
+      name: AppRoute.calendarView.route,
+      path: AppRoute.calendarView.route,
+      builder: (context, state) =>  const CalendarPage(),
+    ),
+
   ];
 }
 

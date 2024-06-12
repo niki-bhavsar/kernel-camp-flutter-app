@@ -43,7 +43,10 @@ dependencies:
   intl: ^0.19.0
   sticky_headers: ^0.3.0
   file_picker:
-#  dropdown_search: ^5.0.6
+  table_calendar: ^3.1.1
+
+
+  #  dropdown_search: ^5.0.6
   ## endregion
 
   ## region firebase packages https://firebase.flutter.dev/
