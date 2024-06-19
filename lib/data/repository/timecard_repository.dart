@@ -11,7 +11,7 @@ abstract interface class TimeCardRepository {
   Future<CallResult<List<TimeCard>>> getTimeCardData(String startDate, String endDate, String projectId);
   Future<CallResult<List<Project>>> getProjects();
   Future<CallResult<List<Task>>> getProjectTask(String projectId);
-  Future<CallResult<TimeTrackerEntity>> manageTimeTrackerEntry(String projectId, String taskId, String taskTitle, String taskDesc, String taskDate, String taskHours);
+  Future<CallResult<TimeTrackerEntity>> manageTimeTrackerEntry(String trackerId, String projectId, String taskId, String taskTitle, String taskDesc, String taskDate, String taskHours);
 }
 
 base class TimeCardRepositoryImpl implements TimeCardRepository {
@@ -56,9 +56,9 @@ base class TimeCardRepositoryImpl implements TimeCardRepository {
   }
 
   @override
-  Future<CallResult<TimeTrackerEntity>> manageTimeTrackerEntry(String projectId, String taskId, String taskTitle, String taskDesc, String taskDate, String taskHours)  async {
+  Future<CallResult<TimeTrackerEntity>> manageTimeTrackerEntry(String trackerId,String projectId, String taskId, String taskTitle, String taskDesc, String taskDate, String taskHours)  async {
     try {
-      final response = await timeCardService.manageTimeTrackerEntry(projectId, taskId, taskTitle, taskDesc, taskDate, taskHours);
+      final response = await timeCardService.manageTimeTrackerEntry(trackerId, projectId, taskId, taskTitle, taskDesc, taskDate, taskHours);
       return Success(response);
     } on HttpException catch (ex) {
       return Failure(ex.cause);

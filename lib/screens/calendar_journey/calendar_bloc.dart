@@ -19,7 +19,7 @@ class CalendarBloc extends Bloc<CalendarEvents, CalendarState> {
   ) async {
     emit(CalendarLoadingState());
 
-    final result = await dashboardRepository.getCalendarEvents();
+    final result = await dashboardRepository.getCalendarEvents("", "");
 
     if (result is Failure<List<CalendarEvent>>) {
       final error = CalendarErrorState(

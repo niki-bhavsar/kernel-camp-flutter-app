@@ -2,13 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:kernel_camp/screens/authentication_journey/login_page.dart';
 import 'package:kernel_camp/screens/dashboard_journey/dashboard_page.dart';
-import 'package:kernel_camp/screens/profile_journey/profile_page.dart';
 import 'package:kernel_camp/screens/holiday_journey/holiday_page.dart';
+import 'package:kernel_camp/screens/profile_journey/manage_profile/manage_profile_page.dart';
 import 'package:kernel_camp/screens/splash_journey/splash_page.dart';
-import 'package:kernel_camp/screens/timetracker_journey/timetracker_page.dart';
-import 'package:kernel_camp/screens/addtimecard_journey/addtimecard_page.dart';
-import 'package:kernel_camp/screens/timeofftracker_journey/timeofftracker_page.dart';
+import 'package:kernel_camp/screens/timetracker_journey/timetracker/timetracker_page.dart';
 import 'package:kernel_camp/screens/calendar_journey/calendar_page.dart';
+import '../screens/profile_journey/change_password/change_password_page.dart';
+import '../screens/profile_journey/user_profile/profile_page.dart';
+import '../screens/timeofftracker_journey/timeoff/timeofftracker_page.dart';
 
 
 enum AppRoute {
@@ -19,10 +20,10 @@ enum AppRoute {
   profile(route: "profile"),
   holiday(route: "holiday"),
   timeTracker(route: "time_tracker"),
-  addTimeCard(route: "add_time_card"),
   timeOffTracker(route: "time_off_tracker"),
-  addTimeOff(route: "add_time_off"),
-  calendarView(route: "calendarView");
+  calendarView(route: "calendar_view"),
+  manageProfile(route: "manage_profile"),
+  changePassword(route: "change_password");
 
   final String route;
 
@@ -71,11 +72,6 @@ class AppRouter {
       builder: (context, state) =>  TimeTrackerPage(),
     ),
     GoRoute(
-      name: AppRoute.addTimeCard.route,
-      path: AppRoute.addTimeCard.route,
-      builder: (context, state) =>  const AddTimeCardPage(),
-    ),
-    GoRoute(
       name: AppRoute.timeOffTracker.route,
       path: AppRoute.timeOffTracker.route,
       builder: (context, state) =>  TimeOffTrackerPage(),
@@ -84,6 +80,16 @@ class AppRouter {
       name: AppRoute.calendarView.route,
       path: AppRoute.calendarView.route,
       builder: (context, state) =>  const CalendarPage(),
+    ),
+    GoRoute(
+      name: AppRoute.manageProfile.route,
+      path: AppRoute.manageProfile.route,
+      builder: (context, state) =>  const ManageProfilePage(),
+    ),
+    GoRoute(
+      name: AppRoute.changePassword.route,
+      path: AppRoute.changePassword.route,
+      builder: (context, state) =>  const ChangePasswordPage(),
     ),
 
   ];

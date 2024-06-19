@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -7,14 +8,14 @@ import 'package:get_it/get_it.dart';
 import 'package:kernel_camp/app/routes.dart';
 import 'package:kernel_camp/data/entity/model/manager.dart';
 import 'package:kernel_camp/data/repository/timeoff_repository.dart';
-import 'package:kernel_camp/screens/addtimeoff_journey/addtimeoff_bloc.dart';
-import 'package:kernel_camp/screens/addtimeoff_journey/bloc/addtimeoff_event.dart';
 import 'package:kernel_camp/theme/colors.dart';
 import 'package:kernel_camp/util/keyboard_util.dart';
 import 'package:logging/logging.dart';
-import '../../theme/assets.dart';
-import '../../widget/progress.dart';
+import '../../../theme/assets.dart';
+import '../../../widget/progress.dart';
+import 'addtimeoff_bloc.dart';
 import 'addtimeoff_form_view.dart';
+import 'bloc/addtimeoff_event.dart';
 import 'bloc/addtimeoff_state.dart';
 
 class AddTimeOffPage extends StatefulWidget {
@@ -28,18 +29,9 @@ class AddTimeOffPage extends StatefulWidget {
 class _AddTimeOffPageState extends State<AddTimeOffPage> {
   @override
   Widget build(BuildContext context) {
-    return _AddTimeOffScaffold(widget.managerArray);
-  }
-}
-
-class _AddTimeOffScaffold extends StatelessWidget {
-  final List<Manager>? managerArray;
-  const _AddTimeOffScaffold(this.managerArray);
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
+    return  Scaffold(
       appBar: AppBar(
-        title: const Text('Apply Time Off'),
+        title:  Text('timeOffJourney_addTimeOffScreen_title'.tr()),
         centerTitle: false,
       ),
       body:BlocProvider(
@@ -52,17 +44,16 @@ class _AddTimeOffScaffold extends StatelessWidget {
             context.navigateAndReplace(AppRoute.login);
           }
           if (state is AddTimeOffResultState ) {
-            showAlert(context, "Timeoff successfully applied");
+            showAlert(context, 'timeOffJourney_addTimeOffScreen_successMessage'.tr());
             Timer(const Duration(seconds: 1), () {
               Navigator.of(context).pop();
             });
-
           }
         },
         builder: (context, state) {
           return ProgressView(
             isLoading: state is AddTimeOffLoadingState,
-            child: _AddTimeOffView(managerArray)
+            child: _AddTimeOffView(widget.managerArray)
           );
         },
       ),
@@ -109,7 +100,7 @@ class _AddTimeOffViewState extends State<_AddTimeOffView> {
               padding: const EdgeInsets.all(16),
               children: <Widget>[
                Text(
-                 "Leave Type",
+                 'timeOffJourney_addTimeOffScreen_leaveType'.tr(),
                  style: Theme.of(context)
                      .textTheme
                      .titleMedium
@@ -133,9 +124,9 @@ class _AddTimeOffViewState extends State<_AddTimeOffView> {
                                 });
                               }
                           ),
-                          const Expanded(
+                           Expanded(
                             child: Text(
-                                "Full Day"
+                                'timeOffJourney_addTimeOffScreen_fullDay'.tr()
                             ),
                           )
                         ],
@@ -156,9 +147,9 @@ class _AddTimeOffViewState extends State<_AddTimeOffView> {
                                 });
                               }
                           ),
-                          const Expanded(
+                           Expanded(
                               child: Text(
-                                  "Half Day"
+                                  'timeOffJourney_addTimeOffScreen_halfDay'.tr()
                               )
                           )
                         ],
@@ -170,7 +161,7 @@ class _AddTimeOffViewState extends State<_AddTimeOffView> {
                 Row(
                     children: <Widget>[
                       Text(
-                        "Sick Leave",
+                        'timeOffJourney_addTimeOffScreen_sickLeave'.tr(),
                         style: Theme.of(context)
                             .textTheme
                             .titleMedium
@@ -193,7 +184,7 @@ class _AddTimeOffViewState extends State<_AddTimeOffView> {
                 Row(
                   children: <Widget>[
                     Text(
-                      "Attachment",
+                      'timeOffJourney_addTimeOffScreen_attachment'.tr(),
                       style: Theme.of(context)
                           .textTheme
                           .titleSmall
@@ -251,8 +242,8 @@ class _AddTimeOffViewState extends State<_AddTimeOffView> {
             child: FilledButton(
               onPressed: () {
                 if (bloc.startDate.compareTo(bloc.endDate) > 0) {
-                  SnackBar snackBar = const SnackBar(
-                    content: Text('End date cannot be before the start date.'),
+                  SnackBar snackBar =  SnackBar(
+                    content: Text('timeOffJourney_addTimeOffScreen_dateValidation'.tr()),
                   );
                   ScaffoldMessenger.of(context).showSnackBar(snackBar);
                   return;
@@ -261,7 +252,7 @@ class _AddTimeOffViewState extends State<_AddTimeOffView> {
                 bloc.filePath = _paths?.single.path ?? "";
                 context.read<AddTimeOffBloc>().add(AddTimeOffEntryEvent());
               },
-              child: const Text("APPLY FOR LEAVE"),
+              child:  Text('timeOffJourney_addTimeOffScreen_btnApplyLeave'.tr().toUpperCase()),
             ),
           ),
           const SizedBox(

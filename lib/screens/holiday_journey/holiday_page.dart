@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
@@ -42,7 +43,7 @@ class _HolidayScaffold extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Office Holidays'),
+        title:  Text('holidayJourney_holidayScreen_title'.tr()),
         centerTitle: false,
         actions: [
           IconButton(
@@ -76,13 +77,21 @@ class _HolidayScaffold extends StatelessWidget {
         },
         builder: (context, state) {
           if (state is HolidayResultState) {
-            return _HolidayList(
-              holidays: state.holidays,
-              filter: filter,
-            );
+            if(state.holidays.isEmpty){
+              return StateView(
+                title: 'holidayJourney_holidayScreen_title'.tr(),
+                message: 'holidayJourney_holidayScreen_noData'.tr(),
+              );
+            }else{
+              return _HolidayList(
+                holidays: state.holidays,
+                filter: filter,
+              );
+            }
+
           } else if (state is HolidayErrorState) {
             return StateView(
-              title: "Something went wrong!",
+              title: 'stateView_message'.tr(),
               message: state.error,
             );
           }
@@ -222,14 +231,12 @@ void showAlert(BuildContext context, Holiday holiday) {
       content: Text('$days day(s) until the ${holiday.title}'),
     );
   } else {
-    snackBar = const SnackBar(
-      content: Text('Hope you had enjoyed the Holiday!'),
+    snackBar =  SnackBar(
+      content: Text('holidayJourney_holiday_enjoy_message'.tr()),
     );
   }
   ScaffoldMessenger.of(context).showSnackBar(snackBar);
 }
-
-
 
 class SelectedFilter extends StatelessWidget {
   final Map<String, String> filter;

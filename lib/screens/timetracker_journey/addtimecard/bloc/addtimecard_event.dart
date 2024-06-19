@@ -18,6 +18,7 @@ class AddTimeCardEntryEvent extends AddTimeCardEvent {
  final String taskDesc;
  final String taskDate;
  final String taskHours;
+ final String? timeTrackerId;
 
 
  AddTimeCardEntryEvent({
@@ -26,7 +27,8 @@ class AddTimeCardEntryEvent extends AddTimeCardEvent {
    required this.taskTitle,
    required this.taskDesc,
    required this.taskDate,
-   required this.taskHours
+   required this.taskHours,
+   this.timeTrackerId
  });
 
 }

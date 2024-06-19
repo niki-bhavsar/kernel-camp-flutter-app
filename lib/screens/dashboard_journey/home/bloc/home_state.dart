@@ -1,4 +1,3 @@
-import 'package:kernel_camp/data/entity/dashboard_entity.dart';
 
 sealed class HomeState {}
 
@@ -7,10 +6,10 @@ class HomeInitialState extends HomeState {}
 class HomeLoadingState extends HomeState {}
 
 class HomeResultState extends HomeState {
-  final DashboardEntity dashboardData;
+  final bool iseventData;
 
   HomeResultState({
-    required this.dashboardData,
+    required this.iseventData,
   });
 }
 

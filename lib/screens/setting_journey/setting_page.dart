@@ -24,7 +24,7 @@ class SettingPage extends StatelessWidget {
       title: 'settingsJourney_settingsScreen_menuManageProfile'.tr(),
       icon: Assets.icSettings,
       onTap: (context) {
-        context.navigateAndPush(AppRoute.calendarView);
+        context.navigateAndPush(AppRoute.manageProfile);
       },
     ),
     SettingMenu(

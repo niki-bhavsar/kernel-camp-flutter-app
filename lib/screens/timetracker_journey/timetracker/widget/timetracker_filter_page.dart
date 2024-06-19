@@ -1,19 +1,20 @@
 import 'package:dropdown_search/dropdown_search.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
 import 'package:kernel_camp/app/routes.dart';
 import 'package:kernel_camp/data/entity/model/project.dart';
 import 'package:kernel_camp/data/preference/session_pref.dart';
-import 'package:kernel_camp/screens/timetracker_journey/bloc/timetracker_event.dart';
-import 'package:kernel_camp/screens/timetracker_journey/bloc/timetracker_state.dart';
-import 'package:kernel_camp/screens/timetracker_journey/timetracker_bloc.dart';
 import 'package:kernel_camp/theme/colors.dart';
 import 'package:kernel_camp/util/intl_util.dart';
 import 'package:kernel_camp/widget/progress.dart';
 import 'package:kernel_camp/widget/state_view.dart';
 
-import '../../data/repository/timecard_repository.dart';
+import '../../../../data/repository/timecard_repository.dart';
+import '../bloc/timetracker_event.dart';
+import '../bloc/timetracker_state.dart';
+import '../timetracker_bloc.dart';
 
 class TimetrackerFilterPage extends StatefulWidget {
   final Map<String, String> filter;
@@ -47,7 +48,7 @@ class _TimetrackerFilterPageState extends State<TimetrackerFilterPage> {
             );
           } else if (state is TimetrackerErrorState) {
             return StateView(
-              title: "Something went wrong!",
+              title: 'stateView_message'.tr(),
               message: state.error,
             );
           }
@@ -108,7 +109,7 @@ class _TimetrackerFilterPageViewState extends State<TimetrackerFilterPageView> {
           Container(
             alignment: Alignment.topLeft,
             padding: const EdgeInsets.all(20),
-            child: Text('Filters',
+            child: Text('timeTrackerJourney_Filter_title'.tr(),
                 style: Theme.of(context).textTheme.titleMedium?.copyWith(
                     fontWeight: FontWeight.w600, color: appCustomGreenColor)),
           ),
@@ -116,8 +117,8 @@ class _TimetrackerFilterPageViewState extends State<TimetrackerFilterPageView> {
             padding: const EdgeInsets.only(left: 20, right: 20),
             child: TextFormField(
               controller: nameController,
-              decoration: const InputDecoration(
-                labelText: "Contact Name",
+              decoration:  InputDecoration(
+                labelText: 'timeTrackerJourney_addTimeCard_contactName'.tr(),
               ),
               style: Theme.of(context).textTheme.titleMedium,
               textInputAction: TextInputAction.done,
@@ -132,8 +133,8 @@ class _TimetrackerFilterPageViewState extends State<TimetrackerFilterPageView> {
                     flex: 1,
                     child: TextFormField(
                       controller: startDatePickerController,
-                      decoration: const InputDecoration(
-                        labelText: "Start Date",
+                      decoration:  InputDecoration(
+                        labelText: 'timeTrackerJourney_Filter_startDate'.tr(),
                       ),
                       onSaved: (String? value) {},
                       style: Theme.of(context).textTheme.titleMedium,
@@ -148,8 +149,8 @@ class _TimetrackerFilterPageViewState extends State<TimetrackerFilterPageView> {
                     flex: 1,
                     child: TextFormField(
                       controller: endDatePickerController,
-                      decoration: const InputDecoration(
-                        labelText: "End Date",
+                      decoration:  InputDecoration(
+                        labelText: 'timeTrackerJourney_Filter_endDate'.tr(),
                       ),
                       onSaved: (String? value) {},
                       style: Theme.of(context).textTheme.titleMedium,
@@ -166,14 +167,14 @@ class _TimetrackerFilterPageViewState extends State<TimetrackerFilterPageView> {
                   left: 20, right: 20, top: 20, bottom: 30),
               child: DropdownSearch<Project>(
                 key: UniqueKey(),
-                  popupProps: const PopupProps.dialog(
+                  popupProps:  PopupProps.dialog(
                       showSearchBox: true,
                       showSelectedItems: false,
                       searchFieldProps: TextFieldProps(
                         decoration: InputDecoration(
-                            hintText: "Search Projects",
-                            prefixIcon: Icon(Icons.search)),
-                        style: TextStyle(
+                            hintText: 'timeTrackerJourney_addTimeCard_searchProjects'.tr(),
+                            prefixIcon:const Icon(Icons.search)),
+                        style:const TextStyle(
                           fontSize: 16,
                           letterSpacing: 0,
                           fontWeight: FontWeight.w600,
@@ -181,15 +182,15 @@ class _TimetrackerFilterPageViewState extends State<TimetrackerFilterPageView> {
                       )),
                   items: bloc.projects,
                   itemAsString: (Project project) => project.projectName ?? "",
-                  dropdownDecoratorProps: const DropDownDecoratorProps(
-                    baseStyle: TextStyle(
+                  dropdownDecoratorProps:  DropDownDecoratorProps(
+                    baseStyle: const TextStyle(
                       fontSize: 16,
                       letterSpacing: 0,
                       fontWeight: FontWeight.w600,
                     ),
                     dropdownSearchDecoration: InputDecoration(
-                      labelText: "Project Name",
-                      labelStyle: TextStyle(
+                      labelText: 'timeTrackerJourney_addTimeCard_projectName'.tr(),
+                      labelStyle:const TextStyle(
                         color: appCustomGreenColor,
                       ),
                     ),
@@ -226,7 +227,7 @@ class _TimetrackerFilterPageViewState extends State<TimetrackerFilterPageView> {
 
                         });
                       },
-                      child: Text('RESET',
+                      child: Text('filter_reset_button_title'.tr().toUpperCase(),
                           style: Theme.of(context)
                               .textTheme
                               .titleSmall
@@ -267,7 +268,7 @@ class _TimetrackerFilterPageViewState extends State<TimetrackerFilterPageView> {
                         widget.filter,
                       );
                     },
-                    child: Text('SUBMIT',
+                    child: Text('filter_submit_button_title'.tr().toUpperCase(),
                         style: Theme.of(context).textTheme.titleSmall?.copyWith(
                             fontWeight: FontWeight.w500,
                             color: appCustomWhiteColor)),
@@ -281,8 +282,8 @@ class _TimetrackerFilterPageViewState extends State<TimetrackerFilterPageView> {
   }
 
   void showAlert(BuildContext context) {
-    SnackBar snackBar = const SnackBar(
-      content: Text('End date cannot be before the start date.'),
+    SnackBar snackBar =  SnackBar(
+      content: Text('timeOffJourney_addTimeOffScreen_dateValidation'.tr()),
     );
     ScaffoldMessenger.of(context).showSnackBar(snackBar);
   }

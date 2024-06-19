@@ -60,7 +60,6 @@ class TimeCard {
     prjName: json["prjname"],
     prjStatus: json["prjstatus"],
     projectId: json["project_id"],
-    //taskDate: json["taskDate"],
     taskDate: IntlUtil.parseWorkAnniversary(json["taskDate"]),
     taskDescription: json["taskDescription"],
     taskHours: json["taskHours"]==null ? 0.0 : double.parse(json["taskHours"]),

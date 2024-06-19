@@ -12,6 +12,8 @@ const appCustomYellowColor =Color(0xffe3ba51);
 const appCustomTealColor =Color(0xff386664);
 const appCustomPinkColor =Color(0xffffe2e2);
 const appCustomLightBlueColor =Color(0xfff1f5f9);
+const appCustomLightestGray =Color(0xfff3f3f3);
+
 
 const lightColorScheme = ColorScheme(
   brightness: Brightness.light,

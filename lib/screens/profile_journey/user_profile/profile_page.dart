@@ -1,13 +1,12 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
 import 'package:kernel_camp/data/entity/model/contact.dart';
 import 'package:kernel_camp/data/preference/session_pref.dart';
 import 'package:kernel_camp/data/repository/contact_repository.dart';
-import 'package:kernel_camp/screens/profile_journey/bloc/profile_event.dart';
-import 'package:kernel_camp/screens/profile_journey/bloc/profile_state.dart';
-import 'package:kernel_camp/screens/profile_journey/profile_bloc.dart';
-import 'package:kernel_camp/screens/profile_journey/widget/profile_card.dart';
+import 'package:kernel_camp/screens/profile_journey/user_profile/profile_bloc.dart';
+import 'package:kernel_camp/screens/profile_journey/user_profile/widget/profile_card.dart';
 import 'package:kernel_camp/theme/assets.dart';
 import 'package:kernel_camp/theme/colors.dart';
 import 'package:kernel_camp/util/intl_util.dart';
@@ -15,6 +14,8 @@ import 'package:kernel_camp/widget/progress.dart';
 import 'package:kernel_camp/widget/state_view.dart';
 import 'package:lottie/lottie.dart';
 import 'package:share_plus/share_plus.dart';
+import 'bloc/profile_event.dart';
+import 'bloc/profile_state.dart';
 
 class ProfilePage extends StatelessWidget {
   final String profileId;
@@ -44,7 +45,7 @@ class _ProfileScaffold extends StatelessWidget {
           children: [
             Scaffold(
               appBar: AppBar(
-                title: const Text('Profile'),
+                title:  Text('profileJourney_profileScreen_title'.tr()),
                 centerTitle: false,
                 actions: [
                   if (state is ProfileResultState &&
@@ -106,7 +107,7 @@ class _ProfileScaffold extends StatelessWidget {
                     );
                   } else if (state is ProfileErrorState) {
                     return StateView(
-                      title: "Something went wrong!",
+                      title: 'stateView_message'.tr(),
                       message: state.error,
                     );
                   }

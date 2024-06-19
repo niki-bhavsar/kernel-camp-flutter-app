@@ -14,6 +14,7 @@ import '../../widget/progress.dart';
 import '../../widget/state_view.dart';
 import 'calendar_list_page.dart';
 
+
 class CalendarPage extends StatelessWidget {
   const CalendarPage({super.key});
 
@@ -35,7 +36,7 @@ class _CalendarPageScaffold extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text("Calendar"),
+        title:  Text('calendarJourney_calendarScreen_title'.tr()),
         centerTitle: false,
       ),
       body: BlocConsumer<CalendarBloc, CalendarState>(
@@ -49,7 +50,7 @@ class _CalendarPageScaffold extends StatelessWidget {
             return _CalendarView(state.events);
           } else if (state is CalendarErrorState) {
             return StateView(
-              title: "Something went wrong!",
+              title: 'stateView_message'.tr(),
               message: state.error,
             );
           }

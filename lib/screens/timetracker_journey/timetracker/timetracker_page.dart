@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
@@ -5,17 +6,18 @@ import 'package:get_it/get_it.dart';
 import 'package:kernel_camp/app/routes.dart';
 import 'package:kernel_camp/data/entity/model/project.dart';
 import 'package:kernel_camp/data/entity/model/time_card.dart';
-import 'package:kernel_camp/screens/timetracker_journey/bloc/timetracker_event.dart';
-import 'package:kernel_camp/screens/timetracker_journey/bloc/timetracker_state.dart';
-import 'package:kernel_camp/screens/timetracker_journey/timetracker_bloc.dart';
-import 'package:kernel_camp/screens/timetracker_journey/timetracker_filter_page.dart';
+import 'package:kernel_camp/screens/timetracker_journey/addtimecard/addtimecard_page.dart';
+import 'package:kernel_camp/screens/timetracker_journey/timetracker/timetracker_bloc.dart';
+import 'package:kernel_camp/screens/timetracker_journey/timetracker/widget/timetracker_filter_page.dart';
 import 'package:kernel_camp/theme/assets.dart';
 import 'package:kernel_camp/theme/colors.dart';
 import 'package:kernel_camp/widget/progress.dart';
 import 'package:kernel_camp/widget/state_view.dart';
 import 'package:sticky_headers/sticky_headers.dart';
 
-import '../../data/repository/timecard_repository.dart';
+import '../../../data/repository/timecard_repository.dart';
+import 'bloc/timetracker_event.dart';
+import 'bloc/timetracker_state.dart';
 
 class TimeTrackerPage extends StatelessWidget {
   final Map<String, String> _filter = {};
@@ -44,7 +46,7 @@ class _TimeTrackerScaffold extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Time Tracker'),
+        title:  Text('timeTrackerJourney_timeTracker_title'.tr()),
         actions: [
           IconButton(
             onPressed: () async {
@@ -79,13 +81,23 @@ class _TimeTrackerScaffold extends StatelessWidget {
         },
         builder: (context, state) {
           if (state is TimetrackerResultState) {
-            return _TimeTrackerList(
-              filter: filter,
-              selectedProject: selectedProject,
-            );
+            var bloc = context.read<TimetrackerBloc>();
+            var timeCardDates = bloc.timeCards.keys.toList();
+            if(timeCardDates.isEmpty){
+              return   StateView(
+              title: 'timeTrackerJourney_timeTracker_title'.tr(),
+               message: 'timeTrackerJourney_timeTracker_noData'.tr(),
+              );
+            }else {
+              return _TimeTrackerList(
+                filter: filter,
+                selectedProject: selectedProject,
+              );
+            }
+
           } else if (state is TimetrackerErrorState) {
             return StateView(
-              title: "Something went wrong!",
+              title: 'stateView_message'.tr(),
               message: state.error,
             );
           }
@@ -97,7 +109,12 @@ class _TimeTrackerScaffold extends StatelessWidget {
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: () async {
-          await context.navigateAndPush(AppRoute.addTimeCard);
+          await Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => const AddTimeCardPage(timeCard: null),
+            ),
+          );
           if (context.mounted) {
             context
                 .read<TimetrackerBloc>()
@@ -183,7 +200,6 @@ class _TimeTrackerList extends StatelessWidget {
                           const Spacer(),
                           Text(
                             total.toString(),
-                            textDirection: TextDirection.ltr,
                             textAlign: TextAlign.left,
                             style: Theme.of(context)
                                 .textTheme
@@ -259,7 +275,14 @@ class _TimeTrackerCard extends StatelessWidget {
             ],
           ),
         ),
-        onTap: () {},
+        onTap: () {
+           Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => AddTimeCardPage(timeCard: timeCard),
+            ),
+          );
+        },
       ),
     );
   }
@@ -284,7 +307,7 @@ class SelectedFilter extends StatelessWidget {
           String value = item.value;
           if (item.key == "project_id") {
             value =
-                projectName; //bloc.projects.firstWhere((project) => project.projectId ==  item.value).projectName ?? "";
+                projectName;
           }
           return InputChip(
             label: Text(value),

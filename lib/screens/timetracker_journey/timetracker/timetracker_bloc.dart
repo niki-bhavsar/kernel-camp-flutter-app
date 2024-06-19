@@ -3,9 +3,9 @@ import 'package:kernel_camp/data/entity/model/call_result.dart';
 import 'package:kernel_camp/data/entity/model/project.dart';
 import 'package:kernel_camp/data/entity/model/time_card.dart';
 import 'package:kernel_camp/data/repository/timecard_repository.dart';
-import 'package:kernel_camp/screens/timetracker_journey/bloc/timetracker_event.dart';
-import 'package:kernel_camp/screens/timetracker_journey/bloc/timetracker_state.dart';
 import 'package:kernel_camp/util/intl_util.dart';
+import 'bloc/timetracker_event.dart';
+import 'bloc/timetracker_state.dart';
 
 class TimetrackerBloc extends Bloc<TimetrackerEvent, TimetrackerState> {
   final TimeCardRepository timeCardRepository;

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import '../../../theme/colors.dart';
+import '../../../../theme/colors.dart';
 
 class HomeOverviewCard extends StatefulWidget {
   final String cardImage;

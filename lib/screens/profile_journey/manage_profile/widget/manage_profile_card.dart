@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -112,14 +113,14 @@ class _ProfileContactInfo extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              "Contact Info",
+              'profileJourney_profileScreen_contactInfo'.tr(),
               style: Theme.of(context)
                   .textTheme
                   .titleMedium
                   ?.copyWith(fontWeight: FontWeight.bold),
             ),
             _ProfileListTile(
-              title: "Mobile",
+              title: 'profileJourney_profileScreen_mobile'.tr(),
               subtitle: contact.phone ?? "",
               icon: Assets.icCall,
               onTap: () {
@@ -127,7 +128,7 @@ class _ProfileContactInfo extends StatelessWidget {
               },
             ),
             _ProfileListTile(
-              title: "Email",
+              title: 'profileJourney_profileScreen_email'.tr(),
               subtitle: contact.email ?? "",
               icon: Assets.icMail,
               onTap: () {
@@ -156,7 +157,7 @@ class _ProfileEmergencyContactInfo extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              "Emergence Info",
+              'profileJourney_profileScreen_emergencyInfo'.tr(),
               style: Theme.of(context)
                   .textTheme
                   .titleMedium
@@ -164,19 +165,19 @@ class _ProfileEmergencyContactInfo extends StatelessWidget {
             ),
             if ((contact.emergencyName ?? "").isNotEmpty)
               _ProfileListTile(
-                title: "Name",
+                title: 'profileJourney_profileScreen_name'.tr(),
                 subtitle: contact.emergencyName ?? "",
                 icon: Assets.icPerson,
               ),
             if ((contact.emergencyRelation ?? "").isNotEmpty)
               _ProfileListTile(
-                title: "Relation",
+                title: 'profileJourney_profileScreen_relation'.tr(),
                 subtitle: contact.emergencyRelation ?? "",
                 icon: Assets.icDiversity1,
               ),
             if ((contact.emergencyPhone ?? "").isNotEmpty)
               _ProfileListTile(
-                title: "Phone Number",
+                title: 'profileJourney_profileScreen_phoneNumber'.tr(),
                 subtitle: contact.emergencyPhone ?? "",
                 icon: Assets.icCall,
                 onTap: () {
@@ -205,7 +206,7 @@ class _ProfileCompanyInfo extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              "About Info",
+              'profileJourney_profileScreen_aboutInfo'.tr(),
               style: Theme.of(context)
                   .textTheme
                   .titleMedium
@@ -213,19 +214,19 @@ class _ProfileCompanyInfo extends StatelessWidget {
             ),
             if (contact.birthDate != null)
               _ProfileListTile(
-                title: "Since on Earth",
+                title: 'profileJourney_profileScreen_sinceOnEarth'.tr(),
                 subtitle: IntlUtil.formatBirthDate(contact.birthDate) ?? "",
                 icon: Assets.icCake,
               ),
             if (contact.hireDate != null)
               _ProfileListTile(
-                title: "Since at KernelEquity",
+                title: 'profileJourney_profileScreen_sinceAtKernel'.tr(),
                 subtitle:
                     IntlUtil.formatWorkAnniversary(contact.hireDate) ?? "",
                 icon: Assets.icEvent,
               ),
             _ProfileListTile(
-              title: "Work Location",
+              title: 'profileJourney_profileScreen_workLocation'.tr(),
               subtitle: contact.officeName ?? "",
               icon: Assets.icDomain,
             ),
@@ -251,7 +252,7 @@ class _ProfileExpertise extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              "Skills",
+              'profileJourney_profileScreen_skills'.tr(),
               style: Theme.of(context)
                   .textTheme
                   .titleMedium
@@ -288,7 +289,7 @@ class _ProfileExpertise extends StatelessWidget {
                 ),
                 const SizedBox(width: 8),
                 Text(
-                  "Expert",
+                  'profileJourney_profileScreen_expert'.tr(),
                   style: Theme.of(context).textTheme.labelMedium,
                 ),
                 const SizedBox(width: 16),
@@ -301,7 +302,7 @@ class _ProfileExpertise extends StatelessWidget {
                 ),
                 const SizedBox(width: 8),
                 Text(
-                  "Novice",
+                  'profileJourney_profileScreen_novice'.tr(),
                   style: Theme.of(context).textTheme.labelMedium,
                 ),
                 const SizedBox(width: 16),
@@ -314,7 +315,7 @@ class _ProfileExpertise extends StatelessWidget {
                 ),
                 const SizedBox(width: 8),
                 Text(
-                  "Learning",
+                  'profileJourney_profileScreen_learning'.tr(),
                   style: Theme.of(context).textTheme.labelMedium,
                 ),
               ],
@@ -374,7 +375,7 @@ class _ProfileListTile extends StatelessWidget {
       onLongPress: () {
         Clipboard.setData(ClipboardData(text: subtitle));
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Copied to your clipboard!')),
+           SnackBar(content: Text('profileJourney_profileScreen_copyText'.tr())),
         );
       },
     );

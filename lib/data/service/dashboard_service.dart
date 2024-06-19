@@ -18,8 +18,8 @@ class DashboardService extends BaseService {
 
   }
 
-  Future<List<CalendarEvent>> getCalendarEvent() async {
-    final uri = Uri.parse("${Environment.baseUrl}?route=apiv2/calendar/getCalendarEvents");
+  Future<List<CalendarEvent>> getCalendarEvent(String startDate, String endDate) async {
+    final uri = Uri.parse("${Environment.baseUrl}?route=apiv2/calendar/getCalendarEvents&start_date=$startDate&end_date=$endDate");
     final response = await HttpClient.client.get(uri);
 
     Map<String, dynamic> res = json.decode(response.body);

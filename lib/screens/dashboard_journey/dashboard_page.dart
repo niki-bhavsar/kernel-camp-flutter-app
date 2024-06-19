@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_adaptive_scaffold/flutter_adaptive_scaffold.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -26,21 +27,21 @@ class _DashboardPageState extends State<DashboardPage> {
           _selectedTab = index;
         });
       },
-      destinations: const<NavigationDestination>[
+      destinations: <NavigationDestination>[
         NavigationDestination(
-          icon:  _NavigationIcon(icon: Assets.icHome),
-          selectedIcon: _NavigationIcon(icon: Assets.icHomeFilled),
-          label: 'Home',
+          icon: const _NavigationIcon(icon: Assets.icHome),
+          selectedIcon: const _NavigationIcon(icon: Assets.icHomeFilled),
+          label: 'dashboardJourney_tabHome_title'.tr(),
         ),
         NavigationDestination(
-          icon:  _NavigationIcon(icon: Assets.icPerson),
-          selectedIcon: _NavigationIcon(icon: Assets.icPersonFilled),
-          label: 'Employee',
+          icon: const _NavigationIcon(icon: Assets.icPerson),
+          selectedIcon: const _NavigationIcon(icon: Assets.icPersonFilled),
+          label: 'dashboardJourney_tabEmployee_title'.tr(),
         ),
         NavigationDestination(
-          icon:  _NavigationIcon(icon: Assets.icSettings),
-          selectedIcon: _NavigationIcon(icon: Assets.icSettingsFilled),
-          label: 'Settings',
+          icon: const _NavigationIcon(icon: Assets.icSettings),
+          selectedIcon: const _NavigationIcon(icon: Assets.icSettingsFilled),
+          label: 'dashboardJourney_tabSettings_title'.tr(),
         ),
       ],
       body: (_) => _selectedPage(),

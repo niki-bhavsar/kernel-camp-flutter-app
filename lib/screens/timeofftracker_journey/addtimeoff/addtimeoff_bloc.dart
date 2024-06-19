@@ -3,8 +3,8 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:kernel_camp/data/entity/model/call_result.dart';
 import 'package:kernel_camp/data/entity/model/manager.dart';
-import '../../data/entity/time_off_tracker_entity.dart';
-import '../../data/repository/timeoff_repository.dart';
+import '../../../data/entity/time_off_tracker_entity.dart';
+import '../../../data/repository/timeoff_repository.dart';
 import 'bloc/addtimeoff_event.dart';
 import 'bloc/addtimeoff_state.dart';
 

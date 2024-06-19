@@ -5,8 +5,11 @@ class AddTimeCardInitialState extends AddTimeCardState {}
 
 class AddTimeCardLoadingState extends AddTimeCardState {}
 
+class AddTimeCardFetchProjectState extends AddTimeCardState {}
+
 class AddTimeCardResultState extends AddTimeCardState {
   final bool isAddTimeCardEntry;
+
   AddTimeCardResultState({required this.isAddTimeCardEntry});
 }
 

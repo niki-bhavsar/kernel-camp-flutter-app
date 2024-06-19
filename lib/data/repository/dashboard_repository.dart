@@ -8,7 +8,7 @@ import 'package:kernel_camp/data/service/dashboard_service.dart';
 
 abstract interface class DashboardRepository {
   Future<CallResult<DashboardEntity>> getDashboardData();
-  Future<CallResult<List<CalendarEvent>>> getCalendarEvents();
+  Future<CallResult<List<CalendarEvent>>> getCalendarEvents(String startDate, String endDate);
 }
 
 base class DashboardRepositoryImpl implements DashboardRepository {
@@ -21,6 +21,7 @@ base class DashboardRepositoryImpl implements DashboardRepository {
   Future<CallResult<DashboardEntity>> getDashboardData() async {
     try {
       final response = await dashboardService.getDashboard();
+
       return Success(response);
     } on HttpException catch (ex) {
       return Failure(ex.cause);
@@ -30,9 +31,9 @@ base class DashboardRepositoryImpl implements DashboardRepository {
   }
 
   @override
-  Future<CallResult<List<CalendarEvent>>> getCalendarEvents() async {
+  Future<CallResult<List<CalendarEvent>>> getCalendarEvents(String startDate, String endDate) async {
     try {
-      final response = await dashboardService.getCalendarEvent();
+      final response = await dashboardService.getCalendarEvent(startDate, endDate);
       return Success(response);
     } on HttpException catch (ex) {
       return Failure(ex.cause);

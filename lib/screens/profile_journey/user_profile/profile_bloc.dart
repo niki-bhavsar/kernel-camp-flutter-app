@@ -4,9 +4,8 @@ import 'package:kernel_camp/data/entity/model/contact.dart';
 import 'package:kernel_camp/data/entity/model/expertise.dart';
 import 'package:kernel_camp/data/preference/session_pref.dart';
 import 'package:kernel_camp/data/repository/contact_repository.dart';
-import 'package:kernel_camp/screens/profile_journey/bloc/profile_state.dart';
-
 import 'bloc/profile_event.dart';
+import 'bloc/profile_state.dart';
 
 class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
   final ContactRepository contactRepository;

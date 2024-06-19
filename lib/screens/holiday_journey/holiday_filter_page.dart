@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:kernel_camp/theme/assets.dart';
@@ -16,8 +17,8 @@ class HolidayFilterPage extends StatefulWidget {
 }
 
 Map<String, String> locationMap = {
-  '1': 'Nashville Office',
-  '2': 'Baroda Office'
+  '1': 'holidayJourney_holiday_filter_nashville'.tr(),
+  '2': 'holidayJourney_holiday_filter_baroda'.tr()
 };
 List<String> yearArray =
     List.generate(4, (i) => (DateTime.now().year - i).toString());
@@ -40,7 +41,7 @@ class _HolidayFilterPageState extends State<HolidayFilterPage> {
       Container(
         alignment: Alignment.topLeft,
         padding: const EdgeInsets.all(20),
-        child: Text('Filters',
+        child: Text('holidayJourney_holiday_filter_title'.tr(),
             style: Theme.of(context).textTheme.titleMedium?.copyWith(
                 fontWeight: FontWeight.w600, color: appCustomGreenColor)),
       ),
@@ -54,7 +55,7 @@ class _HolidayFilterPageState extends State<HolidayFilterPage> {
                 width: 24,
                 height: 24,
               ),
-              Text('By Location',
+              Text('holidayJourney_holiday_filter_location'.tr(),
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.w500, color: appCustomGrayColor))
             ],
@@ -102,7 +103,7 @@ class _HolidayFilterPageState extends State<HolidayFilterPage> {
                 height: 24,
               ),
               Text(
-                'By Year',
+                'holidayJourney_holiday_filter_year'.tr(),
                 style: Theme.of(context).textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.w500,
                       color: appCustomGrayColor,
@@ -163,7 +164,7 @@ class _HolidayFilterPageState extends State<HolidayFilterPage> {
                   onPressed: () {
                     widget.filter.clear();
                   },
-                  child: Text('RESET',
+                  child: Text('filter_reset_button_title'.tr().toUpperCase(),
                       style: Theme.of(context).textTheme.titleSmall?.copyWith(
                           fontWeight: FontWeight.w500,
                           color: appCustomGreenColor))),
@@ -180,7 +181,7 @@ class _HolidayFilterPageState extends State<HolidayFilterPage> {
                 onPressed: () {
                   Navigator.pop(context, widget.filter);
                 },
-                child: Text('SUBMIT',
+                child: Text('filter_submit_button_title'.tr().toUpperCase(),
                     style: Theme.of(context).textTheme.titleSmall?.copyWith(
                         fontWeight: FontWeight.w500,
                         color: appCustomWhiteColor)),

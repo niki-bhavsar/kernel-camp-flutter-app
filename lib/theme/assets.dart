@@ -36,6 +36,8 @@ class Assets {
   static const String icPdf = '$_baseImagePath/ic_pdf.svg';
   static const String icLocation = '$_baseImagePath/ic_location.svg';
   static const String icAlarm = '$_baseImagePath/ic_alarm.svg';
+  static const String icOverview = '$_baseImagePath/ic_overview.svg';
+
 
   static const String _baseLottiePath = 'assets/lottie';
   static const String animBalloons = '$_baseLottiePath/ballons.json';

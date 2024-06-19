@@ -46,7 +46,7 @@ class TimeCardService extends BaseService {
     return projectListEntity.taskList;
   }
 
-  Future<TimeTrackerEntity> manageTimeTrackerEntry(String projectId, String taskId, String taskTitle, String taskDesc, String taskDate, String taskHours) async {
+  Future<TimeTrackerEntity> manageTimeTrackerEntry(String trackerId, String projectId, String taskId, String taskTitle, String taskDesc, String taskDate, String taskHours) async {
     final uri = Uri.parse("${Environment.baseUrl}?route=api/dev/manageTimeTrackerEntry");
     final sessionPref = GetIt.instance.get<SessionPref>();
     final params = {};
@@ -57,6 +57,7 @@ class TimeCardService extends BaseService {
     params["task_date"] = taskDate;
     params["task_hours"] = taskHours;
     params["user_id"] =  sessionPref.getUserId();
+    params["time_tracker_id"] = trackerId;
     final response = await HttpClient.client.post(uri, body: params);
     handleErrorResponse(response);
     return timeTrackerEntityFromJson(response.body);
