@@ -1,5 +1,4 @@
 import 'dart:convert';
-
 import 'package:kernel_camp/util/intl_util.dart';
 
 Holiday holidayFromJson(String str) => Holiday.fromJson(json.decode(str));
@@ -14,7 +13,6 @@ class Holiday {
   final String? holidayType;
   final String? name;
   final String? outlookEventId;
-
 
   Holiday({
     this.id,

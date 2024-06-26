@@ -110,8 +110,10 @@
   "timeOffJourney_timeOffScreen_noData":"No time off data Found",
   "holidayJourney_holidayScreen_noData":"No holidays Found",
   "profileJourney_manageProfileScreen_title":"Manage Profile",
+  "profileJourney_manageProfileScreen_noData":"No skills found",
   "profileJourney_manageProfileScreen_info":"Personal Information",
   "profileJourney_manageProfileScreen_skills":"Manage Skills",
+  "profileJourney_manageProfileScreen_skills_successMessage":"Expertises/Specialities saved successfully",
   "profileJourney_manageProfileScreen_changePassword":"Change Password",
   "profileJourney_changePasswordScreen_currentPassword":"Current Password",
   "profileJourney_changePasswordScreen_newPassword":"New Password",
@@ -121,4 +123,5 @@
   "profileJourney_changePasswordScreen_confirmPassword_validation":"Please enter confirm password",
   "profileJourney_changePasswordScreen_password_match":"Password does not match",
   "profileJourney_changePasswordScreen_success_message":"Password updated successfully."
+
 }

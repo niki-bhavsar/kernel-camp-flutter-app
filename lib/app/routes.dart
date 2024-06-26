@@ -4,6 +4,7 @@ import 'package:kernel_camp/screens/authentication_journey/login_page.dart';
 import 'package:kernel_camp/screens/dashboard_journey/dashboard_page.dart';
 import 'package:kernel_camp/screens/holiday_journey/holiday_page.dart';
 import 'package:kernel_camp/screens/profile_journey/manage_profile/manage_profile_page.dart';
+import 'package:kernel_camp/screens/profile_journey/manage_user_skills/manage_user_skills_page.dart';
 import 'package:kernel_camp/screens/splash_journey/splash_page.dart';
 import 'package:kernel_camp/screens/timetracker_journey/timetracker/timetracker_page.dart';
 import 'package:kernel_camp/screens/calendar_journey/calendar_page.dart';
@@ -23,7 +24,8 @@ enum AppRoute {
   timeOffTracker(route: "time_off_tracker"),
   calendarView(route: "calendar_view"),
   manageProfile(route: "manage_profile"),
-  changePassword(route: "change_password");
+  changePassword(route: "change_password"),
+  manageUserSkills(route: "manage_user_skills");
 
   final String route;
 
@@ -90,6 +92,11 @@ class AppRouter {
       name: AppRoute.changePassword.route,
       path: AppRoute.changePassword.route,
       builder: (context, state) =>  const ChangePasswordPage(),
+    ),
+    GoRoute(
+      name: AppRoute.manageUserSkills.route,
+      path: AppRoute.manageUserSkills.route,
+      builder: (context, state) =>  const ManageUserSkillsPage(),
     ),
 
   ];

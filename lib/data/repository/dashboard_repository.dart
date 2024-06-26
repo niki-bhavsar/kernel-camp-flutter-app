@@ -8,6 +8,7 @@ import 'package:kernel_camp/data/service/dashboard_service.dart';
 
 abstract interface class DashboardRepository {
   Future<CallResult<DashboardEntity>> getDashboardData();
+
   Future<CallResult<List<CalendarEvent>>> getCalendarEvents(String startDate, String endDate);
 }
 

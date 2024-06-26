@@ -15,6 +15,7 @@ class ManageProfilePage extends StatelessWidget {
     ManageProfileMenu(
       title: 'profileJourney_manageProfileScreen_skills'.tr(),
       onTap: (context) {
+        context.navigateAndPush(AppRoute.manageUserSkills);
       },
     ),
     ManageProfileMenu(

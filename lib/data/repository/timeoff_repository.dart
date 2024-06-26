@@ -8,6 +8,7 @@ import '../service/timeoff_service.dart';
 
 abstract interface class TimeOffRepository {
   Future<CallResult<TimeOffListEntity>> getTimeOffList();
+
   Future<CallResult<TimeOffTrackerEntity>> addTimeOff(String startDate, String endDate, int hours, bool isFullDay, int selectedTLHOd, String details, String leaveType, String documentFile);
 }
 

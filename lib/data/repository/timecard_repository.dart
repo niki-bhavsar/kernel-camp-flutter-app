@@ -9,8 +9,11 @@ import '../service/timecard_service.dart';
 
 abstract interface class TimeCardRepository {
   Future<CallResult<List<TimeCard>>> getTimeCardData(String startDate, String endDate, String projectId);
+
   Future<CallResult<List<Project>>> getProjects();
+
   Future<CallResult<List<Task>>> getProjectTask(String projectId);
+
   Future<CallResult<TimeTrackerEntity>> manageTimeTrackerEntry(String trackerId, String projectId, String taskId, String taskTitle, String taskDesc, String taskDate, String taskHours);
 }
 

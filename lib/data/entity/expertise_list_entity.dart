@@ -1,5 +1,4 @@
 import 'dart:convert';
-
 import 'model/expertise.dart';
 
 class ExpertiseListEntity {

@@ -8,9 +8,10 @@ import 'package:kernel_camp/data/exception/http_exception.dart';
 
 abstract interface class SettingRepository {
   Future<bool> logout();
-  Future<CallResult<List<Holiday>>> getHolidays(String officeId, String year);
-  Future<CallResult<ChangePasswordEntity>> changePassword(String currentPassword, String newPassword);
 
+  Future<CallResult<List<Holiday>>> getHolidays(String officeId, String year);
+
+  Future<CallResult<ChangePasswordEntity>> changePassword(String currentPassword, String newPassword);
 }
 
 base class SettingRepositoryImpl implements SettingRepository {
@@ -48,7 +49,5 @@ base class SettingRepositoryImpl implements SettingRepository {
       return Failure('Something went wrong: $ex $stacktrace');
     }
   }
-
-
 
 }

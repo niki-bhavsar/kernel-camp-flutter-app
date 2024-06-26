@@ -5,13 +5,13 @@ class Expertise {
   final int expertiseId;
   final String expertiseTitle;
   final bool hasExpertise;
-  final int expertiseLevel;
+  int expertiseLevel;
 
   Expertise({
     required this.expertiseId,
     required this.expertiseTitle,
     required this.hasExpertise,
-    required this.expertiseLevel,
+     required this.expertiseLevel,
   });
 
   factory Expertise.fromRawJson(String str) => Expertise.fromJson(json.decode(str));

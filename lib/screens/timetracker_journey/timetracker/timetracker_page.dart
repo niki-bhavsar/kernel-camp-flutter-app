@@ -14,7 +14,6 @@ import 'package:kernel_camp/theme/colors.dart';
 import 'package:kernel_camp/widget/progress.dart';
 import 'package:kernel_camp/widget/state_view.dart';
 import 'package:sticky_headers/sticky_headers.dart';
-
 import '../../../data/repository/timecard_repository.dart';
 import 'bloc/timetracker_event.dart';
 import 'bloc/timetracker_state.dart';

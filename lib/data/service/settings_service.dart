@@ -17,7 +17,6 @@ class SettingsService extends BaseService {
 
   Future<ChangePasswordEntity> changePassword(String currentPassword, String newPassword) async {
     final uri = Uri.parse("${Environment.baseUrl}?route=apiv2/profile/changePassword");
-
     final params = {};
     params["current_password"] = currentPassword;
     params["new_password"] = newPassword;
