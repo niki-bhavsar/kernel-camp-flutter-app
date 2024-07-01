@@ -1,9 +1,11 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:kernel_camp/data/entity/model/call_result.dart';
 import 'package:kernel_camp/data/entity/model/project.dart';
 import 'package:kernel_camp/data/entity/model/time_card.dart';
 import 'package:kernel_camp/data/repository/timecard_repository.dart';
 import 'package:kernel_camp/util/intl_util.dart';
+import '../../../data/entity/project_list_entity.dart';
+import '../../../data/entity/time_card_list_entity.dart';
+import '../../../data/service/model/call_result.dart';
 import 'bloc/timetracker_event.dart';
 import 'bloc/timetracker_state.dart';
 
@@ -27,15 +29,15 @@ class TimetrackerBloc extends Bloc<TimetrackerEvent, TimetrackerState> {
 
     final result = await timeCardRepository.getProjects();
 
-    if (result is Failure<List<Project>>) {
+    if (result is Failure<ProjectListEntity>) {
       final error = TimetrackerErrorState(
         error: result.cause,
         isAuthError: result.isAuthError(),
       );
       emit(error);
-    } else if (result is Success<List<Project>>) {
+    } else if (result is Success<ProjectListEntity>) {
       projects.clear();
-      projects.addAll(result.data.toList());
+      projects.addAll(result.data.projectList.toList());
       emit(TimetrackerResultState());
     }
   }
@@ -54,15 +56,15 @@ class TimetrackerBloc extends Bloc<TimetrackerEvent, TimetrackerState> {
       filters["project_id"] ?? "",
     );
 
-    if (result is Failure<List<TimeCard>>) {
+    if (result is Failure<TimeCardListEntity>) {
       final error = TimetrackerErrorState(
         error: result.cause,
         isAuthError: result.isAuthError(),
       );
       emit(error);
-    } else if (result is Success<List<TimeCard>>) {
+    } else if (result is Success<TimeCardListEntity>) {
       final data = <String, List<TimeCard>>{};
-      for (final timeCard in result.data) {
+      for (final timeCard in result.data.timeCardList) {
         final date =
             IntlUtil.timetrackerFormat(timeCard.taskDate); //timeCard.taskDate;
         var list = data[date ?? ""];

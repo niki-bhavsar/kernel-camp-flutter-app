@@ -1,9 +1,9 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:kernel_camp/data/entity/model/call_result.dart';
 import 'package:kernel_camp/data/entity/model/time_off.dart';
 import 'package:kernel_camp/data/entity/time_off_list_entity.dart';
 import 'package:kernel_camp/data/repository/timeoff_repository.dart';
+import '../../../data/service/model/call_result.dart';
 import 'bloc/timeofftracker_event.dart';
 import 'bloc/timeofftracker_state.dart';
 

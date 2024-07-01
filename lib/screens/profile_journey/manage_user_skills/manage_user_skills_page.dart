@@ -43,7 +43,7 @@ class _ManageUserSkillsScaffold extends StatelessWidget {
                     .add(ManageUserSkillsSaveEvent());
               }
             },
-            child: const Text("Save"),
+            child:  Text('profileJourney_manageSkills_saveButton_title'.tr()),
           ),
         ],
       ),

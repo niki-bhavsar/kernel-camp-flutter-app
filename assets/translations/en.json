@@ -113,6 +113,7 @@
   "profileJourney_manageProfileScreen_noData":"No skills found",
   "profileJourney_manageProfileScreen_info":"Personal Information",
   "profileJourney_manageProfileScreen_skills":"Manage Skills",
+  "profileJourney_manageSkills_saveButton_title":"Save",
   "profileJourney_manageProfileScreen_skills_successMessage":"Expertises/Specialities saved successfully",
   "profileJourney_manageProfileScreen_changePassword":"Change Password",
   "profileJourney_changePasswordScreen_currentPassword":"Current Password",

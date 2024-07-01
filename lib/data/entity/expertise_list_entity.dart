@@ -1,6 +1,9 @@
 import 'dart:convert';
 import 'model/expertise.dart';
 
+ExpertiseListEntity expertiseListEntityFromJson(String str) =>
+    ExpertiseListEntity.fromJson(json.decode(str));
+
 class ExpertiseListEntity {
   final String message;
   final int status;

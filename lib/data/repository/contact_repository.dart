@@ -1,19 +1,20 @@
-import 'package:kernel_camp/data/entity/model/expertise.dart';
-import 'package:kernel_camp/data/entity/model/call_result.dart';
-import 'package:kernel_camp/data/entity/model/contact.dart';
-import 'package:kernel_camp/data/exception/http_exception.dart';
+
 import 'package:kernel_camp/data/preference/session_pref.dart';
 import 'package:kernel_camp/data/service/contact_service.dart';
+import '../entity/contact_entity.dart';
+import '../entity/contact_list_entity.dart';
 import '../entity/expertise_entity.dart';
+import '../entity/expertise_list_entity.dart';
+import '../service/model/call_result.dart';
 
 abstract interface class ContactRepository {
-  Future<CallResult<List<Contact>>> getContacts();
+  Future<CallResult<ContactEntity>> getProfile();
 
-  Future<CallResult<Contact>> getContact(String contactId);
+  Future<CallResult<ContactListEntity>> getContacts();
 
-  Future<CallResult<Contact>> getProfile();
+  Future<CallResult<ContactEntity>> getContact(String contactId);
 
-  Future<CallResult<List<Expertise>>> getExpertise(String contactId);
+  Future<CallResult<ExpertiseListEntity>> getExpertise(String contactId);
 
   Future<CallResult<ExpertiseEntity>> saveExpertise(List<Map<String, String>> expertiseList);
 }
@@ -26,70 +27,35 @@ base class ContactRepositoryImpl implements ContactRepository {
   ContactRepositoryImpl(this.contactService, this.sessionPref);
 
   @override
-  Future<CallResult<List<Contact>>> getContacts() async {
-    try {
-      final response = await contactService.getContacts();
-      return Success(response);
-    } on HttpException catch (ex) {
-      return Failure(ex.cause, code: ex.code);
-    } catch (ex) {
-      return Failure('Something went wrong: $ex');
-    }
-  }
-
-  @override
-  Future<CallResult<Contact>> getContact(String contactId) async {
-    try {
-      final response = await contactService.getContact(contactId);
-      return Success(response);
-    } on HttpException catch (ex) {
-      return Failure(ex.cause, code: ex.code);
-    } catch (ex, stacktrace) {
-      return Failure('Something went wrong: $ex $stacktrace');
-    }
-  }
-
-  @override
-  Future<CallResult<Contact>> getProfile() async {
-    try {
-      final contact = await contactService.getProfile();
-      sessionPref.setUserId(contact.id ?? "");
-      sessionPref.setUserName(contact.fullName());
-      sessionPref.setUserDepartment(contact.department ?? "");
-      return Success(contact);
-    } on HttpException catch (ex) {
-      if(ex.code == 401) {
-        sessionPref.clear();
+  Future<CallResult<ContactEntity>> getProfile() async {
+      CallResult<ContactEntity> response = await contactService.getProfile();
+      if (response is Success<ContactEntity>) {
+        final contact = response.data.contact;
+        sessionPref.setUserId(contact.id ?? "");
+        sessionPref.setUserName(contact.fullName());
+        sessionPref.setUserDepartment(contact.department ?? "");
       }
-      return Failure(ex.cause, code: ex.code);
-    } catch (ex, stacktrace) {
-      return Failure('Something went wrong: $ex $stacktrace');
-    }
+      return response;
   }
 
   @override
-  Future<CallResult<List<Expertise>>> getExpertise(String contactId) async {
-    try {
-      final response = await contactService.getExpertise(contactId);
-      return Success(response);
-    } on HttpException catch (ex) {
-      return Failure(ex.cause);
-    } catch (ex, stacktrace) {
-      return Failure('Something went wrong: $ex $stacktrace');
-    }
+  Future<CallResult<ContactListEntity>> getContacts() async {
+     return await contactService.getContacts();
+  }
+
+  @override
+  Future<CallResult<ContactEntity>> getContact(String contactId) async {
+    return await contactService.getContact(contactId);
+  }
+
+  @override
+  Future<CallResult<ExpertiseListEntity>> getExpertise(String contactId) async {
+    return await contactService.getExpertise(contactId);
   }
 
   @override
   Future<CallResult<ExpertiseEntity>> saveExpertise(List<Map<String, String>> expertiseList) async {
-    try {
-      final response = await contactService.saveExpertise(expertiseList);
-      return Success(response);
-    } on HttpException catch (ex) {
-      return Failure(ex.cause);
-    } catch (ex, stacktrace) {
-      return Failure('Something went wrong: $ex $stacktrace');
-    }
+    return await contactService.saveExpertise(expertiseList);
   }
-
 
 }

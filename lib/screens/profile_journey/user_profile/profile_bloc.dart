@@ -1,9 +1,10 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:kernel_camp/data/entity/model/call_result.dart';
-import 'package:kernel_camp/data/entity/model/contact.dart';
 import 'package:kernel_camp/data/entity/model/expertise.dart';
 import 'package:kernel_camp/data/preference/session_pref.dart';
 import 'package:kernel_camp/data/repository/contact_repository.dart';
+import '../../../data/entity/contact_entity.dart';
+import '../../../data/entity/expertise_list_entity.dart';
+import '../../../data/service/model/call_result.dart';
 import 'bloc/profile_event.dart';
 import 'bloc/profile_state.dart';
 
@@ -29,11 +30,11 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
     emit(ProfileLoadingState());
 
     final result = await contactRepository.getContact(event.contactId);
-    if (result is Failure<Contact>) {
+    if (result is Failure<ContactEntity>) {
       emit(ProfileErrorState(error: result.cause));
-    } else if (result is Success<Contact>) {
+    } else if (result is Success<ContactEntity>) {
       emit(ProfileResultState(
-        contact: result.data,
+        contact: result.data.contact,
         expertise: await _fetchExpertise(event.contactId),
       ));
     }
@@ -41,9 +42,9 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
 
   Future<List<Expertise>> _fetchExpertise(String contactId) async {
     final result = await contactRepository.getExpertise(contactId);
-    if (result is Success<List<Expertise>>) {
+    if (result is Success<ExpertiseListEntity>) {
       final list =
-          result.data.where((element) => element.hasExpertise).toList();
+          result.data.expertise.where((element) => element.hasExpertise).toList();
       list.sort(
           (e1, e2) => Comparable.compare(e2.expertiseLevel, e1.expertiseLevel));
       return list;

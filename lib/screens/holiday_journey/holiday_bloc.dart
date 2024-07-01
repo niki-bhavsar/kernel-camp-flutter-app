@@ -1,8 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:kernel_camp/data/entity/model/call_result.dart';
-import 'package:kernel_camp/data/entity/model/holiday.dart';
 import 'package:kernel_camp/data/repository/setting_repository.dart';
-
+import '../../data/entity/holiday_list_entity.dart';
+import '../../data/service/model/call_result.dart';
 import 'bloc/holiday_event.dart';
 import 'bloc/holiday_state.dart';
 
@@ -31,14 +30,14 @@ class HolidayBloc extends Bloc<HolidayEvent, HolidayState> {
       filters["year"] ?? "",
     );
 
-    if (result is Failure<List<Holiday>>) {
+    if (result is Failure<HolidayListEntity>) {
       final error = HolidayErrorState(
         error: result.cause,
         isAuthError: result.isAuthError(),
       );
       emit(error);
-    } else if (result is Success<List<Holiday>>) {
-      final holidayList = result.data.toList();
+    } else if (result is Success<HolidayListEntity>) {
+      final holidayList = result.data.holidayList.toList();
       DateTime todayDate = DateTime.now();
       holidayList.sort((a, b) => todayDate.compareTo(a.holidayDate));
       emit(HolidayResultState(holidays: holidayList));

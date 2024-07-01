@@ -1,50 +1,61 @@
-import 'dart:convert';
+
 import 'package:kernel_camp/app/env.dart';
-import 'package:kernel_camp/data/client/http_client.dart';
 import 'package:kernel_camp/data/entity/contact_entity.dart';
 import 'package:kernel_camp/data/entity/contact_list_entity.dart';
 import 'package:kernel_camp/data/entity/expertise_list_entity.dart';
-import 'package:kernel_camp/data/entity/model/contact.dart';
-import 'package:kernel_camp/data/entity/model/expertise.dart';
 import '../entity/expertise_entity.dart';
 import 'base_service.dart';
+import 'package:kernel_camp/data/service/model/call_result.dart';
 
 class ContactService extends BaseService {
-  Future<Contact> getProfile() async {
+
+  Future<CallResult<ContactEntity>> getProfile() async {
     final uri = Uri.parse("${Environment.baseUrl}?route=apiv2/contact/getProfile");
-    final response = await HttpClient.client.get(uri);
-    handleErrorResponse(response);
-    return ContactEntity.fromRawJson(response.body).contact;
+    return safeGetApiCall(
+        uri: uri,
+        jsonParser: contactEntityFromJson,
+      requiredLogin: true
+    );
   }
 
-  Future<List<Contact>> getContacts() async {
+  Future<CallResult<ContactListEntity>> getContacts() async {
     final uri = Uri.parse("${Environment.baseUrl}?route=apiv2/contact/get");
-    final response = await HttpClient.client.get(uri);
-    handleErrorResponse(response);
-    final contactListEntity = ContactListEntity.fromRawJson(response.body);
-    return contactListEntity.contactList;
+    return safeGetApiCall(
+        uri: uri,
+        jsonParser: contactListEntityFromJson,
+        requiredLogin: true
+    );
   }
 
-  Future<Contact> getContact(String contactId) async {
+  Future<CallResult<ContactEntity>> getContact(String contactId) async {
     final uri = Uri.parse("${Environment.baseUrl}?route=apiv2/contact/get&user_id=$contactId");
-    final response = await HttpClient.client.get(uri);
-    handleErrorResponse(response);
-    return ContactEntity.fromRawJson(response.body).contact;
+    return safeGetApiCall(
+        uri: uri,
+        jsonParser: contactEntityFromJson,
+        requiredLogin: true
+    );
   }
 
-  Future<List<Expertise>> getExpertise(String contactId) async {
+  Future<CallResult<ExpertiseListEntity>> getExpertise(String contactId) async {
     final uri = Uri.parse("${Environment.baseUrl}?route=apiv2/profile/expertise&user_id=$contactId");
-    final response = await HttpClient.client.get(uri);
-    handleErrorResponse(response);
-    return ExpertiseListEntity.fromRawJson(response.body).expertise;
+    return safeGetApiCall(
+        uri: uri,
+        jsonParser: expertiseListEntityFromJson,
+        requiredLogin: true
+    );
   }
 
-  Future<ExpertiseEntity> saveExpertise(List<Map<String, String>> expertiseList) async {
+  Future<CallResult<ExpertiseEntity>> saveExpertise(List<Map<String, String>> expertiseList) async {
     final uri = Uri.parse("${Environment.baseUrl}?route=apiv2/profile/expertise");
-    final params = {};
-    params["expertise"] = expertiseList;
-    final response = await HttpClient.client.put(uri, body: json.encode(params));
-    handleErrorResponse(response);
-    return expertiseEntityFromJson(response.body);
+    expertiseList.removeAt(0);
+
+    final params = <String, dynamic>{"expertise": expertiseList};
+
+    return safePutApiCall(
+        uri: uri,
+        params: params,
+        jsonParser: expertiseEntityFromJson,
+      requiredLogin: true
+    );
   }
 }

@@ -1,9 +1,10 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:kernel_camp/data/entity/dashboard_entity.dart';
-import 'package:kernel_camp/data/entity/model/call_result.dart';
 import 'package:kernel_camp/data/repository/dashboard_repository.dart';
+import '../../../data/entity/calendar_holiday_list_entity.dart';
 import '../../../data/entity/model/calendar_event.dart';
 import '../../../data/entity/model/dashboard.dart';
+import '../../../data/service/model/call_result.dart';
 import '../../../util/intl_util.dart';
 import 'bloc/home_event.dart';
 import 'bloc/home_state.dart';
@@ -28,15 +29,15 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     String todayDate = IntlUtil.convertDateToSting(DateTime.now()) ?? "";
     final result = await dashboardRepository.getCalendarEvents(todayDate, todayDate);
 
-    if (result is Failure<List<CalendarEvent>>) {
+    if (result is Failure<CalendarEventListEntity>) {
       final error = HomeErrorState(
         error: result.cause,
         isAuthError: result.isAuthError(),
       );
       emit(error);
-    } else if (result is Success<List<CalendarEvent>>) {
+    } else if (result is Success<CalendarEventListEntity>) {
       eventsList.clear();
-      eventsList.addAll(result.data.toList());
+      eventsList.addAll(result.data.eventList.toList());
       emit(HomeResultState(iseventData: true));
     }
   }

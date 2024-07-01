@@ -1,22 +1,28 @@
-import 'package:kernel_camp/app/env.dart';
-import 'package:kernel_camp/data/client/http_client.dart';
-import 'package:kernel_camp/data/entity/login_entity.dart';
-import 'package:kernel_camp/util/device_info.dart';
 
+import 'package:kernel_camp/data/entity/login_entity.dart';
+import 'package:kernel_camp/data/service/model/call_result.dart';
+import 'package:kernel_camp/util/device_info.dart';
+import '../../app/env.dart';
 import 'base_service.dart';
 
 class AuthService extends BaseService {
 
-  Future<LoginEntity> login(String email, String password) async {
-    final uri = Uri.parse("${Environment.baseUrl}?route=apiv2/auth/login");
 
+  Future<CallResult<LoginEntity>> login(
+      String email,
+      String password,
+      ) async {
     final params = await getDeviceInfo();
-    params["username"] = email;
-    params["password"] = password;
+      params["username"] = email;
+      params["password"] = password;
 
-    final response = await HttpClient.client.post(uri, body: params);
-    handleErrorResponse(response);
-    return loginEntityFromJson(response.body);
+    final uri = Uri.parse("${Environment.baseUrl}?route=apiv2/auth/login");
+    return safePostApiCall<LoginEntity>(
+      uri: uri,
+      jsonParser: loginEntityFromJson,
+      params: params,
+      requiredLogin: false,
+    );
   }
 
   Future<Map<String, String>> getDeviceInfo() async {

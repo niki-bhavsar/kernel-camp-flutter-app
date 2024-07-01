@@ -1,10 +1,12 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:kernel_camp/data/entity/model/call_result.dart';
 import 'package:kernel_camp/data/entity/model/project.dart';
 import 'package:kernel_camp/data/entity/model/task.dart';
+import 'package:kernel_camp/data/entity/task_list_entity.dart';
 import 'package:kernel_camp/data/entity/time_tracker_entity.dart';
 import 'package:kernel_camp/data/repository/timecard_repository.dart';
+import '../../../data/entity/project_list_entity.dart';
+import '../../../data/service/model/call_result.dart';
 import 'bloc/addtimecard_event.dart';
 import 'bloc/addtimecard_state.dart';
 
@@ -40,15 +42,15 @@ class AddTimeCardBloc extends Bloc<AddTimeCardEvent, AddTimeCardState> {
 
     final result = await timeCardRepository.getProjects();
 
-    if (result is Failure<List<Project>>) {
+    if (result is Failure<ProjectListEntity>) {
       final error = AddTimeCardErrorState(
         error: result.cause,
         isAuthError: result.isAuthError(),
       );
       emit(error);
-    } else if (result is Success<List<Project>>) {
+    } else if (result is Success<ProjectListEntity>) {
       projects.clear();
-      projects.addAll(result.data.toList());
+      projects.addAll(result.data.projectList.toList());
 
       if (projectId != null) {
         selectedProject =
@@ -66,9 +68,9 @@ class AddTimeCardBloc extends Bloc<AddTimeCardEvent, AddTimeCardState> {
   ) async {
     emit(AddTimeCardLoadingState());
     final result = await timeCardRepository.getProjectTask(event.projectId);
-    if (result is Success<List<Task>>) {
+    if (result is Success<TaskListEntity>) {
       tasks.clear();
-      tasks.addAll(result.data.toList());
+      tasks.addAll(result.data.taskList.toList());
 
       if (taskId != null) {
         for (var task in tasks) {

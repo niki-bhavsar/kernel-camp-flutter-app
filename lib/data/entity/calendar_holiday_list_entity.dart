@@ -21,13 +21,56 @@ class CalendarEventListEntity {
   factory CalendarEventListEntity.fromRawJson(String str) =>
       CalendarEventListEntity.fromJson(json.decode(str));
 
-  factory CalendarEventListEntity.fromJson(Map<String, dynamic> json) =>
-      CalendarEventListEntity(
-        message: json["message"],
-        status: json["status"],
-        method: json["method"],
-        eventList: json["values"] == null
-            ? []
-            : List<CalendarEvent>.from(json["values"].map((x) => CalendarEvent.fromJson(x))),
-      );
+  factory CalendarEventListEntity.fromJson(Map<String, dynamic> json) {
+
+    Map<String, dynamic> res = json;
+    Map<String, dynamic> values = res["values"];
+
+    List<Map<String, String>> eventValues = [{}];
+    List<dynamic> anniversary = values["anniversary"];
+    List<dynamic> birthdays = values["birthdays"];
+    List<dynamic> holidays = values["holidays"];
+    List<dynamic> leaves = values["leaves"];
+
+    for (var ann in anniversary) {
+      Map<String, String> dict = {} ;
+      dict["title"] = ann["title"];
+      dict["event_type"] = "anniversary";
+      dict["start_date"] = ann["start"];
+      eventValues.add(dict);
+    }
+    for (var birth in birthdays) {
+      Map<String, String> dict = {} ;
+      dict["title"] = birth["title"];
+      dict["event_type"] = "birthday";
+      dict["start_date"] = birth["start"];
+      eventValues.add(dict);
+    }
+    for (var holi in holidays) {
+      Map<String, String> dict = {} ;
+      dict["title"] = holi["title"];
+      dict["event_type"] = "holiday";
+      dict["start_date"] = holi["start"];
+      eventValues.add(dict);
+    }
+    for (var leave in leaves) {
+      Map<String, String> dict = {} ;
+      dict["title"] = leave["title"];
+      dict["event_type"] = "Leave";
+      dict["start_date"] = leave["start"];
+      eventValues.add(dict);
+    }
+    eventValues.removeAt(0);
+    Map<String, dynamic> newResponse = {"values": eventValues};
+
+   return CalendarEventListEntity(
+      message: json["message"],
+      status: json["status"],
+      method: json["method"],
+      eventList: newResponse["values"] == null
+          ? []
+          : List<CalendarEvent>.from(newResponse["values"].map((x) => CalendarEvent.fromJson(x))),
+    );
+  }
+
 }

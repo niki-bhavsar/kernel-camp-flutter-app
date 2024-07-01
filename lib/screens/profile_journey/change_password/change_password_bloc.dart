@@ -1,8 +1,8 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:kernel_camp/data/entity/change_password_entity.dart';
-import 'package:kernel_camp/data/entity/model/call_result.dart';
 import 'package:kernel_camp/data/repository/setting_repository.dart';
+import '../../../data/service/model/call_result.dart';
 import 'bloc/change_password_event.dart';
 import 'bloc/change_password_state.dart';
 
