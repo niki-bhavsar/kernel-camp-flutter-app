@@ -8,7 +8,6 @@ import 'package:kernel_camp/data/repository/contact_repository.dart';
 import 'package:kernel_camp/screens/profile_journey/user_profile/profile_bloc.dart';
 import 'package:kernel_camp/screens/profile_journey/user_profile/widget/profile_card.dart';
 import 'package:kernel_camp/theme/assets.dart';
-import 'package:kernel_camp/theme/colors.dart';
 import 'package:kernel_camp/util/intl_util.dart';
 import 'package:kernel_camp/widget/progress.dart';
 import 'package:kernel_camp/widget/state_view.dart';
@@ -84,12 +83,12 @@ class _ProfileScaffold extends StatelessWidget {
                     ),
                 ],
               ),
-              floatingActionButton: FloatingActionButton(
-                onPressed: () {
-                  // Add your onPressed code here!
-                },
-                child: const Icon(Icons.person_add_outlined, color: appCustomWhiteColor,),
-              ),
+              // floatingActionButton: FloatingActionButton(
+              //   onPressed: () {
+              //     // Add your onPressed code here!
+              //   },
+              //   child: const Icon(Icons.person_add_outlined, color: appCustomWhiteColor,),
+              // ),
               body: Builder(
                 builder: (con) {
                   if (state is ProfileResultState) {

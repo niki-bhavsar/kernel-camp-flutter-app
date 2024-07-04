@@ -7,11 +7,11 @@ class ManageProfilePage extends StatelessWidget {
   const ManageProfilePage({super.key});
 
   static final List<ManageProfileMenu> _menus = <ManageProfileMenu>[
-    ManageProfileMenu(
-      title: 'profileJourney_manageProfileScreen_info'.tr(),
-      onTap: (context) {
-      },
-    ),
+    // ManageProfileMenu(
+    //   title: 'profileJourney_manageProfileScreen_info'.tr(),
+    //   onTap: (context) {
+    //   },
+    // ),
     ManageProfileMenu(
       title: 'profileJourney_manageProfileScreen_skills'.tr(),
       onTap: (context) {

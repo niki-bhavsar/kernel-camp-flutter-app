@@ -27,12 +27,12 @@ class SettingPage extends StatelessWidget {
         context.navigateAndPush(AppRoute.manageProfile);
       },
     ),
-    SettingMenu(
-      title: 'settingsJourney_settingsScreen_menuManageNotifications'.tr(),
-      icon: Assets.icNotification,
-      onTap: (context) {
-      },
-    ),
+    // SettingMenu(
+    //   title: 'settingsJourney_settingsScreen_menuManageNotifications'.tr(),
+    //   icon: Assets.icNotification,
+    //   onTap: (context) {
+    //   },
+    // ),
     SettingMenu(
       title: 'settingsJourney_settingsScreen_menuHolidays'.tr(),
       icon: Assets.icBeachAccess,
