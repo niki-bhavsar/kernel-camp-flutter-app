@@ -20,9 +20,7 @@ class _LoginFormViewState extends State<LoginFormView> {
 
   @override
   Widget build(BuildContext context) {
-    var loginBloc = context.read<LoginBloc>();
-    loginBloc.emailTextController.text = "niki.patel@kernelequity.com";
-    loginBloc.passwordTextController.text = "Dhia@123";
+    final loginBloc = context.read<LoginBloc>();
     return Form(
       key: loginBloc.formKey,
       child: Column(
