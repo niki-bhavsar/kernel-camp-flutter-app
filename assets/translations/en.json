@@ -41,6 +41,8 @@
   "dashboardJourney_homeScreen_TimeOffRequest_title":"Time Off Requests",
   "dashboardJourney_homeScreen_TodayEvent_title":"Today's Events",
   "dashboardJourney_homeScreen_TodayEvent_noData":"No Events",
+  "employeeJourney_employeeScreen_noData":"No employee Found",
+  "employeeJourney_employeeScreen_Search":"Search Employee",
   "profileJourney_profileScreen_title":"Profile",
   "profileJourney_profileScreen_contactInfo":"Contact Info",
   "profileJourney_profileScreen_mobile":"Mobile",
@@ -124,5 +126,6 @@
   "profileJourney_changePasswordScreen_confirmPassword_validation":"Please enter confirm password",
   "profileJourney_changePasswordScreen_password_match":"Password does not match",
   "profileJourney_changePasswordScreen_success_message":"Password updated successfully."
+
 
 }

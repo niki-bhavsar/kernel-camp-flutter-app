@@ -40,9 +40,9 @@ class _HomeCard extends StatelessWidget {
     return Card(
       color: appCustomLightBlueColor,
       elevation: 1.0,
-      margin: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
+      margin: const EdgeInsets.symmetric(horizontal: 15, vertical: 8),
       child: ListTile(
-        visualDensity: const VisualDensity(vertical: 3), // to expand
+        visualDensity: const VisualDensity(vertical: 1), // to expand
         title:Row(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
@@ -57,8 +57,8 @@ class _HomeCard extends StatelessWidget {
               style: Theme
                   .of(context)
                   .textTheme
-                  .titleSmall
-                  ?.copyWith(fontWeight: FontWeight.w600),
+                  .titleMedium
+                  ?.copyWith(fontWeight: FontWeight.w300),
             ),
           ],
         ),

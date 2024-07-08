@@ -6,10 +6,10 @@ class HomeInitialState extends HomeState {}
 class HomeLoadingState extends HomeState {}
 
 class HomeResultState extends HomeState {
-  final bool iseventData;
+  final bool isEventData;
 
   HomeResultState({
-    required this.iseventData,
+    required this.isEventData,
   });
 }
 

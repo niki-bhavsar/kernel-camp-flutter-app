@@ -16,7 +16,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
 
   HomeBloc({required this.dashboardRepository})
       : super(HomeInitialState()) {
-    on< HomeFetchEvent>(_handleHomeFetchEvent);
+    on< HomeFetchDashboardDataEvent>(_handleHomeFetchEvent);
     on<HomeFetchCalendarEvent>(_handleHomeCalendarFetchEvent);
   }
 
@@ -36,14 +36,22 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
       );
       emit(error);
     } else if (result is Success<CalendarEventListEntity>) {
+      List<CalendarEvent> eventsListNew = [];
       eventsList.clear();
       eventsList.addAll(result.data.eventList.toList());
-      emit(HomeResultState(iseventData: true));
+
+      for(CalendarEvent eve in eventsList){
+       if(IntlUtil.convertDateToSting(eve.eventDate) == IntlUtil.convertDateToSting(DateTime.now())){
+         eventsListNew.add(eve);
+       }
+    }
+      eventsList = eventsListNew;
+      emit(HomeResultState(isEventData: true));
     }
   }
 
   _handleHomeFetchEvent(
-    HomeFetchEvent event,
+      HomeFetchDashboardDataEvent event,
     Emitter<HomeState> emit,
   ) async {
     emit(HomeLoadingState());
@@ -58,7 +66,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
       emit(error);
     } else if (result is Success<DashboardEntity>) {
       dashboardData = result.data.dashboardData!;
-      emit(HomeResultState(iseventData: false));
+      emit(HomeResultState(isEventData: false));
     }
   }
 }

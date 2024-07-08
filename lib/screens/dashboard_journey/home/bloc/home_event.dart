@@ -1,4 +1,4 @@
 sealed class HomeEvent {}
 
-class HomeFetchEvent extends HomeEvent {}
+class HomeFetchDashboardDataEvent extends HomeEvent {}
 class HomeFetchCalendarEvent extends HomeEvent {}

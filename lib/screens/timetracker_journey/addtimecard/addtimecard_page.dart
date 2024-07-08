@@ -352,7 +352,7 @@ class _AddTimeCardViewState extends State<_AddTimeCardView> {
   String? _hoursValidator(String? text) {
     if (TextUtil.isBlank(text)) {
       return 'timeTrackerJourney_addTimeCard_hourValidation'.tr();
-    } else if(int.parse(text ?? "") <0 && int.parse(text ?? "") > 16){
+    } else if(double.parse(text ?? "") <0 && double.parse(text ?? "") > 16){
       return 'timeTrackerJourney_addTimeCard_validHourValidation'.tr();
     }
     return null;

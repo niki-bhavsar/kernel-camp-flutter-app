@@ -27,7 +27,7 @@ class HomePage extends StatelessWidget {
     return BlocProvider(
       create: (_) => HomeBloc(
         dashboardRepository: GetIt.instance.get<DashboardRepository>(),
-      )..add(HomeFetchEvent()),
+      )..add(HomeFetchDashboardDataEvent()),
       child: _HomeScaffold(),
     );
   }
@@ -63,10 +63,13 @@ class _HomeScaffold extends StatelessWidget {
         },
         builder: (context, state) {
           if (state is HomeResultState) {
-            if (!state.iseventData) {
+            if (!state.isEventData) {
               context.read<HomeBloc>().add(HomeFetchCalendarEvent());
+              return const SizedBox();
+            }else{
+              return _HomeView();
             }
-            return _HomeView();
+
           } else if (state is HomeErrorState) {
             return StateView(
               title: 'stateView_message'.tr(),

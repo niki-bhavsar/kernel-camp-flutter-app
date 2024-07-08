@@ -179,7 +179,7 @@ class _TimeTrackerList extends StatelessWidget {
                 }
                 return StickyHeader(
                   header: Container(
-                      color: Colors.white,
+                      color: Colors.transparent,
                       height: 50.0,
                       padding: const EdgeInsets.symmetric(
                           horizontal: 16.0, vertical: 10),
@@ -198,8 +198,8 @@ class _TimeTrackerList extends StatelessWidget {
                           ),
                           const Spacer(),
                           Text(
-                            total.toString(),
-                            textAlign: TextAlign.left,
+                            "${total.toString()} \n hours",
+                            textAlign: TextAlign.center,
                             style: Theme.of(context)
                                 .textTheme
                                 .titleSmall
@@ -262,11 +262,11 @@ class _TimeTrackerCard extends StatelessWidget {
             color: appCustomLightGreenColor,
             borderRadius: BorderRadius.circular(8),
           ),
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 22),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
           child: Column(
             children: [
               Text(
-                timeCard.taskHours.toString(),
+                "${timeCard.taskHours.toString()} \n hours",
                 textAlign: TextAlign.center,
                 style: Theme.of(context).textTheme.titleSmall?.copyWith(
                     fontWeight: FontWeight.w500, color: appCustomDarkGray),

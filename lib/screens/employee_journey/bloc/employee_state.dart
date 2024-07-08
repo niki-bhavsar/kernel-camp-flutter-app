@@ -8,10 +8,12 @@ class EmployeeLoadingState extends EmployeeState {}
 
 class EmployeeResultState extends EmployeeState {
   final List<Contact> contacts;
-
-  EmployeeResultState({
+  final List<Contact> filteredContact;
+  EmployeeResultState({ 
+    required this.filteredContact, 
     required this.contacts,
-  });
+  }
+  );
 }
 
 class EmployeeErrorState extends EmployeeState {

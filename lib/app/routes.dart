@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:kernel_camp/screens/authentication_journey/login_page.dart';
 import 'package:kernel_camp/screens/dashboard_journey/dashboard_page.dart';
+import 'package:kernel_camp/screens/employee_journey/employee_search/employee_search_page.dart';
 import 'package:kernel_camp/screens/holiday_journey/holiday_page.dart';
 import 'package:kernel_camp/screens/profile_journey/manage_profile/manage_profile_page.dart';
 import 'package:kernel_camp/screens/profile_journey/manage_user_skills/manage_user_skills_page.dart';
@@ -25,7 +26,8 @@ enum AppRoute {
   calendarView(route: "calendar_view"),
   manageProfile(route: "manage_profile"),
   changePassword(route: "change_password"),
-  manageUserSkills(route: "manage_user_skills");
+  manageUserSkills(route: "manage_user_skills"),
+  searchEmployee(route: "searchEmployee");
 
   final String route;
 
@@ -98,6 +100,12 @@ class AppRouter {
       path: AppRoute.manageUserSkills.route,
       builder: (context, state) =>  const ManageUserSkillsPage(),
     ),
+    GoRoute(
+        name: AppRoute.searchEmployee.route,
+        path: AppRoute.searchEmployee.route,
+        builder: (context, state) =>  const EmployeeSearchPage(),
+      ),
+    
 
   ];
 }

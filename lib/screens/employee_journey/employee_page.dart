@@ -39,7 +39,9 @@ class _EmployeeScaffold extends StatelessWidget {
         centerTitle: false,
         actions: [
           IconButton(
-            onPressed: () {},
+            onPressed: () {
+              context.navigateAndPush(AppRoute.searchEmployee);
+            },
             icon: SvgPicture.asset(
               Assets.icSearch,
               width: 24,
@@ -117,14 +119,13 @@ class _EmployeeCard extends StatelessWidget {
           "${contact.userRole ?? ""}\t|\t${contact.department ?? ""}",
           style: Theme.of(context).textTheme.bodySmall,
         ),
-        leading: Hero(
-          tag: contact.fullName(),
-          child: CircleProfileAvatar(
+        leading:
+          CircleProfileAvatar(
             width: 48,
             height: 48,
             imageUrl: contact.image,
           ),
-        ),
+        
         onTap: () {
           context.navigateAndPush2(AppRoute.profile, contact.id.toString());
         },

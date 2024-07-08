@@ -246,7 +246,7 @@ class _TimeOffTrackerCard extends StatelessWidget {
     return Card(
       color: appCustomWhiteColor,
       elevation: 1.0,
-      margin: const EdgeInsets.symmetric(horizontal: 15, vertical: 8),
+      margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
       child:Container(
         padding: const EdgeInsets.symmetric(vertical: 5),
         child:ListTile(

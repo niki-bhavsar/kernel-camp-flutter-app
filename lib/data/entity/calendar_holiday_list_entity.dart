@@ -2,6 +2,8 @@ import 'dart:convert';
 
 import 'package:kernel_camp/data/entity/model/calendar_event.dart';
 
+import '../../util/intl_util.dart';
+
 CalendarEventListEntity eventListEntityFromJson(String str) =>
     CalendarEventListEntity.fromJson(json.decode(str));
 
@@ -54,12 +56,28 @@ class CalendarEventListEntity {
       eventValues.add(dict);
     }
     for (var leave in leaves) {
-      Map<String, String> dict = {} ;
-      dict["title"] = leave["title"];
-      dict["event_type"] = "Leave";
-      dict["start_date"] = leave["start"];
-      eventValues.add(dict);
+      DateTime startDate = IntlUtil.parseWorkAnniversary(leave["start"]) as DateTime;
+      DateTime endDate = IntlUtil.parseWorkAnniversary(leave["end"]) as DateTime;
+      if(startDate != endDate){
+        final difference = endDate.difference(startDate).inDays;
+        for (var i = 0; i <= difference ; i++) {
+          Map<String, String> dict = {} ;
+          DateTime betweenDate = startDate.add(Duration(days: i ));
+          String startDateString = IntlUtil.convertDateToSting(betweenDate) ?? leave["start"];
+          dict["title"] = leave["title"];
+          dict["event_type"] = "Leave";
+          dict["start_date"] = startDateString;
+          eventValues.add(dict);
+        }
+      }else {
+        Map<String, String> dict = {} ;
+        dict["title"] = leave["title"];
+        dict["event_type"] = "Leave";
+        dict["start_date"] = leave["start"];
+        eventValues.add(dict);
+      }
     }
+
     eventValues.removeAt(0);
     Map<String, dynamic> newResponse = {"values": eventValues};
 
