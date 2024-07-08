@@ -28,3 +28,6 @@ cd build/web
 ```sh
 python3 -m http.server 8000
 ```
+
+flutter run --flavor dev --dart-define-from-file=.env/prod.json
+flutter run --dart-define-from-file=.env/prod.json

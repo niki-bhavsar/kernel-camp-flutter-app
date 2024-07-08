@@ -26,16 +26,16 @@ _registerServiceModules(GetIt getIt) {
     () => ContactService(),
   );
   getIt.registerLazySingleton<SettingsService>(
-        () => SettingsService(),
+    () => SettingsService(),
   );
   getIt.registerLazySingleton<DashboardService>(
-        () => DashboardService(),
+    () => DashboardService(),
   );
   getIt.registerLazySingleton<TimeCardService>(
-        () => TimeCardService(),
+    () => TimeCardService(),
   );
   getIt.registerLazySingleton<TimeOffService>(
-        () => TimeOffService(),
+    () => TimeOffService(),
   );
 }
 
@@ -53,17 +53,14 @@ _registerRepositoryModules(GetIt getIt) {
   );
 
   getIt.registerLazySingleton<DashboardRepository>(
-        () => DashboardRepositoryImpl(getIt.get(), getIt.get()),
+    () => DashboardRepositoryImpl(getIt.get(), getIt.get()),
   );
 
   getIt.registerLazySingleton<TimeCardRepository>(
-        () => TimeCardRepositoryImpl(getIt.get(), getIt.get()),
+    () => TimeCardRepositoryImpl(getIt.get(), getIt.get()),
   );
 
   getIt.registerLazySingleton<TimeOffRepository>(
-        () => TimeOffRepositoryImpl(getIt.get(), getIt.get()),
+    () => TimeOffRepositoryImpl(getIt.get(), getIt.get()),
   );
 }
-
-
-

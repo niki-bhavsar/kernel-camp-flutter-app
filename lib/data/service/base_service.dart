@@ -1,20 +1,21 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+
 import 'package:get_it/get_it.dart';
 import 'package:http/http.dart';
-import 'package:logging/logging.dart';
-import 'package:kernel_camp/data/exception/http_exception.dart';
 import 'package:kernel_camp/data/entity/model/base_entity.dart';
-import 'package:kernel_camp/data/service/client/auth_client.dart';
+import 'package:kernel_camp/data/exception/http_exception.dart';
 import 'package:kernel_camp/data/preference/session_pref.dart';
+import 'package:kernel_camp/data/service/client/auth_client.dart';
 import 'package:kernel_camp/util/app_utils.dart';
+import 'package:logging/logging.dart';
+
 import '../../app/env.dart';
 import 'client/http_client.dart';
 import 'model/call_result.dart';
 
 class BaseService {
-
   handleResponse(Response response) {
     Logger.root.info("Response Code: ${response.statusCode}");
     Logger.root.info("Response Body: ${response.body}");
@@ -42,6 +43,16 @@ class BaseService {
         entity: baseEntity,
         error: ErrorCause.clientError,
       );
+    } else if (response.statusCode == 200) {
+      final baseEntity = baseEntityFromJson(response.body);
+      if (!baseEntity.isSuccess) {
+        throw HttpException(
+          cause: baseEntity.message.replaceAll("\\n", "\n"),
+          code: response.statusCode,
+          entity: baseEntity,
+          error: ErrorCause.clientError,
+        );
+      }
     }
   }
 
@@ -60,8 +71,10 @@ class BaseService {
       MultipartRequest request = MultipartRequest("POST", uri);
 
       final sessionPref = GetIt.instance.get<SessionPref>();
-      final headers = <String, String>{'Authorization': "Basic ${Environment.authCredential}",
-        'Auth-Token': sessionPref.getAuthToken()};
+      final headers = <String, String>{
+        'Authorization': "Basic ${Environment.authCredential}",
+        'Auth-Token': sessionPref.getAuthToken()
+      };
 
       request.headers.addAll(headers);
 
@@ -101,7 +114,7 @@ class BaseService {
       final client = requiredLogin ? authClient : httpClient;
       Response response = await client.post(
         uri,
-        body:params,
+        body: params,
       );
 
       handleResponse(response);
