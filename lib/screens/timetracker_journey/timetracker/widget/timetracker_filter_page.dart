@@ -6,6 +6,7 @@ import 'package:get_it/get_it.dart';
 import 'package:kernel_camp/app/routes.dart';
 import 'package:kernel_camp/data/entity/model/project.dart';
 import 'package:kernel_camp/data/preference/session_pref.dart';
+import 'package:kernel_camp/extension/buid_context_extension.dart';
 import 'package:kernel_camp/theme/colors.dart';
 import 'package:kernel_camp/util/intl_util.dart';
 import 'package:kernel_camp/widget/progress.dart';
@@ -260,7 +261,7 @@ class _TimetrackerFilterPageViewState extends State<TimetrackerFilterPageView> {
                             bloc.selectedProject?.projectName ?? "";
                       }
                       if (startDate.compareTo(endDate) > 0) {
-                        showAlert(context);
+                        context.showSnackBar( 'timeOffJourney_addTimeOffScreen_dateValidation'.tr());
                         return;
                       }
                       Navigator.pop(
@@ -281,12 +282,6 @@ class _TimetrackerFilterPageViewState extends State<TimetrackerFilterPageView> {
         ]);
   }
 
-  void showAlert(BuildContext context) {
-    SnackBar snackBar =  SnackBar(
-      content: Text('timeOffJourney_addTimeOffScreen_dateValidation'.tr()),
-    );
-    ScaffoldMessenger.of(context).showSnackBar(snackBar);
-  }
 
   void openDatePicker(BuildContext context, bool isStartDate) {
     showDatePicker(

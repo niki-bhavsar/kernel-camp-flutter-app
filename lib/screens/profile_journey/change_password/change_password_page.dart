@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
 import 'package:kernel_camp/app/routes.dart';
 import 'package:kernel_camp/data/repository/setting_repository.dart';
+import 'package:kernel_camp/extension/buid_context_extension.dart';
 import 'package:kernel_camp/screens/profile_journey/change_password/bloc/change_password_state.dart';
 import 'package:kernel_camp/screens/profile_journey/change_password/change_password_bloc.dart';
 import '../../../util/keyboard_util.dart';
@@ -32,7 +33,7 @@ class ChangePasswordPage extends StatelessWidget {
               context.navigateAndReplace(AppRoute.login);
             }
             if (state is ChangePasswordResultState ) {
-              showAlert(context, 'profileJourney_changePasswordScreen_success_message'.tr());
+              context.showSnackBar('profileJourney_changePasswordScreen_success_message'.tr());
               Timer(const Duration(seconds: 1), () {
                 Navigator.of(context).pop();
               });
@@ -49,13 +50,6 @@ class ChangePasswordPage extends StatelessWidget {
       )
     );
   }
-  void showAlert(BuildContext context, String message) {
-    SnackBar snackBar =  SnackBar(
-      content: Text(message),
-    );
-    ScaffoldMessenger.of(context).showSnackBar(snackBar);
-  }
-
 }
 
 class _ChangePasswordView extends StatefulWidget{

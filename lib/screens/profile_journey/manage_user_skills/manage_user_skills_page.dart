@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
 import 'package:kernel_camp/app/routes.dart';
 import 'package:kernel_camp/data/entity/model/expertise.dart';
+import 'package:kernel_camp/extension/buid_context_extension.dart';
 import 'package:kernel_camp/screens/profile_journey/manage_user_skills/bloc/manage_user_skills_state.dart';
 import '../../../data/repository/contact_repository.dart';
 import '../../../theme/colors.dart';
@@ -60,9 +61,7 @@ class _ManageUserSkillsScaffold extends StatelessWidget {
         },
         builder: (context, state) {
           if (state is ManageUserSkillsResultState && state.isSaveData) {
-            showAlert(
-                context,
-                'profileJourney_manageProfileScreen_skills_successMessage'
+              context.showSnackBar('profileJourney_manageProfileScreen_skills_successMessage'
                     .tr());
           }
           if (state is ManageUserSkillsResultState) {
@@ -97,12 +96,6 @@ class _ManageUserSkillsScaffold extends StatelessWidget {
     );
   }
 
-  void showAlert(BuildContext context, String message) {
-    SnackBar snackBar = SnackBar(
-      content: Text(message),
-    );
-    ScaffoldMessenger.of(context).showSnackBar(snackBar);
-  }
 }
 
 class _ManageUserSkillsList extends StatefulWidget {

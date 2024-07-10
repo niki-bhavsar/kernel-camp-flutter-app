@@ -6,6 +6,7 @@ import 'package:get_it/get_it.dart';
 import 'package:kernel_camp/app/routes.dart';
 import 'package:kernel_camp/data/entity/model/holiday.dart';
 import 'package:kernel_camp/data/repository/setting_repository.dart';
+import 'package:kernel_camp/extension/buid_context_extension.dart';
 import 'package:kernel_camp/theme/assets.dart';
 import 'package:kernel_camp/theme/colors.dart';
 import 'package:kernel_camp/util/intl_util.dart';
@@ -225,17 +226,11 @@ class _HolidayCard extends StatelessWidget {
 
 void showAlert(BuildContext context, Holiday holiday) {
   final days = IntlUtil.daysBetween(DateTime.now(), holiday.holidayDate);
-  SnackBar snackBar;
   if (days >= 1) {
-    snackBar = SnackBar(
-      content: Text('$days day(s) until the ${holiday.title}'),
-    );
+    context.showSnackBar('$days day(s) until the ${holiday.title}');
   } else {
-    snackBar =  SnackBar(
-      content: Text('holidayJourney_holiday_enjoy_message'.tr()),
-    );
+    context.showSnackBar('holidayJourney_holiday_enjoy_message'.tr());
   }
-  ScaffoldMessenger.of(context).showSnackBar(snackBar);
 }
 
 class SelectedFilter extends StatelessWidget {

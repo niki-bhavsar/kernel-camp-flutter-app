@@ -3,6 +3,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:kernel_camp/data/entity/model/task.dart';
+import 'package:kernel_camp/extension/buid_context_extension.dart';
 import 'package:kernel_camp/theme/colors.dart';
 import 'package:dropdown_search/dropdown_search.dart';
 import 'package:get_it/get_it.dart';
@@ -52,7 +53,7 @@ class AddTimeCardPage extends StatelessWidget {
             return BlocConsumer<AddTimeCardBloc, AddTimeCardState>(
               listener: (context, state) {
                 if (state is AddTimeCardResultState && state.isAddTimeCardEntry) {
-                  showAlert(context, timeCard == null ? 'timeTrackerJourney_addTimeCard_successMessage'.tr() : 'timeTrackerJourney_ediTimeCard_successMessage'.tr() );
+                  context.showSnackBar(timeCard == null ? 'timeTrackerJourney_addTimeCard_successMessage'.tr() : 'timeTrackerJourney_ediTimeCard_successMessage'.tr());
                   Timer(const Duration(seconds: 1), () {
                     Navigator.of(context).pop();
                   });
@@ -86,13 +87,6 @@ class AddTimeCardPage extends StatelessWidget {
         ),
       ),
     );
-  }
-
-  void showAlert(BuildContext context, String message) {
-    SnackBar snackBar =  SnackBar(
-      content: Text(message),
-    );
-    ScaffoldMessenger.of(context).showSnackBar(snackBar);
   }
 
 }

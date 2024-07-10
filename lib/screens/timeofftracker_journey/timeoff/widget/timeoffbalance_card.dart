@@ -3,7 +3,7 @@ import 'package:flutter_svg/svg.dart';
 import '../../../../theme/colors.dart';
 
 class TimeOffBalanceCard extends StatefulWidget {
-  final int availableLeave;
+  final double availableLeave;
   final double totalLeave;
   final String cardText;
   final Color cardColor;

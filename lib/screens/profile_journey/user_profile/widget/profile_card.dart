@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:kernel_camp/data/entity/model/contact.dart';
 import 'package:kernel_camp/data/entity/model/expertise.dart';
+import 'package:kernel_camp/extension/buid_context_extension.dart';
 import 'package:kernel_camp/theme/assets.dart';
 import 'package:kernel_camp/theme/colors.dart';
 import 'package:kernel_camp/util/intl_util.dart';
@@ -374,9 +375,7 @@ class _ProfileListTile extends StatelessWidget {
       ),
       onLongPress: () {
         Clipboard.setData(ClipboardData(text: subtitle));
-        ScaffoldMessenger.of(context).showSnackBar(
-           SnackBar(content: Text('profileJourney_profileScreen_copyText'.tr())),
-        );
+        context.showSnackBar('profileJourney_profileScreen_copyText'.tr());
       },
     );
   }

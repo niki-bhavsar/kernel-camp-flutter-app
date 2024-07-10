@@ -23,17 +23,16 @@ import 'bloc/timeofftracker_state.dart';
 
 class TimeOffTrackerPage extends StatelessWidget {
   final Map<String, String> _filter = {};
-   TimeOffTrackerPage({super.key});
+  TimeOffTrackerPage({super.key});
 
-   @override
+  @override
   Widget build(BuildContext context) {
-     return BlocProvider(
-       create: (_) =>
-       TimeOffTrackerBloc(
-         timeOffRepository: GetIt.instance.get<TimeOffRepository>(),
-       )..add(TimeOffTrackerFetchEvent()),
-       child: _TimeOffTrackerScaffold(_filter),
-     );
+    return BlocProvider(
+      create: (_) => TimeOffTrackerBloc(
+        timeOffRepository: GetIt.instance.get<TimeOffRepository>(),
+      )..add(TimeOffTrackerFetchEvent()),
+      child: _TimeOffTrackerScaffold(_filter),
+    );
   }
 }
 
@@ -44,10 +43,10 @@ class _TimeOffTrackerScaffold extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    List<Manager>? managerArray ;
+    List<Manager>? managerArray;
     return Scaffold(
       appBar: AppBar(
-        title:  Text('timeOffJourney_timeOffScreen_title'.tr()),
+        title: Text('timeOffJourney_timeOffScreen_title'.tr()),
         centerTitle: false,
         actions: [
           IconButton(
@@ -58,21 +57,22 @@ class _TimeOffTrackerScaffold extends StatelessWidget {
                 filter.clear();
                 filter.addAll(newFilter);
                 if (!context.mounted) return;
-                context.read<TimeOffTrackerBloc>().add(TimeOffTrackerFilterEvent(
-                    filter: filter
-                ));
+                context
+                    .read<TimeOffTrackerBloc>()
+                    .add(TimeOffTrackerFilterEvent(filter: filter));
               }
             },
             icon: SvgPicture.asset(
               Assets.icFilter,
               width: 24,
               height: 24,
-              colorFilter: const ColorFilter.mode(appCustomGreenColor,BlendMode.dstIn),
+              colorFilter:
+                  const ColorFilter.mode(appCustomGreenColor, BlendMode.dstIn),
             ),
           ),
         ],
       ),
-      body:BlocConsumer<TimeOffTrackerBloc, TimeOffTrackerState>(
+      body: BlocConsumer<TimeOffTrackerBloc, TimeOffTrackerState>(
         listener: (context, state) {
           if (state is TimeOffTrackerErrorState && state.isAuthError) {
             context.navigateAndReplace(AppRoute.login);
@@ -81,17 +81,17 @@ class _TimeOffTrackerScaffold extends StatelessWidget {
         builder: (context, state) {
           if (state is TimeOffTrackerResultState) {
             managerArray = state.timeOffList.managers;
-            if(state.timeOffList.timeOffList.isEmpty){
-              return   StateView(
+            if (state.timeOffList.timeOffList.isEmpty) {
+              return StateView(
                 title: 'timeOffJourney_timeOffScreen_title'.tr(),
                 message: 'timeOffJourney_timeOffScreen_noData'.tr(),
               );
-            }else {
-            return _TimeOffTrackerLeaveBalanceView(
-              filter: filter,
-              timeOffList: state.timeOffList,
-            );
-          }
+            } else {
+              return _TimeOffTrackerLeaveBalanceView(
+                filter: filter,
+                timeOffList: state.timeOffList,
+              );
+            }
           } else if (state is TimeOffTrackerErrorState) {
             return StateView(
               title: 'stateView_message'.tr(),
@@ -112,7 +112,9 @@ class _TimeOffTrackerScaffold extends StatelessWidget {
             MaterialPageRoute(
               builder: (context) => AddTimeOffPage(managerArray: managerArray),
             ),
-          );
+          ).then((value) {
+            context.read<TimeOffTrackerBloc>().add(TimeOffTrackerFetchEvent());
+          });
         },
         child: const Icon(
           Icons.add,
@@ -126,17 +128,19 @@ class _TimeOffTrackerScaffold extends StatelessWidget {
     return showModalBottomSheet<void>(
       context: context,
       builder: (BuildContext context) {
-        return TimeOffTrackerFilterPage(filter: Map<String, String>.from(filter));
+        return TimeOffTrackerFilterPage(
+            filter: Map<String, String>.from(filter));
       },
     );
   }
 }
 
-class _TimeOffTrackerLeaveBalanceView extends StatelessWidget{
+class _TimeOffTrackerLeaveBalanceView extends StatelessWidget {
   final Map<String, String> filter;
   final TimeOffListEntity timeOffList;
 
-  const _TimeOffTrackerLeaveBalanceView({required this.filter, required this.timeOffList});
+  const _TimeOffTrackerLeaveBalanceView(
+      {required this.filter, required this.timeOffList});
   @override
   Widget build(BuildContext context) {
     LeaveInfo? leaveInfo = timeOffList.leaveInfo;
@@ -148,50 +152,41 @@ class _TimeOffTrackerLeaveBalanceView extends StatelessWidget{
             alignment: Alignment.topLeft,
             padding: const EdgeInsets.symmetric(horizontal: 20),
             child: Text(
-             'timeOffJourney_timeOffScreen_leaveBalance'.tr(),
-              style: Theme.of(context)
-                  .textTheme
-                  .titleMedium
-                  ?.copyWith(fontWeight: FontWeight.w600, color: appCustomDarkGray),
-            )
-        ),
+              'timeOffJourney_timeOffScreen_leaveBalance'.tr(),
+              style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                  fontWeight: FontWeight.w600, color: appCustomDarkGray),
+            )),
         Container(
-          padding:const EdgeInsets.symmetric(horizontal: 20) ,
-          child:
-          Row(
+          padding: const EdgeInsets.symmetric(horizontal: 20),
+          child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: <Widget>[
               Expanded(
                   flex: 1,
-                  child:  TimeOffBalanceCard(
-                  availableLeave: leaveInfo?.availableSickLeaves ?? 0,
-                  totalLeave : leaveInfo?.sickLeave ?? 0.0,
-                  cardText: 'timeOffJourney_timeOffScreen_sick'.tr(),
-                  cardColor: appCustomRedColor,
-                  cardImage: Assets.icSick
-                  )
-              ),
+                  child: TimeOffBalanceCard(
+                      availableLeave: leaveInfo?.availableSickLeaves ?? 0,
+                      totalLeave: leaveInfo?.sickLeave ?? 0.0,
+                      cardText: 'timeOffJourney_timeOffScreen_sick'.tr(),
+                      cardColor: appCustomRedColor,
+                      cardImage: Assets.icSick)),
               const SizedBox(width: 10),
               Expanded(
                   child: TimeOffBalanceCard(
-                  availableLeave: leaveInfo?.availableCasualLeave ?? 0,
-                  totalLeave : leaveInfo?.casualLeave ?? 0.0,
-                  cardText: 'timeOffJourney_timeOffScreen_casual'.tr(),
-                  cardColor: appCustomYellowColor,
-                  cardImage: Assets.icCasual
-                  )
-              )
+                      availableLeave: leaveInfo?.availableCasualLeave ?? 0,
+                      totalLeave: leaveInfo?.casualLeave ?? 0.0,
+                      cardText: 'timeOffJourney_timeOffScreen_casual'.tr(),
+                      cardColor: appCustomYellowColor,
+                      cardImage: Assets.icCasual))
             ],
           ),
         ),
         const SizedBox(height: 20),
         Expanded(
             child: _TimeOffTrackerList(
-              filter: filter,
-              timeOffList: timeOffList.timeOffList,
-            )
-        )
+          filter: filter,
+          timeOffList: timeOffList.timeOffList,
+        ))
       ],
     );
   }
@@ -213,24 +208,20 @@ class _TimeOffTrackerList extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 20),
             child: Text(
               'timeOffJourney_timeOffScreen_leaveRequest'.tr(),
-              style: Theme.of(context)
-                  .textTheme
-                  .titleMedium
-                  ?.copyWith(fontWeight: FontWeight.w600, color: appCustomDarkGray),
-            )
-        ),
+              style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                  fontWeight: FontWeight.w600, color: appCustomDarkGray),
+            )),
         Expanded(
             child: ListView.separated(
-              padding: const EdgeInsets.symmetric(horizontal: 1),
-              itemCount: timeOffList?.length ?? 0,
-              itemBuilder: (BuildContext context, int index) {
-                return _TimeOffTrackerCard(timeOff: timeOffList?[index]);
-              },
-              separatorBuilder: (context, index) {
-                return const SizedBox(height: 1);
-                },
-            )
-        )
+          padding: const EdgeInsets.symmetric(horizontal: 1),
+          itemCount: timeOffList?.length ?? 0,
+          itemBuilder: (BuildContext context, int index) {
+            return _TimeOffTrackerCard(timeOff: timeOffList?[index]);
+          },
+          separatorBuilder: (context, index) {
+            return const SizedBox(height: 1);
+          },
+        ))
       ],
     );
   }
@@ -242,110 +233,103 @@ class _TimeOffTrackerCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
     return Card(
-      color: appCustomWhiteColor,
-      elevation: 1.0,
-      margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-      child:Container(
-        padding: const EdgeInsets.symmetric(vertical: 5),
-        child:ListTile(
-        visualDensity: const VisualDensity(vertical: 3),
-        // to expand
-        title: IntrinsicHeight(
-          child: Row(
-            children: <Widget>[
-              Text(
-                "${timeOff?.hours} Hour(s)",
-                style: Theme.of(context)
-                    .textTheme
-                    .titleSmall
-                    ?.copyWith(fontWeight: FontWeight.w700, color: appCustomBlackColor),
-              ),
-              const VerticalDivider(
+        color: appCustomWhiteColor,
+        elevation: 1.0,
+        margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+        child: Container(
+          padding: const EdgeInsets.symmetric(vertical: 5),
+          child: ListTile(
+            visualDensity: const VisualDensity(vertical: 3),
+            // to expand
+            title: IntrinsicHeight(
+                child: Row(
+              children: <Widget>[
+                Text(
+                  (timeOff?.leaveDay ?? 0) > 1
+                      ? "${timeOff?.leaveDay} day(s)"
+                      : "${timeOff?.hours} Hour(s)",
+                  style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                      fontWeight: FontWeight.w700, color: appCustomBlackColor),
+                ),
+                const VerticalDivider(
                   color: appCustomLightGray,
                   thickness: 1,
-              ),
-              Text(
-                timeOff?.leaveTypeString() ?? "",
-                style: Theme.of(context)
-                    .textTheme
-                    .titleSmall
-                    ?.copyWith(fontWeight: FontWeight.w300, color: appCustomLightGray),
-              ),
-              const SizedBox(width: 10),
-              Container(
-                alignment: Alignment.center,
-                width: 70,
-                height: 22,
-                decoration: BoxDecoration(
-                  border: Border.all(color: appCustomWhiteColor, width: 1),
-                  color: timeOff?.statusColor(),
-                  borderRadius: BorderRadius.circular(100),
                 ),
-                child:  Text(
-                    timeOff?.status ?? "",
-                  style: Theme.of(context)
-                      .textTheme
-                      .titleSmall
-                      ?.copyWith(fontWeight: FontWeight.w400, color: appCustomWhiteColor),
+                Text(
+                  timeOff?.leaveTypeString() ?? "",
+                  style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                      fontWeight: FontWeight.w300, color: appCustomLightGray),
                 ),
-              )
-            ],
-          )
-        ),
-        subtitle: Text(
-          overflow: TextOverflow.ellipsis,
-          maxLines: 3,
-          timeOff?.details ?? "",
-          style: Theme.of(context)
-          .textTheme
-          .titleSmall
-          ?.copyWith(fontWeight: FontWeight.w400, color: appCustomBlackColor),
-        ),
-        leading: Container(
-          decoration: BoxDecoration(
-            border: Border.all(color: appCustomLightGray, width: 0.5),
-            color: appCustomWhiteColor,
-            borderRadius: BorderRadius.circular(8),
-          ),
-          height: MediaQuery.of(context).size.height,
-          width: 70,
-          child: Column(
-            children: [
-              Expanded(
-                flex: 1,
-                  child: Container(
-                    padding: const EdgeInsets.only(top: 5),
-                    decoration: const BoxDecoration(
-                      borderRadius: BorderRadius.only(topLeft:Radius.circular(8), topRight: Radius.circular(8)),
-                      color: appCustomTealColor,
-                    ),
-                    width: 70,
-                    child: Text(
-                        "${IntlUtil.getMonth(timeOff?.startDate)}",
-                      textAlign: TextAlign.center,
-                      style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                      fontWeight: FontWeight.w600, color: appCustomWhiteColor)
-                    )
-                  )
-              ),
-              const SizedBox(height: 2),
-              Expanded(
+                const Spacer(),
+                Container(
+                  alignment: Alignment.center,
+                  width: 70,
+                  height: 22,
+                  decoration: BoxDecoration(
+                    border: Border.all(color: appCustomWhiteColor, width: 1),
+                    color: timeOff?.statusColor(),
+                    borderRadius: BorderRadius.circular(100),
+                  ),
                   child: Text(
+                    timeOff?.status ?? "",
+                    style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                        fontWeight: FontWeight.w400,
+                        color: appCustomWhiteColor),
+                  ),
+                )
+              ],
+            )),
+            subtitle: Text(
+              overflow: TextOverflow.ellipsis,
+              maxLines: 3,
+              timeOff?.details ?? "",
+              style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                  fontWeight: FontWeight.w400, color: appCustomBlackColor),
+            ),
+            leading: Container(
+              decoration: BoxDecoration(
+                border: Border.all(color: appCustomLightGray, width: 0.5),
+                color: appCustomWhiteColor,
+                borderRadius: BorderRadius.circular(8),
+              ),
+              height: MediaQuery.of(context).size.height,
+              width: 70,
+              child: Column(
+                children: [
+                  Expanded(
+                      flex: 1,
+                      child: Container(
+                          padding: const EdgeInsets.only(top: 5),
+                          decoration: const BoxDecoration(
+                            borderRadius: BorderRadius.only(
+                                topLeft: Radius.circular(8),
+                                topRight: Radius.circular(8)),
+                            color: appCustomTealColor,
+                          ),
+                          width: 70,
+                          child: Text(
+                              "${IntlUtil.getMonth(timeOff?.startDate)}",
+                              textAlign: TextAlign.center,
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .titleSmall
+                                  ?.copyWith(
+                                      fontWeight: FontWeight.w600,
+                                      color: appCustomWhiteColor)))),
+                  const SizedBox(height: 2),
+                  Expanded(
+                      child: Text(
                     "${timeOff?.startDate?.day}",
                     textAlign: TextAlign.center,
                     style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                  fontWeight: FontWeight.w600, color: appCustomTealColor),
-                  )
-              )
-            ],
+                        fontWeight: FontWeight.w600, color: appCustomTealColor),
+                  ))
+                ],
+              ),
+            ),
+            onTap: () {},
           ),
-        ),
-        onTap: () {},
-        ),
-      )
-    );
+        ));
   }
 }
-

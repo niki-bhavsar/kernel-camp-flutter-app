@@ -26,13 +26,15 @@ class TimeOffEntity {
   factory TimeOffEntity.fromRawJson(String str) =>
       TimeOffEntity.fromJson(json.decode(str));
 
-  factory TimeOffEntity.fromJson(Map<String, dynamic> json) =>
-      TimeOffEntity(
-        message: json["message"],
-        status: json["status"],
-        timeOffData: TimeOff.fromJson(json["values"]),
-        leaveInfo: json["attrs"]["leave_info"] == null ? null : LeaveInfo.fromJson(json["attrs"]["leave_info"]),
-          managers: json["attrs"]["managers"] == null ? [] : List<Manager>.from(json["attrs"]["managers"].map((x) => Manager.fromJson(x)))
-
-      );
+  factory TimeOffEntity.fromJson(Map<String, dynamic> json) => TimeOffEntity(
+      message: json["message"],
+      status: json["status"],
+      timeOffData: TimeOff.fromJson(json["values"]),
+      leaveInfo: json["attrs"]["leave_info"] == null
+          ? null
+          : LeaveInfo.fromJson(json["attrs"]["leave_info"]),
+      managers: json["attrs"]["managers"] == null
+          ? []
+          : List<Manager>.from(
+              json["attrs"]["managers"].map((x) => Manager.fromJson(x))));
 }
