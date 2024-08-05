@@ -4,5 +4,6 @@ class AppConstant {
 
   static const int fullDayHours = 8;
   static const int halfDayHours = 4;
+
 }
 

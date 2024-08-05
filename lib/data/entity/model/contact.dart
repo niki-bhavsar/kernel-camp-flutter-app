@@ -1,40 +1,74 @@
 import 'dart:convert';
 
+
+import 'package:hive_flutter/hive_flutter.dart';
 import 'package:kernel_camp/util/intl_util.dart';
+part 'contact.g.dart';
 
 Contact contactFromJson(String str) => Contact.fromJson(json.decode(str));
-
-class Contact {
+@HiveType(typeId: 0)
+class Contact extends HiveObject {
+  @HiveField(0)
   final String? id;
+  @HiveField(1)
   final String? tskUserId;
+  @HiveField(2)
   final String? roleId;
+  @HiveField(3)
   final String? status;
+  @HiveField(4)
   final String? type;
+  @HiveField(5)
   final DateTime? hireDate;
+  @HiveField(6)
   final DateTime? birthDate;
+  @HiveField(7)
   final String? employeeType;
+  @HiveField(8)
   final String? gmailId;
+  @HiveField(9)
   final String? skypeId;
+  @HiveField(10)
   final String? whatsappNumber;
+  @HiveField(11)
   final String? speciality;
+  @HiveField(12)
   final String? officeLocation;
+  @HiveField(13)
   final String? address;
+  @HiveField(14)
   final String? activationCode;
+  @HiveField(15)
   final String? phone;
+  @HiveField(16)
   final String? empOtherInterest;
+  @HiveField(17)
   final String? employeeId;
+  @HiveField(18)
   final String? emergencyName;
+  @HiveField(19)
   final String? emergencyRelation;
+  @HiveField(20)
   final String? emergencyPhone;
+  @HiveField(21)
   final String? officeName;
+  @HiveField(22)
   final String? firstName;
+  @HiveField(23)
   final String? lastName;
+  @HiveField(24)
   final String? email;
+  @HiveField(25)
   final String? userRole;
+  @HiveField(26)
   final String? department;
+  @HiveField(27)
   final String? image;
+  @HiveField(28)
   final DateTime? expertiseLastUpdate;
+  @HiveField(29)
   final String? authToken;
+  @HiveField(30)
   final bool? hasTimeoffRequestAccess;
 
   Contact({

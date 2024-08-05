@@ -6,6 +6,7 @@ import 'package:get_it/get_it.dart';
 import 'package:kernel_camp/app/routes.dart';
 import 'package:kernel_camp/data/preference/di.dart';
 import 'package:kernel_camp/data/repository/di.dart';
+import 'package:kernel_camp/localdatabase/hive_localdb_manager.dart';
 import 'package:kernel_camp/theme/theme.dart';
 import 'package:logging/logging.dart';
 
@@ -47,7 +48,6 @@ class LocalizationApp extends StatelessWidget {
 }
 
 class App {
-
   GetIt getIt = GetIt.instance;
 
   Future preLaunchSetup() async {
@@ -55,6 +55,8 @@ class App {
 
     await EasyLocalization.ensureInitialized();
 
+    HiveLocaldbManager().configuration();
+    
     _setOrientations();
 
     _setupLogging();
@@ -89,5 +91,4 @@ class App {
     await registerSharedPrefModules(getIt);
     registerDataModules(getIt);
   }
-
 }

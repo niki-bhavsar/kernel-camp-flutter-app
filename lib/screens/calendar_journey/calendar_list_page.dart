@@ -62,7 +62,7 @@ class _CalendarCard extends StatelessWidget {
               style: Theme
                   .of(context)
                   .textTheme
-                  .titleMedium
+                  .bodyMedium
                   ?.copyWith(fontWeight: FontWeight.w300),
             ),
           ],

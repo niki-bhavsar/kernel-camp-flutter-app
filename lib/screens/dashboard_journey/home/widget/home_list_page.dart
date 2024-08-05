@@ -57,7 +57,7 @@ class _HomeCard extends StatelessWidget {
               style: Theme
                   .of(context)
                   .textTheme
-                  .titleMedium
+                  .bodyMedium
                   ?.copyWith(fontWeight: FontWeight.w300),
             ),
           ],
