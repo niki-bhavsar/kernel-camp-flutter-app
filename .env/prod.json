@@ -1,5 +1,0 @@
-{
-  "env" : "production",
-  "baseUrl" : "https://kerneltracker.kernelequity.com/index.php/",
-  "authCredential": "a2VybmVsdHJhY2tlcjprZXJuZWx0cmFja2VyQDA4MTY="
-}

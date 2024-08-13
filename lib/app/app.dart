@@ -2,6 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:get_it/get_it.dart';
 import 'package:kernel_camp/app/routes.dart';
 import 'package:kernel_camp/data/preference/di.dart';
@@ -54,6 +55,8 @@ class App {
     WidgetsFlutterBinding.ensureInitialized();
 
     await EasyLocalization.ensureInitialized();
+
+    await dotenv.load(fileName: ".env");
 
     HiveLocaldbManager().configuration();
     

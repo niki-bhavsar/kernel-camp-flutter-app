@@ -1,5 +1,7 @@
+import 'package:flutter_dotenv/flutter_dotenv.dart';
+
 class Environment {
-  static const String env = String.fromEnvironment('env');
-  static const String baseUrl = String.fromEnvironment('baseUrl');
-  static const String authCredential = String.fromEnvironment('authCredential');
+  static String env = dotenv.env['env'] ?? "";
+  static String baseUrl = dotenv.env['baseUrl'] ?? "";
+  static String authCredential = dotenv.env['authCredential'] ?? "";
 }

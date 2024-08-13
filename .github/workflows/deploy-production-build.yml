@@ -20,8 +20,11 @@ jobs:
       - name: 📦 Setup Environment
         uses: ./.github/actions/setup-environment
 
+      - name: Setup Environment Variables
+        run: cp env.production .env
+
       - name: 🛠️ Build Production App
-        run: flutter build apk --flavor production --dart-define-from-file=.env/prod.json --release
+        run: flutter build apk --flavor production --release
 
       - name: 🎯 Deploy to firebase
         uses: wzieba/Firebase-Distribution-Github-Action@v1
@@ -41,8 +44,11 @@ jobs:
       - name: 📦 Setup Environment
         uses: ./.github/actions/setup-environment
 
+      - name: Setup Environment Variables
+        run: cp env.production .env
+
       - name: 🛠️ Build production app
-        run: flutter build web --dart-define-from-file=.env/prod.json
+        run: flutter build web
 
       - name: 🎯 Deploy to firebase
         uses: FirebaseExtended/action-hosting-deploy@v0

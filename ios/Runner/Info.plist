@@ -53,5 +53,9 @@
 	<string>Allow access to camera for profile picture.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Allow access to photo for profile picture.</string>
+    <key>NSMicrophoneUsageDescription</key>
+    <string>Allow access to your micro phone in order to recognise speech.</string>
+    <key>NSSpeechRecognitionUsageDescription</key>
+    <string>Allow access to your micro phone in order to recognise speech.</string>
 </dict>
 </plist>

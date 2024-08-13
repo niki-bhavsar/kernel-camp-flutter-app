@@ -18,8 +18,11 @@ jobs:
       - name: 📦 Setup Environment
         uses: ./.github/actions/setup-environment
 
+      - name: Setup Environment Variables
+        run: cp env.production .env
+
       - name: 🛠️ Build production app
-        run: flutter build web --dart-define-from-file=.env/prod.json
+        run: flutter build web
 
       - name: 🎯 Deploy to firebase
         uses: FirebaseExtended/action-hosting-deploy@v0
