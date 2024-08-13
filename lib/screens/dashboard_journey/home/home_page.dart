@@ -40,20 +40,6 @@ class _HomeScaffold extends StatelessWidget {
       appBar: AppBar(
         title: Text('dashboardJourney_homeScreen_title'.tr()),
         centerTitle: false,
-        actions: [
-          IconButton(
-            onPressed: () {},
-            icon: SvgPicture.asset(
-              Assets.icNotificationActive,
-              width: 24,
-              height: 24,
-              colorFilter: const ColorFilter.mode(
-                appCustomGreenColor,
-                BlendMode.dstIn,
-              ),
-            ),
-          ),
-        ],
       ),
       body: BlocConsumer<HomeBloc, HomeState>(
         listener: (context, state) {

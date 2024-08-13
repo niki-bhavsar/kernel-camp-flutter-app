@@ -46,8 +46,12 @@
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
 	<key>LSApplicationQueriesSchemes</key>
-    <array>
-      <string>tel</string>
-    </array>
+	<array>
+		<string>tel</string>
+	</array>
+	<key>NSCameraUsageDescription</key>
+	<string>Allow access to camera for profile picture.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Allow access to photo for profile picture.</string>
 </dict>
 </plist>
