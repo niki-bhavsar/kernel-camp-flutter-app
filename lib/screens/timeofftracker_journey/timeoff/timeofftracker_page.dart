@@ -113,7 +113,7 @@ class _TimeOffTrackerScaffold extends StatelessWidget {
               builder: (context) => AddTimeOffPage(managerArray: managerArray),
             ),
           ).then((value) {
-            context.read<TimeOffTrackerBloc>().add(TimeOffTrackerFetchEvent());
+            if(context.mounted) context.read<TimeOffTrackerBloc>().add(TimeOffTrackerFetchEvent());
           });
         },
         child: const Icon(

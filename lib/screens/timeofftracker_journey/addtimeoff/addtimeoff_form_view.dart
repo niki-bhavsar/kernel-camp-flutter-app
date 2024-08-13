@@ -88,6 +88,7 @@ class _AddTimeOffFormViewState extends State<AddTimeOffFormView> {
                   decoration: InputDecoration(
                       hintText: "Search TL/HOD",
                       prefixIcon: Icon(Icons.search)),
+                    padding:  EdgeInsets.fromLTRB(16.0, 30.0, 16.0, 0.0),                       
                   style: TextStyle(
                     fontSize: 16,
                     letterSpacing: 0,

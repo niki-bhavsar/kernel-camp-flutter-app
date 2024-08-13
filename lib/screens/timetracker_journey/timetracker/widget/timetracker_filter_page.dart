@@ -175,6 +175,7 @@ class _TimetrackerFilterPageViewState extends State<TimetrackerFilterPageView> {
                         decoration: InputDecoration(
                             hintText: 'timeTrackerJourney_addTimeCard_searchProjects'.tr(),
                             prefixIcon:const Icon(Icons.search)),
+                            padding: const EdgeInsets.fromLTRB(16.0, 30.0, 16.0, 0.0),                       
                         style:const TextStyle(
                           fontSize: 16,
                           letterSpacing: 0,
