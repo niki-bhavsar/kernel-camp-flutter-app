@@ -275,12 +275,15 @@ class _TimeTrackerCard extends StatelessWidget {
           ),
         ),
         onTap: () {
-           Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (context) => AddTimeCardPage(timeCard: timeCard),
-            ),
-          );
+          if(timeCard.projectId != 330 && timeCard.clientId != "321"){
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => AddTimeCardPage(timeCard: timeCard),
+              ),
+            );
+          }
+
         },
       ),
     );
