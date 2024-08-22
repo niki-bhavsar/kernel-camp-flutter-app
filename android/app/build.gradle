@@ -28,9 +28,21 @@ android {
         targetSdkVersion flutter.targetSdkVersion
     }
 
+    signingConfigs {
+        release {
+            storeFile file("../kernelcamp.jks")
+            storePassword "Kernel@2108"
+            keyAlias "kernel-camp"
+            keyPassword "Kernel@2108"
+        }
+    }
+
     buildTypes {
         release {
-            signingConfig signingConfigs.debug
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles(getDefaultProguardFile('proguard-android.txt'), "proguard-rules.pro")
+            signingConfig signingConfigs.release
         }
     }
 
@@ -41,7 +53,7 @@ android {
             versionCode 1
             versionName "0.0.1"
 
-            manifestPlaceholders = [appName: "Kernel Camp"]
+            manifestPlaceholders = [appName: "[DEV] Kernel Camp"]
         }
 
         production {

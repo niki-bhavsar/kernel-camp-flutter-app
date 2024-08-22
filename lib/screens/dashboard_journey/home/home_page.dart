@@ -205,7 +205,7 @@ class _HomeView extends StatelessWidget {
             ],
           ),
         ),
-        const SizedBox(height: 16),
+        /*const SizedBox(height: 16),
         Container(
           margin: const EdgeInsets.symmetric(horizontal: 8),
           padding: const EdgeInsets.symmetric(horizontal: 8),
@@ -242,7 +242,7 @@ class _HomeView extends StatelessWidget {
               const SizedBox(width: 8),
             ],
           ),
-        ),
+        ),*/
         const SizedBox(height: 16),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 8),
