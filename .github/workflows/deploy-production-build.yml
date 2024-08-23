@@ -21,7 +21,7 @@ jobs:
         uses: ./.github/actions/setup-environment
 
       - name: Setup Environment Variables
-        run: cp env.production .env
+        run: cp env.production env
 
       - name: 🛠️ Build Production App
         run: flutter build apk --flavor production --release
@@ -45,7 +45,7 @@ jobs:
         uses: ./.github/actions/setup-environment
 
       - name: Setup Environment Variables
-        run: cp env.production .env
+        run: cp env.production env
 
       - name: 🛠️ Build production app
         run: flutter build web

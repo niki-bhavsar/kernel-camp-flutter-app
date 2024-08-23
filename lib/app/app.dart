@@ -56,7 +56,7 @@ class App {
 
     await EasyLocalization.ensureInitialized();
 
-    await dotenv.load(fileName: ".env");
+    await dotenv.load(fileName: "env");
 
     HiveLocaldbManager().configuration();
     
