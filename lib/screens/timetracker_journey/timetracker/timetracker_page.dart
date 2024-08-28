@@ -275,7 +275,7 @@ class _TimeTrackerCard extends StatelessWidget {
           ),
         ),
         onTap: () {
-          if(timeCard.projectId != 330 && timeCard.clientId != "321"){
+          if(timeCard.projectId != "330" && timeCard.clientId != "321"){
             Navigator.push(
               context,
               MaterialPageRoute(

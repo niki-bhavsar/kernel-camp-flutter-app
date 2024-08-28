@@ -75,6 +75,9 @@ dependencies:
   flutter_svg: ^2.0.10+1
   flutter_adaptive_scaffold: ^0.1.10
   dropdown_search: ^5.0.6
+  firebase_crashlytics: ^4.1.0
+  firebase_core: ^3.4.0
+  firebase_remote_config: ^5.1.0
   ## endregion
 
 dev_dependencies:
