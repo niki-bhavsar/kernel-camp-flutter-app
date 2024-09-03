@@ -1,4 +1,3 @@
 sealed class CalendarEvents {}
 
-class CalendarFetchEvent extends CalendarEvents {
-}
+class CalendarFetchEvent extends CalendarEvents {}

@@ -74,7 +74,7 @@ class AddTimeCardBloc extends Bloc<AddTimeCardEvent, AddTimeCardState> {
 
       if (taskId != null) {
         for (var task in tasks) {
-          if(task.taskId == taskId){
+          if (task.taskId == taskId) {
             selectedTask = task;
           }
         }
@@ -94,14 +94,13 @@ class AddTimeCardBloc extends Bloc<AddTimeCardEvent, AddTimeCardState> {
       emit(AddTimeCardLoadingState());
 
       final result = await timeCardRepository.manageTimeTrackerEntry(
-          event.timeTrackerId ?? "",
-          event.projectId,
-          event.taskId,
-          event.taskTitle,
-          event.taskDesc,
-          event.taskDate,
-          event.taskHours
-       ,
+        event.timeTrackerId ?? "",
+        event.projectId,
+        event.taskId,
+        event.taskTitle,
+        event.taskDesc,
+        event.taskDate,
+        event.taskHours,
       );
       if (result is Success<TimeTrackerEntity>) {
         selectedProject = null;

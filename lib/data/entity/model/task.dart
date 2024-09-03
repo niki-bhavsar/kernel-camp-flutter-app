@@ -14,8 +14,8 @@ class Task {
   });
 
   factory Task.fromJson(Map<String, dynamic> json) => Task(
-    taskId: json["task_id"],
-    taskShortName: json["task_short_name"],
-    taskTitle: json["task_title"],
-  );
+        taskId: json["task_id"],
+        taskShortName: json["task_short_name"],
+        taskTitle: json["task_title"],
+      );
 }

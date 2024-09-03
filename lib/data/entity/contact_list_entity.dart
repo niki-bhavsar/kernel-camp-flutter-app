@@ -28,6 +28,7 @@ class ContactListEntity {
         method: json["method"],
         contactList: json["values"] == null
             ? []
-            : List<Contact>.from(json["values"].map((x) => Contact.fromJson(x))),
+            : List<Contact>.from(
+                json["values"].map((x) => Contact.fromJson(x))),
       );
 }

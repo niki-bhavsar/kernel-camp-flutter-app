@@ -1,4 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_crashlytics/firebase_crashlytics.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:firebase_remote_config/firebase_remote_config.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -8,13 +11,9 @@ import 'package:get_it/get_it.dart';
 import 'package:kernel_camp/app/routes.dart';
 import 'package:kernel_camp/data/preference/di.dart';
 import 'package:kernel_camp/data/repository/di.dart';
-import 'package:kernel_camp/firebase_options.dart';
 import 'package:kernel_camp/localdatabase/hive_localdb_manager.dart';
 import 'package:kernel_camp/theme/theme.dart';
 import 'package:logging/logging.dart';
-
-import 'package:firebase_core/firebase_core.dart';
-import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 
 class KernelCampApp extends StatelessWidget {
   const KernelCampApp({super.key});
@@ -58,26 +57,26 @@ class App {
 
   Future preLaunchSetup() async {
     WidgetsFlutterBinding.ensureInitialized();
-    _setupFirebase();
 
     await EasyLocalization.ensureInitialized();
 
     await dotenv.load(fileName: "env");
 
-    
-
     HiveLocaldbManager().configuration();
-    
+
     _setOrientations();
 
     _setupLogging();
 
     _registerGetItModules();
+
+    await Firebase.initializeApp();
   }
 
   postLaunchSetup() async {
+    _setupFirebase();
     await Future.delayed(const Duration(seconds: 2));
-     await fetchAndStoreRemoteConfigValues();
+    await fetchAndStoreRemoteConfigValues();
   }
 
   // Set portrait mode only
@@ -98,22 +97,45 @@ class App {
       }
     });
   }
-    /// Setup Firebase and Crashlytics
+
+  /// Setup Firebase and Crashlytics
   _setupFirebase() async {
     try {
-    await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
-  } catch (e) {
-    rethrow; // Optionally, rethrow to stop execution
-  }
+      _getToken();
+    } catch (e) {
+      rethrow; // Optionally, rethrow to stop execution
+    }
     if (kReleaseMode) {
-    // Set Crashlytics to report uncaught errors in release mode only.
-    FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterFatalError;
-  } else {
-    // In non-release modes, print errors to the console
-    FlutterError.onError = (FlutterErrorDetails details) {
-      FlutterError.dumpErrorToConsole(details);
-    };
+      // Set Crashlytics to report uncaught errors in release mode only.
+      FlutterError.onError =
+          FirebaseCrashlytics.instance.recordFlutterFatalError;
+    } else {
+      // In non-release modes, print errors to the console
+      FlutterError.onError = (FlutterErrorDetails details) {
+        FlutterError.dumpErrorToConsole(details);
+      };
+    }
   }
+
+  _getToken() async {
+    FirebaseMessaging messaging = FirebaseMessaging.instance;
+    // Request permission on iOS
+    NotificationSettings settings = await messaging.requestPermission(
+      alert: true,
+      announcement: false,
+      badge: true,
+      carPlay: false,
+      criticalAlert: false,
+      provisional: false,
+      sound: true,
+    );
+
+    if (settings.authorizationStatus == AuthorizationStatus.authorized) {
+      String? token = await messaging.getToken();
+      if (kDebugMode) {
+        print("FCM Token ***: $token");
+      }
+    }
   }
 
   _registerGetItModules() async {
@@ -122,29 +144,28 @@ class App {
   }
 
   Future<void> fetchAndStoreRemoteConfigValues() async {
-  final remoteConfig = FirebaseRemoteConfig.instance;
-  // Set default values
-  await remoteConfig.setDefaults({
-    'api_base_url': 'https://kerneltracker.kernelequity.com/index.php/',
-    'auth_credential': 'a2VybmVsdHJhY2tlcjprZXJuZWx0cmFja2VyQDA4MTY=',
-  });
+    final remoteConfig = FirebaseRemoteConfig.instance;
+    // Set default values
+    await remoteConfig.setDefaults({
+      'api_base_url': 'https://kerneltracker.kernelequity.com/index.php/',
+      'auth_credential': 'a2VybmVsdHJhY2tlcjprZXJuZWx0cmFja2VyQDA4MTY=',
+    });
 
-  // Fetch and activate the remote config values
-  try {
-  await remoteConfig.fetchAndActivate();
-} catch (e) {
-   if(kDebugMode){
-    print("Failed to fetch remote config");
-   }
-}
+    // Fetch and activate the remote config values
+    try {
+      await remoteConfig.fetchAndActivate();
+    } catch (e) {
+      if (kDebugMode) {
+        print("Failed to fetch remote config");
+      }
+    }
 
-  // Access remote config values
-  final apiBaseUrl = remoteConfig.getString('api_base_url');
-  final authCredential = remoteConfig.getString('auth_credential');
+    // Access remote config values
+    final apiBaseUrl = remoteConfig.getString('api_base_url');
+    final authCredential = remoteConfig.getString('auth_credential');
 
-  // Store the values in the environment
-  dotenv.env['base_api_url'] = apiBaseUrl;
-  dotenv.env['auth_credential'] = authCredential;
-  
-}
+    // Store the values in the environment
+    dotenv.env['base_api_url'] = apiBaseUrl;
+    dotenv.env['auth_credential'] = authCredential;
+  }
 }

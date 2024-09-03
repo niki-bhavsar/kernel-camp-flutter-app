@@ -1,4 +1,3 @@
-
 import 'dart:convert';
 
 class Expertise {
@@ -11,16 +10,16 @@ class Expertise {
     required this.expertiseId,
     required this.expertiseTitle,
     required this.hasExpertise,
-     required this.expertiseLevel,
+    required this.expertiseLevel,
   });
 
-  factory Expertise.fromRawJson(String str) => Expertise.fromJson(json.decode(str));
+  factory Expertise.fromRawJson(String str) =>
+      Expertise.fromJson(json.decode(str));
 
   factory Expertise.fromJson(Map<String, dynamic> json) => Expertise(
-    expertiseId: json["expertise_id"],
-    expertiseTitle: json["expertise_title"],
-    hasExpertise: json["has_expertise"],
-    expertiseLevel: json["expertise_level"],
-  );
-
+        expertiseId: json["expertise_id"],
+        expertiseTitle: json["expertise_title"],
+        hasExpertise: json["has_expertise"],
+        expertiseLevel: json["expertise_level"],
+      );
 }

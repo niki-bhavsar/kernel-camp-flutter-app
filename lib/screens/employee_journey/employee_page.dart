@@ -120,13 +120,11 @@ class _EmployeeCard extends StatelessWidget {
           "${contact.userRole ?? ""}\t|\t${contact.department ?? ""}",
           style: Theme.of(context).textTheme.bodySmall,
         ),
-        leading:
-          CircleProfileAvatar(
-            width: 48,
-            height: 48,
-            imageUrl: contact.image,
-          ),
-        
+        leading: CircleProfileAvatar(
+          width: 48,
+          height: 48,
+          imageUrl: contact.image,
+        ),
         onTap: () {
           context.navigateAndPush2(AppRoute.profile, contact.id.toString());
         },

@@ -19,40 +19,38 @@ class ChangePasswordPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text('profileJourney_manageProfileScreen_changePassword'.tr()),
-        centerTitle: false,
-      ),
-      body:BlocProvider(
-        create: (_) => ChangePasswordBloc(
-          settingRepository: GetIt.instance.get<SettingRepository>(),
+        appBar: AppBar(
+          title: Text('profileJourney_manageProfileScreen_changePassword'.tr()),
+          centerTitle: false,
         ),
-        child: BlocConsumer<ChangePasswordBloc, ChangePasswordState>(
-          listener: (context, state){
-            if (state is ChangePasswordErrorState && state.isAuthError) {
-              context.navigateAndReplace(AppRoute.login);
-            }
-            if (state is ChangePasswordResultState ) {
-              context.showSnackBar('profileJourney_changePasswordScreen_success_message'.tr());
-              Timer(const Duration(seconds: 1), () {
-                Navigator.of(context).pop();
-              });
-            }
-          },
-          builder: (context, state) {
-      return ProgressView(
-      isLoading: state is ChangePasswordLoadingState,
-      child: _ChangePasswordView()
-      );
-      },
-        ),
-
-      )
-    );
+        body: BlocProvider(
+          create: (_) => ChangePasswordBloc(
+            settingRepository: GetIt.instance.get<SettingRepository>(),
+          ),
+          child: BlocConsumer<ChangePasswordBloc, ChangePasswordState>(
+            listener: (context, state) {
+              if (state is ChangePasswordErrorState && state.isAuthError) {
+                context.navigateAndReplace(AppRoute.login);
+              }
+              if (state is ChangePasswordResultState) {
+                context.showSnackBar(
+                    'profileJourney_changePasswordScreen_success_message'.tr());
+                Timer(const Duration(seconds: 1), () {
+                  Navigator.of(context).pop();
+                });
+              }
+            },
+            builder: (context, state) {
+              return ProgressView(
+                  isLoading: state is ChangePasswordLoadingState,
+                  child: _ChangePasswordView());
+            },
+          ),
+        ));
   }
 }
 
-class _ChangePasswordView extends StatefulWidget{
+class _ChangePasswordView extends StatefulWidget {
   @override
   State<_ChangePasswordView> createState() => _ChangePasswordViewState();
 }
@@ -65,7 +63,7 @@ class _ChangePasswordViewState extends State<_ChangePasswordView> {
   @override
   Widget build(BuildContext context) {
     var bloc = context.read<ChangePasswordBloc>();
-    return  Form(
+    return Form(
       key: bloc.formKey,
       child: Column(
         mainAxisSize: MainAxisSize.max,
@@ -77,8 +75,10 @@ class _ChangePasswordViewState extends State<_ChangePasswordView> {
               children: <Widget>[
                 TextFormField(
                   controller: bloc.currentPasswordController,
-                  decoration:  InputDecoration(
-                    labelText: 'profileJourney_changePasswordScreen_currentPassword'.tr(),
+                  decoration: InputDecoration(
+                    labelText:
+                        'profileJourney_changePasswordScreen_currentPassword'
+                            .tr(),
                   ),
                   onSaved: (String? value) {},
                   style: Theme.of(context).textTheme.titleMedium,
@@ -91,8 +91,9 @@ class _ChangePasswordViewState extends State<_ChangePasswordView> {
                 ),
                 TextFormField(
                   controller: bloc.newPasswordController,
-                  decoration:  InputDecoration(
-                    labelText: 'profileJourney_changePasswordScreen_newPassword'.tr(),
+                  decoration: InputDecoration(
+                    labelText:
+                        'profileJourney_changePasswordScreen_newPassword'.tr(),
                   ),
                   onSaved: (String? value) {},
                   style: Theme.of(context).textTheme.titleMedium,
@@ -106,8 +107,10 @@ class _ChangePasswordViewState extends State<_ChangePasswordView> {
                 ),
                 TextFormField(
                   controller: bloc.confirmPasswordController,
-                  decoration:  InputDecoration(
-                    labelText: 'profileJourney_changePasswordScreen_confirmPassword'.tr(),
+                  decoration: InputDecoration(
+                    labelText:
+                        'profileJourney_changePasswordScreen_confirmPassword'
+                            .tr(),
                   ),
                   onSaved: (String? value) {},
                   style: Theme.of(context).textTheme.titleMedium,
@@ -124,9 +127,11 @@ class _ChangePasswordViewState extends State<_ChangePasswordView> {
             child: FilledButton(
               onPressed: () {
                 KeyboardUtil.hideKeyboard(context);
-                context.read<ChangePasswordBloc>().add(ChangePasswordSubmitEvent());
+                context
+                    .read<ChangePasswordBloc>()
+                    .add(ChangePasswordSubmitEvent());
               },
-              child:  Text('filter_submit_button_title'.tr().toUpperCase()),
+              child: Text('filter_submit_button_title'.tr().toUpperCase()),
             ),
           ),
           const SizedBox(
@@ -139,13 +144,14 @@ class _ChangePasswordViewState extends State<_ChangePasswordView> {
 
   String? _currentPasswordValidator(String? text) {
     if (TextUtil.isBlank(text)) {
-      return 'profileJourney_changePasswordScreen_currentPassword_validation'.tr();
+      return 'profileJourney_changePasswordScreen_currentPassword_validation'
+          .tr();
     }
     return null;
   }
 
   String? _newPasswordValidator(String? text) {
-    newPassword  = text ?? "";
+    newPassword = text ?? "";
     if (TextUtil.isBlank(text)) {
       return 'profileJourney_changePasswordScreen_newPassword_validation'.tr();
     }
@@ -154,11 +160,11 @@ class _ChangePasswordViewState extends State<_ChangePasswordView> {
 
   String? _confirmPasswordValidator(String? text) {
     if (TextUtil.isBlank(text)) {
-      return 'profileJourney_changePasswordScreen_confirmPassword_validation'.tr();
-    }else if(newPassword != text){
+      return 'profileJourney_changePasswordScreen_confirmPassword_validation'
+          .tr();
+    } else if (newPassword != text) {
       return 'profileJourney_changePasswordScreen_password_match'.tr();
     }
     return null;
   }
 }
-

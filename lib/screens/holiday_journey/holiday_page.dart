@@ -17,7 +17,6 @@ import 'bloc/holiday_state.dart';
 import 'holiday_bloc.dart';
 import 'holiday_filter_page.dart';
 
-
 class HolidayPage extends StatelessWidget {
   final Map<String, String> _filter = {};
   HolidayPage({super.key});
@@ -25,11 +24,9 @@ class HolidayPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (_) =>
-      HolidayBloc(
+      create: (_) => HolidayBloc(
         settingRepository: GetIt.instance.get<SettingRepository>(),
-      )
-        ..add(HolidayFetchEvent(filters: _filter)),
+      )..add(HolidayFetchEvent(filters: _filter)),
       child: _HolidayScaffold(_filter),
     );
   }
@@ -44,7 +41,7 @@ class _HolidayScaffold extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title:  Text('holidayJourney_holidayScreen_title'.tr()),
+        title: Text('holidayJourney_holidayScreen_title'.tr()),
         centerTitle: false,
         actions: [
           IconButton(
@@ -56,16 +53,17 @@ class _HolidayScaffold extends StatelessWidget {
                 filter.addAll(newFilter);
 
                 if (!context.mounted) return;
-                context.read<HolidayBloc>().add(HolidayFetchEvent(
-                    filters: filter
-                ));
+                context
+                    .read<HolidayBloc>()
+                    .add(HolidayFetchEvent(filters: filter));
               }
             },
             icon: SvgPicture.asset(
               Assets.icFilter,
               width: 24,
               height: 24,
-              colorFilter:  ColorFilter.mode(Theme.of(context).colorScheme.primary,BlendMode.srcIn),
+              colorFilter: ColorFilter.mode(
+                  Theme.of(context).colorScheme.primary, BlendMode.srcIn),
             ),
           ),
         ],
@@ -78,18 +76,17 @@ class _HolidayScaffold extends StatelessWidget {
         },
         builder: (context, state) {
           if (state is HolidayResultState) {
-            if(state.holidays.isEmpty){
+            if (state.holidays.isEmpty) {
               return StateView(
                 title: 'holidayJourney_holidayScreen_title'.tr(),
                 message: 'holidayJourney_holidayScreen_noData'.tr(),
               );
-            }else{
+            } else {
               return _HolidayList(
                 holidays: state.holidays,
                 filter: filter,
               );
             }
-
           } else if (state is HolidayErrorState) {
             return StateView(
               title: 'stateView_message'.tr(),
@@ -126,12 +123,11 @@ class _HolidayList extends StatelessWidget {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: <Widget>[
-        if(filter.isNotEmpty)
+        if (filter.isNotEmpty)
           Container(
               alignment: Alignment.topLeft,
               padding: const EdgeInsets.only(left: 20),
-              child: SelectedFilter(filter: filter)
-          ),
+              child: SelectedFilter(filter: filter)),
         Expanded(
           child: ListView.separated(
             padding: const EdgeInsets.symmetric(horizontal: 1),
@@ -159,9 +155,9 @@ class _HolidayCard extends StatelessWidget {
     Color dateColor;
     DateTime todayDate = DateTime.now();
 
-    if(holiday.holidayDate.compareTo(todayDate) > 0){
+    if (holiday.holidayDate.compareTo(todayDate) > 0) {
       dateColor = Theme.of(context).colorScheme.primaryContainer;
-    }else{
+    } else {
       dateColor = appCustomPinkColor;
     }
     return Card(
@@ -172,23 +168,21 @@ class _HolidayCard extends StatelessWidget {
         visualDensity: const VisualDensity(vertical: 3), // to expand
         title: Text(
           holiday.title ?? "",
-          style: Theme
-              .of(context)
+          style: Theme.of(context)
               .textTheme
               .titleMedium
               ?.copyWith(fontWeight: FontWeight.w400),
         ),
         subtitle: Text(
           IntlUtil.getWeekDay(holiday.holidayDate) ?? "", //"Monday",
-          style: Theme
-              .of(context)
-              .textTheme
-              .bodyMedium
-              ?.copyWith(fontWeight: FontWeight.w300, color: Theme.of(context).colorScheme.inverseSurface),
+          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+              fontWeight: FontWeight.w300,
+              color: Theme.of(context).colorScheme.inverseSurface),
         ),
         leading: Container(
           decoration: BoxDecoration(
-            border: Border.all(color: Theme.of(context).colorScheme.surface, width: 1),
+            border: Border.all(
+                color: Theme.of(context).colorScheme.surface, width: 1),
             color: dateColor,
             borderRadius: BorderRadius.circular(8),
           ),
@@ -197,20 +191,12 @@ class _HolidayCard extends StatelessWidget {
             children: [
               Text(
                 holiday.holidayDate.day.toString(),
-                style: Theme
-                    .of(context)
-                    .textTheme
-                    .titleLarge
-                    ?.copyWith(
+                style: Theme.of(context).textTheme.titleLarge?.copyWith(
                     fontWeight: FontWeight.w600, color: Colors.black),
               ),
               Text(
                 IntlUtil.getMonth(holiday.holidayDate) ?? "", //"Jan"
-                style: Theme
-                    .of(context)
-                    .textTheme
-                    .bodyMedium
-                    ?.copyWith(
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                     fontWeight: FontWeight.w300, color: Colors.black),
               )
             ],
@@ -241,7 +227,6 @@ class SelectedFilter extends StatelessWidget {
     super.key,
   });
 
-
   @override
   Widget build(BuildContext context) {
     return Wrap(
@@ -250,27 +235,27 @@ class SelectedFilter extends StatelessWidget {
         children: filter.entries.map((item) {
           String value = item.value;
 
-          if(item.key == "officeId") {
+          if (item.key == "officeId") {
             value = getLocationName(item.value);
           }
 
           return InputChip(
             label: Text(value),
             labelStyle: Theme.of(context).textTheme.titleSmall?.copyWith(
-                fontWeight: FontWeight.w400, color: Theme.of(context).colorScheme.primary),
-            deleteIcon:SvgPicture.asset(
+                fontWeight: FontWeight.w400,
+                color: Theme.of(context).colorScheme.primary),
+            deleteIcon: SvgPicture.asset(
               Assets.icDelete,
               width: 16,
               height: 16,
             ),
             onDeleted: () {
               filter.remove(item.key);
-              context.read<HolidayBloc>().add(HolidayFetchEvent(
-                  filters: filter
-              ));
+              context
+                  .read<HolidayBloc>()
+                  .add(HolidayFetchEvent(filters: filter));
             },
           );
-        }).toList()
-    );
+        }).toList());
   }
 }

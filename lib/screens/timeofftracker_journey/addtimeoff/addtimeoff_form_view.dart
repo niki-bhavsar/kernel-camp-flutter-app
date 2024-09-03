@@ -16,8 +16,6 @@ class AddTimeOffFormView extends StatefulWidget {
 }
 
 class _AddTimeOffFormViewState extends State<AddTimeOffFormView> {
-
-
   @override
   Widget build(BuildContext context) {
     var bloc = context.read<AddTimeOffBloc>();
@@ -47,7 +45,7 @@ class _AddTimeOffFormViewState extends State<AddTimeOffFormView> {
               Expanded(
                 flex: 1,
                 child: TextFormField(
-                  controller:  bloc.endDatePickerController,
+                  controller: bloc.endDatePickerController,
                   decoration: const InputDecoration(
                     labelText: "End Date",
                   ),
@@ -65,7 +63,7 @@ class _AddTimeOffFormViewState extends State<AddTimeOffFormView> {
             height: 20,
           ),
           TextFormField(
-            controller:  bloc.descController,
+            controller: bloc.descController,
             decoration: const InputDecoration(
               labelText: "Description",
             ),
@@ -87,25 +85,23 @@ class _AddTimeOffFormViewState extends State<AddTimeOffFormView> {
                   decoration: InputDecoration(
                       hintText: "Search TL/HOD",
                       prefixIcon: Icon(Icons.search)),
-                    padding:  EdgeInsets.fromLTRB(16.0, 30.0, 16.0, 0.0),                       
+                  padding: EdgeInsets.fromLTRB(16.0, 30.0, 16.0, 0.0),
                   style: TextStyle(
                     fontSize: 16,
                     letterSpacing: 0,
                     fontWeight: FontWeight.w600,
                   ),
-                )
-            ),
-
+                )),
             items: widget.managerArray ?? [],
             validator: (value) {
-              if(value == null){
+              if (value == null) {
                 return "Please select TL/HOD";
               }
               return null;
             },
-            autoValidateMode:  bloc.autoValidateMode,
+            autoValidateMode: bloc.autoValidateMode,
             itemAsString: (Manager manager) => manager.userName ?? "",
-            dropdownDecoratorProps:  DropDownDecoratorProps(
+            dropdownDecoratorProps: DropDownDecoratorProps(
               baseStyle: const TextStyle(
                 fontSize: 16,
                 letterSpacing: 0,
@@ -119,7 +115,7 @@ class _AddTimeOffFormViewState extends State<AddTimeOffFormView> {
               ),
             ),
             onChanged: (Manager? manager) async {
-             bloc.selectedManager = manager;
+              bloc.selectedManager = manager;
             },
             selectedItem: null,
           ),
@@ -131,13 +127,14 @@ class _AddTimeOffFormViewState extends State<AddTimeOffFormView> {
     );
   }
 
-  void openDatePicker(BuildContext context, bool isStartDate,AddTimeOffBloc bloc ){
+  void openDatePicker(
+      BuildContext context, bool isStartDate, AddTimeOffBloc bloc) {
     showDatePicker(
       context: context,
       firstDate: DateTime.now(),
       initialDate: DateTime.now(),
       lastDate: DateTime(DateTime.now().year + 2),
-    ).then((pickedDate){
+    ).then((pickedDate) {
       if (pickedDate == null) {
         return;
       }
@@ -152,24 +149,25 @@ class _AddTimeOffFormViewState extends State<AddTimeOffFormView> {
       }
     });
   }
+
   String? _startDateValidator(String? text) {
     if (TextUtil.isBlank(text)) {
       return "Please select from date";
     }
     return null;
   }
+
   String? _endDateValidator(String? text) {
     if (TextUtil.isBlank(text)) {
       return "Please select end date";
     }
     return null;
   }
+
   String? _descriptionValidator(String? text) {
     if (TextUtil.isBlank(text)) {
       return "Please enter task description";
     }
     return null;
   }
-
-
 }

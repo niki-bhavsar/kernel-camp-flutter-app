@@ -44,7 +44,7 @@ class _ProfileScaffold extends StatelessWidget {
           children: [
             Scaffold(
               appBar: AppBar(
-                title:  Text('profileJourney_profileScreen_title'.tr()),
+                title: Text('profileJourney_profileScreen_title'.tr()),
                 centerTitle: false,
                 actions: [
                   if (state is ProfileResultState &&
@@ -99,9 +99,11 @@ class _ProfileScaffold extends StatelessWidget {
                           expertise: state.expertise,
                         ),
                         if (_isBirthdayToday(state.contact))
-                          IgnorePointer(child: Lottie.asset(Assets.animBalloons)),
+                          IgnorePointer(
+                              child: Lottie.asset(Assets.animBalloons)),
                         if (_isWorkAnniversaryToday(state.contact))
-                          IgnorePointer(child: Lottie.asset(Assets.animCelebration)),
+                          IgnorePointer(
+                              child: Lottie.asset(Assets.animCelebration)),
                       ],
                     );
                   } else if (state is ProfileErrorState) {

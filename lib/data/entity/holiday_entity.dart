@@ -21,8 +21,7 @@ class HolidayEntity {
   factory HolidayEntity.fromRawJson(String str) =>
       HolidayEntity.fromJson(json.decode(str));
 
-  factory HolidayEntity.fromJson(Map<String, dynamic> json) =>
-      HolidayEntity(
+  factory HolidayEntity.fromJson(Map<String, dynamic> json) => HolidayEntity(
         message: json["message"],
         status: json["status"],
         method: json["method"],

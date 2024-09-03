@@ -9,17 +9,17 @@ class ExpertiseEntity {
   final String method;
   final String values;
 
-  ExpertiseEntity({
-    required this.message,
-    required this.status,
-    required this.method,
-    required this.values
-  });
+  ExpertiseEntity(
+      {required this.message,
+      required this.status,
+      required this.method,
+      required this.values});
 
-  factory ExpertiseEntity.fromJson(Map<String, dynamic> json) => ExpertiseEntity(
-    message: json["message"],
-    status: json["status"],
-    method: json["method"],
-    values: json["values"],
-  );
+  factory ExpertiseEntity.fromJson(Map<String, dynamic> json) =>
+      ExpertiseEntity(
+        message: json["message"],
+        status: json["status"],
+        method: json["method"],
+        values: json["values"],
+      );
 }

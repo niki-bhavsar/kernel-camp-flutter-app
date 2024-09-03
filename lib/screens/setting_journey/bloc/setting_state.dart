@@ -1,4 +1,3 @@
-
 sealed class SettingState {}
 
 class SettingInitialState extends SettingState {}
@@ -14,5 +13,3 @@ class SettingErrorState extends SettingState {
     required this.error,
   });
 }
-
-

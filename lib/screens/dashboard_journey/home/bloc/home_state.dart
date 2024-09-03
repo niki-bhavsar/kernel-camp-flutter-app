@@ -1,4 +1,3 @@
-
 sealed class HomeState {}
 
 class HomeInitialState extends HomeState {}
@@ -22,5 +21,3 @@ class HomeErrorState extends HomeState {
     required this.isAuthError,
   });
 }
-
-

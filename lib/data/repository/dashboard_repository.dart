@@ -1,4 +1,3 @@
-
 import 'package:kernel_camp/data/entity/dashboard_entity.dart';
 import 'package:kernel_camp/data/preference/session_pref.dart';
 import 'package:kernel_camp/data/service/dashboard_service.dart';
@@ -8,7 +7,8 @@ import '../service/model/call_result.dart';
 abstract interface class DashboardRepository {
   Future<CallResult<DashboardEntity>> getDashboardData();
 
-  Future<CallResult<CalendarEventListEntity>> getCalendarEvents(String startDate, String endDate);
+  Future<CallResult<CalendarEventListEntity>> getCalendarEvents(
+      String startDate, String endDate);
 }
 
 base class DashboardRepositoryImpl implements DashboardRepository {
@@ -23,7 +23,8 @@ base class DashboardRepositoryImpl implements DashboardRepository {
   }
 
   @override
-  Future<CallResult<CalendarEventListEntity>> getCalendarEvents(String startDate, String endDate) async {
-   return await dashboardService.getCalendarEvent(startDate, endDate);
+  Future<CallResult<CalendarEventListEntity>> getCalendarEvents(
+      String startDate, String endDate) async {
+    return await dashboardService.getCalendarEvent(startDate, endDate);
   }
 }

@@ -1,7 +1,8 @@
 import 'dart:convert';
 import '../../../util/intl_util.dart';
 
-CalendarEvent calendarHolidayFromJson(String str) => CalendarEvent.fromJson(json.decode(str));
+CalendarEvent calendarHolidayFromJson(String str) =>
+    CalendarEvent.fromJson(json.decode(str));
 
 class CalendarEvent {
   final DateTime eventDate;
@@ -15,8 +16,9 @@ class CalendarEvent {
   });
 
   factory CalendarEvent.fromJson(Map<String, dynamic> json) => CalendarEvent(
-    eventDate: IntlUtil.parseWorkAnniversary(json["start_date"]) as DateTime,
-    eventType: json["event_type"],
-    title: json["title"],
-  );
+        eventDate:
+            IntlUtil.parseWorkAnniversary(json["start_date"]) as DateTime,
+        eventType: json["event_type"],
+        title: json["title"],
+      );
 }

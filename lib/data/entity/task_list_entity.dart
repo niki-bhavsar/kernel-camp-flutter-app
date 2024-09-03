@@ -21,13 +21,13 @@ class TaskListEntity {
   factory TaskListEntity.fromRawJson(String str) =>
       TaskListEntity.fromJson(json.decode(str));
 
-  factory TaskListEntity.fromJson(Map<String, dynamic> json) =>
-      TaskListEntity(
+  factory TaskListEntity.fromJson(Map<String, dynamic> json) => TaskListEntity(
         message: json["message"],
         status: json["status"],
         clientName: json["client_name"],
         taskList: json["values"]["taskList"] == null
             ? []
-            : List<Task>.from(json["values"]["taskList"].map((x) => Task.fromJson(x))),
+            : List<Task>.from(
+                json["values"]["taskList"].map((x) => Task.fromJson(x))),
       );
 }

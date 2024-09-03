@@ -13,7 +13,6 @@ class LoginBloc extends Bloc<LoginEvent, LoginState> {
   final TextEditingController emailTextController = TextEditingController();
   final TextEditingController passwordTextController = TextEditingController();
 
-
   final AuthRepository authRepository;
 
   LoginBloc({required this.authRepository}) : super(LoginInitialState()) {

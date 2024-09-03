@@ -32,7 +32,6 @@ class SessionPrefImpl implements SessionPref {
   @override
   String getAuthToken() {
     return prefs.getString(_authToken) ?? "";
-
   }
 
   @override
@@ -79,5 +78,4 @@ class SessionPrefImpl implements SessionPref {
   String getUserDepartment() {
     return prefs.getString(_userDepartment) ?? "";
   }
-
 }

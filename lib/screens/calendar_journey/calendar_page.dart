@@ -14,18 +14,15 @@ import '../../widget/progress.dart';
 import '../../widget/state_view.dart';
 import 'calendar_list_page.dart';
 
-
 class CalendarPage extends StatelessWidget {
   const CalendarPage({super.key});
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (_) =>
-      CalendarBloc(
+      create: (_) => CalendarBloc(
         dashboardRepository: GetIt.instance.get<DashboardRepository>(),
-      )
-        ..add(CalendarFetchEvent()),
+      )..add(CalendarFetchEvent()),
       child: _CalendarPageScaffold(),
     );
   }
@@ -36,7 +33,7 @@ class _CalendarPageScaffold extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title:  Text('calendarJourney_calendarScreen_title'.tr()),
+        title: Text('calendarJourney_calendarScreen_title'.tr()),
         centerTitle: false,
       ),
       body: BlocConsumer<CalendarBloc, CalendarState>(
@@ -89,8 +86,11 @@ class _CalendarViewState extends State<_CalendarView> {
     _selectedEvents.dispose();
     super.dispose();
   }
+
   List<CalendarEvent> _getEventsForDay(DateTime day) {
-    return widget.eventsArray.where((event) => isSameDay(event.eventDate,day)).toList();
+    return widget.eventsArray
+        .where((event) => isSameDay(event.eventDate, day))
+        .toList();
   }
 
   @override
@@ -99,80 +99,88 @@ class _CalendarViewState extends State<_CalendarView> {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
-      TableCalendar(
-      firstDay: DateTime(currentDate.year - 10, currentDate.month, currentDate.day),
-      lastDay: DateTime(currentDate.year + 10, currentDate.month, currentDate.day),
-      focusedDay: _focusedDay,
-      calendarFormat: _calendarFormat,
-      rowHeight: 40,
-      daysOfWeekStyle: DaysOfWeekStyle(
-        dowTextFormatter: (date, locale) => DateFormat.E(locale).format(date),
-        weekendStyle:  TextStyle(color: Theme.of(context).colorScheme.primary),
-        weekdayStyle:  TextStyle(color: Theme.of(context).colorScheme.primary),
-      ),
-        headerStyle: const HeaderStyle(
-          formatButtonVisible: false,
-          titleCentered: true
-        ),
-        calendarStyle:  CalendarStyle(
-          defaultTextStyle: TextStyle(color: Theme.of(context).colorScheme.inverseSurface),
-          outsideDaysVisible: false,
-          todayTextStyle:  const TextStyle(color: Colors.white),
-          todayDecoration :  BoxDecoration(color: Theme.of(context).colorScheme.primary, shape: BoxShape.circle),
-          selectedDecoration :  BoxDecoration(color: Theme.of(context).colorScheme.primaryContainer, shape: BoxShape.circle),
-          holidayDecoration :  BoxDecoration(border: Border.fromBorderSide(BorderSide(color: Theme.of(context).colorScheme.primary, width: 1)), shape: BoxShape.circle),
-        ),
-        eventLoader: _getEventsForDay,
-        calendarBuilders: CalendarBuilders(
-        markerBuilder: (BuildContext context, date, events) {
-          if (events.isEmpty) return const SizedBox();
-          return ListView.builder(
-              shrinkWrap: true,
-              scrollDirection: Axis.horizontal,
-              itemCount: 1,
-              itemBuilder: (context, index) {
-                return Container(
-                  margin: const EdgeInsets.only(top: 32),
-                  padding: const EdgeInsets.all(1),
-                  child: Container(
-                    width: 5,
-                    decoration:  BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: Theme.of(context).colorScheme.primary
-                    ),
-                  ),
-                );
-              });
+        TableCalendar(
+          firstDay: DateTime(
+              currentDate.year - 10, currentDate.month, currentDate.day),
+          lastDay: DateTime(
+              currentDate.year + 10, currentDate.month, currentDate.day),
+          focusedDay: _focusedDay,
+          calendarFormat: _calendarFormat,
+          rowHeight: 40,
+          daysOfWeekStyle: DaysOfWeekStyle(
+            dowTextFormatter: (date, locale) =>
+                DateFormat.E(locale).format(date),
+            weekendStyle:
+                TextStyle(color: Theme.of(context).colorScheme.primary),
+            weekdayStyle:
+                TextStyle(color: Theme.of(context).colorScheme.primary),
+          ),
+          headerStyle: const HeaderStyle(
+              formatButtonVisible: false, titleCentered: true),
+          calendarStyle: CalendarStyle(
+            defaultTextStyle:
+                TextStyle(color: Theme.of(context).colorScheme.inverseSurface),
+            outsideDaysVisible: false,
+            todayTextStyle: const TextStyle(color: Colors.white),
+            todayDecoration: BoxDecoration(
+                color: Theme.of(context).colorScheme.primary,
+                shape: BoxShape.circle),
+            selectedDecoration: BoxDecoration(
+                color: Theme.of(context).colorScheme.primaryContainer,
+                shape: BoxShape.circle),
+            holidayDecoration: BoxDecoration(
+                border: Border.fromBorderSide(BorderSide(
+                    color: Theme.of(context).colorScheme.primary, width: 1)),
+                shape: BoxShape.circle),
+          ),
+          eventLoader: _getEventsForDay,
+          calendarBuilders: CalendarBuilders(
+            markerBuilder: (BuildContext context, date, events) {
+              if (events.isEmpty) return const SizedBox();
+              return ListView.builder(
+                  shrinkWrap: true,
+                  scrollDirection: Axis.horizontal,
+                  itemCount: 1,
+                  itemBuilder: (context, index) {
+                    return Container(
+                      margin: const EdgeInsets.only(top: 32),
+                      padding: const EdgeInsets.all(1),
+                      child: Container(
+                        width: 5,
+                        decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: Theme.of(context).colorScheme.primary),
+                      ),
+                    );
+                  });
+            },
+          ),
+          selectedDayPredicate: (day) {
+            return isSameDay(_selectedDay, day);
           },
-      ),
-
-      selectedDayPredicate: (day) {
-        return isSameDay(_selectedDay, day);
-      },
-      onDaySelected: (selectedDay, focusedDay) {
-        if (!isSameDay(_selectedDay, selectedDay)) {
-          setState(() {
-            _selectedDay = selectedDay;
+          onDaySelected: (selectedDay, focusedDay) {
+            if (!isSameDay(_selectedDay, selectedDay)) {
+              setState(() {
+                _selectedDay = selectedDay;
+                _focusedDay = focusedDay;
+              });
+              _selectedEvents.value = _getEventsForDay(selectedDay);
+            }
+          },
+          onFormatChanged: (format) {
+            if (_calendarFormat != format) {
+              setState(() {
+                _calendarFormat = format;
+              });
+            }
+          },
+          onPageChanged: (focusedDay) {
             _focusedDay = focusedDay;
-          });
-          _selectedEvents.value = _getEventsForDay(selectedDay);
-        }
-      },
-      onFormatChanged: (format) {
-        if (_calendarFormat != format) {
-          setState(() {
-            _calendarFormat = format;
-          });
-        }
-      },
-      onPageChanged: (focusedDay) {
-        _focusedDay = focusedDay;
-      },
-    ),
+          },
+        ),
         const SizedBox(height: 10.0),
         CalendarListPage(selectedEvents: _selectedEvents),
       ],
     );
   }
 }
-

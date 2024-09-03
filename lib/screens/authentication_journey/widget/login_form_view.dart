@@ -17,7 +17,6 @@ class _LoginFormViewState extends State<LoginFormView> {
   // Initially password is obscure
   bool _obscureText = true;
 
-
   @override
   Widget build(BuildContext context) {
     final loginBloc = context.read<LoginBloc>();

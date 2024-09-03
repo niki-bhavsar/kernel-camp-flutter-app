@@ -1,11 +1,11 @@
 import 'dart:convert';
 
-
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:kernel_camp/util/intl_util.dart';
 part 'contact.g.dart';
 
 Contact contactFromJson(String str) => Contact.fromJson(json.decode(str));
+
 @HiveType(typeId: 0)
 class Contact extends HiveObject {
   @HiveField(0)

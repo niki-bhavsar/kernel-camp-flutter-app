@@ -47,7 +47,8 @@ class _AddTimeOffPageState extends State<AddTimeOffPage> {
                 context.navigateAndReplace(AppRoute.login);
               }
               if (state is AddTimeOffResultState) {
-                context.showSnackBar('timeOffJourney_addTimeOffScreen_successMessage'.tr());
+                context.showSnackBar(
+                    'timeOffJourney_addTimeOffScreen_successMessage'.tr());
                 Timer(const Duration(seconds: 1), () {
                   Navigator.of(context).pop();
                 });
@@ -100,7 +101,8 @@ class _AddTimeOffViewState extends State<_AddTimeOffView> {
               Text(
                 'timeOffJourney_addTimeOffScreen_leaveType'.tr(),
                 style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w600, color: Theme.of(context).colorScheme.inverseSurface),
+                    fontWeight: FontWeight.w600,
+                    color: Theme.of(context).colorScheme.inverseSurface),
               ),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceAround,
@@ -154,7 +156,8 @@ class _AddTimeOffViewState extends State<_AddTimeOffView> {
                   Text(
                     'timeOffJourney_addTimeOffScreen_sickLeave'.tr(),
                     style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.w500, color: Theme.of(context).colorScheme.inverseSurface),
+                        fontWeight: FontWeight.w500,
+                        color: Theme.of(context).colorScheme.inverseSurface),
                   ),
                   const Spacer(),
                   Switch(
@@ -191,8 +194,9 @@ class _AddTimeOffViewState extends State<_AddTimeOffView> {
                       Assets.icPdf,
                       width: 16,
                       height: 16,
-                      colorFilter:  ColorFilter.mode(
-                          Theme.of(context).colorScheme.primary, BlendMode.dstIn),
+                      colorFilter: ColorFilter.mode(
+                          Theme.of(context).colorScheme.primary,
+                          BlendMode.dstIn),
                     ),
                     const SizedBox(width: 10),
                     Text(
@@ -208,15 +212,18 @@ class _AddTimeOffViewState extends State<_AddTimeOffView> {
                           Assets.icDelete,
                           width: 16,
                           height: 16,
-                          colorFilter:  ColorFilter.mode(
-                              Theme.of(context).colorScheme.primary, BlendMode.dstIn),
+                          colorFilter: ColorFilter.mode(
+                              Theme.of(context).colorScheme.primary,
+                              BlendMode.dstIn),
                         )),
                   ],
                 ),
               if (_fileSelected)
-                 Divider(
+                Divider(
                   height: 1,
-                  color: Theme.of(context).colorScheme.shadow,//appCustomBlackColor,
+                  color: Theme.of(context)
+                      .colorScheme
+                      .shadow, //appCustomBlackColor,
                 )
             ],
           ),
@@ -227,7 +234,8 @@ class _AddTimeOffViewState extends State<_AddTimeOffView> {
           child: FilledButton(
             onPressed: () {
               if (bloc.startDate.compareTo(bloc.endDate) > 0) {
-                context.showSnackBar('timeOffJourney_addTimeOffScreen_dateValidation'.tr());
+                context.showSnackBar(
+                    'timeOffJourney_addTimeOffScreen_dateValidation'.tr());
                 return;
               }
               KeyboardUtil.hideKeyboard(context);

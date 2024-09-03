@@ -32,11 +32,11 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
 
     final result = await contactRepository.getContact(event.contactId);
     if (result is Failure<ContactEntity>) {
-      final contactDetails  = EmployeeLocalData.getEmployeeDetail(event.contactId);
-      if (contactDetails != null){
-         emit(ProfileResultState(contact: contactDetails, expertise: [])); 
-      }
-      else {
+      final contactDetails =
+          EmployeeLocalData.getEmployeeDetail(event.contactId);
+      if (contactDetails != null) {
+        emit(ProfileResultState(contact: contactDetails, expertise: []));
+      } else {
         emit(ProfileErrorState(error: result.cause));
       }
     } else if (result is Success<ContactEntity>) {

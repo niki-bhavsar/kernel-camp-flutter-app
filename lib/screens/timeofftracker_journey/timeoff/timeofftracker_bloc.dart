@@ -44,37 +44,46 @@ class TimeOffTrackerBloc
     TimeOffTrackerFilterEvent event,
     Emitter<TimeOffTrackerState> emit,
   ) {
-      List<TimeOff>? filteredList = entity?.timeOffList;
-      List<TimeOff>? newFilteredList = [];
-      newFilteredList = filteredList;
+    List<TimeOff>? filteredList = entity?.timeOffList;
+    List<TimeOff>? newFilteredList = [];
+    newFilteredList = filteredList;
 
-      if(event.filter.containsKey("leave")){
-        if(event.filter["leave"] == "Past"){
-          newFilteredList = filteredList?.where((timeOff) => timeOff.startDate!.compareTo(DateTime.now()) < 0).toList();
-        }else {
-          newFilteredList = filteredList?.where((timeOff) => timeOff.startDate!.compareTo(DateTime.now()) > 0).toList();
-        }
+    if (event.filter.containsKey("leave")) {
+      if (event.filter["leave"] == "Past") {
+        newFilteredList = filteredList
+            ?.where(
+                (timeOff) => timeOff.startDate!.compareTo(DateTime.now()) < 0)
+            .toList();
+      } else {
+        newFilteredList = filteredList
+            ?.where(
+                (timeOff) => timeOff.startDate!.compareTo(DateTime.now()) > 0)
+            .toList();
       }
-      if(event.filter.containsKey("status")){
-        newFilteredList = newFilteredList?.where((timeOff) => timeOff.status == event.filter["status"]).toList();
+    }
+    if (event.filter.containsKey("status")) {
+      newFilteredList = newFilteredList
+          ?.where((timeOff) => timeOff.status == event.filter["status"])
+          .toList();
+    }
+    if (event.filter.containsKey("type")) {
+      if (event.filter["type"] == "Full Day") {
+        newFilteredList =
+            newFilteredList?.where((timeOff) => timeOff.hours == 8).toList();
+      } else {
+        newFilteredList =
+            newFilteredList?.where((timeOff) => timeOff.hours! < 8).toList();
       }
-      if(event.filter.containsKey("type")){
-        if(event.filter["type"] == "Full Day"){
-          newFilteredList = newFilteredList?.where((timeOff) => timeOff.hours == 8).toList();
-        }else {
-          newFilteredList = newFilteredList?.where((timeOff) => timeOff.hours! < 8).toList();
-        }
-      }
-      if (kDebugMode) {
-        print(newFilteredList);
-      }
-      TimeOffListEntity newEntity = TimeOffListEntity(
+    }
+    if (kDebugMode) {
+      print(newFilteredList);
+    }
+    TimeOffListEntity newEntity = TimeOffListEntity(
         message: entity?.message,
         status: entity?.status,
         timeOffList: newFilteredList ?? [],
         leaveInfo: entity?.leaveInfo,
-          managers: entity?.managers
-      );
+        managers: entity?.managers);
 
     emit(TimeOffTrackerResultState(timeOffList: newEntity));
   }

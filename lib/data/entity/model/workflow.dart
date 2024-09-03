@@ -9,20 +9,19 @@ class WorkFlow {
   final String? userImage;
   final String? userName;
 
-
   WorkFlow({
     this.details,
-    this. status,
+    this.status,
     this.userId,
     this.userImage,
     this.userName,
   });
 
   factory WorkFlow.fromJson(Map<String, dynamic> json) => WorkFlow(
-    details: json["details"],
-    status: json["status"],
-    userId: json["user_id"],
-    userImage: json["user_image"],
-    userName: json["user_name"],
-  );
+        details: json["details"],
+        status: json["status"],
+        userId: json["user_id"],
+        userImage: json["user_image"],
+        userName: json["user_name"],
+      );
 }

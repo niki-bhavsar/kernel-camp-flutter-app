@@ -8,11 +8,11 @@ class Manager {
 
   Manager({
     this.userName,
-    this. userId,
+    this.userId,
   });
 
   factory Manager.fromJson(Map<String, dynamic> json) => Manager(
-    userName: json["user_name"],
-    userId: json["user_id"],
-  );
+        userName: json["user_name"],
+        userId: json["user_id"],
+      );
 }

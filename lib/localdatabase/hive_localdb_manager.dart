@@ -4,9 +4,9 @@ import 'package:kernel_camp/data/entity/model/contact.dart';
 import 'package:kernel_camp/localdatabase/local_db_constant.dart';
 import 'package:path_provider/path_provider.dart';
 
-class HiveLocaldbManager{
-  configuration(){
-     _hiveInstallation();
+class HiveLocaldbManager {
+  configuration() {
+    _hiveInstallation();
   }
 
 //Installtion
@@ -23,6 +23,7 @@ class HiveLocaldbManager{
 //ModelClass registry
   _employeeAdapterRegister() async {
     Hive.registerAdapter(ContactAdapter());
-    await Hive.openBox<List<dynamic>>(LocalDbConstant.localdatabaseEmployeeBoxes);
+    await Hive.openBox<List<dynamic>>(
+        LocalDbConstant.localdatabaseEmployeeBoxes);
   }
 }

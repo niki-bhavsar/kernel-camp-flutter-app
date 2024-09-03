@@ -19,16 +19,17 @@ class _HomeListView extends StatelessWidget {
   Widget build(BuildContext context) {
     return Expanded(
         child: ListView.separated(
-            padding: const EdgeInsets.symmetric(horizontal: 1),
-            itemCount:eventArray.length,
-            itemBuilder: (BuildContext context, int index) {
-              return _HomeCard(event: eventArray[index],);
-              },
-            separatorBuilder: (context, index) {
-              return const SizedBox(height: 0);
-        },
-      )
-    );
+      padding: const EdgeInsets.symmetric(horizontal: 1),
+      itemCount: eventArray.length,
+      itemBuilder: (BuildContext context, int index) {
+        return _HomeCard(
+          event: eventArray[index],
+        );
+      },
+      separatorBuilder: (context, index) {
+        return const SizedBox(height: 0);
+      },
+    ));
   }
 }
 
@@ -43,19 +44,20 @@ class _HomeCard extends StatelessWidget {
       margin: const EdgeInsets.symmetric(horizontal: 15, vertical: 8),
       child: ListTile(
         visualDensity: const VisualDensity(vertical: 1), // to expand
-        title:Row(
+        title: Row(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             Container(
               height: 5,
               width: 5,
-              decoration:  BoxDecoration(color: Theme.of(context).colorScheme.primary, shape: BoxShape.circle),
+              decoration: BoxDecoration(
+                  color: Theme.of(context).colorScheme.primary,
+                  shape: BoxShape.circle),
             ),
             const SizedBox(width: 5),
             Text(
               event.title ?? "",
-              style: Theme
-                  .of(context)
+              style: Theme.of(context)
                   .textTheme
                   .bodyMedium
                   ?.copyWith(fontWeight: FontWeight.w300, color: Colors.black),
@@ -69,4 +71,3 @@ class _HomeCard extends StatelessWidget {
     );
   }
 }
-

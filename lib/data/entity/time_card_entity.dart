@@ -19,8 +19,7 @@ class TimeCardEntity {
   factory TimeCardEntity.fromRawJson(String str) =>
       TimeCardEntity.fromJson(json.decode(str));
 
-  factory TimeCardEntity.fromJson(Map<String, dynamic> json) =>
-      TimeCardEntity(
+  factory TimeCardEntity.fromJson(Map<String, dynamic> json) => TimeCardEntity(
         message: json["message"],
         status: json["status"],
         timeCardData: TimeCard.fromJson(json["values"]["timeCardData"]),

@@ -1,4 +1,3 @@
-
 import 'package:kernel_camp/data/entity/time_tracker_entity.dart';
 import 'package:kernel_camp/data/preference/session_pref.dart';
 import '../entity/project_list_entity.dart';
@@ -8,13 +7,21 @@ import '../service/model/call_result.dart';
 import '../service/timecard_service.dart';
 
 abstract interface class TimeCardRepository {
-  Future<CallResult<TimeCardListEntity>> getTimeCardData(String startDate, String endDate, String projectId);
+  Future<CallResult<TimeCardListEntity>> getTimeCardData(
+      String startDate, String endDate, String projectId);
 
   Future<CallResult<ProjectListEntity>> getProjects();
 
   Future<CallResult<TaskListEntity>> getProjectTask(String projectId);
 
-  Future<CallResult<TimeTrackerEntity>> manageTimeTrackerEntry(String trackerId, String projectId, String taskId, String taskTitle, String taskDesc, String taskDate, String taskHours);
+  Future<CallResult<TimeTrackerEntity>> manageTimeTrackerEntry(
+      String trackerId,
+      String projectId,
+      String taskId,
+      String taskTitle,
+      String taskDesc,
+      String taskDate,
+      String taskHours);
 }
 
 base class TimeCardRepositoryImpl implements TimeCardRepository {
@@ -24,13 +31,14 @@ base class TimeCardRepositoryImpl implements TimeCardRepository {
   TimeCardRepositoryImpl(this.timeCardService, this.sessionPref);
 
   @override
-  Future<CallResult<TimeCardListEntity>> getTimeCardData(String startDate, String endDate, String projectId) async {
+  Future<CallResult<TimeCardListEntity>> getTimeCardData(
+      String startDate, String endDate, String projectId) async {
     return await timeCardService.getTimeCardData(startDate, endDate, projectId);
   }
 
   @override
   Future<CallResult<ProjectListEntity>> getProjects() async {
-   return await timeCardService.getProjects();
+    return await timeCardService.getProjects();
   }
 
   @override
@@ -39,8 +47,15 @@ base class TimeCardRepositoryImpl implements TimeCardRepository {
   }
 
   @override
-  Future<CallResult<TimeTrackerEntity>> manageTimeTrackerEntry(String trackerId,String projectId, String taskId, String taskTitle, String taskDesc, String taskDate, String taskHours)  async {
-    return await timeCardService.manageTimeTrackerEntry(trackerId, projectId, taskId, taskTitle, taskDesc, taskDate, taskHours);
+  Future<CallResult<TimeTrackerEntity>> manageTimeTrackerEntry(
+      String trackerId,
+      String projectId,
+      String taskId,
+      String taskTitle,
+      String taskDesc,
+      String taskDate,
+      String taskHours) async {
+    return await timeCardService.manageTimeTrackerEntry(
+        trackerId, projectId, taskId, taskTitle, taskDesc, taskDate, taskHours);
   }
-
 }

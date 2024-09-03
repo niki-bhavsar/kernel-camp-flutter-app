@@ -11,15 +11,19 @@ class Dashboard {
 
   Dashboard({
     this.meetings = 0,
-    this. leaveInfo,
+    this.leaveInfo,
     // this.timeOff,
     this.timeTracker,
   });
 
   factory Dashboard.fromJson(Map<String, dynamic> json) => Dashboard(
-    meetings: json["meetings"],
-    // timeOff: json["time_off"],
-    timeTracker: json["time_tracker"]==null ? 0 : double.parse(json["time_tracker"]),
-    leaveInfo: json["leave_info"] == null ? null : LeaveInfo.fromJson(json["leave_info"]),
-  );
+        meetings: json["meetings"],
+        // timeOff: json["time_off"],
+        timeTracker: json["time_tracker"] == null
+            ? 0
+            : double.parse(json["time_tracker"]),
+        leaveInfo: json["leave_info"] == null
+            ? null
+            : LeaveInfo.fromJson(json["leave_info"]),
+      );
 }

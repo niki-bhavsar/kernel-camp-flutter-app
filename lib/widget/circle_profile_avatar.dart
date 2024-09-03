@@ -24,15 +24,15 @@ class CircleProfileAvatar extends StatelessWidget {
       child: Card(
         elevation: 0,
         shape: RoundedRectangleBorder(
-          side: BorderSide(color: Colors.grey[200]!, width: width/24),
+          side: BorderSide(color: Colors.grey[200]!, width: width / 24),
           borderRadius: BorderRadius.circular(width / 2),
         ),
         clipBehavior: Clip.hardEdge,
         child: SizedBox(
-            width: width,
-            height: height,
-            child: imageUrl == null ? _defaultImage : _profileLogo(),
-            ),
+          width: width,
+          height: height,
+          child: imageUrl == null ? _defaultImage : _profileLogo(),
+        ),
       ),
     );
   }

@@ -1,8 +1,3 @@
-
 sealed class AddTimeOffEvent {}
 
-class AddTimeOffEntryEvent extends AddTimeOffEvent {
-}
-
-
-
+class AddTimeOffEntryEvent extends AddTimeOffEvent {}

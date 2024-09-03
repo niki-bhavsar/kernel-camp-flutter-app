@@ -31,8 +31,8 @@ class EmployeeBloc extends Bloc<EmployeeEvent, EmployeeState> {
       final localData = EmployeeLocalData.getEmployeeData();
       if (localData.isNotEmpty) {
         contacts = localData;
-        emit(EmployeeResultState(
-            contacts: contacts, filteredContact: contacts));
+        emit(
+            EmployeeResultState(contacts: contacts, filteredContact: contacts));
       } else {
         emit(error);
       }

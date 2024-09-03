@@ -1,4 +1,3 @@
-
 sealed class AddTimeCardState {}
 
 class AddTimeCardInitialState extends AddTimeCardState {}

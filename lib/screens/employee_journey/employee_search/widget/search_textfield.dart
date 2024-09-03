@@ -1,8 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
-
-
 class SearchTextField extends StatefulWidget {
   final ValueChanged<String> onChanged;
 
@@ -31,18 +29,19 @@ class SearchTextFieldState extends State<SearchTextField> {
   void _onTextChanged() {
     widget.onChanged(_controller.text);
   }
-   @override
+
+  @override
   Widget build(BuildContext context) {
     return Padding(
-      padding:  const EdgeInsets.symmetric(horizontal: 20),
+      padding: const EdgeInsets.symmetric(horizontal: 20),
       child: TextField(
         controller: _controller,
-        decoration:  InputDecoration(
+        decoration: InputDecoration(
           prefixIcon: const Padding(
             padding: EdgeInsets.symmetric(horizontal: 16.0),
             child: Icon(Icons.search_rounded),
           ),
-          suffixIcon:  IconButton(
+          suffixIcon: IconButton(
             icon: const Icon(Icons.cancel_outlined),
             onPressed: () {
               _controller.clear();
@@ -50,20 +49,18 @@ class SearchTextFieldState extends State<SearchTextField> {
           ),
           labelText: 'Search Emplyee'.tr(),
           focusedBorder: const OutlineInputBorder(
-            borderSide: BorderSide(color: Colors.grey,width: 2.0),
-            borderRadius: BorderRadius.all(Radius.circular(8.0)),
-            ),
-          border: const OutlineInputBorder(
-            borderSide: BorderSide(color: Colors.grey,width: 2.0),
+            borderSide: BorderSide(color: Colors.grey, width: 2.0),
             borderRadius: BorderRadius.all(Radius.circular(8.0)),
           ),
-         
+          border: const OutlineInputBorder(
+            borderSide: BorderSide(color: Colors.grey, width: 2.0),
+            borderRadius: BorderRadius.all(Radius.circular(8.0)),
+          ),
         ),
       ),
     );
   }
 }
-
 
 /*class SearchTextField extends statefu {
   final ValueChanged<String> onChanged;

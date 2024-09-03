@@ -53,8 +53,9 @@ class _HomeOverviewCardState extends State<HomeOverviewCard> {
               Text(
                 widget.cardText,
                 style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                      fontWeight: FontWeight.w400,
-                      color: Colors.black//Theme.of(context).colorScheme.inverseSurface,//appCustomDarkGray,
+                    fontWeight: FontWeight.w400,
+                    color: Colors
+                        .black //Theme.of(context).colorScheme.inverseSurface,//appCustomDarkGray,
                     ),
               ),
               Text(

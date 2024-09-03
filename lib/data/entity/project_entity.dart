@@ -21,8 +21,7 @@ class ProjectEntity {
   factory ProjectEntity.fromRawJson(String str) =>
       ProjectEntity.fromJson(json.decode(str));
 
-  factory ProjectEntity.fromJson(Map<String, dynamic> json) =>
-      ProjectEntity(
+  factory ProjectEntity.fromJson(Map<String, dynamic> json) => ProjectEntity(
         message: json["message"],
         status: json["status"],
         method: json["method"],

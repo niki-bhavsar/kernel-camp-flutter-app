@@ -1,4 +1,3 @@
-
 import 'package:kernel_camp/app/env.dart';
 import 'package:kernel_camp/data/entity/calendar_holiday_list_entity.dart';
 import 'package:kernel_camp/data/entity/dashboard_entity.dart';
@@ -7,24 +6,20 @@ import 'base_service.dart';
 import 'model/call_result.dart';
 
 class DashboardService extends BaseService {
-
   Future<CallResult<DashboardEntity>> getDashboard() async {
     String currentDate = IntlUtil.convertDateToSting(DateTime.now()) ?? "";
-    final uri = Uri.parse("${Environment.baseUrl}?route=apiv2/contact/dashboard&year=$currentDate");
+    final uri = Uri.parse(
+        "${Environment.baseUrl}?route=apiv2/contact/dashboard&year=$currentDate");
     return safeGetApiCall(
-        uri: uri,
-        jsonParser: dashboardEntityFromJson,
-        requiredLogin: true
-    );
+        uri: uri, jsonParser: dashboardEntityFromJson, requiredLogin: true);
   }
 
-  Future<CallResult<CalendarEventListEntity>> getCalendarEvent(String startDate, String endDate) async {
-    final uri = Uri.parse("${Environment.baseUrl}?route=apiv2/calendar/getCalendarEvents&start_date=$startDate&end_date=$endDate");
+  Future<CallResult<CalendarEventListEntity>> getCalendarEvent(
+      String startDate, String endDate) async {
+    final uri = Uri.parse(
+        "${Environment.baseUrl}?route=apiv2/calendar/getCalendarEvents&start_date=$startDate&end_date=$endDate");
     return safeGetApiCall(
-        uri: uri,
-        jsonParser: eventListEntityFromJson,
-        requiredLogin: true
-    );
+        uri: uri, jsonParser: eventListEntityFromJson, requiredLogin: true);
     // final response = await HttpClient.client.get(uri);
     //
     // Map<String, dynamic> res = json.decode(response.body);

@@ -11,19 +11,18 @@ import 'bloc/home_state.dart';
 
 class HomeBloc extends Bloc<HomeEvent, HomeState> {
   final DashboardRepository dashboardRepository;
-  Dashboard? dashboardData ;
+  Dashboard? dashboardData;
   List<CalendarEvent> eventsList = [];
 
-  HomeBloc({required this.dashboardRepository})
-      : super(HomeInitialState()) {
-    on< HomeFetchDashboardDataEvent>(_handleHomeFetchEvent);
+  HomeBloc({required this.dashboardRepository}) : super(HomeInitialState()) {
+    on<HomeFetchDashboardDataEvent>(_handleHomeFetchEvent);
     on<HomeFetchCalendarEvent>(_handleHomeCalendarFetchEvent);
   }
 
   _handleHomeCalendarFetchEvent(
-      HomeFetchCalendarEvent event,
-      Emitter<HomeState> emit,
-      ) async {
+    HomeFetchCalendarEvent event,
+    Emitter<HomeState> emit,
+  ) async {
     emit(HomeLoadingState());
 
     final result = await dashboardRepository.getCalendarEvents("", "");
@@ -38,18 +37,19 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
       eventsList.clear();
       eventsList.addAll(result.data.eventList.toList());
 
-      for(CalendarEvent eve in eventsList){
-       if(IntlUtil.convertDateToSting(eve.eventDate) == IntlUtil.convertDateToSting(DateTime.now())){
-         eventsListNew.add(eve);
-       }
-    }
+      for (CalendarEvent eve in eventsList) {
+        if (IntlUtil.convertDateToSting(eve.eventDate) ==
+            IntlUtil.convertDateToSting(DateTime.now())) {
+          eventsListNew.add(eve);
+        }
+      }
       eventsList = eventsListNew;
       emit(HomeResultState(isEventData: true));
     }
   }
 
   _handleHomeFetchEvent(
-      HomeFetchDashboardDataEvent event,
+    HomeFetchDashboardDataEvent event,
     Emitter<HomeState> emit,
   ) async {
     emit(HomeLoadingState());

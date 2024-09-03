@@ -1,4 +1,3 @@
-
 sealed class LoginState {}
 
 class LoginInitialState extends LoginState {}
@@ -14,5 +13,3 @@ class LoginErrorState extends LoginState {
     required this.error,
   });
 }
-
-

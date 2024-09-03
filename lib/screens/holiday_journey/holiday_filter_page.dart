@@ -42,7 +42,8 @@ class _HolidayFilterPageState extends State<HolidayFilterPage> {
         padding: const EdgeInsets.all(20),
         child: Text('holidayJourney_holiday_filter_title'.tr(),
             style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                fontWeight: FontWeight.w600, color: Theme.of(context).colorScheme.primary)),
+                fontWeight: FontWeight.w600,
+                color: Theme.of(context).colorScheme.primary)),
       ),
       Container(
           alignment: Alignment.topLeft,
@@ -56,7 +57,8 @@ class _HolidayFilterPageState extends State<HolidayFilterPage> {
               ),
               Text('holidayJourney_holiday_filter_location'.tr(),
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.w500, color: Theme.of(context).colorScheme.onSurfaceVariant))
+                      fontWeight: FontWeight.w500,
+                      color: Theme.of(context).colorScheme.onSurfaceVariant))
             ],
           )),
       Container(
@@ -106,7 +108,7 @@ class _HolidayFilterPageState extends State<HolidayFilterPage> {
                 style: Theme.of(context).textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.w500,
                       color: Theme.of(context).colorScheme.onSurfaceVariant,
-                ),
+                    ),
               )
             ],
           )),
@@ -123,13 +125,12 @@ class _HolidayFilterPageState extends State<HolidayFilterPage> {
                 selectedColor: Theme.of(context).colorScheme.primary,
                 // checkmarkColor: Colors.white,
                 label: Text(yearArray[index],
-                    style: Theme.of(context)
-                        .textTheme
-                        .titleSmall
-                        ?.copyWith(fontWeight: FontWeight.w400,
-                      color: widget.filter["year"] == yearArray[index] ? Colors.white : Theme.of(context).colorScheme.primary,
-
-                    )),
+                    style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                          fontWeight: FontWeight.w400,
+                          color: widget.filter["year"] == yearArray[index]
+                              ? Colors.white
+                              : Theme.of(context).colorScheme.primary,
+                        )),
                 selected: widget.filter["year"] == yearArray[index],
                 onSelected: (bool selected) {
                   setState(() {
@@ -141,11 +142,11 @@ class _HolidayFilterPageState extends State<HolidayFilterPage> {
           ).toList(),
         ),
       ),
-       Padding(
+      Padding(
         // alignment: Alignment.topLeft,
         padding: const EdgeInsets.only(left: 20, right: 20),
         child: Divider(
-          color: Theme.of(context).colorScheme.outline,//appCustomLightGray,
+          color: Theme.of(context).colorScheme.outline, //appCustomLightGray,
           thickness: 1,
         ),
       ),

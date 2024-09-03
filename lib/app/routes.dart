@@ -6,6 +6,7 @@ import 'package:kernel_camp/screens/calendar_journey/calendar_page.dart';
 import 'package:kernel_camp/screens/dashboard_journey/dashboard_page.dart';
 import 'package:kernel_camp/screens/employee_journey/employee_search/employee_search_page.dart';
 import 'package:kernel_camp/screens/holiday_journey/holiday_page.dart';
+import 'package:kernel_camp/screens/notification_journey/notification_page.dart';
 import 'package:kernel_camp/screens/privacy_policy/privacy_policy_page.dart';
 import 'package:kernel_camp/screens/profile_journey/manage_profile/manage_profile_page.dart';
 import 'package:kernel_camp/screens/profile_journey/manage_user_skills/manage_user_skills_page.dart';
@@ -26,6 +27,7 @@ enum AppRoute {
   timeTracker(route: "time_tracker"),
   timeOffTracker(route: "time_off_tracker"),
   calendarView(route: "calendar_view"),
+  notification(route: "notification_list"),
   manageProfile(route: "manage_profile"),
   changePassword(route: "change_password"),
   albums(route: "albums"),
@@ -118,6 +120,11 @@ class AppRouter {
       name: AppRoute.privacyPolicy.route,
       path: AppRoute.privacyPolicy.route,
       builder: (context, state) => const PrivacyPolicyPage(),
+    ),
+    GoRoute(
+      name: AppRoute.notification.route,
+      path: AppRoute.notification.route,
+      builder: (context, state) => NotificationPage(),
     ),
   ];
 }

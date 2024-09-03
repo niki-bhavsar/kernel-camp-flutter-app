@@ -45,7 +45,7 @@ class _TimeTrackerScaffold extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title:  Text('timeTrackerJourney_timeTracker_title'.tr()),
+        title: Text('timeTrackerJourney_timeTracker_title'.tr()),
         actions: [
           IconButton(
             onPressed: () async {
@@ -64,7 +64,7 @@ class _TimeTrackerScaffold extends StatelessWidget {
               Assets.icFilter,
               width: 24,
               height: 24,
-              colorFilter:  ColorFilter.mode(
+              colorFilter: ColorFilter.mode(
                 Theme.of(context).colorScheme.primary,
                 BlendMode.srcIn,
               ),
@@ -82,18 +82,17 @@ class _TimeTrackerScaffold extends StatelessWidget {
           if (state is TimetrackerResultState) {
             var bloc = context.read<TimetrackerBloc>();
             var timeCardDates = bloc.timeCards.keys.toList();
-            if(timeCardDates.isEmpty){
-              return   StateView(
-              title: 'timeTrackerJourney_timeTracker_title'.tr(),
-               message: 'timeTrackerJourney_timeTracker_noData'.tr(),
+            if (timeCardDates.isEmpty) {
+              return StateView(
+                title: 'timeTrackerJourney_timeTracker_title'.tr(),
+                message: 'timeTrackerJourney_timeTracker_noData'.tr(),
               );
-            }else {
+            } else {
               return _TimeTrackerList(
                 filter: filter,
                 selectedProject: selectedProject,
               );
             }
-
           } else if (state is TimetrackerErrorState) {
             return StateView(
               title: 'stateView_message'.tr(),
@@ -120,7 +119,7 @@ class _TimeTrackerScaffold extends StatelessWidget {
                 .add(TimetrackerFetchEvent(filters: filter));
           }
         },
-        child:  Icon(
+        child: Icon(
           Icons.add,
           color: Theme.of(context).colorScheme.surface,
         ),
@@ -194,7 +193,8 @@ class _TimeTrackerList extends StatelessWidget {
                                 .titleSmall
                                 ?.copyWith(
                                     fontWeight: FontWeight.w600,
-                                    color: Theme.of(context).colorScheme.outline),
+                                    color:
+                                        Theme.of(context).colorScheme.outline),
                           ),
                           const Spacer(),
                           Text(
@@ -205,7 +205,8 @@ class _TimeTrackerList extends StatelessWidget {
                                 .titleSmall
                                 ?.copyWith(
                                     fontWeight: FontWeight.w600,
-                                    color: Theme.of(context).colorScheme.outline),
+                                    color:
+                                        Theme.of(context).colorScheme.outline),
                           ),
                         ],
                       )),
@@ -251,14 +252,14 @@ class _TimeTrackerCard extends StatelessWidget {
         ),
         subtitle: Text(
           timeCard.taskTitle ?? "",
-          style: Theme.of(context)
-              .textTheme
-              .titleSmall
-              ?.copyWith(fontWeight: FontWeight.w300, color: Theme.of(context).colorScheme.inverseSurface),
+          style: Theme.of(context).textTheme.titleSmall?.copyWith(
+              fontWeight: FontWeight.w300,
+              color: Theme.of(context).colorScheme.inverseSurface),
         ),
         leading: Container(
           decoration: BoxDecoration(
-            border: Border.all(color: Theme.of(context).colorScheme.surface, width: 1),
+            border: Border.all(
+                color: Theme.of(context).colorScheme.surface, width: 1),
             color: Theme.of(context).colorScheme.primaryContainer,
             borderRadius: BorderRadius.circular(8),
           ),
@@ -269,13 +270,14 @@ class _TimeTrackerCard extends StatelessWidget {
                 "${timeCard.taskHours.toString()} \n hours",
                 textAlign: TextAlign.center,
                 style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                    fontWeight: FontWeight.w500, color: Theme.of(context).colorScheme.inverseSurface),
+                    fontWeight: FontWeight.w500,
+                    color: Theme.of(context).colorScheme.inverseSurface),
               ),
             ],
           ),
         ),
         onTap: () {
-          if(timeCard.projectId != "330" && timeCard.clientId != "321"){
+          if (timeCard.projectId != "330" && timeCard.clientId != "321") {
             Navigator.push(
               context,
               MaterialPageRoute(
@@ -283,7 +285,6 @@ class _TimeTrackerCard extends StatelessWidget {
               ),
             );
           }
-
         },
       ),
     );
@@ -308,13 +309,13 @@ class SelectedFilter extends StatelessWidget {
         children: filter.entries.map((item) {
           String value = item.value;
           if (item.key == "project_id") {
-            value =
-                projectName;
+            value = projectName;
           }
           return InputChip(
             label: Text(value),
             labelStyle: Theme.of(context).textTheme.titleSmall?.copyWith(
-                fontWeight: FontWeight.w400, color: Theme.of(context).colorScheme.primary),
+                fontWeight: FontWeight.w400,
+                color: Theme.of(context).colorScheme.primary),
             deleteIcon: SvgPicture.asset(
               Assets.icDelete,
               width: 16,

@@ -1,17 +1,16 @@
-
 import 'package:kernel_camp/data/entity/login_entity.dart';
 import 'package:kernel_camp/data/preference/session_pref.dart';
 import 'package:kernel_camp/data/service/auth_service.dart';
 import 'package:kernel_camp/data/service/model/call_result.dart';
 
 abstract interface class AuthRepository {
-  Future<CallResult<LoginEntity>> login({required String email, required String password});
+  Future<CallResult<LoginEntity>> login(
+      {required String email, required String password});
 }
 
 base class AuthRepositoryImpl implements AuthRepository {
   final AuthService authService;
   final SessionPref sessionPref;
-
 
   AuthRepositoryImpl(this.authService, this.sessionPref);
 

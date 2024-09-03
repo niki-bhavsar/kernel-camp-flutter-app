@@ -32,7 +32,6 @@ class _EmployeeSearchView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    
     return Scaffold(
       appBar: AppBar(
         title: const Text('Search Employee'),
@@ -52,16 +51,13 @@ class _EmployeeSearchView extends StatelessWidget {
                 const SizedBox(
                   height: 8.0,
                 ),
-                SearchTextField(onChanged:(text){
-                      context.read<EmployeeBloc>().add(EmployeeFilterEvent(text));
-                      
+                SearchTextField(onChanged: (text) {
+                  context.read<EmployeeBloc>().add(EmployeeFilterEvent(text));
                 }),
                 const SizedBox(
                   height: 8.0,
                 ),
-                 Flexible(child: 
-                 EmployeeList(contacts: state.filteredContact)
-                 )
+                Flexible(child: EmployeeList(contacts: state.filteredContact))
               ],
             );
           } else if (state is EmployeeErrorState) {
@@ -86,12 +82,11 @@ class EmployeeList extends StatefulWidget {
 
   @override
   State<EmployeeList> createState() {
-      return EmployeeListState();
+    return EmployeeListState();
   }
-  
 }
 
-class EmployeeListState extends State<EmployeeList>{
+class EmployeeListState extends State<EmployeeList> {
   List<Contact> contacts = [];
 
   @override
@@ -100,7 +95,8 @@ class EmployeeListState extends State<EmployeeList>{
     contacts = widget.contacts;
   }
 
-  @override void didUpdateWidget(covariant EmployeeList oldWidget) {
+  @override
+  void didUpdateWidget(covariant EmployeeList oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.contacts != widget.contacts) {
       setState(() {
@@ -111,19 +107,21 @@ class EmployeeListState extends State<EmployeeList>{
 
   @override
   Widget build(BuildContext context) {
-       return contacts.isEmpty  ? const Center(
-                child: Text("No employee found",
-                  textAlign: TextAlign.center,
-                )) : ListView.separated(
-      padding: const EdgeInsets.symmetric(horizontal: 16),
-      itemCount: contacts.length,
-      itemBuilder: (BuildContext context, int index) {
-        return EmployeeCard(contact: contacts[index]);
-      },
-      separatorBuilder: (context, index) {
-        return const SizedBox(height: 8);
-      },
-      
-    );
+    return contacts.isEmpty
+        ? const Center(
+            child: Text(
+            "No employee found",
+            textAlign: TextAlign.center,
+          ))
+        : ListView.separated(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            itemCount: contacts.length,
+            itemBuilder: (BuildContext context, int index) {
+              return EmployeeCard(contact: contacts[index]);
+            },
+            separatorBuilder: (context, index) {
+              return const SizedBox(height: 8);
+            },
+          );
   }
 }

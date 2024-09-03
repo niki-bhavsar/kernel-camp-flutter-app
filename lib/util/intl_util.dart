@@ -11,18 +11,18 @@ class IntlUtil {
       return null;
     }
   }
+
   static String? convertDateToSting(DateTime? pickedDate) {
     if (pickedDate == null) return null;
     DateFormat format = DateFormat("yyyy-MM-dd");
     return format.format(pickedDate);
-
   }
+
   // "Monday, May 13, 2024",
   static String? convertToString(DateTime? date) {
     if (date == null) return null;
     DateFormat format = DateFormat("EEEE, MMM dd, yyyy");
     return format.format(date);
-
   }
 
   /// date format =  April
@@ -63,7 +63,7 @@ class IntlUtil {
     }
   }
 
-  static  int daysBetween(DateTime from, DateTime to) {
+  static int daysBetween(DateTime from, DateTime to) {
     from = DateTime(from.year, from.month, from.day);
     to = DateTime(to.year, to.month, to.day);
     return (to.difference(from).inHours / 24).round();

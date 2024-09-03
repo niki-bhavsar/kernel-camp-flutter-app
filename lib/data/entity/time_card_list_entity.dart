@@ -25,6 +25,7 @@ class TimeCardListEntity {
         status: json["status"],
         timeCardList: json["values"]["timeCardData"] == null
             ? []
-            : List<TimeCard>.from(json["values"]["timeCardData"].map((x) => TimeCard.fromJson(x))),
+            : List<TimeCard>.from(json["values"]["timeCardData"]
+                .map((x) => TimeCard.fromJson(x))),
       );
 }

@@ -14,17 +14,16 @@ class Holiday {
   final String? name;
   final String? outlookEventId;
 
-  Holiday({
-    this.id,
-    this.title,
-    required this.holidayDate,
-    this.officeId,
-    this.officeName,
-    this.officeCity,
-    this.holidayType,
-    this.name,
-    this.outlookEventId
-  });
+  Holiday(
+      {this.id,
+      this.title,
+      required this.holidayDate,
+      this.officeId,
+      this.officeName,
+      this.officeCity,
+      this.holidayType,
+      this.name,
+      this.outlookEventId});
 
   factory Holiday.fromJson(Map<String, dynamic> json) => Holiday(
         id: json["id"],

@@ -1,4 +1,3 @@
-
 import 'package:kernel_camp/data/entity/model/calendar_event.dart';
 
 sealed class CalendarState {}

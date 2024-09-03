@@ -10,24 +10,32 @@ class EmployeeLocalData {
 
   static List<Contact> getEmployeeData() {
     final employeeHiveBox = LocalDbBoxes.getEmployeeBox();
-    bool hasContacts = employeeHiveBox.containsKey(LocalDbConstant.localdatabaseEmployeeKey);
+    bool hasContacts =
+        employeeHiveBox.containsKey(LocalDbConstant.localdatabaseEmployeeKey);
     if (hasContacts) {
-        return List<Contact>.from(employeeHiveBox.get(LocalDbConstant.localdatabaseEmployeeKey)?.cast() ?? []);
+      return List<Contact>.from(employeeHiveBox
+              .get(LocalDbConstant.localdatabaseEmployeeKey)
+              ?.cast() ??
+          []);
     }
     return [];
   }
 
-
   static Contact? getEmployeeDetail(String userId) {
     final employeeHiveBox = LocalDbBoxes.getEmployeeBox();
-    bool hasContacts = employeeHiveBox.containsKey(LocalDbConstant.localdatabaseEmployeeKey);
-      if (hasContacts) {
-        try {
-          return List<Contact>.from(employeeHiveBox.get(LocalDbConstant.localdatabaseEmployeeKey)?.cast() ?? []).firstWhere((contact)=> contact.id == userId);
-        } catch (e) {
-          return null;
-        }
+    bool hasContacts =
+        employeeHiveBox.containsKey(LocalDbConstant.localdatabaseEmployeeKey);
+    if (hasContacts) {
+      try {
+        return List<Contact>.from(employeeHiveBox
+                    .get(LocalDbConstant.localdatabaseEmployeeKey)
+                    ?.cast() ??
+                [])
+            .firstWhere((contact) => contact.id == userId);
+      } catch (e) {
+        return null;
       }
-      return null;
+    }
+    return null;
   }
 }

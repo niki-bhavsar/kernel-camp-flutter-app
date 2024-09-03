@@ -9,7 +9,8 @@ import '../../../data/service/model/call_result.dart';
 import 'bloc/manage_user_skills_event.dart';
 import 'bloc/manage_user_skills_state.dart';
 
-class ManageUserSkillsBloc extends Bloc<ManageUserSkillsEvent, ManageUserSkillsState> {
+class ManageUserSkillsBloc
+    extends Bloc<ManageUserSkillsEvent, ManageUserSkillsState> {
   final ContactRepository contactRepository;
 
   List<Expertise> selectedSkills = [];
@@ -22,14 +23,15 @@ class ManageUserSkillsBloc extends Bloc<ManageUserSkillsEvent, ManageUserSkillsS
   }
 
   _handleManageUserSkillsFetchEvent(
-      ManageUserSkillsFetchEvent event,
+    ManageUserSkillsFetchEvent event,
     Emitter<ManageUserSkillsState> emit,
   ) async {
     emit(ManageUserSkillsLoadingState());
 
     final sessionPref = GetIt.instance.get<SessionPref>();
 
-    final result = await contactRepository.getExpertise(sessionPref.getUserId());
+    final result =
+        await contactRepository.getExpertise(sessionPref.getUserId());
 
     if (result is Failure<ExpertiseListEntity>) {
       final error = ManageUserSkillsErrorState(
@@ -41,19 +43,19 @@ class ManageUserSkillsBloc extends Bloc<ManageUserSkillsEvent, ManageUserSkillsS
       expertises.clear();
       expertises.addAll(result.data.expertise.toList());
       expertises.sort(
-              (e1, e2) => Comparable.compare(e2.expertiseLevel, e1.expertiseLevel));
+          (e1, e2) => Comparable.compare(e2.expertiseLevel, e1.expertiseLevel));
       emit(ManageUserSkillsResultState(isSaveData: false));
     }
   }
 
   _handleManageUserSkillsSaveEvent(
-      ManageUserSkillsSaveEvent event,
-      Emitter<ManageUserSkillsState> emit,
-      ) async {
+    ManageUserSkillsSaveEvent event,
+    Emitter<ManageUserSkillsState> emit,
+  ) async {
     emit(ManageUserSkillsLoadingState());
 
     List<Map<String, String>> expertiseList = [{}];
-    for(Expertise skill in selectedSkills){
+    for (Expertise skill in selectedSkills) {
       Map<String, String> dict = {};
       dict["expertise_id"] = skill.expertiseId.toString();
       dict["expertise_level"] = skill.expertiseLevel.toString();
@@ -69,7 +71,6 @@ class ManageUserSkillsBloc extends Bloc<ManageUserSkillsEvent, ManageUserSkillsS
       );
       emit(error);
     } else if (result is Success<ExpertiseEntity>) {
-
       emit(ManageUserSkillsResultState(isSaveData: true));
     }
   }

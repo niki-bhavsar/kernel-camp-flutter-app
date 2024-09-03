@@ -14,7 +14,7 @@ class CalendarBloc extends Bloc<CalendarEvents, CalendarState> {
   }
 
   _handleCalendarFetchEvent(
-      CalendarFetchEvent event,
+    CalendarFetchEvent event,
     Emitter<CalendarState> emit,
   ) async {
     emit(CalendarLoadingState());

@@ -1,12 +1,14 @@
 import 'package:get_it/get_it.dart';
 import 'package:kernel_camp/data/repository/contact_repository.dart';
 import 'package:kernel_camp/data/repository/dashboard_repository.dart';
+import 'package:kernel_camp/data/repository/notification_repository.dart';
 import 'package:kernel_camp/data/repository/setting_repository.dart';
 import 'package:kernel_camp/data/repository/timecard_repository.dart';
 import 'package:kernel_camp/data/repository/timeoff_repository.dart';
 import 'package:kernel_camp/data/service/auth_service.dart';
 import 'package:kernel_camp/data/service/contact_service.dart';
 import 'package:kernel_camp/data/service/dashboard_service.dart';
+import 'package:kernel_camp/data/service/notification_services.dart';
 import 'package:kernel_camp/data/service/settings_service.dart';
 import 'package:kernel_camp/data/service/timecard_service.dart';
 import 'package:kernel_camp/data/service/timeoff_service.dart';
@@ -37,6 +39,9 @@ _registerServiceModules(GetIt getIt) {
   getIt.registerLazySingleton<TimeOffService>(
     () => TimeOffService(),
   );
+  getIt.registerLazySingleton<NotificationServices>(
+    () => NotificationServices(),
+  );
 }
 
 _registerRepositoryModules(GetIt getIt) {
@@ -62,5 +67,9 @@ _registerRepositoryModules(GetIt getIt) {
 
   getIt.registerLazySingleton<TimeOffRepository>(
     () => TimeOffRepositoryImpl(getIt.get(), getIt.get()),
+  );
+
+  getIt.registerLazySingleton<NotificationRepository>(
+    () => NotificationRepositoryImpl(getIt.get(), getIt.get()),
   );
 }

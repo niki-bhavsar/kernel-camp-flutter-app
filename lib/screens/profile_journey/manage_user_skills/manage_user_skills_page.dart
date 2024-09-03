@@ -44,7 +44,7 @@ class _ManageUserSkillsScaffold extends StatelessWidget {
                     .add(ManageUserSkillsSaveEvent());
               }
             },
-            child:  Text('profileJourney_manageSkills_saveButton_title'.tr()),
+            child: Text('profileJourney_manageSkills_saveButton_title'.tr()),
           ),
         ],
       ),
@@ -61,7 +61,8 @@ class _ManageUserSkillsScaffold extends StatelessWidget {
         },
         builder: (context, state) {
           if (state is ManageUserSkillsResultState && state.isSaveData) {
-              context.showSnackBar('profileJourney_manageProfileScreen_skills_successMessage'
+            context.showSnackBar(
+                'profileJourney_manageProfileScreen_skills_successMessage'
                     .tr());
           }
           if (state is ManageUserSkillsResultState) {
@@ -95,7 +96,6 @@ class _ManageUserSkillsScaffold extends StatelessWidget {
       ),
     );
   }
-
 }
 
 class _ManageUserSkillsList extends StatefulWidget {
@@ -174,7 +174,8 @@ class _ManageUserSkillsCardState extends State<_ManageUserSkillsCard> {
               child: Text(
                 _skillsText(selectedIndex),
                 style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w400, color: Theme.of(context).colorScheme.surface),
+                    fontWeight: FontWeight.w400,
+                    color: Theme.of(context).colorScheme.surface),
               ),
             ),
             onSelected: (value) {

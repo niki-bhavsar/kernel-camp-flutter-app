@@ -6,7 +6,8 @@ import '../../../data/service/model/call_result.dart';
 import 'bloc/change_password_event.dart';
 import 'bloc/change_password_state.dart';
 
-class ChangePasswordBloc extends Bloc<ChangePasswordEvent, ChangePasswordState> {
+class ChangePasswordBloc
+    extends Bloc<ChangePasswordEvent, ChangePasswordState> {
   final SettingRepository settingRepository;
   TextEditingController currentPasswordController = TextEditingController();
   TextEditingController newPasswordController = TextEditingController();
@@ -21,15 +22,15 @@ class ChangePasswordBloc extends Bloc<ChangePasswordEvent, ChangePasswordState> 
   }
 
   _handleChangePasswordEvent(
-      ChangePasswordSubmitEvent event,
-      Emitter<ChangePasswordState> emit,
-      ) async {
+    ChangePasswordSubmitEvent event,
+    Emitter<ChangePasswordState> emit,
+  ) async {
     final isValidForm = formKey.currentState?.validate() ?? false;
     if (isValidForm) {
-
       emit(ChangePasswordLoadingState());
 
-      final result = await settingRepository.changePassword(currentPasswordController.text, newPasswordController.text);
+      final result = await settingRepository.changePassword(
+          currentPasswordController.text, newPasswordController.text);
       if (result is Success<ChangePasswordEntity>) {
         currentPasswordController.clear();
         newPasswordController.clear();
@@ -43,7 +44,7 @@ class ChangePasswordBloc extends Bloc<ChangePasswordEvent, ChangePasswordState> 
         );
         emit(error);
       }
-    }else {
+    } else {
       autoValidateMode = AutovalidateMode.always;
     }
   }

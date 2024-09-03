@@ -28,6 +28,7 @@ class HolidayListEntity {
         method: json["method"],
         holidayList: json["values"] == null
             ? []
-            : List<Holiday>.from(json["values"].map((x) => Holiday.fromJson(x))),
+            : List<Holiday>.from(
+                json["values"].map((x) => Holiday.fromJson(x))),
       );
 }

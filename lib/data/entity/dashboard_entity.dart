@@ -26,6 +26,7 @@ class DashboardEntity {
         message: json["message"],
         status: json["status"],
         method: json["method"],
-        dashboardData:  json["values"] == null ? null : Dashboard.fromJson(json["values"]),
+        dashboardData:
+            json["values"] == null ? null : Dashboard.fromJson(json["values"]),
       );
 }

@@ -1,4 +1,3 @@
-
 abstract interface class SessionPref {
   setLoggedIn(bool loggedIn);
 

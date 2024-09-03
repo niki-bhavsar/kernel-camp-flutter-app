@@ -28,6 +28,7 @@ class ProjectListEntity {
         method: json["method"],
         projectList: json["values"]["projectList"] == null
             ? []
-            : List<Project>.from(json["values"]["projectList"].map((x) => Project.fromJson(x))),
+            : List<Project>.from(
+                json["values"]["projectList"].map((x) => Project.fromJson(x))),
       );
 }

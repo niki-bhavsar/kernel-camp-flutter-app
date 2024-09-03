@@ -66,20 +66,47 @@ class LeaveInfo {
         usedBalance: json["used_balance"],
         lwp: json["lwp"],
         usedCasualLeave: json["used_casual_leaves"],
-        casualLeave: json["casual_leave"] == null ? null : double.parse(json["casual_leave"]),
-        sickLeave: json["sick_leave"] == null ? null : double.parse(json["sick_leave"]),
-        usedSickLeave: json["used_sick_leaves"] == null ? null : (json["used_sick_leaves"] as num).toDouble(),
-        pendingSickLeaves: json["pending_sick_leaves"] == null ? null : (json["pending_sick_leaves"] as num).toDouble(),
-        pendingPaidLeaves: json["pending_paid_leaves"] == null ? null : (json["pending_paid_leaves"] as num).toDouble(),
-        pendingCasualLeave: json["pending_casual_leaves"] == null ? null : (json["pending_casual_leaves"] as num).toDouble(),
-        totalLeaves: json["total_leaves"] == null ? null : (json["total_leaves"] as num).toDouble(),
-        totalUsed: json["total_used"] == null ? null : (json["total_used"] as num).toDouble(),
-        totalPending: json["total_pending"] == null ? null : (json["total_pending"] as num).toDouble(),
-        availableSickLeaves: json["available_sick_leaves"] == null ? null : (json["available_sick_leaves"] as num).toDouble(),
-        availablePaidLeaves: json["available_paid_leaves"] == null ? null : (json["available_paid_leaves"] as num).toDouble(),
-        availableCasualLeave: json["available_casual_leaves"] == null ? null :
-            (json["available_casual_leaves"] as num).toDouble(),
-        availableBalance: json["available_balance"] == null ? null : (json["available_balance"] as num).toDouble(),
-        totalAvailable: json["total_available"] == null ? null : (json["total_available"] as num).toDouble(),
+        casualLeave: json["casual_leave"] == null
+            ? null
+            : double.parse(json["casual_leave"]),
+        sickLeave: json["sick_leave"] == null
+            ? null
+            : double.parse(json["sick_leave"]),
+        usedSickLeave: json["used_sick_leaves"] == null
+            ? null
+            : (json["used_sick_leaves"] as num).toDouble(),
+        pendingSickLeaves: json["pending_sick_leaves"] == null
+            ? null
+            : (json["pending_sick_leaves"] as num).toDouble(),
+        pendingPaidLeaves: json["pending_paid_leaves"] == null
+            ? null
+            : (json["pending_paid_leaves"] as num).toDouble(),
+        pendingCasualLeave: json["pending_casual_leaves"] == null
+            ? null
+            : (json["pending_casual_leaves"] as num).toDouble(),
+        totalLeaves: json["total_leaves"] == null
+            ? null
+            : (json["total_leaves"] as num).toDouble(),
+        totalUsed: json["total_used"] == null
+            ? null
+            : (json["total_used"] as num).toDouble(),
+        totalPending: json["total_pending"] == null
+            ? null
+            : (json["total_pending"] as num).toDouble(),
+        availableSickLeaves: json["available_sick_leaves"] == null
+            ? null
+            : (json["available_sick_leaves"] as num).toDouble(),
+        availablePaidLeaves: json["available_paid_leaves"] == null
+            ? null
+            : (json["available_paid_leaves"] as num).toDouble(),
+        availableCasualLeave: json["available_casual_leaves"] == null
+            ? null
+            : (json["available_casual_leaves"] as num).toDouble(),
+        availableBalance: json["available_balance"] == null
+            ? null
+            : (json["available_balance"] as num).toDouble(),
+        totalAvailable: json["total_available"] == null
+            ? null
+            : (json["total_available"] as num).toDouble(),
       );
 }

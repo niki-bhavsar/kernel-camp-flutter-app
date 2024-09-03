@@ -94,7 +94,7 @@ class _TimetrackerFilterPageViewState extends State<TimetrackerFilterPageView> {
     endDatePickerController.text = widget.filter["end_date"] ?? "";
     if (widget.filter.containsKey("project_id")) {
       bloc.selectedProject = bloc.projects.firstWhere(
-              (project) => project.projectId == widget.filter["project_id"]);
+          (project) => project.projectId == widget.filter["project_id"]);
     }
     super.didChangeDependencies();
   }
@@ -111,13 +111,14 @@ class _TimetrackerFilterPageViewState extends State<TimetrackerFilterPageView> {
             padding: const EdgeInsets.all(20),
             child: Text('timeTrackerJourney_Filter_title'.tr(),
                 style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w600, color: Theme.of(context).colorScheme.primary)),
+                    fontWeight: FontWeight.w600,
+                    color: Theme.of(context).colorScheme.primary)),
           ),
           Padding(
             padding: const EdgeInsets.only(left: 20, right: 20),
             child: TextFormField(
               controller: nameController,
-              decoration:  InputDecoration(
+              decoration: InputDecoration(
                 labelText: 'timeTrackerJourney_addTimeCard_contactName'.tr(),
               ),
               style: Theme.of(context).textTheme.titleMedium,
@@ -133,7 +134,7 @@ class _TimetrackerFilterPageViewState extends State<TimetrackerFilterPageView> {
                     flex: 1,
                     child: TextFormField(
                       controller: startDatePickerController,
-                      decoration:  InputDecoration(
+                      decoration: InputDecoration(
                         labelText: 'timeTrackerJourney_Filter_startDate'.tr(),
                       ),
                       onSaved: (String? value) {},
@@ -149,7 +150,7 @@ class _TimetrackerFilterPageViewState extends State<TimetrackerFilterPageView> {
                     flex: 1,
                     child: TextFormField(
                       controller: endDatePickerController,
-                      decoration:  InputDecoration(
+                      decoration: InputDecoration(
                         labelText: 'timeTrackerJourney_Filter_endDate'.tr(),
                       ),
                       onSaved: (String? value) {},
@@ -166,16 +167,19 @@ class _TimetrackerFilterPageViewState extends State<TimetrackerFilterPageView> {
               padding: const EdgeInsets.only(
                   left: 20, right: 20, top: 20, bottom: 30),
               child: DropdownSearch<Project>(
-                key: UniqueKey(),
-                  popupProps:  PopupProps.dialog(
+                  key: UniqueKey(),
+                  popupProps: PopupProps.dialog(
                       showSearchBox: true,
                       showSelectedItems: false,
                       searchFieldProps: TextFieldProps(
                         decoration: InputDecoration(
-                            hintText: 'timeTrackerJourney_addTimeCard_searchProjects'.tr(),
-                            prefixIcon:const Icon(Icons.search)),
-                            padding: const EdgeInsets.fromLTRB(16.0, 30.0, 16.0, 0.0),                       
-                        style:const TextStyle(
+                            hintText:
+                                'timeTrackerJourney_addTimeCard_searchProjects'
+                                    .tr(),
+                            prefixIcon: const Icon(Icons.search)),
+                        padding:
+                            const EdgeInsets.fromLTRB(16.0, 30.0, 16.0, 0.0),
+                        style: const TextStyle(
                           fontSize: 16,
                           letterSpacing: 0,
                           fontWeight: FontWeight.w600,
@@ -183,14 +187,15 @@ class _TimetrackerFilterPageViewState extends State<TimetrackerFilterPageView> {
                       )),
                   items: bloc.projects,
                   itemAsString: (Project project) => project.projectName ?? "",
-                  dropdownDecoratorProps:  DropDownDecoratorProps(
+                  dropdownDecoratorProps: DropDownDecoratorProps(
                     baseStyle: const TextStyle(
                       fontSize: 16,
                       letterSpacing: 0,
                       fontWeight: FontWeight.w600,
                     ),
                     dropdownSearchDecoration: InputDecoration(
-                      labelText: 'timeTrackerJourney_addTimeCard_projectName'.tr(),
+                      labelText:
+                          'timeTrackerJourney_addTimeCard_projectName'.tr(),
                       labelStyle: TextStyle(
                         color: Theme.of(context).colorScheme.primary,
                       ),
@@ -200,11 +205,12 @@ class _TimetrackerFilterPageViewState extends State<TimetrackerFilterPageView> {
                     bloc.selectedProject = project;
                   },
                   selectedItem: bloc.selectedProject)),
-           Padding(
+          Padding(
             // alignment: Alignment.topLeft,
-            padding:const EdgeInsets.only(left: 20, right: 20),
+            padding: const EdgeInsets.only(left: 20, right: 20),
             child: Divider(
-              color: Theme.of(context).colorScheme.outline,//appCustomLightGray,
+              color:
+                  Theme.of(context).colorScheme.outline, //appCustomLightGray,
               thickness: 1,
             ),
           ),
@@ -224,17 +230,17 @@ class _TimetrackerFilterPageViewState extends State<TimetrackerFilterPageView> {
                         startDatePickerController.text = "";
                         endDatePickerController.text = "";
                         bloc.selectedProject = null;
-                        setState(() {
-
-                        });
+                        setState(() {});
                       },
-                      child: Text('filter_reset_button_title'.tr().toUpperCase(),
+                      child: Text(
+                          'filter_reset_button_title'.tr().toUpperCase(),
                           style: Theme.of(context)
                               .textTheme
                               .titleSmall
                               ?.copyWith(
                                   fontWeight: FontWeight.w500,
-                                  color: Theme.of(context).colorScheme.primary))),
+                                  color:
+                                      Theme.of(context).colorScheme.primary))),
                 ),
                 const SizedBox(width: 10),
                 Expanded(
@@ -261,7 +267,9 @@ class _TimetrackerFilterPageViewState extends State<TimetrackerFilterPageView> {
                             bloc.selectedProject?.projectName ?? "";
                       }
                       if (startDate.compareTo(endDate) > 0) {
-                        context.showSnackBar( 'timeOffJourney_addTimeOffScreen_dateValidation'.tr());
+                        context.showSnackBar(
+                            'timeOffJourney_addTimeOffScreen_dateValidation'
+                                .tr());
                         return;
                       }
                       Navigator.pop(
@@ -281,7 +289,6 @@ class _TimetrackerFilterPageViewState extends State<TimetrackerFilterPageView> {
           const SizedBox(height: 16)
         ]);
   }
-
 
   void openDatePicker(BuildContext context, bool isStartDate) {
     showDatePicker(

@@ -1,12 +1,10 @@
-
 sealed class AddTimeOffState {}
 
 class AddTimeOffInitialState extends AddTimeOffState {}
 
 class AddTimeOffLoadingState extends AddTimeOffState {}
 
-class AddTimeOffResultState extends AddTimeOffState {
-}
+class AddTimeOffResultState extends AddTimeOffState {}
 
 class AddTimeOffErrorState extends AddTimeOffState {
   final String error;

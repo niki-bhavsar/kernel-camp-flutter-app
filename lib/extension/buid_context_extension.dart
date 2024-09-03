@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-extension BuidcontextExtension on BuildContext{
-   showSnackBar(
+extension BuidcontextExtension on BuildContext {
+  showSnackBar(
     String message, {
     Duration? duration,
   }) {

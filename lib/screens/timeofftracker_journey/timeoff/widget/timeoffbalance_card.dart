@@ -26,7 +26,8 @@ class _TimeOffBalanceCardState extends State<TimeOffBalanceCard> {
     return Container(
       height: 90,
       decoration: BoxDecoration(
-        border: Border.all(color: Theme.of(context).colorScheme.surface, width: 1),
+        border:
+            Border.all(color: Theme.of(context).colorScheme.surface, width: 1),
         color: widget.cardColor,
         borderRadius: BorderRadius.circular(8),
       ),
@@ -67,7 +68,8 @@ class _TimeOffBalanceCardState extends State<TimeOffBalanceCard> {
             child: Text(
               "${widget.availableLeave}",
               style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                  fontWeight: FontWeight.w600, color: Theme.of(context).colorScheme.surface),
+                  fontWeight: FontWeight.w600,
+                  color: Theme.of(context).colorScheme.surface),
             ),
           ))
         ],

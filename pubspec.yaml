@@ -59,6 +59,7 @@ dependencies:
   firebase_core: ^3.4.0
   firebase_crashlytics: ^4.1.0
   firebase_remote_config: ^5.1.0
+  firebase_messaging: ^15.1.0
   # endregion
 
   ## region UI packages
@@ -66,7 +67,7 @@ dependencies:
   easy_web_view: ^2.1.0
   sticky_headers: ^0.3.0
   flutter_svg: ^2.0.10+1
-  flutter_adaptive_scaffold: ^0.2.2
+  flutter_adaptive_scaffold: ^0.2.4
   dropdown_search: ^5.0.6
   table_calendar: ^3.1.1
   ## endregion

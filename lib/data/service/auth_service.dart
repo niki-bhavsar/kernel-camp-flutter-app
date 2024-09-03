@@ -1,4 +1,4 @@
-
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:kernel_camp/data/entity/login_entity.dart';
 import 'package:kernel_camp/data/service/model/call_result.dart';
 import 'package:kernel_camp/util/device_info.dart';
@@ -6,15 +6,13 @@ import '../../app/env.dart';
 import 'base_service.dart';
 
 class AuthService extends BaseService {
-
-
   Future<CallResult<LoginEntity>> login(
-      String email,
-      String password,
-      ) async {
+    String email,
+    String password,
+  ) async {
     final params = await getDeviceInfo();
-      params["username"] = email;
-      params["password"] = password;
+    params["username"] = email;
+    params["password"] = password;
 
     final uri = Uri.parse("${Environment.baseUrl}?route=apiv2/auth/login");
     return safePostApiCall<LoginEntity>(
@@ -33,7 +31,7 @@ class AuthService extends BaseService {
     String versionCode = ""; //packageInfo.buildNumber;
 
     // todo: set fcm_token once firebase is integrated
-    params["fcm_token"] = "";
+    params["fcm_token"] = await FirebaseMessaging.instance.getToken() ?? "";
     // todo: set device_id once shared-pref is integrated
     params["device_id"] = "1";
 

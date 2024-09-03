@@ -22,12 +22,12 @@ class Project {
   });
 
   factory Project.fromJson(Map<String, dynamic> json) => Project(
-    projectId: json["project_id"],
-    projectName: json["projectName"],
-    projectStatusId: json["projectstatus_id"],
-    projectClientId: json["projectclientId"],
-    hourType: json["hourtype"],
-    projectManager: json["projectName"],
-    relationshipManager: json["project_manager"],
-  );
+        projectId: json["project_id"],
+        projectName: json["projectName"],
+        projectStatusId: json["projectstatus_id"],
+        projectClientId: json["projectclientId"],
+        hourType: json["hourtype"],
+        projectManager: json["projectName"],
+        relationshipManager: json["project_manager"],
+      );
 }

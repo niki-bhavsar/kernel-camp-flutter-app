@@ -21,8 +21,7 @@ class TaskEntity {
   factory TaskEntity.fromRawJson(String str) =>
       TaskEntity.fromJson(json.decode(str));
 
-  factory TaskEntity.fromJson(Map<String, dynamic> json) =>
-      TaskEntity(
+  factory TaskEntity.fromJson(Map<String, dynamic> json) => TaskEntity(
         message: json["message"],
         status: json["status"],
         clientName: json["client_name"],

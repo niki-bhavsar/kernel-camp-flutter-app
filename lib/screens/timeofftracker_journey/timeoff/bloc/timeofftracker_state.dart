@@ -1,6 +1,5 @@
 import 'package:kernel_camp/data/entity/time_off_list_entity.dart';
 
-
 sealed class TimeOffTrackerState {}
 
 class TimeOffTrackerInitialState extends TimeOffTrackerState {}

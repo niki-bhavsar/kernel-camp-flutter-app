@@ -21,8 +21,7 @@ class ContactEntity {
   factory ContactEntity.fromRawJson(String str) =>
       ContactEntity.fromJson(json.decode(str));
 
-  factory ContactEntity.fromJson(Map<String, dynamic> json) =>
-      ContactEntity(
+  factory ContactEntity.fromJson(Map<String, dynamic> json) => ContactEntity(
         message: json["message"],
         status: json["status"],
         method: json["method"],

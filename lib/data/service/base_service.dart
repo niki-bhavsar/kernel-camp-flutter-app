@@ -175,7 +175,8 @@ class BaseService {
     }
   }
 
-  Future<CallResult<T>> _parseError<T>(dynamic error, dynamic stacktrace) async {
+  Future<CallResult<T>> _parseError<T>(
+      dynamic error, dynamic stacktrace) async {
     Logger.root.info("Error: $error \nStacktrace: $stacktrace");
 
     if (!(await AppUtils.isConnected())) {

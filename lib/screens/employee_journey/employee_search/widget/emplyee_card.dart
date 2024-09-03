@@ -36,4 +36,3 @@ class EmployeeCard extends StatelessWidget {
     );
   }
 }
-

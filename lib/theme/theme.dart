@@ -4,30 +4,28 @@ import 'typography.dart';
 
 class AppTheme {
   static ThemeData theme = ThemeData(
-    useMaterial3: true,
-    colorScheme: lightColorScheme,
-    fontFamily: AppTypography.defaultFont,
-    textTheme: AppTypography.textTheme,
-    filledButtonTheme: _filledButtonTheme,
-    inputDecorationTheme: _inputDecorationTheme,
-    visualDensity: VisualDensity.standard,
-    floatingActionButtonTheme:  const FloatingActionButtonThemeData(
-        backgroundColor:  Color(0xff49672e),
-    )
-  );
+      useMaterial3: true,
+      colorScheme: lightColorScheme,
+      fontFamily: AppTypography.defaultFont,
+      textTheme: AppTypography.textTheme,
+      filledButtonTheme: _filledButtonTheme,
+      inputDecorationTheme: _inputDecorationTheme,
+      visualDensity: VisualDensity.standard,
+      floatingActionButtonTheme: const FloatingActionButtonThemeData(
+        backgroundColor: Color(0xff49672e),
+      ));
 
   static ThemeData darkTheme = ThemeData(
-    useMaterial3: true,
-    colorScheme: darkColorScheme,
-    fontFamily: AppTypography.defaultFont,
-    textTheme: AppTypography.textTheme,
-    filledButtonTheme: _filledButtonTheme,
-    inputDecorationTheme: _inputDecorationTheme,
-    visualDensity: VisualDensity.standard,
-      floatingActionButtonTheme:  const FloatingActionButtonThemeData(
-        backgroundColor:  Color(0xff49672e),
-      )
-  );
+      useMaterial3: true,
+      colorScheme: darkColorScheme,
+      fontFamily: AppTypography.defaultFont,
+      textTheme: AppTypography.textTheme,
+      filledButtonTheme: _filledButtonTheme,
+      inputDecorationTheme: _inputDecorationTheme,
+      visualDensity: VisualDensity.standard,
+      floatingActionButtonTheme: const FloatingActionButtonThemeData(
+        backgroundColor: Color(0xff49672e),
+      ));
 
   static final FilledButtonThemeData _filledButtonTheme = FilledButtonThemeData(
     style: ButtonStyle(
