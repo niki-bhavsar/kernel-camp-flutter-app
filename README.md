@@ -14,3 +14,23 @@ A few resources to get you started if this is your first Flutter project:
 For help getting started with Flutter development, view the
 [online documentation](https://docs.flutter.dev/), which offers tutorials,
 samples, guidance on mobile development, and a full API reference.
+
+```sh
+flutter build appbundle --release --flavor production
+```
+
+```sh
+flutter build web --dart-define-from-file=.env/prod.json
+```
+```sh
+cd build/web
+```
+```sh
+python3 -m http.server 8000
+```
+
+flutter run --flavor dev --dart-define-from-file=.env/prod.json
+flutter run --dart-define-from-file=.env/prod.json
+
+zip -r Native-Libs.zip build/app/intermediates/merged_native_libs/productionRelease/out/lib
+zip -d Native-Libs.zip "__MACOSX*"

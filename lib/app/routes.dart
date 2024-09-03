@@ -1,0 +1,153 @@
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:kernel_camp/screens/albums_journey/albums_page.dart';
+import 'package:kernel_camp/screens/authentication_journey/login_page.dart';
+import 'package:kernel_camp/screens/calendar_journey/calendar_page.dart';
+import 'package:kernel_camp/screens/dashboard_journey/dashboard_page.dart';
+import 'package:kernel_camp/screens/employee_journey/employee_search/employee_search_page.dart';
+import 'package:kernel_camp/screens/holiday_journey/holiday_page.dart';
+import 'package:kernel_camp/screens/notification_journey/notification_page.dart';
+import 'package:kernel_camp/screens/privacy_policy/privacy_policy_page.dart';
+import 'package:kernel_camp/screens/profile_journey/manage_profile/manage_profile_page.dart';
+import 'package:kernel_camp/screens/profile_journey/manage_user_skills/manage_user_skills_page.dart';
+import 'package:kernel_camp/screens/splash_journey/splash_page.dart';
+import 'package:kernel_camp/screens/timetracker_journey/timetracker/timetracker_page.dart';
+
+import '../screens/profile_journey/change_password/change_password_page.dart';
+import '../screens/profile_journey/user_profile/profile_page.dart';
+import '../screens/timeofftracker_journey/timeoff/timeofftracker_page.dart';
+
+enum AppRoute {
+  initialRoute(route: "/"),
+  splash(route: "splash"),
+  login(route: "login"),
+  dashboard(route: "dashboard"),
+  profile(route: "profile"),
+  holiday(route: "holiday"),
+  timeTracker(route: "time_tracker"),
+  timeOffTracker(route: "time_off_tracker"),
+  calendarView(route: "calendar_view"),
+  notification(route: "notification_list"),
+  manageProfile(route: "manage_profile"),
+  changePassword(route: "change_password"),
+  albums(route: "albums"),
+  manageUserSkills(route: "manage_user_skills"),
+  searchEmployee(route: "searchEmployee"),
+  privacyPolicy(route: "privacy-policy");
+
+  final String route;
+
+  const AppRoute({
+    required this.route,
+  });
+}
+
+class AppRouter {
+  static final GoRouter appRoutes = GoRouter(
+    debugLogDiagnostics: true,
+    routes: <RouteBase>[
+      GoRoute(
+        path: AppRoute.initialRoute.route,
+        builder: (context, state) => const SplashPage(),
+        routes: _routes,
+      ),
+    ],
+  );
+
+  static final _routes = <RouteBase>[
+    GoRoute(
+      name: "Login",
+      path: AppRoute.login.route,
+      builder: (context, state) => const LoginPage(),
+    ),
+    GoRoute(
+      path: AppRoute.dashboard.route,
+      builder: (context, state) => const DashboardPage(),
+    ),
+    GoRoute(
+      name: AppRoute.profile.route,
+      path: "${AppRoute.profile.route}/:profileId",
+      builder: (context, state) => ProfilePage(
+        profileId: state.pathParameters["profileId"] ?? "",
+      ),
+    ),
+    GoRoute(
+      name: AppRoute.holiday.route,
+      path: AppRoute.holiday.route,
+      builder: (context, state) => HolidayPage(),
+    ),
+    GoRoute(
+      name: AppRoute.timeTracker.route,
+      path: AppRoute.timeTracker.route,
+      builder: (context, state) => TimeTrackerPage(),
+    ),
+    GoRoute(
+      name: AppRoute.timeOffTracker.route,
+      path: AppRoute.timeOffTracker.route,
+      builder: (context, state) => TimeOffTrackerPage(),
+    ),
+    GoRoute(
+      name: AppRoute.calendarView.route,
+      path: AppRoute.calendarView.route,
+      builder: (context, state) => const CalendarPage(),
+    ),
+    GoRoute(
+      name: AppRoute.manageProfile.route,
+      path: AppRoute.manageProfile.route,
+      builder: (context, state) => const ManageProfilePage(),
+    ),
+    GoRoute(
+      name: AppRoute.changePassword.route,
+      path: AppRoute.changePassword.route,
+      builder: (context, state) => const ChangePasswordPage(),
+    ),
+    GoRoute(
+      name: AppRoute.albums.route,
+      path: AppRoute.albums.route,
+      builder: (context, state) => const AlbumsPage(),
+    ),
+    GoRoute(
+      name: AppRoute.manageUserSkills.route,
+      path: AppRoute.manageUserSkills.route,
+      builder: (context, state) => const ManageUserSkillsPage(),
+    ),
+    GoRoute(
+      name: AppRoute.searchEmployee.route,
+      path: AppRoute.searchEmployee.route,
+      builder: (context, state) => const EmployeeSearchPage(),
+    ),
+    GoRoute(
+      name: AppRoute.privacyPolicy.route,
+      path: AppRoute.privacyPolicy.route,
+      builder: (context, state) => const PrivacyPolicyPage(),
+    ),
+    GoRoute(
+      name: AppRoute.notification.route,
+      path: AppRoute.notification.route,
+      builder: (context, state) => NotificationPage(),
+    ),
+  ];
+}
+
+extension AppRoutesExtension on BuildContext {
+  Future<dynamic> navigate(AppRoute route) async {
+    return go("/${route.route}");
+  }
+
+  Future<dynamic> navigateAndPush(AppRoute route) async {
+    return push(namedLocation(
+      route.route,
+    ));
+  }
+
+  void navigateAndPush2(AppRoute route, String profileId) {
+    push(namedLocation(
+      route.name,
+      pathParameters: <String, String>{'profileId': profileId},
+    ));
+  }
+
+  navigateAndReplace(AppRoute route) {
+    replace("/${route.route}");
+  }
+}

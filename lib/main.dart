@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
-
-import 'app/app_setup.dart';
-import 'app/kernel_camp_app.dart';
+import 'package:go_router/go_router.dart';
+import 'package:kernel_camp/app/app.dart';
+import 'package:flutter_web_plugins/url_strategy.dart';
 
 void main() async {
-  await AppSetup.start();
+  await App().preLaunchSetup();
+
+  usePathUrlStrategy();
+  GoRouter.optionURLReflectsImperativeAPIs = true;
 
   runApp(const LocalizationApp(
     child: KernelCampApp(),

@@ -1,0 +1,24 @@
+name: Perform PR Check
+
+on:
+  pull_request:
+    types: [opened, synchronize]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: 📚 Checkout Repo
+        uses: actions/checkout@v4
+
+      - name: 📦 Setup Environment
+        uses: ./.github/actions/setup-environment
+
+      - name: 🛠️ Build with Android
+        run: dart analyze --fatal-infos
+
+      #- name: 🛠️ Build with Web
+      #  run: flutter build web
+

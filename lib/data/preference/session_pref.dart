@@ -1,0 +1,27 @@
+abstract interface class SessionPref {
+  setLoggedIn(bool loggedIn);
+
+  bool isLoggedIn();
+
+  setAuthToken(String authToken);
+
+  String getAuthToken();
+
+  setUserId(String id);
+
+  String getUserId();
+
+  setUserName(String id);
+
+  String getUserName();
+
+  setUserImage(String image);
+
+  String getUserImage();
+
+  setUserDepartment(String designation);
+
+  getUserDepartment();
+
+  clear();
+}
