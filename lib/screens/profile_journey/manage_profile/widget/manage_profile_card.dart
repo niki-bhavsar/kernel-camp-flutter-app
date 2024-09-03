@@ -6,7 +6,6 @@ import 'package:kernel_camp/data/entity/model/contact.dart';
 import 'package:kernel_camp/data/entity/model/expertise.dart';
 import 'package:kernel_camp/extension/buid_context_extension.dart';
 import 'package:kernel_camp/theme/assets.dart';
-import 'package:kernel_camp/theme/colors.dart';
 import 'package:kernel_camp/util/intl_util.dart';
 import 'package:kernel_camp/widget/circle_profile_avatar.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -358,7 +357,7 @@ class _ProfileListTile extends StatelessWidget {
       onTap: onTap,
       contentPadding: EdgeInsets.zero,
       leading: CircleAvatar(
-        backgroundColor: appCustomLightGreenColor,
+        backgroundColor: Theme.of(context).colorScheme.primaryContainer,
         child: SvgPicture.asset(
           icon,
           width: 24,

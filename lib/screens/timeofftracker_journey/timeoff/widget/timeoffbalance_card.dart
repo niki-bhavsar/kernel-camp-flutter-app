@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import '../../../../theme/colors.dart';
 
 class TimeOffBalanceCard extends StatefulWidget {
   final double availableLeave;
@@ -27,7 +26,7 @@ class _TimeOffBalanceCardState extends State<TimeOffBalanceCard> {
     return Container(
       height: 90,
       decoration: BoxDecoration(
-        border: Border.all(color: appCustomWhiteColor, width: 1),
+        border: Border.all(color: Theme.of(context).colorScheme.surface, width: 1),
         color: widget.cardColor,
         borderRadius: BorderRadius.circular(8),
       ),
@@ -49,14 +48,14 @@ class _TimeOffBalanceCardState extends State<TimeOffBalanceCard> {
                     widget.cardText,
                     style: Theme.of(context).textTheme.titleMedium?.copyWith(
                           fontWeight: FontWeight.w600,
-                          color: appCustomWhiteColor,
+                          color: Theme.of(context).colorScheme.surface,
                         ),
                   ),
                   Text(
                     "${widget.totalLeave} Leaves",
                     style: Theme.of(context).textTheme.titleSmall?.copyWith(
                         fontWeight: FontWeight.w300,
-                        color: appCustomWhiteColor),
+                        color: Theme.of(context).colorScheme.surface),
                   ),
                 ],
               ),
@@ -68,7 +67,7 @@ class _TimeOffBalanceCardState extends State<TimeOffBalanceCard> {
             child: Text(
               "${widget.availableLeave}",
               style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                  fontWeight: FontWeight.w600, color: appCustomWhiteColor),
+                  fontWeight: FontWeight.w600, color: Theme.of(context).colorScheme.surface),
             ),
           ))
         ],

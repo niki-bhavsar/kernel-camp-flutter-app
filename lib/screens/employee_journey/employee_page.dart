@@ -37,6 +37,7 @@ class _EmployeeScaffold extends StatelessWidget {
       appBar: AppBar(
         title: const Text('Employees'),
         centerTitle: false,
+        automaticallyImplyLeading: false,
         actions: [
           IconButton(
             onPressed: () {
@@ -47,7 +48,7 @@ class _EmployeeScaffold extends StatelessWidget {
               width: 24,
               height: 24,
               colorFilter: ColorFilter.mode(
-                Theme.of(context).primaryColor,
+                Theme.of(context).colorScheme.primary,
                 BlendMode.srcIn,
               ),
             ),

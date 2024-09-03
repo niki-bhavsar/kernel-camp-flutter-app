@@ -1,4 +1,5 @@
 import 'dart:async';
+
 import 'package:easy_localization/easy_localization.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
@@ -10,9 +11,9 @@ import 'package:kernel_camp/app/routes.dart';
 import 'package:kernel_camp/data/entity/model/manager.dart';
 import 'package:kernel_camp/data/repository/timeoff_repository.dart';
 import 'package:kernel_camp/extension/buid_context_extension.dart';
-import 'package:kernel_camp/theme/colors.dart';
 import 'package:kernel_camp/util/keyboard_util.dart';
 import 'package:logging/logging.dart';
+
 import '../../../theme/assets.dart';
 import '../../../widget/progress.dart';
 import 'addtimeoff_bloc.dart';
@@ -99,7 +100,7 @@ class _AddTimeOffViewState extends State<_AddTimeOffView> {
               Text(
                 'timeOffJourney_addTimeOffScreen_leaveType'.tr(),
                 style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w600, color: appCustomDarkGray),
+                    fontWeight: FontWeight.w600, color: Theme.of(context).colorScheme.inverseSurface),
               ),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceAround,
@@ -153,12 +154,12 @@ class _AddTimeOffViewState extends State<_AddTimeOffView> {
                   Text(
                     'timeOffJourney_addTimeOffScreen_sickLeave'.tr(),
                     style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.w500, color: appCustomDarkGray),
+                        fontWeight: FontWeight.w500, color: Theme.of(context).colorScheme.inverseSurface),
                   ),
                   const Spacer(),
                   Switch(
                     value: _sickLeave,
-                    activeColor: appCustomGreenColor,
+                    activeColor: Theme.of(context).colorScheme.primary,
                     onChanged: (bool value) {
                       setState(() {
                         _sickLeave = value;
@@ -175,7 +176,7 @@ class _AddTimeOffViewState extends State<_AddTimeOffView> {
                       'timeOffJourney_addTimeOffScreen_attachment'.tr(),
                       style: Theme.of(context).textTheme.titleSmall?.copyWith(
                           fontWeight: FontWeight.w400,
-                          color: appCustomDarkGray),
+                          color: Theme.of(context).colorScheme.inverseSurface),
                     ),
                     const Spacer(),
                     IconButton(
@@ -190,15 +191,15 @@ class _AddTimeOffViewState extends State<_AddTimeOffView> {
                       Assets.icPdf,
                       width: 16,
                       height: 16,
-                      colorFilter: const ColorFilter.mode(
-                          appCustomGreenColor, BlendMode.dstIn),
+                      colorFilter:  ColorFilter.mode(
+                          Theme.of(context).colorScheme.primary, BlendMode.dstIn),
                     ),
                     const SizedBox(width: 10),
                     Text(
                       _paths?.single.name ?? "",
                       style: Theme.of(context).textTheme.titleMedium?.copyWith(
                           fontWeight: FontWeight.w400,
-                          color: appCustomBlackColor),
+                          color: Theme.of(context).colorScheme.shadow),
                     ),
                     const Spacer(),
                     IconButton(
@@ -207,15 +208,15 @@ class _AddTimeOffViewState extends State<_AddTimeOffView> {
                           Assets.icDelete,
                           width: 16,
                           height: 16,
-                          colorFilter: const ColorFilter.mode(
-                              appCustomGreenColor, BlendMode.dstIn),
+                          colorFilter:  ColorFilter.mode(
+                              Theme.of(context).colorScheme.primary, BlendMode.dstIn),
                         )),
                   ],
                 ),
               if (_fileSelected)
-                const Divider(
+                 Divider(
                   height: 1,
-                  color: appCustomBlackColor,
+                  color: Theme.of(context).colorScheme.shadow,//appCustomBlackColor,
                 )
             ],
           ),

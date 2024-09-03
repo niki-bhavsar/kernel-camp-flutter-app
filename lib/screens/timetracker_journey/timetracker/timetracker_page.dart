@@ -10,10 +10,10 @@ import 'package:kernel_camp/screens/timetracker_journey/addtimecard/addtimecard_
 import 'package:kernel_camp/screens/timetracker_journey/timetracker/timetracker_bloc.dart';
 import 'package:kernel_camp/screens/timetracker_journey/timetracker/widget/timetracker_filter_page.dart';
 import 'package:kernel_camp/theme/assets.dart';
-import 'package:kernel_camp/theme/colors.dart';
 import 'package:kernel_camp/widget/progress.dart';
 import 'package:kernel_camp/widget/state_view.dart';
 import 'package:sticky_headers/sticky_headers.dart';
+
 import '../../../data/repository/timecard_repository.dart';
 import 'bloc/timetracker_event.dart';
 import 'bloc/timetracker_state.dart';
@@ -64,9 +64,9 @@ class _TimeTrackerScaffold extends StatelessWidget {
               Assets.icFilter,
               width: 24,
               height: 24,
-              colorFilter: const ColorFilter.mode(
-                appCustomGreenColor,
-                BlendMode.dstIn,
+              colorFilter:  ColorFilter.mode(
+                Theme.of(context).colorScheme.primary,
+                BlendMode.srcIn,
               ),
             ),
           ),
@@ -120,9 +120,9 @@ class _TimeTrackerScaffold extends StatelessWidget {
                 .add(TimetrackerFetchEvent(filters: filter));
           }
         },
-        child: const Icon(
+        child:  Icon(
           Icons.add,
-          color: appCustomWhiteColor,
+          color: Theme.of(context).colorScheme.surface,
         ),
       ),
     );
@@ -194,7 +194,7 @@ class _TimeTrackerList extends StatelessWidget {
                                 .titleSmall
                                 ?.copyWith(
                                     fontWeight: FontWeight.w600,
-                                    color: appCustomLightGray),
+                                    color: Theme.of(context).colorScheme.outline),
                           ),
                           const Spacer(),
                           Text(
@@ -205,7 +205,7 @@ class _TimeTrackerList extends StatelessWidget {
                                 .titleSmall
                                 ?.copyWith(
                                     fontWeight: FontWeight.w600,
-                                    color: appCustomLightGray),
+                                    color: Theme.of(context).colorScheme.outline),
                           ),
                         ],
                       )),
@@ -236,7 +236,7 @@ class _TimeTrackerCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
-      color: appCustomWhiteColor,
+      color: Theme.of(context).colorScheme.surface,
       elevation: 1.0,
       margin: const EdgeInsets.symmetric(horizontal: 15, vertical: 8),
       child: ListTile(
@@ -254,12 +254,12 @@ class _TimeTrackerCard extends StatelessWidget {
           style: Theme.of(context)
               .textTheme
               .titleSmall
-              ?.copyWith(fontWeight: FontWeight.w300, color: appCustomDarkGray),
+              ?.copyWith(fontWeight: FontWeight.w300, color: Theme.of(context).colorScheme.inverseSurface),
         ),
         leading: Container(
           decoration: BoxDecoration(
-            border: Border.all(color: appCustomWhiteColor, width: 1),
-            color: appCustomLightGreenColor,
+            border: Border.all(color: Theme.of(context).colorScheme.surface, width: 1),
+            color: Theme.of(context).colorScheme.primaryContainer,
             borderRadius: BorderRadius.circular(8),
           ),
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
@@ -269,7 +269,7 @@ class _TimeTrackerCard extends StatelessWidget {
                 "${timeCard.taskHours.toString()} \n hours",
                 textAlign: TextAlign.center,
                 style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                    fontWeight: FontWeight.w500, color: appCustomDarkGray),
+                    fontWeight: FontWeight.w500, color: Theme.of(context).colorScheme.inverseSurface),
               ),
             ],
           ),
@@ -314,7 +314,7 @@ class SelectedFilter extends StatelessWidget {
           return InputChip(
             label: Text(value),
             labelStyle: Theme.of(context).textTheme.titleSmall?.copyWith(
-                fontWeight: FontWeight.w400, color: appCustomGreenColor),
+                fontWeight: FontWeight.w400, color: Theme.of(context).colorScheme.primary),
             deleteIcon: SvgPicture.asset(
               Assets.icDelete,
               width: 16,

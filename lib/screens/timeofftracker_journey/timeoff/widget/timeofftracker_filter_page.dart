@@ -1,6 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:kernel_camp/theme/colors.dart';
 
 class TimeOffTrackerFilterPage extends StatefulWidget {
   final Map<String, String> filter;
@@ -35,14 +34,14 @@ class _TimeOffTrackerFilterPageState extends State<TimeOffTrackerFilterPage> {
             padding: const EdgeInsets.all(20),
             child: Text('timeOffJourney_timeOffFilter_title'.tr(),
                 style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w600, color: appCustomGreenColor)
+                    fontWeight: FontWeight.w600, color: Theme.of(context).colorScheme.primary)
             ),
           ),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 20),
             child: Text('timeOffJourney_timeOffFilter_showLeave'.tr(),
                 style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w500, color: appCustomGrayColor)
+                    fontWeight: FontWeight.w500, color: Theme.of(context).colorScheme.onSurfaceVariant)
             ),
           ),
           Container(
@@ -54,7 +53,7 @@ class _TimeOffTrackerFilterPageState extends State<TimeOffTrackerFilterPage> {
                 leaveArray.length,
                     (int index) {
               return ChoiceChip(
-                selectedColor: appCustomGreenColor,
+                selectedColor: Theme.of(context).colorScheme.primary,
                 label: Text(leaveArray[index],
                     style: Theme.of(context)
                         .textTheme
@@ -75,7 +74,7 @@ class _TimeOffTrackerFilterPageState extends State<TimeOffTrackerFilterPage> {
           padding: const EdgeInsets.only(left: 20, top: 20),
           child: Text('timeOffJourney_timeOffFilter_leaveStatus'.tr(),
               style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                  fontWeight: FontWeight.w500, color: appCustomGrayColor)
+                  fontWeight: FontWeight.w500, color: Theme.of(context).colorScheme.onSurfaceVariant)
           )
       ),
       Container(
@@ -87,8 +86,9 @@ class _TimeOffTrackerFilterPageState extends State<TimeOffTrackerFilterPage> {
             statusArray.length,
             (int index) {
               return ChoiceChip(
-                selectedColor: appCustomGreenColor,
-                label: Text(statusArray[index],
+                selectedColor: Theme.of(context).colorScheme.primary,
+                label: Text(
+                    statusArray[index],
                     style: Theme.of(context)
                         .textTheme
                         .titleSmall
@@ -108,7 +108,7 @@ class _TimeOffTrackerFilterPageState extends State<TimeOffTrackerFilterPage> {
           padding: const EdgeInsets.only(left: 20, top: 20),
           child: Text('timeOffJourney_timeOffFilter_leaveType'.tr(),
               style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                  fontWeight: FontWeight.w500, color: appCustomGrayColor)
+                  fontWeight: FontWeight.w500, color: Theme.of(context).colorScheme.onSurfaceVariant)
           )
       ),
       Container(
@@ -120,7 +120,7 @@ class _TimeOffTrackerFilterPageState extends State<TimeOffTrackerFilterPage> {
             typeArray.length,
             (int index) {
               return ChoiceChip(
-                selectedColor: appCustomGreenColor,
+                selectedColor: Theme.of(context).colorScheme.primary,
                 label: Text(typeArray[index],
                     style: Theme.of(context)
                         .textTheme
@@ -138,10 +138,10 @@ class _TimeOffTrackerFilterPageState extends State<TimeOffTrackerFilterPage> {
           ).toList(),
         ),
       ),
-      const Padding(
-        padding: EdgeInsets.symmetric(horizontal: 20),
+       Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 20),
         child: Divider(
-          color: appCustomLightGray,
+          color: Theme.of(context).colorScheme.outline,//appCustomLightGray,
           thickness: 1,
         ),
       ),
@@ -165,14 +165,14 @@ class _TimeOffTrackerFilterPageState extends State<TimeOffTrackerFilterPage> {
                   child: Text('filter_reset_button_title'.tr().toUpperCase(),
                       style: Theme.of(context).textTheme.titleSmall?.copyWith(
                           fontWeight: FontWeight.w500,
-                          color: appCustomGreenColor))),
+                          color: Theme.of(context).colorScheme.primary))),
             ),
             const SizedBox(width: 10),
             Expanded(
               flex: 1,
               child: OutlinedButton(
                 style: OutlinedButton.styleFrom(
-                  backgroundColor: appCustomGreenColor,
+                  backgroundColor: Theme.of(context).colorScheme.primary,
                   shape: const RoundedRectangleBorder(
                       borderRadius: BorderRadius.all(Radius.circular(8)
                       )
@@ -184,7 +184,7 @@ class _TimeOffTrackerFilterPageState extends State<TimeOffTrackerFilterPage> {
                 child: Text('filter_submit_button_title'.tr().toUpperCase(),
                     style: Theme.of(context).textTheme.titleSmall?.copyWith(
                         fontWeight: FontWeight.w500,
-                        color: appCustomWhiteColor)),
+                        color: Theme.of(context).colorScheme.surface)),
               ),
             ),
           ],

@@ -7,8 +7,8 @@ import 'package:kernel_camp/data/repository/dashboard_repository.dart';
 import 'package:kernel_camp/screens/calendar_journey/bloc/calendar_events.dart';
 import 'package:kernel_camp/screens/calendar_journey/bloc/calendar_state.dart';
 import 'package:kernel_camp/screens/calendar_journey/calendar_bloc.dart';
-import 'package:kernel_camp/theme/colors.dart';
 import 'package:table_calendar/table_calendar.dart';
+
 import '../../data/entity/model/calendar_event.dart';
 import '../../widget/progress.dart';
 import '../../widget/state_view.dart';
@@ -107,20 +107,20 @@ class _CalendarViewState extends State<_CalendarView> {
       rowHeight: 40,
       daysOfWeekStyle: DaysOfWeekStyle(
         dowTextFormatter: (date, locale) => DateFormat.E(locale).format(date),
-        weekendStyle: const TextStyle(color: appCustomGreenColor),
-        weekdayStyle: const TextStyle(color: appCustomGreenColor),
+        weekendStyle:  TextStyle(color: Theme.of(context).colorScheme.primary),
+        weekdayStyle:  TextStyle(color: Theme.of(context).colorScheme.primary),
       ),
         headerStyle: const HeaderStyle(
           formatButtonVisible: false,
           titleCentered: true
         ),
-        calendarStyle: const CalendarStyle(
-          defaultTextStyle: TextStyle(color: appCustomDarkGray),
+        calendarStyle:  CalendarStyle(
+          defaultTextStyle: TextStyle(color: Theme.of(context).colorScheme.inverseSurface),
           outsideDaysVisible: false,
-          todayTextStyle: TextStyle(color: Colors.white),
-          todayDecoration : BoxDecoration(color: appCustomGreenColor, shape: BoxShape.circle),
-          selectedDecoration : BoxDecoration(color: appCustomLightGreenColor, shape: BoxShape.circle),
-          holidayDecoration :  BoxDecoration(border: Border.fromBorderSide(BorderSide(color: appCustomGreenColor, width: 1)), shape: BoxShape.circle),
+          todayTextStyle:  const TextStyle(color: Colors.white),
+          todayDecoration :  BoxDecoration(color: Theme.of(context).colorScheme.primary, shape: BoxShape.circle),
+          selectedDecoration :  BoxDecoration(color: Theme.of(context).colorScheme.primaryContainer, shape: BoxShape.circle),
+          holidayDecoration :  BoxDecoration(border: Border.fromBorderSide(BorderSide(color: Theme.of(context).colorScheme.primary, width: 1)), shape: BoxShape.circle),
         ),
         eventLoader: _getEventsForDay,
         calendarBuilders: CalendarBuilders(
@@ -136,9 +136,9 @@ class _CalendarViewState extends State<_CalendarView> {
                   padding: const EdgeInsets.all(1),
                   child: Container(
                     width: 5,
-                    decoration: const BoxDecoration(
+                    decoration:  BoxDecoration(
                         shape: BoxShape.circle,
-                        color: appCustomGreenColor
+                        color: Theme.of(context).colorScheme.primary
                     ),
                   ),
                 );

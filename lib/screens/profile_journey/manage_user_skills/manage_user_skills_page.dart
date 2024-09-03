@@ -6,8 +6,8 @@ import 'package:kernel_camp/app/routes.dart';
 import 'package:kernel_camp/data/entity/model/expertise.dart';
 import 'package:kernel_camp/extension/buid_context_extension.dart';
 import 'package:kernel_camp/screens/profile_journey/manage_user_skills/bloc/manage_user_skills_state.dart';
+
 import '../../../data/repository/contact_repository.dart';
-import '../../../theme/colors.dart';
 import '../../../widget/progress.dart';
 import '../../../widget/state_view.dart';
 import 'bloc/manage_user_skills_event.dart';
@@ -152,7 +152,7 @@ class _ManageUserSkillsCardState extends State<_ManageUserSkillsCard> {
       selectedIndex = widget.expertise.expertiseLevel;
     }
     return Container(
-      color: appCustomWhiteColor,
+      color: Theme.of(context).colorScheme.surface,
       margin: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
       child: ListTile(
         title: Text(
@@ -174,7 +174,7 @@ class _ManageUserSkillsCardState extends State<_ManageUserSkillsCard> {
               child: Text(
                 _skillsText(selectedIndex),
                 style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w400, color: appCustomWhiteColor),
+                    fontWeight: FontWeight.w400, color: Theme.of(context).colorScheme.surface),
               ),
             ),
             onSelected: (value) {

@@ -4,7 +4,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:kernel_camp/util/text_util.dart';
 
 import '../../../data/entity/model/manager.dart';
-import '../../../theme/colors.dart';
 import '../../../util/intl_util.dart';
 import 'addtimeoff_bloc.dart';
 
@@ -106,8 +105,8 @@ class _AddTimeOffFormViewState extends State<AddTimeOffFormView> {
             },
             autoValidateMode:  bloc.autoValidateMode,
             itemAsString: (Manager manager) => manager.userName ?? "",
-            dropdownDecoratorProps: const DropDownDecoratorProps(
-              baseStyle: TextStyle(
+            dropdownDecoratorProps:  DropDownDecoratorProps(
+              baseStyle: const TextStyle(
                 fontSize: 16,
                 letterSpacing: 0,
                 fontWeight: FontWeight.w600,
@@ -115,7 +114,7 @@ class _AddTimeOffFormViewState extends State<AddTimeOffFormView> {
               dropdownSearchDecoration: InputDecoration(
                 labelText: "Select TL/HOD",
                 labelStyle: TextStyle(
-                  color: appCustomGreenColor,
+                  color: Theme.of(context).colorScheme.primary,
                 ),
               ),
             ),

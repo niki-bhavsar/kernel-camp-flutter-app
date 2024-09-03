@@ -65,7 +65,7 @@ class _HolidayScaffold extends StatelessWidget {
               Assets.icFilter,
               width: 24,
               height: 24,
-              colorFilter: const ColorFilter.mode(appCustomGreenColor,BlendMode.dstIn),
+              colorFilter:  ColorFilter.mode(Theme.of(context).colorScheme.primary,BlendMode.srcIn),
             ),
           ),
         ],
@@ -160,12 +160,12 @@ class _HolidayCard extends StatelessWidget {
     DateTime todayDate = DateTime.now();
 
     if(holiday.holidayDate.compareTo(todayDate) > 0){
-      dateColor = appCustomLightGreenColor;
+      dateColor = Theme.of(context).colorScheme.primaryContainer;
     }else{
       dateColor = appCustomPinkColor;
     }
     return Card(
-      color: appCustomWhiteColor,
+      color: Theme.of(context).colorScheme.surface,
       elevation: 1.0,
       margin: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
       child: ListTile(
@@ -184,11 +184,11 @@ class _HolidayCard extends StatelessWidget {
               .of(context)
               .textTheme
               .bodyMedium
-              ?.copyWith(fontWeight: FontWeight.w300, color: appCustomDarkGray),
+              ?.copyWith(fontWeight: FontWeight.w300, color: Theme.of(context).colorScheme.inverseSurface),
         ),
         leading: Container(
           decoration: BoxDecoration(
-            border: Border.all(color: appCustomWhiteColor, width: 1),
+            border: Border.all(color: Theme.of(context).colorScheme.surface, width: 1),
             color: dateColor,
             borderRadius: BorderRadius.circular(8),
           ),
@@ -202,7 +202,7 @@ class _HolidayCard extends StatelessWidget {
                     .textTheme
                     .titleLarge
                     ?.copyWith(
-                    fontWeight: FontWeight.w600, color: appCustomDarkGray),
+                    fontWeight: FontWeight.w600, color: Colors.black),
               ),
               Text(
                 IntlUtil.getMonth(holiday.holidayDate) ?? "", //"Jan"
@@ -211,7 +211,7 @@ class _HolidayCard extends StatelessWidget {
                     .textTheme
                     .bodyMedium
                     ?.copyWith(
-                    fontWeight: FontWeight.w300, color: appCustomDarkGray),
+                    fontWeight: FontWeight.w300, color: Colors.black),
               )
             ],
           ),
@@ -257,7 +257,7 @@ class SelectedFilter extends StatelessWidget {
           return InputChip(
             label: Text(value),
             labelStyle: Theme.of(context).textTheme.titleSmall?.copyWith(
-                fontWeight: FontWeight.w400, color: appCustomGreenColor),
+                fontWeight: FontWeight.w400, color: Theme.of(context).colorScheme.primary),
             deleteIcon:SvgPicture.asset(
               Assets.icDelete,
               width: 16,

@@ -10,7 +10,6 @@ import 'package:kernel_camp/screens/setting_journey/bloc/setting_event.dart';
 import 'package:kernel_camp/screens/setting_journey/bloc/setting_state.dart';
 import 'package:kernel_camp/screens/setting_journey/setting_bloc.dart';
 import 'package:kernel_camp/theme/assets.dart';
-import 'package:kernel_camp/theme/colors.dart';
 import 'package:kernel_camp/util/url_launcher_util.dart';
 import 'package:kernel_camp/widget/progress.dart';
 
@@ -51,7 +50,7 @@ class SettingPage extends StatelessWidget {
       title: 'settingsJourney_settingsScreen_menuPrivacyPolicy'.tr(),
       icon: Assets.icEncrypted,
       onTap: (context) {
-        UrlLauncherUtil.openUrl(AppConstant.privacyPolicyUrl);
+        context.navigateAndPush(AppRoute.privacyPolicy);
       },
     ),
     SettingMenu(
@@ -69,6 +68,7 @@ class SettingPage extends StatelessWidget {
       appBar: AppBar(
         title: Text('settingsJourney_settingsScreen_title'.tr()),
         centerTitle: false,
+        automaticallyImplyLeading: false,
       ),
       body: BlocProvider(
         create: (_) => SettingBloc(
@@ -160,7 +160,7 @@ class _SettingMenuCard extends StatelessWidget {
         ),
         trailing: const Icon(Icons.navigate_next_rounded),
         leading: CircleAvatar(
-          backgroundColor: appCustomLightGreenColor,
+          backgroundColor: Theme.of(context).colorScheme.primaryContainer,
           child: Padding(
             padding: const EdgeInsets.all(8.0),
             child: SvgPicture.asset(

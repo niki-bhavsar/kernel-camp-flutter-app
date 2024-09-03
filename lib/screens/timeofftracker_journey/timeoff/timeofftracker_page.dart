@@ -67,7 +67,7 @@ class _TimeOffTrackerScaffold extends StatelessWidget {
               width: 24,
               height: 24,
               colorFilter:
-                  const ColorFilter.mode(appCustomGreenColor, BlendMode.dstIn),
+                   ColorFilter.mode(Theme.of(context).colorScheme.primary, BlendMode.srcIn),
             ),
           ),
         ],
@@ -116,9 +116,9 @@ class _TimeOffTrackerScaffold extends StatelessWidget {
             if(context.mounted) context.read<TimeOffTrackerBloc>().add(TimeOffTrackerFetchEvent());
           });
         },
-        child: const Icon(
+        child:  Icon(
           Icons.add,
-          color: appCustomWhiteColor,
+          color: Theme.of(context).colorScheme.surface,
         ),
       ),
     );
@@ -154,7 +154,7 @@ class _TimeOffTrackerLeaveBalanceView extends StatelessWidget {
             child: Text(
               'timeOffJourney_timeOffScreen_leaveBalance'.tr(),
               style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                  fontWeight: FontWeight.w600, color: appCustomDarkGray),
+                  fontWeight: FontWeight.w600, color: Theme.of(context).colorScheme.inverseSurface),
             )),
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -168,7 +168,7 @@ class _TimeOffTrackerLeaveBalanceView extends StatelessWidget {
                       availableLeave: leaveInfo?.availableSickLeaves ?? 0,
                       totalLeave: leaveInfo?.sickLeave ?? 0.0,
                       cardText: 'timeOffJourney_timeOffScreen_sick'.tr(),
-                      cardColor: appCustomRedColor,
+                      cardColor: Theme.of(context).colorScheme.error,
                       cardImage: Assets.icSick)),
               const SizedBox(width: 10),
               Expanded(
@@ -209,7 +209,7 @@ class _TimeOffTrackerList extends StatelessWidget {
             child: Text(
               'timeOffJourney_timeOffScreen_leaveRequest'.tr(),
               style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                  fontWeight: FontWeight.w600, color: appCustomDarkGray),
+                  fontWeight: FontWeight.w600, color: Theme.of(context).colorScheme.inverseSurface),
             )),
         Expanded(
             child: ListView.separated(
@@ -234,7 +234,7 @@ class _TimeOffTrackerCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
-        color: appCustomWhiteColor,
+        color: Theme.of(context).colorScheme.surface,
         elevation: 1.0,
         margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
         child: Container(
@@ -250,16 +250,16 @@ class _TimeOffTrackerCard extends StatelessWidget {
                       ? "${timeOff?.leaveDay} day(s)"
                       : "${timeOff?.hours} Hour(s)",
                   style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                      fontWeight: FontWeight.w700, color: appCustomBlackColor),
+                      fontWeight: FontWeight.w700, color: Theme.of(context).colorScheme.shadow),
                 ),
-                const VerticalDivider(
-                  color: appCustomLightGray,
+                 VerticalDivider(
+                  color: Theme.of(context).colorScheme.outline,//appCustomLightGray,
                   thickness: 1,
                 ),
                 Text(
                   timeOff?.leaveTypeString() ?? "",
                   style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                      fontWeight: FontWeight.w300, color: appCustomLightGray),
+                      fontWeight: FontWeight.w300, color: Theme.of(context).colorScheme.outline),
                 ),
                 const Spacer(),
                 Container(
@@ -267,7 +267,7 @@ class _TimeOffTrackerCard extends StatelessWidget {
                   width: 70,
                   height: 22,
                   decoration: BoxDecoration(
-                    border: Border.all(color: appCustomWhiteColor, width: 1),
+                    border: Border.all(color: Theme.of(context).colorScheme.surface, width: 1),
                     color: timeOff?.statusColor(),
                     borderRadius: BorderRadius.circular(100),
                   ),
@@ -275,7 +275,7 @@ class _TimeOffTrackerCard extends StatelessWidget {
                     timeOff?.status ?? "",
                     style: Theme.of(context).textTheme.titleSmall?.copyWith(
                         fontWeight: FontWeight.w400,
-                        color: appCustomWhiteColor),
+                        color: Theme.of(context).colorScheme.surface),
                   ),
                 )
               ],
@@ -285,12 +285,12 @@ class _TimeOffTrackerCard extends StatelessWidget {
               maxLines: 3,
               timeOff?.details ?? "",
               style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                  fontWeight: FontWeight.w400, color: appCustomBlackColor),
+                  fontWeight: FontWeight.w400, color: Theme.of(context).colorScheme.shadow),
             ),
             leading: Container(
               decoration: BoxDecoration(
-                border: Border.all(color: appCustomLightGray, width: 0.5),
-                color: appCustomWhiteColor,
+                border: Border.all(color: Theme.of(context).colorScheme.outline, width: 0.5),
+                color: Theme.of(context).colorScheme.surface,
                 borderRadius: BorderRadius.circular(8),
               ),
               height: MediaQuery.of(context).size.height,
@@ -316,7 +316,7 @@ class _TimeOffTrackerCard extends StatelessWidget {
                                   .titleSmall
                                   ?.copyWith(
                                       fontWeight: FontWeight.w600,
-                                      color: appCustomWhiteColor)))),
+                                      color: Theme.of(context).colorScheme.surface)))),
                   const SizedBox(height: 2),
                   Expanded(
                       child: Text(

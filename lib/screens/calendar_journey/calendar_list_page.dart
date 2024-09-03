@@ -54,7 +54,7 @@ class _CalendarCard extends StatelessWidget {
             Container(
               height: 5,
               width: 5,
-              decoration: const BoxDecoration(color: appCustomGreenColor, shape: BoxShape.circle),
+              decoration:  BoxDecoration(color: Theme.of(context).colorScheme.primary, shape: BoxShape.circle),
             ),
             const SizedBox(width: 5),
             Text(
@@ -63,7 +63,7 @@ class _CalendarCard extends StatelessWidget {
                   .of(context)
                   .textTheme
                   .bodyMedium
-                  ?.copyWith(fontWeight: FontWeight.w300),
+                  ?.copyWith(fontWeight: FontWeight.w300, color: Colors.black),
             ),
           ],
         ),

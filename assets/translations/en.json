@@ -125,7 +125,6 @@
   "profileJourney_changePasswordScreen_newPassword_validation":"Please enter new password",
   "profileJourney_changePasswordScreen_confirmPassword_validation":"Please enter confirm password",
   "profileJourney_changePasswordScreen_password_match":"Password does not match",
-  "profileJourney_changePasswordScreen_success_message":"Password updated successfully."
-
-
+  "profileJourney_changePasswordScreen_success_message":"Password updated successfully.",
+  "albumsJourney_albums_title":"Albums"
 }

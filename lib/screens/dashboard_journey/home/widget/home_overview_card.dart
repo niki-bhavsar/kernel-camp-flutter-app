@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import '../../../../theme/colors.dart';
 
 class HomeOverviewCard extends StatefulWidget {
   final String cardImage;
@@ -55,7 +54,7 @@ class _HomeOverviewCardState extends State<HomeOverviewCard> {
                 widget.cardText,
                 style: Theme.of(context).textTheme.titleSmall?.copyWith(
                       fontWeight: FontWeight.w400,
-                      color: appCustomDarkGray,
+                      color: Colors.black//Theme.of(context).colorScheme.inverseSurface,//appCustomDarkGray,
                     ),
               ),
               Text(

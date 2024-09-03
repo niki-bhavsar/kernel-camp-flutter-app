@@ -1,19 +1,20 @@
 import 'dart:async';
+
+import 'package:dropdown_search/dropdown_search.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:kernel_camp/data/entity/model/task.dart';
-import 'package:kernel_camp/extension/buid_context_extension.dart';
-import 'package:kernel_camp/theme/colors.dart';
-import 'package:dropdown_search/dropdown_search.dart';
 import 'package:get_it/get_it.dart';
 import 'package:kernel_camp/app/routes.dart';
-import 'package:kernel_camp/widget/state_view.dart';
-import 'package:kernel_camp/widget/progress.dart';
 import 'package:kernel_camp/data/entity/model/project.dart';
+import 'package:kernel_camp/data/entity/model/task.dart';
+import 'package:kernel_camp/data/preference/session_pref.dart';
+import 'package:kernel_camp/extension/buid_context_extension.dart';
 import 'package:kernel_camp/util/intl_util.dart';
 import 'package:kernel_camp/util/text_util.dart';
-import 'package:kernel_camp/data/preference/session_pref.dart';
+import 'package:kernel_camp/widget/progress.dart';
+import 'package:kernel_camp/widget/state_view.dart';
+
 import '../../../data/entity/model/time_card.dart';
 import '../../../data/repository/timecard_repository.dart';
 import '../../../util/keyboard_util.dart';
@@ -203,8 +204,8 @@ class _AddTimeCardViewState extends State<_AddTimeCardView> {
                     ),
                     dropdownSearchDecoration: InputDecoration(
                       labelText: 'timeTrackerJourney_addTimeCard_projectName'.tr(),
-                      labelStyle: const TextStyle(
-                        color: appCustomGreenColor,
+                      labelStyle:  TextStyle(
+                        color: Theme.of(context).colorScheme.primary,
                       ),
                     ),
                   ),
@@ -255,8 +256,8 @@ class _AddTimeCardViewState extends State<_AddTimeCardView> {
                     ),
                     dropdownSearchDecoration: InputDecoration(
                       labelText: 'timeTrackerJourney_addTimeCard_taskName'.tr(),
-                      labelStyle: const TextStyle(
-                        color: appCustomGreenColor,
+                      labelStyle:  TextStyle(
+                        color: Theme.of(context).colorScheme.primary,
                       ),
                     ),
                   ),

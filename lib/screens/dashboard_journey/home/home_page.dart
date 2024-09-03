@@ -9,6 +9,7 @@ import 'package:kernel_camp/data/repository/dashboard_repository.dart';
 import 'package:kernel_camp/screens/dashboard_journey/home/bloc/home_event.dart';
 import 'package:kernel_camp/screens/dashboard_journey/home/widget/home_list_page.dart';
 import 'package:kernel_camp/screens/dashboard_journey/home/widget/home_overview_card.dart';
+
 import '../../../data/preference/session_pref.dart';
 import '../../../theme/assets.dart';
 import '../../../theme/colors.dart';
@@ -40,6 +41,7 @@ class _HomeScaffold extends StatelessWidget {
       appBar: AppBar(
         title: Text('dashboardJourney_homeScreen_title'.tr()),
         centerTitle: false,
+        automaticallyImplyLeading: false,
       ),
       body: BlocConsumer<HomeBloc, HomeState>(
         listener: (context, state) {
@@ -52,10 +54,9 @@ class _HomeScaffold extends StatelessWidget {
             if (!state.isEventData) {
               context.read<HomeBloc>().add(HomeFetchCalendarEvent());
               return const SizedBox();
-            }else{
+            } else {
               return _HomeView();
             }
-
           } else if (state is HomeErrorState) {
             return StateView(
               title: 'stateView_message'.tr(),
@@ -88,15 +89,14 @@ class _HomeView extends StatelessWidget {
       children: <Widget>[
         GestureDetector(
           onTap: () {
-            context.navigateAndPush2(
-                AppRoute.profile, sessionPref.getUserId().toString());
+            context.navigateAndPush2(AppRoute.profile, sessionPref.getUserId().toString());
           },
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 8),
             margin: const EdgeInsets.symmetric(horizontal: 8),
             height: 60,
             decoration: BoxDecoration(
-              color: appCustomLightGreenColor,
+              color: Theme.of(context).colorScheme.primaryContainer,
               borderRadius: BorderRadius.circular(100),
             ),
             child: Row(
@@ -118,22 +118,15 @@ class _HomeView extends StatelessWidget {
                         text: TextSpan(
                           children: <TextSpan>[
                             TextSpan(
-                                text:
-                                    'dashboardJourney_homeScreen_Welcome'.tr(),
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .bodyMedium
-                                    ?.copyWith(
-                                        fontWeight: FontWeight.w400,
-                                        color: appCustomDarkGray)),
+                                text: 'dashboardJourney_homeScreen_Welcome'.tr(),
+                                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                                    fontWeight: FontWeight.w400,
+                                    color: Theme.of(context).colorScheme.inverseSurface)),
                             TextSpan(
                                 text: userName.split(RegExp(" "))[0],
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .bodyMedium
-                                    ?.copyWith(
-                                        fontWeight: FontWeight.w600,
-                                        color: appCustomGreenColor))
+                                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                                    fontWeight: FontWeight.w600,
+                                    color: Theme.of(context).colorScheme.primary))
                           ],
                         ),
                       ),
@@ -141,7 +134,7 @@ class _HomeView extends StatelessWidget {
                         IntlUtil.convertToString(DateTime.now()) ?? "",
                         style: Theme.of(context).textTheme.titleSmall?.copyWith(
                               fontWeight: FontWeight.w400,
-                              color: appCustomDarkGray,
+                              color: Theme.of(context).colorScheme.inverseSurface,
                             ),
                       ),
                     ],
@@ -165,7 +158,7 @@ class _HomeView extends StatelessWidget {
             'dashboardJourney_homeScreen_Overview_title'.tr(),
             style: Theme.of(context).textTheme.titleMedium?.copyWith(
                   fontWeight: FontWeight.w600,
-                  color: appCustomBlackColor,
+                  color: Theme.of(context).colorScheme.shadow, //appCustomBlackColor,
                 ),
           ),
         ),
@@ -178,7 +171,7 @@ class _HomeView extends StatelessWidget {
                 flex: 1,
                 child: HomeOverviewCard(
                   cardColor: appCustomPinkColor,
-                  countColor: appCustomRedColor,
+                  countColor: Theme.of(context).colorScheme.error,
                   cardCount: dashboardData?.timeTracker.toString() ?? "",
                   cardImage: Assets.icTimeCard,
                   cardText: 'dashboardJourney_homeScreen_TimeCard_title'.tr(),
@@ -191,8 +184,8 @@ class _HomeView extends StatelessWidget {
               Expanded(
                 flex: 1,
                 child: HomeOverviewCard(
-                  cardColor: appCustomLightGreenColor,
-                  countColor: appCustomGreenColor,
+                  cardColor: Theme.of(context).colorScheme.primaryContainer,
+                  countColor: Theme.of(context).colorScheme.primary,
                   cardCount:
                       "${dashboardData?.leaveInfo?.totalAvailable.toString() ?? ""}/${dashboardData?.leaveInfo?.totalLeaves.toString() ?? ""}",
                   cardImage: Assets.icTimeOff,
@@ -249,8 +242,8 @@ class _HomeView extends StatelessWidget {
           child: Text(
             'dashboardJourney_homeScreen_TodayEvent_title'.tr(),
             style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                  fontWeight: FontWeight.w600,
-                  color: appCustomBlackColor,
+                fontWeight: FontWeight.w600,
+                color: Theme.of(context).colorScheme.shadow //appCustomBlackColor,
                 ),
           ),
         ),
@@ -270,10 +263,12 @@ class _HomeView extends StatelessWidget {
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Center(
-                child: Text(
-                  'dashboardJourney_homeScreen_TodayEvent_noData'.tr(),
-                  textAlign: TextAlign.center,
-                ),
+                child: Text('dashboardJourney_homeScreen_TodayEvent_noData'.tr(),
+                    textAlign: TextAlign.center,
+                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                          fontWeight: FontWeight.w600,
+                          color: Colors.black,
+                        )),
               ),
             ),
           )

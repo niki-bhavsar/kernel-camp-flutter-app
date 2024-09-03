@@ -1,8 +1,8 @@
 import 'dart:convert';
-import 'dart:ui';
-import 'package:kernel_camp/util/intl_util.dart';
+
+import 'package:flutter/material.dart';
 import 'package:kernel_camp/data/entity/model/workflow.dart';
-import 'package:kernel_camp/theme/colors.dart';
+import 'package:kernel_camp/util/intl_util.dart';
 
 TimeOff timeOffFromJson(String str) => TimeOff.fromJson(json.decode(str));
 
@@ -62,15 +62,15 @@ class TimeOff {
   Color statusColor() {
     Color statusColor;
     if (status == "Approved") {
-      statusColor = appCustomGreenColor;
+      statusColor = Colors.green;//appCustomGreenColor;
     } else if (status == "Rejected") {
-      statusColor = appCustomRedColor;
+      statusColor = Colors.red; //appCustomRedColor;
     } else if (status == "Cancelled") {
-      statusColor = appCustomLightGray;
+      statusColor = Colors.grey;//appCustomLightGray;
     } else if (status == "Pending") {
-      statusColor = appCustomYellowColor;
+      statusColor = Colors.yellow;//appCustomYellowColor;
     } else {
-      statusColor = appCustomGrayColor;
+      statusColor = Colors.grey;//appCustomGrayColor;
     }
     return statusColor;
   }

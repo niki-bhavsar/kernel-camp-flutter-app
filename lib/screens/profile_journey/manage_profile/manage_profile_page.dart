@@ -24,6 +24,12 @@ class ManageProfilePage extends StatelessWidget {
         context.navigateAndPush(AppRoute.changePassword);
       },
     ),
+    // ManageProfileMenu(
+    //   title: "Albums",
+    //   onTap: (context) {
+    //     context.navigateAndPush(AppRoute.albums);
+    //   },
+    // ),
   ];
 
   @override

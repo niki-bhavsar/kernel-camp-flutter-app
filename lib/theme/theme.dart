@@ -11,8 +11,8 @@ class AppTheme {
     filledButtonTheme: _filledButtonTheme,
     inputDecorationTheme: _inputDecorationTheme,
     visualDensity: VisualDensity.standard,
-    floatingActionButtonTheme: const FloatingActionButtonThemeData(
-        backgroundColor: appCustomGreenColor
+    floatingActionButtonTheme:  const FloatingActionButtonThemeData(
+        backgroundColor:  Color(0xff49672e),
     )
   );
 
@@ -23,6 +23,10 @@ class AppTheme {
     textTheme: AppTypography.textTheme,
     filledButtonTheme: _filledButtonTheme,
     inputDecorationTheme: _inputDecorationTheme,
+    visualDensity: VisualDensity.standard,
+      floatingActionButtonTheme:  const FloatingActionButtonThemeData(
+        backgroundColor:  Color(0xff49672e),
+      )
   );
 
   static final FilledButtonThemeData _filledButtonTheme = FilledButtonThemeData(

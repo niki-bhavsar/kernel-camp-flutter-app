@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:kernel_camp/screens/albums_journey/albums_page.dart';
 import 'package:kernel_camp/screens/authentication_journey/login_page.dart';
 import 'package:kernel_camp/screens/calendar_journey/calendar_page.dart';
 import 'package:kernel_camp/screens/dashboard_journey/dashboard_page.dart';
@@ -27,6 +28,7 @@ enum AppRoute {
   calendarView(route: "calendar_view"),
   manageProfile(route: "manage_profile"),
   changePassword(route: "change_password"),
+  albums(route: "albums"),
   manageUserSkills(route: "manage_user_skills"),
   searchEmployee(route: "searchEmployee"),
   privacyPolicy(route: "privacy-policy");
@@ -96,6 +98,11 @@ class AppRouter {
       name: AppRoute.changePassword.route,
       path: AppRoute.changePassword.route,
       builder: (context, state) => const ChangePasswordPage(),
+    ),
+    GoRoute(
+      name: AppRoute.albums.route,
+      path: AppRoute.albums.route,
+      builder: (context, state) => const AlbumsPage(),
     ),
     GoRoute(
       name: AppRoute.manageUserSkills.route,

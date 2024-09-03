@@ -7,7 +7,6 @@ import 'package:kernel_camp/app/routes.dart';
 import 'package:kernel_camp/data/entity/model/project.dart';
 import 'package:kernel_camp/data/preference/session_pref.dart';
 import 'package:kernel_camp/extension/buid_context_extension.dart';
-import 'package:kernel_camp/theme/colors.dart';
 import 'package:kernel_camp/util/intl_util.dart';
 import 'package:kernel_camp/widget/progress.dart';
 import 'package:kernel_camp/widget/state_view.dart';
@@ -112,7 +111,7 @@ class _TimetrackerFilterPageViewState extends State<TimetrackerFilterPageView> {
             padding: const EdgeInsets.all(20),
             child: Text('timeTrackerJourney_Filter_title'.tr(),
                 style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w600, color: appCustomGreenColor)),
+                    fontWeight: FontWeight.w600, color: Theme.of(context).colorScheme.primary)),
           ),
           Padding(
             padding: const EdgeInsets.only(left: 20, right: 20),
@@ -192,8 +191,8 @@ class _TimetrackerFilterPageViewState extends State<TimetrackerFilterPageView> {
                     ),
                     dropdownSearchDecoration: InputDecoration(
                       labelText: 'timeTrackerJourney_addTimeCard_projectName'.tr(),
-                      labelStyle:const TextStyle(
-                        color: appCustomGreenColor,
+                      labelStyle: TextStyle(
+                        color: Theme.of(context).colorScheme.primary,
                       ),
                     ),
                   ),
@@ -201,11 +200,11 @@ class _TimetrackerFilterPageViewState extends State<TimetrackerFilterPageView> {
                     bloc.selectedProject = project;
                   },
                   selectedItem: bloc.selectedProject)),
-          const Padding(
+           Padding(
             // alignment: Alignment.topLeft,
-            padding: EdgeInsets.only(left: 20, right: 20),
+            padding:const EdgeInsets.only(left: 20, right: 20),
             child: Divider(
-              color: appCustomLightGray,
+              color: Theme.of(context).colorScheme.outline,//appCustomLightGray,
               thickness: 1,
             ),
           ),
@@ -235,14 +234,14 @@ class _TimetrackerFilterPageViewState extends State<TimetrackerFilterPageView> {
                               .titleSmall
                               ?.copyWith(
                                   fontWeight: FontWeight.w500,
-                                  color: appCustomGreenColor))),
+                                  color: Theme.of(context).colorScheme.primary))),
                 ),
                 const SizedBox(width: 10),
                 Expanded(
                   flex: 1,
                   child: OutlinedButton(
                     style: OutlinedButton.styleFrom(
-                      backgroundColor: appCustomGreenColor,
+                      backgroundColor: Theme.of(context).colorScheme.primary,
                       shape: const RoundedRectangleBorder(
                           borderRadius: BorderRadius.all(Radius.circular(8))),
                     ),
@@ -273,7 +272,7 @@ class _TimetrackerFilterPageViewState extends State<TimetrackerFilterPageView> {
                     child: Text('filter_submit_button_title'.tr().toUpperCase(),
                         style: Theme.of(context).textTheme.titleSmall?.copyWith(
                             fontWeight: FontWeight.w500,
-                            color: appCustomWhiteColor)),
+                            color: Theme.of(context).colorScheme.surface)),
                   ),
                 ),
               ],

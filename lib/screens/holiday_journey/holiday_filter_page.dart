@@ -2,7 +2,6 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:kernel_camp/theme/assets.dart';
-import 'package:kernel_camp/theme/colors.dart';
 
 class HolidayFilterPage extends StatefulWidget {
   final Map<String, String> filter;
@@ -43,7 +42,7 @@ class _HolidayFilterPageState extends State<HolidayFilterPage> {
         padding: const EdgeInsets.all(20),
         child: Text('holidayJourney_holiday_filter_title'.tr(),
             style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                fontWeight: FontWeight.w600, color: appCustomGreenColor)),
+                fontWeight: FontWeight.w600, color: Theme.of(context).colorScheme.primary)),
       ),
       Container(
           alignment: Alignment.topLeft,
@@ -57,7 +56,7 @@ class _HolidayFilterPageState extends State<HolidayFilterPage> {
               ),
               Text('holidayJourney_holiday_filter_location'.tr(),
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.w500, color: appCustomGrayColor))
+                      fontWeight: FontWeight.w500, color: Theme.of(context).colorScheme.onSurfaceVariant))
             ],
           )),
       Container(
@@ -71,15 +70,15 @@ class _HolidayFilterPageState extends State<HolidayFilterPage> {
             (int index) {
               final id = getLocationId(locationArray[index]);
               return ChoiceChip(
-                checkmarkColor: Colors.white,
-                selectedColor: appCustomGreenColor,
+                // checkmarkColor: Colors.white,
+                selectedColor: Theme.of(context).colorScheme.primary,
                 label: Text(
                   locationArray[index],
                   style: Theme.of(context).textTheme.titleSmall?.copyWith(
                         fontWeight: FontWeight.w400,
                         color: widget.filter["officeId"] == id
                             ? Colors.white
-                            : Theme.of(context).primaryColor,
+                            : Theme.of(context).colorScheme.primary,
                       ),
                 ),
                 selected: widget.filter["officeId"] == id,
@@ -106,7 +105,7 @@ class _HolidayFilterPageState extends State<HolidayFilterPage> {
                 'holidayJourney_holiday_filter_year'.tr(),
                 style: Theme.of(context).textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.w500,
-                      color: appCustomGrayColor,
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
                 ),
               )
             ],
@@ -121,14 +120,14 @@ class _HolidayFilterPageState extends State<HolidayFilterPage> {
             yearArray.length,
             (int index) {
               return ChoiceChip(
-                selectedColor: appCustomGreenColor,
-                checkmarkColor: Colors.white,
+                selectedColor: Theme.of(context).colorScheme.primary,
+                // checkmarkColor: Colors.white,
                 label: Text(yearArray[index],
                     style: Theme.of(context)
                         .textTheme
                         .titleSmall
                         ?.copyWith(fontWeight: FontWeight.w400,
-                      color: widget.filter["year"] == yearArray[index] ? Colors.white : Theme.of(context).primaryColor,
+                      color: widget.filter["year"] == yearArray[index] ? Colors.white : Theme.of(context).colorScheme.primary,
 
                     )),
                 selected: widget.filter["year"] == yearArray[index],
@@ -142,11 +141,11 @@ class _HolidayFilterPageState extends State<HolidayFilterPage> {
           ).toList(),
         ),
       ),
-      const Padding(
+       Padding(
         // alignment: Alignment.topLeft,
-        padding: EdgeInsets.only(left: 20, right: 20),
+        padding: const EdgeInsets.only(left: 20, right: 20),
         child: Divider(
-          color: appCustomLightGray,
+          color: Theme.of(context).colorScheme.outline,//appCustomLightGray,
           thickness: 1,
         ),
       ),
@@ -167,14 +166,14 @@ class _HolidayFilterPageState extends State<HolidayFilterPage> {
                   child: Text('filter_reset_button_title'.tr().toUpperCase(),
                       style: Theme.of(context).textTheme.titleSmall?.copyWith(
                           fontWeight: FontWeight.w500,
-                          color: appCustomGreenColor))),
+                          color: Theme.of(context).colorScheme.primary))),
             ),
             const SizedBox(width: 10),
             Expanded(
               flex: 1,
               child: OutlinedButton(
                 style: OutlinedButton.styleFrom(
-                  backgroundColor: appCustomGreenColor,
+                  backgroundColor: Theme.of(context).colorScheme.primary,
                   shape: const RoundedRectangleBorder(
                       borderRadius: BorderRadius.all(Radius.circular(8))),
                 ),
@@ -184,7 +183,7 @@ class _HolidayFilterPageState extends State<HolidayFilterPage> {
                 child: Text('filter_submit_button_title'.tr().toUpperCase(),
                     style: Theme.of(context).textTheme.titleSmall?.copyWith(
                         fontWeight: FontWeight.w500,
-                        color: appCustomWhiteColor)),
+                        color: Theme.of(context).colorScheme.surface)),
               ),
             ),
           ],
