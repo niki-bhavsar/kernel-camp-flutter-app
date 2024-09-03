@@ -106,7 +106,7 @@ class Messaging {
     try {
       token = await firebaseMessaging.getToken(vapidKey: "BG458mWDdDfw8B1DO-KtdoOHQup8W-oeItaO0PRYK03y5V3L2cnNJKjYOr1s1bMa4I5b_eG5t4JEVgT3fpu_uMg");
     } catch (ex) {
-      Logger.root.warning(ex.toString() ?? "Firebase messaging init failed");
+      Logger.root.warning(ex.toString());
       if (!kIsWeb) Crashlytics.instance.setFireBaseLog(ex.toString());
     }
     Logger.root.info('FCM Token : $token');
