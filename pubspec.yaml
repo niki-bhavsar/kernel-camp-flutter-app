@@ -57,13 +57,16 @@ dependencies:
 
   # region Firebase packages
   firebase_core: ^3.4.0
+  firebase_analytics: ^11.3.0
   firebase_crashlytics: ^4.1.0
   firebase_remote_config: ^5.1.0
   firebase_messaging: ^15.1.0
+  firebase_app_check: ^0.3.0+5
   # endregion
 
   ## region UI packages
   lottie: ^3.1.1
+  webview_flutter: ^4.9.0
   easy_web_view: ^2.1.0
   sticky_headers: ^0.3.0
   flutter_svg: ^2.0.10+1

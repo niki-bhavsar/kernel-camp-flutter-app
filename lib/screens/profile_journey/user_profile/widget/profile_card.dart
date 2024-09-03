@@ -362,6 +362,10 @@ class _ProfileListTile extends StatelessWidget {
           icon,
           width: 24,
           height: 24,
+          colorFilter: ColorFilter.mode(
+            Theme.of(context).colorScheme.onSurface,
+            BlendMode.srcIn,
+          ),
         ),
       ),
       title: Text(

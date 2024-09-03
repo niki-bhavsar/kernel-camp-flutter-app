@@ -1,18 +1,44 @@
 import 'package:easy_web_view/easy_web_view.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:webview_flutter/webview_flutter.dart';
 
 class PrivacyPolicyPage extends StatelessWidget {
   const PrivacyPolicyPage({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return EasyWebView(
-      src: htmlPage,
-      onLoaded: (controller) {},
+    if (kIsWeb) {
+      return EasyWebView(
+        src: htmlPage,
+        onLoaded: (controller) {},
+      );
+    }
+
+    final controller = WebViewController()
+      ..setJavaScriptMode(JavaScriptMode.unrestricted)
+      ..setNavigationDelegate(
+        NavigationDelegate(
+          onNavigationRequest: (NavigationRequest request) {
+            return NavigationDecision.navigate;
+          },
+        ),
+      )
+      ..loadHtmlString(htmlPage);
+
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Privacy Policy'),
+        centerTitle: false,
+      ),
+      body: WebViewWidget(
+        controller: controller,
+      ),
     );
   }
 
   final String htmlPage = """
+  <!DOCTYPE html><html><head><meta name="viewport" content="width=device-width, initial-scale=1.0", user-scalable=1></head><!--rest of your html-->
   <h1>Privacy Policy</h1>
 <p>Last updated: August 13, 2024</p>
 <p>This Privacy Policy describes Our policies and procedures on the collection, use and disclosure of Your information when You use the Service and tells You about Your privacy rights and how the law protects You.</p>

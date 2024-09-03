@@ -167,6 +167,10 @@ class _SettingMenuCard extends StatelessWidget {
               settingMenu.icon,
               width: 24,
               height: 24,
+              colorFilter: ColorFilter.mode(
+                Theme.of(context).colorScheme.onSurface,
+                BlendMode.srcIn,
+              ),
             ),
           ),
         ),

@@ -1,6 +1,6 @@
-import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:kernel_camp/data/entity/login_entity.dart';
 import 'package:kernel_camp/data/service/model/call_result.dart';
+import 'package:kernel_camp/firebase/messaging.dart';
 import 'package:kernel_camp/util/device_info.dart';
 import '../../app/env.dart';
 import 'base_service.dart';
@@ -31,7 +31,7 @@ class AuthService extends BaseService {
     String versionCode = ""; //packageInfo.buildNumber;
 
     // todo: set fcm_token once firebase is integrated
-    params["fcm_token"] = await FirebaseMessaging.instance.getToken() ?? "";
+    params["fcm_token"] = await messaging.getToken() ?? "";
     // todo: set device_id once shared-pref is integrated
     params["device_id"] = "1";
 

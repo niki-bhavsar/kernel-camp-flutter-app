@@ -20,11 +20,6 @@ class HolidayBloc extends Bloc<HolidayEvent, HolidayState> {
     emit(HolidayLoadingState());
 
     final filters = event.filters;
-    if (filters.isEmpty) {
-      filters["officeId"] = "2";
-      filters["year"] = DateTime.now().year.toString();
-    }
-
     final result = await settingRepository.getHolidays(
       filters["officeId"] ?? "",
       filters["year"] ?? "",
