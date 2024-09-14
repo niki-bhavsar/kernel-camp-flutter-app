@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get_it/get_it.dart';
 import 'package:kernel_camp/app/routes.dart';
+import 'package:kernel_camp/data/preference/session_pref.dart';
 import 'package:kernel_camp/data/repository/notification_repository.dart';
 import 'package:kernel_camp/screens/notification_journey/bloc/notification_event.dart';
 import 'package:kernel_camp/screens/notification_journey/bloc/notification_state.dart';
@@ -12,8 +13,6 @@ import 'package:kernel_camp/theme/assets.dart';
 import 'package:kernel_camp/theme/colors.dart';
 import 'package:kernel_camp/widget/progress.dart';
 import 'package:kernel_camp/widget/state_view.dart';
-import 'package:sticky_headers/sticky_headers.dart';
-import 'package:kernel_camp/data/entity/model/norification.dart';
 
 class NotificationPage extends StatelessWidget {
   final Map<String, String> _filter = {};
@@ -24,9 +23,10 @@ class NotificationPage extends StatelessWidget {
     return BlocProvider(
       create: (_) => NotificationBlock(
         notificationRepository: GetIt.instance.get<NotificationRepository>(),
-      )..add(FetchNotificationList(filters: _filter)),
+      )..add(FetchNotificationList()),
       child: _NotificationScaffold(_filter),
     );
+    // return _NotificationScaffold(_filter);
   }
 }
 
@@ -41,16 +41,29 @@ class _NotificationScaffold extends StatelessWidget {
         title: Text('notificationJourney_notification_title'.tr()),
         centerTitle: false,
         actions: [
-          TextButton(
-            onPressed: () {},
-            child: const Text(
-              'Clear all',
-              style: TextStyle(
-                color: Colors.redAccent,
-                fontSize: 18.0, // Adjust font size if needed
-              ),
-            ),
-          )
+          BlocBuilder<NotificationBlock, NotificationState>(
+              builder: (context, state) {
+            if (state is NotificationResultState) {
+              var bloc = context.read<NotificationBlock>();
+              if (bloc.timeCards.isNotEmpty) {
+                return TextButton(
+                    onPressed: () {
+                      _showDeleteAllNotification(context);
+                    },
+                    child: const Text(
+                      'Clear all',
+                      style: TextStyle(
+                        color: Colors.redAccent,
+                        fontSize: 18.0, // Adjust font size if needed
+                      ),
+                    ));
+              }
+            } else {
+              // Return an empty container when no data is available
+              return Container();
+            }
+            return Container();
+          })
         ],
       ),
       body: BlocConsumer<NotificationBlock, NotificationState>(
@@ -62,17 +75,22 @@ class _NotificationScaffold extends StatelessWidget {
         builder: (context, state) {
           if (state is NotificationResultState) {
             var bloc = context.read<NotificationBlock>();
-            var timeCardDates = bloc.timeCards.keys.toList();
-            if (timeCardDates.isEmpty) {
+            if (bloc.timeCards.isEmpty) {
               return StateView(
-                title: 'timeTrackerJourney_timeTracker_title'.tr(),
-                message: 'timeTrackerJourney_timeTracker_noData'.tr(),
-              );
-            } else {
-              return _NotificationList(
-                filter: filter,
+                title: 'stateView_message'.tr(),
+                message: 'notificationJourney_notification_nofound'.tr(),
               );
             }
+
+            return ListView.builder(
+              itemCount: bloc.timeCards.length,
+              itemBuilder: (context, index) {
+                Map<String, dynamic> notification = bloc.timeCards[index];
+                return _NotificationCard(timeCard: notification);
+              },
+            );
+
+            // }
           } else if (state is NotificationErrorState) {
             return StateView(
               title: 'stateView_message'.tr(),
@@ -87,124 +105,133 @@ class _NotificationScaffold extends StatelessWidget {
       ),
     );
   }
-}
 
-class _NotificationList extends StatelessWidget {
-  final Map<String, String> filter;
-
-  const _NotificationList({
-    required this.filter,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    var bloc = context.read<NotificationBlock>();
-    var timeCardDates = bloc.timeCards.keys.toList();
-
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: <Widget>[
-        Expanded(
-          child: ListView.builder(
-              itemCount: timeCardDates.length,
-              shrinkWrap: true,
-              itemBuilder: (BuildContext context, int index) {
-                final date = timeCardDates[index];
-                final timeCards = bloc.timeCards[date] ?? [];
-                return StickyHeader(
-                  header: Container(
-                      color: Colors.transparent,
-                      height: 50.0,
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 16.0, vertical: 10),
-                      alignment: Alignment.centerLeft,
-                      child: Row(
-                        children: <Widget>[
-                          Text(
-                            date,
-                            textAlign: TextAlign.left,
-                            style: Theme.of(context)
-                                .textTheme
-                                .titleSmall
-                                ?.copyWith(
-                                    fontWeight: FontWeight.w600,
-                                    color: appCustomLightGray),
-                          ),
-                          const Spacer(),
-                          // Text(
-                          //   "${total.toString()} \n hours",
-                          //   textAlign: TextAlign.center,
-                          //   style: Theme.of(context)
-                          //       .textTheme
-                          //       .titleSmall
-                          //       ?.copyWith(
-                          //           fontWeight: FontWeight.w600,
-                          //           color: appCustomLightGray),
-                          // ),
-                        ],
-                      )),
-                  content: ListView.builder(
-                    padding: const EdgeInsets.symmetric(horizontal: 1),
-                    shrinkWrap: true,
-                    physics: const ClampingScrollPhysics(),
-                    itemCount: timeCards.length,
-                    itemBuilder: (BuildContext context, int index) {
-                      return _NotificationCard(
-                        timeCard: timeCards[index],
-                      );
-                    },
-                  ),
-                );
-              }),
-        )
-      ],
+  Future<void> _showDeleteAllNotification(BuildContext rootContext) {
+    return showDialog<void>(
+      context: rootContext,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: Text(
+            'notificationJourney_deleteAllNotificationdialog_title'.tr(),
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
+          content: Text(
+            'notificationJourney_deleteNotificationDialog_message'.tr(),
+            style: Theme.of(context).textTheme.bodyMedium,
+          ),
+          actions: <Widget>[
+            TextButton(
+              style: TextButton.styleFrom(
+                textStyle: Theme.of(context).textTheme.labelLarge,
+              ),
+              child: Text('dialog_button_labelCancel'.tr().toUpperCase()),
+              onPressed: () {
+                Navigator.of(context).pop();
+              },
+            ),
+            TextButton(
+              style: TextButton.styleFrom(
+                textStyle: Theme.of(context).textTheme.labelLarge,
+              ),
+              child: Text('dialog_button_labelYes'.tr().toUpperCase()),
+              onPressed: () async {
+                Navigator.of(context).pop();
+                rootContext
+                    .read<NotificationBlock>()
+                    .add(DeleteNotificationList());
+              },
+            ),
+          ],
+        );
+      },
     );
   }
 }
 
 class _NotificationCard extends StatelessWidget {
-  final NotificationCard timeCard;
-
+  final Map<String, dynamic> timeCard;
   const _NotificationCard({required this.timeCard});
+
+  String calculateTimeAgo(DateTime dateTime) {
+    final currentTime = DateTime.now();
+    final difference = currentTime.difference(dateTime);
+
+    if (difference.inMinutes < 60) {
+      return '${difference.inMinutes} minutes ago';
+    } else if (difference.inHours < 24) {
+      return '${difference.inHours} hours ago';
+    } else if (difference.inDays < 7) {
+      return '${difference.inDays} days ago';
+    } else {
+      return DateFormat('MMMM d, yyyy').format(dateTime);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
+    final sessionPref = GetIt.instance.get<SessionPref>();
+    String userId = (timeCard['data']['user_id']).toString();
+    String notificationType =
+        timeCard['data']['action'].toString().toLowerCase();
     return Card(
       color: appCustomLightestGray,
       elevation: 1.0,
       margin: const EdgeInsets.symmetric(horizontal: 15, vertical: 5),
       child: ListTile(
-        visualDensity: const VisualDensity(vertical: 3),
-        // to expand
-        title: Text(
-          timeCard.prjName ?? "",
-          style: Theme.of(context)
-              .textTheme
-              .titleMedium
-              ?.copyWith(fontWeight: FontWeight.w400),
-        ),
-        subtitle: Text(
-          timeCard.taskTitle ?? "",
-          style: Theme.of(context)
-              .textTheme
-              .titleSmall
-              ?.copyWith(fontWeight: FontWeight.w300, color: appCustomDarkGray),
-        ),
-        leading: Container(
-          width: 40, // adjust the width as needed
-          alignment: Alignment.center,
-          child: SvgPicture.asset(
-            Assets.icCelebration,
-            width: 40,
-            height: 40,
-            colorFilter: const ColorFilter.mode(
-              appCustomGreenColor,
-              BlendMode.dstIn,
+          visualDensity: const VisualDensity(vertical: 3),
+          // to expand
+          title: Text(
+            timeCard['title'] ?? "Test notification",
+            style: Theme.of(context)
+                .textTheme
+                .titleMedium
+                ?.copyWith(fontWeight: FontWeight.w400),
+          ),
+          subtitle: Text(
+            timeCard['message'] ?? "notification message",
+            style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                fontWeight: FontWeight.w300, color: appCustomDarkGray),
+          ),
+          leading: Container(
+            width: 40, // adjust the width as needed
+            alignment: Alignment.center,
+            child: SvgPicture.asset(
+              notificationType.contains("birthday")
+                  ? Assets.icBirthday
+                  : notificationType.contains("anniversary")
+                      ? Assets.icCelebration
+                      : notificationType.contains("timecard")
+                          ? Assets.icMissingHours
+                          : notificationType.contains("timeoff")
+                          ? Assets.icTimeOffNotification : Assets.icGeneral,
+              width: 40,
+              height: 40,
+              colorFilter: const ColorFilter.mode(
+                appCustomGreenColor,
+                BlendMode.dstIn,
+              ),
             ),
           ),
-        ),
-      ),
+          trailing: Text(
+            calculateTimeAgo(timeCard['created_at'].toDate()),
+            style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                fontWeight: FontWeight.w300, color: appCustomDarkGray),
+          ),
+          onTap: () => {
+                if (notificationType.contains("birthday") ||
+                    notificationType.contains("anniversary"))
+                  {
+                    if (userId != sessionPref.getUserId())
+                      {
+                        context.navigateAndPush2(
+                            AppRoute.profile, userId.toString())
+                      }
+                  }
+                else if (notificationType.contains("timecard"))
+                  {context.navigateAndPush(AppRoute.timeTracker)}
+                else if (notificationType.contains("timeoff"))
+                  {context.navigateAndPush(AppRoute.timeOffTracker)}
+              }),
     );
   }
 }

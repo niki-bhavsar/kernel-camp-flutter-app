@@ -6,8 +6,8 @@ import 'package:get_it/get_it.dart';
 import 'package:kernel_camp/app/routes.dart';
 import 'package:kernel_camp/data/entity/model/project.dart';
 import 'package:kernel_camp/data/preference/session_pref.dart';
-import 'package:kernel_camp/extension/buid_context_extension.dart';
 import 'package:kernel_camp/util/intl_util.dart';
+import 'package:kernel_camp/util/text_util.dart';
 import 'package:kernel_camp/widget/progress.dart';
 import 'package:kernel_camp/widget/state_view.dart';
 
@@ -102,7 +102,9 @@ class _TimetrackerFilterPageViewState extends State<TimetrackerFilterPageView> {
   @override
   Widget build(BuildContext context) {
     var bloc = context.read<TimetrackerBloc>();
-    return Column(
+     return Form(
+      key: bloc.formKey,
+      child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
@@ -127,42 +129,37 @@ class _TimetrackerFilterPageViewState extends State<TimetrackerFilterPageView> {
             ),
           ),
           Padding(
-              padding: const EdgeInsets.only(left: 20, right: 20, top: 20),
-              child: Row(
-                children: <Widget>[
-                  Expanded(
-                    flex: 1,
-                    child: TextFormField(
-                      controller: startDatePickerController,
-                      decoration: InputDecoration(
-                        labelText: 'timeTrackerJourney_Filter_startDate'.tr(),
-                      ),
-                      onSaved: (String? value) {},
-                      style: Theme.of(context).textTheme.titleMedium,
-                      textInputAction: TextInputAction.next,
-                      onTap: () {
-                        openDatePicker(context, true);
-                      },
-                    ),
-                  ),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    flex: 1,
-                    child: TextFormField(
-                      controller: endDatePickerController,
-                      decoration: InputDecoration(
-                        labelText: 'timeTrackerJourney_Filter_endDate'.tr(),
-                      ),
-                      onSaved: (String? value) {},
-                      style: Theme.of(context).textTheme.titleMedium,
-                      textInputAction: TextInputAction.next,
-                      onTap: () {
-                        openDatePicker(context, false);
-                      },
-                    ),
-                  )
-                ],
-              )),
+            padding: const EdgeInsets.only(left: 20, right: 20, top: 20),
+            child: TextFormField(
+              controller: startDatePickerController,
+              decoration: InputDecoration(
+                labelText: 'timeTrackerJourney_Filter_startDate'.tr(),
+              ),
+              onSaved: (String? value) {},
+              style: Theme.of(context).textTheme.titleMedium,
+              textInputAction: TextInputAction.next,
+              onTap: () {
+                openDatePicker(context, true);
+              },
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.only(left: 20, right: 20, top: 20),
+            child: TextFormField(
+              controller: endDatePickerController,
+              decoration: InputDecoration(
+                labelText: 'timeTrackerJourney_Filter_endDate'.tr(),
+              ),
+              onSaved: (String? value) {},
+              style: Theme.of(context).textTheme.titleMedium,
+              textInputAction: TextInputAction.next,
+              autovalidateMode: bloc.autoValidateMode,
+              validator: _endDateValidate,
+              onTap: () {
+                openDatePicker(context, false);
+              },
+            ),
+          ),
           Padding(
               padding: const EdgeInsets.only(
                   left: 20, right: 20, top: 20, bottom: 30),
@@ -186,7 +183,7 @@ class _TimetrackerFilterPageViewState extends State<TimetrackerFilterPageView> {
                         ),
                       )),
                   items: bloc.projects,
-                  itemAsString: (Project project) => project.projectName ?? "",
+                  itemAsString: (Project project) => TextUtil.unescape(project.projectName ?? ""),
                   dropdownDecoratorProps: DropDownDecoratorProps(
                     baseStyle: const TextStyle(
                       fontSize: 16,
@@ -230,6 +227,8 @@ class _TimetrackerFilterPageViewState extends State<TimetrackerFilterPageView> {
                         startDatePickerController.text = "";
                         endDatePickerController.text = "";
                         bloc.selectedProject = null;
+                        startDate = DateTime.now();
+                        endDate = DateTime.now();
                         setState(() {});
                       },
                       child: Text(
@@ -267,9 +266,17 @@ class _TimetrackerFilterPageViewState extends State<TimetrackerFilterPageView> {
                             bloc.selectedProject?.projectName ?? "";
                       }
                       if (startDate.compareTo(endDate) > 0) {
-                        context.showSnackBar(
-                            'timeOffJourney_addTimeOffScreen_dateValidation'
-                                .tr());
+                        // context.showSnackBar(
+                        //     'timeOffJourney_addTimeOffScreen_dateValidation'
+                        //         .tr());
+                        final isValidForm = bloc.formKey.currentState?.validate() ?? false;
+                        if (!isValidForm){
+                          bloc.autoValidateMode = AutovalidateMode.always;
+                        }
+                        else{
+                          bloc.autoValidateMode = AutovalidateMode.disabled;
+                        }
+
                         return;
                       }
                       Navigator.pop(
@@ -287,7 +294,7 @@ class _TimetrackerFilterPageViewState extends State<TimetrackerFilterPageView> {
             ),
           ),
           const SizedBox(height: 16)
-        ]);
+        ]));
   }
 
   void openDatePicker(BuildContext context, bool isStartDate) {
@@ -308,7 +315,18 @@ class _TimetrackerFilterPageViewState extends State<TimetrackerFilterPageView> {
         endDate = pickedDate;
         endDatePickerController.text =
             IntlUtil.convertDateToSting(pickedDate) ?? "";
+
       }
     });
+  }
+
+  String? _endDateValidate(String? text) {
+    if (startDate.compareTo(endDate) > 0) {
+      // context.showSnackBar(
+      //     'timeOffJourney_addTimeOffScreen_dateValidation'
+      //         .tr());
+      return 'timeOffJourney_addTimeOffScreen_dateValidation'.tr();
+    }
+    return null;
   }
 }

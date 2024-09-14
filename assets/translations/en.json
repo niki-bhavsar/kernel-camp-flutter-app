@@ -155,5 +155,11 @@
   "albumsJourney_deleteDialog_title":"Delete Album",
   "albumsJourney_deleteDialog_message":"Are you sure you want to delete this album?",
 
-  "notificationJourney_notification_title":"Notifications"
+  "notificationJourney_notification_title":"Notifications",
+  "notificationJourney_deleteAllNotificationdialog_title":"Remove Notifications",
+  "notificationJourney_deleteNotificationDialog_message":"Are you sure you want to delete all notification?",
+  "notificationJourney_notification_nofound":"No notifications found.",
+  "dialog_button_labelYes":"Yes"
+
+
 }

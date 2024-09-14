@@ -39,6 +39,9 @@ class ChangePasswordPage extends StatelessWidget {
                   Navigator.of(context).pop();
                 });
               }
+              if (state is ChangePasswordErrorState) {
+                context.showSnackBar(state.error);
+              }
             },
             builder: (context, state) {
               return ProgressView(

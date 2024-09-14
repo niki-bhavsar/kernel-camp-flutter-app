@@ -200,7 +200,7 @@ class _AddTimeCardViewState extends State<_AddTimeCardView> {
                     return null;
                   },
                   autoValidateMode: bloc.autoValidateMode,
-                  itemAsString: (Project project) => project.projectName ?? "",
+                  itemAsString: (Project project) => TextUtil.unescape(project.projectName ?? ""),
                   dropdownDecoratorProps: DropDownDecoratorProps(
                     baseStyle: const TextStyle(
                       fontSize: 16,
@@ -253,7 +253,7 @@ class _AddTimeCardViewState extends State<_AddTimeCardView> {
                           fontWeight: FontWeight.w600,
                         ),
                       )),
-                  itemAsString: (Task task) => task.taskTitle ?? "",
+                  itemAsString: (Task task) => TextUtil.unescape(task.taskTitle ?? ""),
                   items: bloc.tasks,
                   dropdownDecoratorProps: DropDownDecoratorProps(
                     baseStyle: const TextStyle(
@@ -283,9 +283,9 @@ class _AddTimeCardViewState extends State<_AddTimeCardView> {
                     labelText:
                         'timeTrackerJourney_addTimeCard_description'.tr(),
                   ),
-                  onChanged: (String? value) {
-                    bloc.descController.text = value ?? "";
-                  },
+                  // onChanged: (String? value) {
+                  //   bloc.descController.text = value ?? "";
+                  // },
                   maxLines: 5,
                   minLines: 3,
                   style: Theme.of(context).textTheme.titleMedium,

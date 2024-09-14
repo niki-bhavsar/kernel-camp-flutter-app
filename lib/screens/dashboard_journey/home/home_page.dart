@@ -42,22 +42,22 @@ class _HomeScaffold extends StatelessWidget {
         title: Text('dashboardJourney_homeScreen_title'.tr()),
         centerTitle: false,
         automaticallyImplyLeading: false,
-        // actions: [
-        //   IconButton(
-        //     onPressed: () {
-        //       // context.navigateAndPush(AppRoute.notification);
-        //     },
-        //     icon: SvgPicture.asset(
-        //       Assets.icNotificationActive,
-        //       width: 24,
-        //       height: 24,
-        //       colorFilter: const ColorFilter.mode(
-        //         appCustomGreenColor,
-        //         BlendMode.dstIn,
-        //       ),
-        //     ),
-        //   ),
-        // ],
+        actions: [
+          IconButton(
+            onPressed: () {
+              context.navigateAndPush(AppRoute.notification);
+            },
+            icon: SvgPicture.asset(
+              Assets.icNotificationActive,
+              width: 24,
+              height: 24,
+              colorFilter: const ColorFilter.mode(
+                appCustomGreenColor,
+                BlendMode.dstIn,
+              ),
+            ),
+          ),
+        ],
       ),
       body: BlocConsumer<HomeBloc, HomeState>(
         listener: (context, state) {
@@ -229,44 +229,7 @@ class _HomeView extends StatelessWidget {
             ],
           ),
         ),
-        /*const SizedBox(height: 16),
-        Container(
-          margin: const EdgeInsets.symmetric(horizontal: 8),
-          padding: const EdgeInsets.symmetric(horizontal: 8),
-          height: 60,
-          decoration: BoxDecoration(
-            color: appCustomLightestGray,
-            borderRadius: BorderRadius.circular(8),
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.max,
-            children: <Widget>[
-              SvgPicture.asset(
-                Assets.icOverview,
-                height: 30,
-                width: 30,
-              ),
-              const SizedBox(width: 8),
-              Text(
-                'dashboardJourney_homeScreen_TimeOffRequest_title'.tr(),
-                // "Monday, May 13, 2024",
-                style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                      fontWeight: FontWeight.w400,
-                      color: appCustomDarkGray,
-                    ),
-              ),
-              const Spacer(),
-              Text(
-                dashboardData?.leaveInfo?.totalPending.toString() ?? "",
-                style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                      fontWeight: FontWeight.w600,
-                      color: appCustomBlackColor,
-                    ),
-              ),
-              const SizedBox(width: 8),
-            ],
-          ),
-        ),*/
+
         const SizedBox(height: 16),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 8),

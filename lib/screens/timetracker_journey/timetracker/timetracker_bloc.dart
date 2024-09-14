@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:kernel_camp/data/entity/model/project.dart';
 import 'package:kernel_camp/data/entity/model/time_card.dart';
@@ -11,9 +12,11 @@ import 'bloc/timetracker_state.dart';
 
 class TimetrackerBloc extends Bloc<TimetrackerEvent, TimetrackerState> {
   final TimeCardRepository timeCardRepository;
+  final formKey = GlobalKey<FormState>();
   List<Project> projects = [];
   Map<String, List<TimeCard>> timeCards = {};
   Project? selectedProject;
+  AutovalidateMode autoValidateMode = AutovalidateMode.disabled;
 
   TimetrackerBloc({required this.timeCardRepository})
       : super(TimetrackerInitialState()) {
