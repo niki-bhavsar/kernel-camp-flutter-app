@@ -52,10 +52,7 @@ class StateView extends StatelessWidget {
             Text(
               title ?? "",
               textAlign: TextAlign.center,
-              style: Theme.of(context)
-                  .textTheme
-                  .titleMedium
-                  ?.copyWith(fontWeight: FontWeight.w600),
+              style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
             ),
 
           if (title != null) const SizedBox(height: 8),
@@ -64,10 +61,8 @@ class StateView extends StatelessWidget {
             Text(
               message ?? "",
               textAlign: TextAlign.center,
-              style: Theme.of(context)
-                  .textTheme
-                  .bodyMedium
-                  ?.copyWith(fontWeight: FontWeight.normal),
+              style:
+                  Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.normal),
             ),
           if (message != null) const SizedBox(height: 16),
 
@@ -83,8 +78,10 @@ class StateView extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 24.0),
                 child: Text(
                   action ?? "",
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      fontWeight: FontWeight.w600, color: Colors.white),
+                  style: Theme.of(context)
+                      .textTheme
+                      .bodyMedium
+                      ?.copyWith(fontWeight: FontWeight.w600, color: Colors.white),
                 ),
               ),
             ),

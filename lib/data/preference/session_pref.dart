@@ -11,7 +11,7 @@ abstract interface class SessionPref {
 
   String getUserId();
 
-  setUserName(String id);
+  setUserName(String name);
 
   String getUserName();
 

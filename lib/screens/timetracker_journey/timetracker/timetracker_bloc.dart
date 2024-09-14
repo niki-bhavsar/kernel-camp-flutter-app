@@ -18,8 +18,7 @@ class TimetrackerBloc extends Bloc<TimetrackerEvent, TimetrackerState> {
   Project? selectedProject;
   AutovalidateMode autoValidateMode = AutovalidateMode.disabled;
 
-  TimetrackerBloc({required this.timeCardRepository})
-      : super(TimetrackerInitialState()) {
+  TimetrackerBloc({required this.timeCardRepository}) : super(TimetrackerInitialState()) {
     on<TimetrackerFetchProjectsEvent>(_handleFetchProjectsEvent);
     on<TimetrackerFetchEvent>(_handleFetchTimeTrackerCardEvent);
   }
@@ -68,8 +67,7 @@ class TimetrackerBloc extends Bloc<TimetrackerEvent, TimetrackerState> {
     } else if (result is Success<TimeCardListEntity>) {
       final data = <String, List<TimeCard>>{};
       for (final timeCard in result.data.timeCardList) {
-        final date =
-            IntlUtil.timetrackerFormat(timeCard.taskDate); //timeCard.taskDate;
+        final date = IntlUtil.timetrackerFormat(timeCard.taskDate); //timeCard.taskDate;
         var list = data[date ?? ""];
         if (list == null) {
           list = <TimeCard>[];

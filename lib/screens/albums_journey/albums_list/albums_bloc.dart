@@ -8,13 +8,14 @@ import 'bloc/albums_state.dart';
 class AlbumsBloc extends Bloc<AlbumsEvent, AlbumsState> {
   final AlbumsRepository albumsRepository;
 
-  AlbumsBloc({required this.albumsRepository})
-      : super(AlbumsInitialState()) {
+  AlbumsBloc({required this.albumsRepository}) : super(AlbumsInitialState()) {
     on<AlbumsFetchEvent>(_handleAlbumsFetchEvent);
   }
 
-  _handleAlbumsFetchEvent(AlbumsFetchEvent event,
-      Emitter<AlbumsState> emit,) async {
+  _handleAlbumsFetchEvent(
+    AlbumsFetchEvent event,
+    Emitter<AlbumsState> emit,
+  ) async {
     emit(AlbumsLoadingState());
 
     final result = await albumsRepository.getAlbums();

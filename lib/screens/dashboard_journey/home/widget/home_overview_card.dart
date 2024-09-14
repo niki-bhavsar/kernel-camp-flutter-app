@@ -60,8 +60,10 @@ class _HomeOverviewCardState extends State<HomeOverviewCard> {
               ),
               Text(
                 widget.cardCount,
-                style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                    fontWeight: FontWeight.w600, color: widget.countColor),
+                style: Theme.of(context)
+                    .textTheme
+                    .headlineSmall
+                    ?.copyWith(fontWeight: FontWeight.w600, color: widget.countColor),
               ),
             ],
           ),

@@ -11,8 +11,7 @@ class EmployeeBloc extends Bloc<EmployeeEvent, EmployeeState> {
   final ContactRepository contactRepository;
 
   List<Contact> contacts = [];
-  EmployeeBloc({required this.contactRepository})
-      : super(EmployeeInitialState()) {
+  EmployeeBloc({required this.contactRepository}) : super(EmployeeInitialState()) {
     on<EmployeeFetchEvent>(_handleEmployeeFetchEvent);
     on<EmployeeFilterEvent>(_handleFilterEvent);
   }
@@ -31,19 +30,16 @@ class EmployeeBloc extends Bloc<EmployeeEvent, EmployeeState> {
       final localData = EmployeeLocalData.getEmployeeData();
       if (localData.isNotEmpty) {
         contacts = localData;
-        emit(
-            EmployeeResultState(contacts: contacts, filteredContact: contacts));
+        emit(EmployeeResultState(contacts: contacts, filteredContact: contacts));
       } else {
         emit(error);
       }
     } else if (result is Success<ContactListEntity>) {
-      final contactList = result.data.contactList
-          .where((element) => element.userRole != "Contractor")
-          .toList();
+      final contactList =
+          result.data.contactList.where((element) => element.userRole != "Contractor").toList();
       contacts = contactList;
       EmployeeLocalData.saveEmployeeData(contactList);
-      emit(EmployeeResultState(
-          contacts: contactList, filteredContact: contactList));
+      emit(EmployeeResultState(contacts: contactList, filteredContact: contactList));
     }
   }
 
@@ -55,10 +51,7 @@ class EmployeeBloc extends Bloc<EmployeeEvent, EmployeeState> {
       emit(EmployeeResultState(filteredContact: contacts, contacts: contacts));
     } else {
       final filtered = contacts.where((element) {
-        return element
-            .fullName()
-            .toLowerCase()
-            .contains(event.searchValue.toLowerCase());
+        return element.fullName().toLowerCase().contains(event.searchValue.toLowerCase());
       }).toList();
       emit(EmployeeResultState(filteredContact: filtered, contacts: contacts));
     }

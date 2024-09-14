@@ -18,17 +18,14 @@ class ProjectListEntity {
     required this.projectList,
   });
 
-  factory ProjectListEntity.fromRawJson(String str) =>
-      ProjectListEntity.fromJson(json.decode(str));
+  factory ProjectListEntity.fromRawJson(String str) => ProjectListEntity.fromJson(json.decode(str));
 
-  factory ProjectListEntity.fromJson(Map<String, dynamic> json) =>
-      ProjectListEntity(
+  factory ProjectListEntity.fromJson(Map<String, dynamic> json) => ProjectListEntity(
         message: json["message"],
         status: json["status"],
         method: json["method"],
         projectList: json["values"]["projectList"] == null
             ? []
-            : List<Project>.from(
-                json["values"]["projectList"].map((x) => Project.fromJson(x))),
+            : List<Project>.from(json["values"]["projectList"].map((x) => Project.fromJson(x))),
       );
 }

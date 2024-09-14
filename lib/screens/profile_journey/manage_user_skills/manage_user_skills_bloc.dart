@@ -9,15 +9,13 @@ import '../../../data/service/model/call_result.dart';
 import 'bloc/manage_user_skills_event.dart';
 import 'bloc/manage_user_skills_state.dart';
 
-class ManageUserSkillsBloc
-    extends Bloc<ManageUserSkillsEvent, ManageUserSkillsState> {
+class ManageUserSkillsBloc extends Bloc<ManageUserSkillsEvent, ManageUserSkillsState> {
   final ContactRepository contactRepository;
 
   List<Expertise> selectedSkills = [];
   List<Expertise> expertises = [];
 
-  ManageUserSkillsBloc({required this.contactRepository})
-      : super(ManageUserSkillsInitialState()) {
+  ManageUserSkillsBloc({required this.contactRepository}) : super(ManageUserSkillsInitialState()) {
     on<ManageUserSkillsFetchEvent>(_handleManageUserSkillsFetchEvent);
     on<ManageUserSkillsSaveEvent>(_handleManageUserSkillsSaveEvent);
   }
@@ -30,8 +28,7 @@ class ManageUserSkillsBloc
 
     final sessionPref = GetIt.instance.get<SessionPref>();
 
-    final result =
-        await contactRepository.getExpertise(sessionPref.getUserId());
+    final result = await contactRepository.getExpertise(sessionPref.getUserId());
 
     if (result is Failure<ExpertiseListEntity>) {
       final error = ManageUserSkillsErrorState(
@@ -42,8 +39,7 @@ class ManageUserSkillsBloc
     } else if (result is Success<ExpertiseListEntity>) {
       expertises.clear();
       expertises.addAll(result.data.expertise.toList());
-      expertises.sort(
-          (e1, e2) => Comparable.compare(e2.expertiseLevel, e1.expertiseLevel));
+      expertises.sort((e1, e2) => Comparable.compare(e2.expertiseLevel, e1.expertiseLevel));
       emit(ManageUserSkillsResultState(isSaveData: false));
     }
   }

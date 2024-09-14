@@ -6,8 +6,7 @@ import '../../../data/service/model/call_result.dart';
 import 'bloc/change_password_event.dart';
 import 'bloc/change_password_state.dart';
 
-class ChangePasswordBloc
-    extends Bloc<ChangePasswordEvent, ChangePasswordState> {
+class ChangePasswordBloc extends Bloc<ChangePasswordEvent, ChangePasswordState> {
   final SettingRepository settingRepository;
   TextEditingController currentPasswordController = TextEditingController();
   TextEditingController newPasswordController = TextEditingController();
@@ -16,8 +15,7 @@ class ChangePasswordBloc
 
   AutovalidateMode autoValidateMode = AutovalidateMode.disabled;
 
-  ChangePasswordBloc({required this.settingRepository})
-      : super(ChangePasswordInitialState()) {
+  ChangePasswordBloc({required this.settingRepository}) : super(ChangePasswordInitialState()) {
     on<ChangePasswordSubmitEvent>(_handleChangePasswordEvent);
   }
 

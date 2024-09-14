@@ -33,8 +33,7 @@ class ChangePasswordPage extends StatelessWidget {
                 context.navigateAndReplace(AppRoute.login);
               }
               if (state is ChangePasswordResultState) {
-                context.showSnackBar(
-                    'profileJourney_changePasswordScreen_success_message'.tr());
+                context.showSnackBar('profileJourney_changePasswordScreen_success_message'.tr());
                 Timer(const Duration(seconds: 1), () {
                   Navigator.of(context).pop();
                 });
@@ -45,8 +44,7 @@ class ChangePasswordPage extends StatelessWidget {
             },
             builder: (context, state) {
               return ProgressView(
-                  isLoading: state is ChangePasswordLoadingState,
-                  child: _ChangePasswordView());
+                  isLoading: state is ChangePasswordLoadingState, child: _ChangePasswordView());
             },
           ),
         ));
@@ -79,9 +77,7 @@ class _ChangePasswordViewState extends State<_ChangePasswordView> {
                 TextFormField(
                   controller: bloc.currentPasswordController,
                   decoration: InputDecoration(
-                    labelText:
-                        'profileJourney_changePasswordScreen_currentPassword'
-                            .tr(),
+                    labelText: 'profileJourney_changePasswordScreen_currentPassword'.tr(),
                   ),
                   onSaved: (String? value) {},
                   style: Theme.of(context).textTheme.titleMedium,
@@ -95,8 +91,7 @@ class _ChangePasswordViewState extends State<_ChangePasswordView> {
                 TextFormField(
                   controller: bloc.newPasswordController,
                   decoration: InputDecoration(
-                    labelText:
-                        'profileJourney_changePasswordScreen_newPassword'.tr(),
+                    labelText: 'profileJourney_changePasswordScreen_newPassword'.tr(),
                   ),
                   onSaved: (String? value) {},
                   style: Theme.of(context).textTheme.titleMedium,
@@ -111,9 +106,7 @@ class _ChangePasswordViewState extends State<_ChangePasswordView> {
                 TextFormField(
                   controller: bloc.confirmPasswordController,
                   decoration: InputDecoration(
-                    labelText:
-                        'profileJourney_changePasswordScreen_confirmPassword'
-                            .tr(),
+                    labelText: 'profileJourney_changePasswordScreen_confirmPassword'.tr(),
                   ),
                   onSaved: (String? value) {},
                   style: Theme.of(context).textTheme.titleMedium,
@@ -130,9 +123,7 @@ class _ChangePasswordViewState extends State<_ChangePasswordView> {
             child: FilledButton(
               onPressed: () {
                 KeyboardUtil.hideKeyboard(context);
-                context
-                    .read<ChangePasswordBloc>()
-                    .add(ChangePasswordSubmitEvent());
+                context.read<ChangePasswordBloc>().add(ChangePasswordSubmitEvent());
               },
               child: Text('filter_submit_button_title'.tr().toUpperCase()),
             ),
@@ -147,8 +138,7 @@ class _ChangePasswordViewState extends State<_ChangePasswordView> {
 
   String? _currentPasswordValidator(String? text) {
     if (TextUtil.isBlank(text)) {
-      return 'profileJourney_changePasswordScreen_currentPassword_validation'
-          .tr();
+      return 'profileJourney_changePasswordScreen_currentPassword_validation'.tr();
     }
     return null;
   }
@@ -163,8 +153,7 @@ class _ChangePasswordViewState extends State<_ChangePasswordView> {
 
   String? _confirmPasswordValidator(String? text) {
     if (TextUtil.isBlank(text)) {
-      return 'profileJourney_changePasswordScreen_confirmPassword_validation'
-          .tr();
+      return 'profileJourney_changePasswordScreen_confirmPassword_validation'.tr();
     } else if (newPassword != text) {
       return 'profileJourney_changePasswordScreen_password_match'.tr();
     }

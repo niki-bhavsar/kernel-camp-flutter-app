@@ -39,9 +39,7 @@ class _ManageUserSkillsScaffold extends StatelessWidget {
             onPressed: () {
               var bloc = context.read<ManageUserSkillsBloc>();
               if (bloc.selectedSkills.isNotEmpty) {
-                context
-                    .read<ManageUserSkillsBloc>()
-                    .add(ManageUserSkillsSaveEvent());
+                context.read<ManageUserSkillsBloc>().add(ManageUserSkillsSaveEvent());
               }
             },
             child: Text('profileJourney_manageSkills_saveButton_title'.tr()),
@@ -54,16 +52,12 @@ class _ManageUserSkillsScaffold extends StatelessWidget {
             context.navigateAndReplace(AppRoute.login);
           }
           if (state is ManageUserSkillsResultState && state.isSaveData) {
-            context
-                .read<ManageUserSkillsBloc>()
-                .add(ManageUserSkillsFetchEvent());
+            context.read<ManageUserSkillsBloc>().add(ManageUserSkillsFetchEvent());
           }
         },
         builder: (context, state) {
           if (state is ManageUserSkillsResultState && state.isSaveData) {
-            context.showSnackBar(
-                'profileJourney_manageProfileScreen_skills_successMessage'
-                    .tr());
+            context.showSnackBar('profileJourney_manageProfileScreen_skills_successMessage'.tr());
           }
           if (state is ManageUserSkillsResultState) {
             var bloc = context.read<ManageUserSkillsBloc>();
@@ -157,10 +151,7 @@ class _ManageUserSkillsCardState extends State<_ManageUserSkillsCard> {
       child: ListTile(
         title: Text(
           widget.expertise.expertiseTitle,
-          style: Theme.of(context)
-              .textTheme
-              .titleMedium
-              ?.copyWith(fontWeight: FontWeight.w600),
+          style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
         ),
         trailing: PopupMenuButton<int>(
             child: Container(
@@ -174,8 +165,7 @@ class _ManageUserSkillsCardState extends State<_ManageUserSkillsCard> {
               child: Text(
                 _skillsText(selectedIndex),
                 style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w400,
-                    color: Theme.of(context).colorScheme.surface),
+                    fontWeight: FontWeight.w400, color: Theme.of(context).colorScheme.surface),
               ),
             ),
             onSelected: (value) {

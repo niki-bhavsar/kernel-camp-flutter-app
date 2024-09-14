@@ -18,17 +18,14 @@ class ContactListEntity {
     required this.contactList,
   });
 
-  factory ContactListEntity.fromRawJson(String str) =>
-      ContactListEntity.fromJson(json.decode(str));
+  factory ContactListEntity.fromRawJson(String str) => ContactListEntity.fromJson(json.decode(str));
 
-  factory ContactListEntity.fromJson(Map<String, dynamic> json) =>
-      ContactListEntity(
+  factory ContactListEntity.fromJson(Map<String, dynamic> json) => ContactListEntity(
         message: json["message"],
         status: json["status"],
         method: json["method"],
         contactList: json["values"] == null
             ? []
-            : List<Contact>.from(
-                json["values"].map((x) => Contact.fromJson(x))),
+            : List<Contact>.from(json["values"].map((x) => Contact.fromJson(x))),
       );
 }

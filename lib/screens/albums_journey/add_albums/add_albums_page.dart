@@ -31,44 +31,40 @@ class AddAlbumsPage extends StatelessWidget {
       ),
       child: Scaffold(
         appBar: AppBar(
-          title: Text(album != null
-              ? 'albumsJourney_editAlbums_title'.tr()
-              : 'albumsJourney_addAlbums_title'.tr()),
-          centerTitle: false,
+            title: Text(album != null
+                ? 'albumsJourney_editAlbums_title'.tr()
+                : 'albumsJourney_addAlbums_title'.tr()),
+            centerTitle: false,
             actions: [
-              if(album != null)
-              IconButton(
-                onPressed: ()  async {
-                  final Uri url = Uri.parse(album?.link ?? "");
-                  if (!await launchUrl(url)) {
-                  throw Exception('Could not launch $url');
-                  }
-                },
-                icon: SvgPicture.asset(
-                    Assets.icLink,
+              if (album != null)
+                IconButton(
+                  onPressed: () async {
+                    final Uri url = Uri.parse(album?.link ?? "");
+                    if (!await launchUrl(url)) {
+                      throw Exception('Could not launch $url');
+                    }
+                  },
+                  icon: SvgPicture.asset(Assets.icLink,
+                      width: 24,
+                      height: 24,
+                      colorFilter: ColorFilter.mode(
+                        Theme.of(context).colorScheme.primary,
+                        BlendMode.srcIn,
+                      )),
+                ),
+              if (album != null)
+                IconButton(
+                  onPressed: () {
+                    KeyboardUtil.hideKeyboard(context);
+                    _showDeleteAlbumDialog(context, album?.albumId ?? "");
+                  },
+                  icon: SvgPicture.asset(
+                    Assets.icDeleteAlbum,
                     width: 24,
                     height: 24,
-                    colorFilter: ColorFilter.mode(
-                      Theme.of(context).colorScheme.primary,
-                      BlendMode.srcIn,
-                    )
+                  ),
                 ),
-              ),
-              if(album != null)
-              IconButton(
-                onPressed: ()  {
-                  KeyboardUtil.hideKeyboard(context);
-                  _showDeleteAlbumDialog(context, album?.albumId ?? "");
-                },
-                icon: SvgPicture.asset(
-                  Assets.icDeleteAlbum,
-                  width: 24,
-                  height: 24,
-
-                ),
-              ),
-            ]
-        ),
+            ]),
         body: Builder(builder: (context) {
           var bloc = context.read<AddAlbumsBloc>();
           if (album != null) {
@@ -76,8 +72,7 @@ class AddAlbumsPage extends StatelessWidget {
             bloc.titleController.text = album?.title ?? "";
             bloc.startDatePickerController.text =
                 IntlUtil.convertDateToSting(album?.startDate) ?? "";
-            bloc.endDatePickerController.text =
-                IntlUtil.convertDateToSting(album?.endDate) ?? "";
+            bloc.endDatePickerController.text = IntlUtil.convertDateToSting(album?.endDate) ?? "";
             bloc.linkController.text = album?.link ?? "";
             bloc.coverImageController.text = album?.coverImage ?? "";
             bloc.venueNameController.text = album?.venueName ?? "";
@@ -87,12 +82,13 @@ class AddAlbumsPage extends StatelessWidget {
           return BlocConsumer<AddAlbumsBloc, AddAlbumsState>(
             listener: (context, state) {
               if (state is AddAlbumsResultState) {
-                context.showSnackBar( album == null ?
-                     'albumsJourney_addAlbums_successMessage'.tr() : 'albumsJourney_editAlbums_successMessage'.tr());
+                context.showSnackBar(album == null
+                    ? 'albumsJourney_addAlbums_successMessage'.tr()
+                    : 'albumsJourney_editAlbums_successMessage'.tr());
                 Timer(const Duration(seconds: 1), () {
                   Navigator.of(context).pop();
                 });
-              }   else if (state is AddAlbumsErrorState && state.isAuthError) {
+              } else if (state is AddAlbumsErrorState && state.isAuthError) {
                 context.navigateAndReplace(AppRoute.login);
               }
               if (state is AddAlbumsErrorState && !state.isAuthError) {
@@ -102,13 +98,16 @@ class AddAlbumsPage extends StatelessWidget {
             builder: (context, state) {
               return ProgressView(
                   isLoading: state is AddAlbumsLoadingState,
-                  child:  _AddAlbumsView(album: album,));
+                  child: _AddAlbumsView(
+                    album: album,
+                  ));
             },
           );
         }),
       ),
     );
   }
+
   Future<void> _showDeleteAlbumDialog(BuildContext rootContext, String albumId) {
     return showDialog<void>(
       context: rootContext,
@@ -326,7 +325,7 @@ class _AddAlbumsViewState extends State<_AddAlbumsView> {
             child: FilledButton(
               onPressed: () {
                 KeyboardUtil.hideKeyboard(context);
-                if(widget.album == null){
+                if (widget.album == null) {
                   context.read<AddAlbumsBloc>().add(AddAlbumsEntryEvent(
                       title: bloc.titleController.text,
                       startDate: bloc.startDatePickerController.text,
@@ -336,7 +335,7 @@ class _AddAlbumsViewState extends State<_AddAlbumsView> {
                       venueName: bloc.venueNameController.text,
                       venueLocation: bloc.venueLocationController.text,
                       link: bloc.linkController.text));
-                }else{
+                } else {
                   context.read<AddAlbumsBloc>().add(UpdateAlbumsEntryEvent(
                       title: bloc.titleController.text,
                       startDate: bloc.startDatePickerController.text,
@@ -349,8 +348,7 @@ class _AddAlbumsViewState extends State<_AddAlbumsView> {
                       albumId: bloc.albumId ?? ""));
                 }
               },
-              child:
-                Text('filter_submit_button_title'.tr().toUpperCase()),
+              child: Text('filter_submit_button_title'.tr().toUpperCase()),
             ),
           ),
           const SizedBox(
@@ -373,11 +371,9 @@ class _AddAlbumsViewState extends State<_AddAlbumsView> {
         return;
       }
       if (isStartDate) {
-        bloc.startDatePickerController.text =
-            IntlUtil.convertDateToSting(pickedDate) ?? "";
+        bloc.startDatePickerController.text = IntlUtil.convertDateToSting(pickedDate) ?? "";
       } else {
-        bloc.endDatePickerController.text =
-            IntlUtil.convertDateToSting(pickedDate) ?? "";
+        bloc.endDatePickerController.text = IntlUtil.convertDateToSting(pickedDate) ?? "";
       }
     });
   }

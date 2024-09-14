@@ -5,14 +5,10 @@ import 'base_service.dart';
 import 'package:kernel_camp/data/service/model/call_result.dart';
 
 class AlbumsServices extends BaseService {
-
   Future<CallResult<AlbumsListEntity>> getAlbums() async {
-    final uri =
-        Uri.parse("${Environment.baseUrl}?route=apiv2/album/get");
-    return safeGetApiCall(
-        uri: uri, jsonParser: albumsListEntityFromJson, requiredLogin: true);
+    final uri = Uri.parse("${Environment.baseUrl}?route=apiv2/album/get");
+    return safeGetApiCall(uri: uri, jsonParser: albumsListEntityFromJson, requiredLogin: true);
   }
-
 
   Future<CallResult<AddAlbumEntity>> addAlbumsEntry(
       String title,
@@ -23,8 +19,7 @@ class AlbumsServices extends BaseService {
       String venueName,
       String venueLocation,
       String link) async {
-    final uri = Uri.parse(
-        "${Environment.baseUrl}?route=apiv2/album/add");
+    final uri = Uri.parse("${Environment.baseUrl}?route=apiv2/album/add");
 
     Map<String, dynamic> params = {};
     params["description"] = description;
@@ -36,10 +31,7 @@ class AlbumsServices extends BaseService {
     params["venue_location"] = venueLocation;
     params["link"] = link;
     return safePostApiCall(
-        uri: uri,
-        params: params,
-        jsonParser: addAlbumEntityFromJson,
-        requiredLogin: true);
+        uri: uri, params: params, jsonParser: addAlbumEntityFromJson, requiredLogin: true);
   }
 
   Future<CallResult<AddAlbumEntity>> updateAlbumsEntry(
@@ -52,8 +44,7 @@ class AlbumsServices extends BaseService {
       String venueName,
       String venueLocation,
       String link) async {
-    final uri = Uri.parse(
-        "${Environment.baseUrl}?route=apiv2/album/update");
+    final uri = Uri.parse("${Environment.baseUrl}?route=apiv2/album/update");
 
     Map<String, dynamic> params = {};
     params["album_id"] = albumId;
@@ -66,25 +57,18 @@ class AlbumsServices extends BaseService {
     params["venue_location"] = venueLocation;
     params["link"] = link;
     return safePostApiCall(
-        uri: uri,
-        params: params,
-        jsonParser: addAlbumEntityFromJson,
-        requiredLogin: true);
+        uri: uri, params: params, jsonParser: addAlbumEntityFromJson, requiredLogin: true);
   }
 
   Future<CallResult<AddAlbumEntity>> deleteAlbumsEntry(
-      String albumId,
-      ) async {
-    final uri = Uri.parse(
-        "${Environment.baseUrl}?route=apiv2/album/delete");
+    String albumId,
+  ) async {
+    final uri = Uri.parse("${Environment.baseUrl}?route=apiv2/album/delete");
 
     Map<String, dynamic> params = {};
     params["album_id"] = albumId;
 
     return safePostApiCall(
-        uri: uri,
-        params: params,
-        jsonParser: addAlbumEntityFromJson,
-        requiredLogin: true);
+        uri: uri, params: params, jsonParser: addAlbumEntityFromJson, requiredLogin: true);
   }
 }

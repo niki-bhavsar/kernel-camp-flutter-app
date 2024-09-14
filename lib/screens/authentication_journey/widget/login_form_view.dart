@@ -20,8 +20,6 @@ class _LoginFormViewState extends State<LoginFormView> {
   @override
   Widget build(BuildContext context) {
     final loginBloc = context.read<LoginBloc>();
-    loginBloc.emailTextController.text = "niki.patel@kernelequity.com";
-    loginBloc.passwordTextController.text = "Dhia@123";
     return Form(
       key: loginBloc.formKey,
       child: Column(
@@ -53,9 +51,8 @@ class _LoginFormViewState extends State<LoginFormView> {
               suffixIcon: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16.0),
                 child: IconButton(
-                  icon: Icon(_obscureText
-                      ? Icons.visibility_rounded
-                      : Icons.visibility_off_rounded),
+                  icon:
+                      Icon(_obscureText ? Icons.visibility_rounded : Icons.visibility_off_rounded),
                   onPressed: () {
                     setState(() {
                       _obscureText = !_obscureText;
@@ -80,10 +77,11 @@ class _LoginFormViewState extends State<LoginFormView> {
                   children: [
                     const VerticalSpace(),
                     Text(
-                      'authJourney_loginScreen_loginForm_errorInvalidCredential'
-                          .tr(),
-                      style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                          color: Theme.of(context).colorScheme.error),
+                      'authJourney_loginScreen_loginForm_errorInvalidCredential'.tr(),
+                      style: Theme.of(context)
+                          .textTheme
+                          .labelMedium
+                          ?.copyWith(color: Theme.of(context).colorScheme.error),
                     ),
                   ],
                 );

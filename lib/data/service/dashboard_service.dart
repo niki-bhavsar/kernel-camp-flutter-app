@@ -8,18 +8,15 @@ import 'model/call_result.dart';
 class DashboardService extends BaseService {
   Future<CallResult<DashboardEntity>> getDashboard() async {
     String currentDate = IntlUtil.convertDateToSting(DateTime.now()) ?? "";
-    final uri = Uri.parse(
-        "${Environment.baseUrl}?route=apiv2/contact/dashboard&year=$currentDate");
-    return safeGetApiCall(
-        uri: uri, jsonParser: dashboardEntityFromJson, requiredLogin: true);
+    final uri = Uri.parse("${Environment.baseUrl}?route=apiv2/contact/dashboard&year=$currentDate");
+    return safeGetApiCall(uri: uri, jsonParser: dashboardEntityFromJson, requiredLogin: true);
   }
 
   Future<CallResult<CalendarEventListEntity>> getCalendarEvent(
       String startDate, String endDate) async {
     final uri = Uri.parse(
         "${Environment.baseUrl}?route=apiv2/calendar/getCalendarEvents&start_date=$startDate&end_date=$endDate");
-    return safeGetApiCall(
-        uri: uri, jsonParser: eventListEntityFromJson, requiredLogin: true);
+    return safeGetApiCall(uri: uri, jsonParser: eventListEntityFromJson, requiredLogin: true);
     // final response = await HttpClient.client.get(uri);
     //
     // Map<String, dynamic> res = json.decode(response.body);

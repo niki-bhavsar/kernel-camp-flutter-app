@@ -1,6 +1,5 @@
 sealed class AddAlbumsEvent {}
 
-
 class AddAlbumsEntryEvent extends AddAlbumsEvent {
   final String title;
   final String startDate;
@@ -20,8 +19,7 @@ class AddAlbumsEntryEvent extends AddAlbumsEvent {
     required this.venueName,
     required this.venueLocation,
     required this.link,
-
-      });
+  });
 }
 
 class UpdateAlbumsEntryEvent extends AddAlbumsEvent {
@@ -45,17 +43,13 @@ class UpdateAlbumsEntryEvent extends AddAlbumsEvent {
     required this.venueName,
     required this.venueLocation,
     required this.link,
-
-});
-}
-class DeleteAlbumsEntryEvent extends AddAlbumsEvent {
-  final String albumId;
-
-
-  DeleteAlbumsEntryEvent({
-    required this.albumId,
-
   });
 }
 
+class DeleteAlbumsEntryEvent extends AddAlbumsEvent {
+  final String albumId;
 
+  DeleteAlbumsEntryEvent({
+    required this.albumId,
+  });
+}

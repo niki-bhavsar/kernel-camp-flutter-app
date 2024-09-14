@@ -22,15 +22,14 @@ class AddAlbumsBloc extends Bloc<AddAlbumsEvent, AddAlbumsState> {
 
   AutovalidateMode autoValidateMode = AutovalidateMode.disabled;
 
-  AddAlbumsBloc({required this.albumsRepository})
-      : super(AddAlbumsInitialState()) {
+  AddAlbumsBloc({required this.albumsRepository}) : super(AddAlbumsInitialState()) {
     on<AddAlbumsEntryEvent>(_handleAddAlbumsEntryEvent);
     on<UpdateAlbumsEntryEvent>(_handleUpdateAlbumsEntryEvent);
     on<DeleteAlbumsEntryEvent>(_handleDeleteAlbumsEntryEvent);
   }
 
   _handleAddAlbumsEntryEvent(
-      AddAlbumsEntryEvent event,
+    AddAlbumsEntryEvent event,
     Emitter<AddAlbumsState> emit,
   ) async {
     final isValidForm = formKey.currentState?.validate() ?? false;
@@ -38,17 +37,15 @@ class AddAlbumsBloc extends Bloc<AddAlbumsEvent, AddAlbumsState> {
       emit(AddAlbumsLoadingState());
 
       final result = await albumsRepository.addAlbumsEntry(
-        event.title,
-        event.startDate,
-        event.endDate,
-        event.description,
-        event.coverImage,
-        event.venueName,
-        event.venueLocation,
-        event.link
-      );
+          event.title,
+          event.startDate,
+          event.endDate,
+          event.description,
+          event.coverImage,
+          event.venueName,
+          event.venueLocation,
+          event.link);
       if (result is Success<AddAlbumEntity>) {
-
         titleController.clear();
         startDatePickerController.clear();
         endDatePickerController.clear();
@@ -73,10 +70,10 @@ class AddAlbumsBloc extends Bloc<AddAlbumsEvent, AddAlbumsState> {
     }
   }
 
-   _handleUpdateAlbumsEntryEvent(
-      UpdateAlbumsEntryEvent event,
-      Emitter<AddAlbumsState> emit,
-      ) async {
+  _handleUpdateAlbumsEntryEvent(
+    UpdateAlbumsEntryEvent event,
+    Emitter<AddAlbumsState> emit,
+  ) async {
     final isValidForm = formKey.currentState?.validate() ?? false;
     if (isValidForm) {
       emit(AddAlbumsLoadingState());
@@ -90,10 +87,8 @@ class AddAlbumsBloc extends Bloc<AddAlbumsEvent, AddAlbumsState> {
           event.coverImage,
           event.venueName,
           event.venueLocation,
-          event.link
-      );
+          event.link);
       if (result is Success<AddAlbumEntity>) {
-
         titleController.clear();
         startDatePickerController.clear();
         endDatePickerController.clear();
@@ -119,22 +114,20 @@ class AddAlbumsBloc extends Bloc<AddAlbumsEvent, AddAlbumsState> {
   }
 
   _handleDeleteAlbumsEntryEvent(
-      DeleteAlbumsEntryEvent event,
-      Emitter<AddAlbumsState> emit,
-      ) async {
-      emit(AddAlbumsLoadingState());
+    DeleteAlbumsEntryEvent event,
+    Emitter<AddAlbumsState> emit,
+  ) async {
+    emit(AddAlbumsLoadingState());
 
-      final result = await albumsRepository.deleteAlbumsEntry(event.albumId);
-      if (result is Success<AddAlbumEntity>) {
-
-        emit(AddAlbumsResultState());
-      } else if (result is Failure<AddAlbumEntity>) {
-        final error = AddAlbumsErrorState(
-          error: result.cause,
-          isAuthError: result.isAuthError(),
-        );
-        emit(error);
-      }
+    final result = await albumsRepository.deleteAlbumsEntry(event.albumId);
+    if (result is Success<AddAlbumEntity>) {
+      emit(AddAlbumsResultState());
+    } else if (result is Failure<AddAlbumEntity>) {
+      final error = AddAlbumsErrorState(
+        error: result.cause,
+        isAuthError: result.isAuthError(),
+      );
+      emit(error);
     }
   }
-
+}

@@ -2,8 +2,7 @@ import 'dart:convert';
 
 import 'package:kernel_camp/data/entity/model/task.dart';
 
-TaskEntity taskEntityFromJson(String str) =>
-    TaskEntity.fromJson(json.decode(str));
+TaskEntity taskEntityFromJson(String str) => TaskEntity.fromJson(json.decode(str));
 
 class TaskEntity {
   final String? message;
@@ -18,8 +17,7 @@ class TaskEntity {
     required this.task,
   });
 
-  factory TaskEntity.fromRawJson(String str) =>
-      TaskEntity.fromJson(json.decode(str));
+  factory TaskEntity.fromRawJson(String str) => TaskEntity.fromJson(json.decode(str));
 
   factory TaskEntity.fromJson(Map<String, dynamic> json) => TaskEntity(
         message: json["message"],

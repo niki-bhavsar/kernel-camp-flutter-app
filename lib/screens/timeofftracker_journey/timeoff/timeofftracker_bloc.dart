@@ -7,14 +7,12 @@ import '../../../data/service/model/call_result.dart';
 import 'bloc/timeofftracker_event.dart';
 import 'bloc/timeofftracker_state.dart';
 
-class TimeOffTrackerBloc
-    extends Bloc<TimeOffTrackerEvent, TimeOffTrackerState> {
+class TimeOffTrackerBloc extends Bloc<TimeOffTrackerEvent, TimeOffTrackerState> {
   final TimeOffRepository timeOffRepository;
 
   TimeOffListEntity? entity;
 
-  TimeOffTrackerBloc({required this.timeOffRepository})
-      : super(TimeOffTrackerInitialState()) {
+  TimeOffTrackerBloc({required this.timeOffRepository}) : super(TimeOffTrackerInitialState()) {
     on<TimeOffTrackerFetchEvent>(_handleTimeOffTrackerFetchEvent);
     on<TimeOffTrackerFilterEvent>(_handleTimeOffTrackerFilterEvent);
   }
@@ -51,28 +49,23 @@ class TimeOffTrackerBloc
     if (event.filter.containsKey("leave")) {
       if (event.filter["leave"] == "Past") {
         newFilteredList = filteredList
-            ?.where(
-                (timeOff) => timeOff.startDate!.compareTo(DateTime.now()) < 0)
+            ?.where((timeOff) => timeOff.startDate!.compareTo(DateTime.now()) < 0)
             .toList();
       } else {
         newFilteredList = filteredList
-            ?.where(
-                (timeOff) => timeOff.startDate!.compareTo(DateTime.now()) > 0)
+            ?.where((timeOff) => timeOff.startDate!.compareTo(DateTime.now()) > 0)
             .toList();
       }
     }
     if (event.filter.containsKey("status")) {
-      newFilteredList = newFilteredList
-          ?.where((timeOff) => timeOff.status == event.filter["status"])
-          .toList();
+      newFilteredList =
+          newFilteredList?.where((timeOff) => timeOff.status == event.filter["status"]).toList();
     }
     if (event.filter.containsKey("type")) {
       if (event.filter["type"] == "Full Day") {
-        newFilteredList =
-            newFilteredList?.where((timeOff) => timeOff.hours == 8).toList();
+        newFilteredList = newFilteredList?.where((timeOff) => timeOff.hours == 8).toList();
       } else {
-        newFilteredList =
-            newFilteredList?.where((timeOff) => timeOff.hours! < 8).toList();
+        newFilteredList = newFilteredList?.where((timeOff) => timeOff.hours! < 8).toList();
       }
     }
     if (kDebugMode) {

@@ -19,17 +19,14 @@ Map<String, String> locationMap = {
   '1': 'holidayJourney_holiday_filter_nashville'.tr(),
   '2': 'holidayJourney_holiday_filter_baroda'.tr()
 };
-List<String> yearArray =
-    List.generate(4, (i) => (DateTime.now().year - i).toString());
+List<String> yearArray = List.generate(4, (i) => (DateTime.now().year - i).toString());
 
 String getLocationName(String id) {
   return locationMap[id] ?? "";
 }
 
 String getLocationId(String location) {
-  return locationMap.entries
-      .firstWhere((element) => element.value == location)
-      .key;
+  return locationMap.entries.firstWhere((element) => element.value == location).key;
 }
 
 class _HolidayFilterPageState extends State<HolidayFilterPage> {
@@ -42,8 +39,7 @@ class _HolidayFilterPageState extends State<HolidayFilterPage> {
         padding: const EdgeInsets.all(20),
         child: Text('holidayJourney_holiday_filter_title'.tr(),
             style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                fontWeight: FontWeight.w600,
-                color: Theme.of(context).colorScheme.primary)),
+                fontWeight: FontWeight.w600, color: Theme.of(context).colorScheme.primary)),
       ),
       Container(
           alignment: Alignment.topLeft,
@@ -183,8 +179,7 @@ class _HolidayFilterPageState extends State<HolidayFilterPage> {
                 },
                 child: Text('filter_submit_button_title'.tr().toUpperCase(),
                     style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                        fontWeight: FontWeight.w500,
-                        color: Theme.of(context).colorScheme.surface)),
+                        fontWeight: FontWeight.w500, color: Theme.of(context).colorScheme.surface)),
               ),
             ),
           ],

@@ -63,7 +63,6 @@ class IntlUtil {
     }
   }
 
-
   /// date format =  2020
   static String? getYear(String? date) {
     if (date == null || date.isEmpty) return null;
@@ -95,9 +94,7 @@ extension DateHelpers on DateTime {
 
   bool get isYesterday {
     final yesterday = DateTime.now().subtract(const Duration(days: 1));
-    return yesterday.day == day &&
-        yesterday.month == month &&
-        yesterday.year == year;
+    return yesterday.day == day && yesterday.month == month && yesterday.year == year;
   }
 
   bool get isSameDayOfYear {

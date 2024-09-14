@@ -1,8 +1,7 @@
 import 'dart:convert';
 import 'package:kernel_camp/data/entity/model/album.dart';
 
-AlbumsEntity albumsEntityFromJson(String str) =>
-    AlbumsEntity.fromJson(json.decode(str));
+AlbumsEntity albumsEntityFromJson(String str) => AlbumsEntity.fromJson(json.decode(str));
 
 class AlbumsEntity {
   final String? message;
@@ -17,8 +16,7 @@ class AlbumsEntity {
     required this.album,
   });
 
-  factory AlbumsEntity.fromRawJson(String str) =>
-      AlbumsEntity.fromJson(json.decode(str));
+  factory AlbumsEntity.fromRawJson(String str) => AlbumsEntity.fromJson(json.decode(str));
 
   factory AlbumsEntity.fromJson(Map<String, dynamic> json) => AlbumsEntity(
         message: json["message"],

@@ -24,8 +24,7 @@ class AddTimeOffBloc extends Bloc<AddTimeOffEvent, AddTimeOffState> {
 
   final TimeOffRepository timeoffRepository;
 
-  AddTimeOffBloc({required this.timeoffRepository})
-      : super(AddTimeOffInitialState()) {
+  AddTimeOffBloc({required this.timeoffRepository}) : super(AddTimeOffInitialState()) {
     on<AddTimeOffEntryEvent>(_handleAddTimeOffEntryEvent);
   }
 
@@ -49,8 +48,7 @@ class AddTimeOffBloc extends Bloc<AddTimeOffEvent, AddTimeOffState> {
       if (result is Success<TimeOffTrackerEntity>) {
         autoValidateMode = AutovalidateMode.disabled;
         if (result.data.status == 0) {
-          emit(AddTimeOffErrorState(
-              error: result.data.message ?? "", isAuthError: false));
+          emit(AddTimeOffErrorState(error: result.data.message ?? "", isAuthError: false));
         } else {
           emit(AddTimeOffResultState());
         }

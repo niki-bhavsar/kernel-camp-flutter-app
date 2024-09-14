@@ -4,8 +4,7 @@ import 'package:kernel_camp/data/service/auth_service.dart';
 import 'package:kernel_camp/data/service/model/call_result.dart';
 
 abstract interface class AuthRepository {
-  Future<CallResult<LoginEntity>> login(
-      {required String email, required String password});
+  Future<CallResult<LoginEntity>> login({required String email, required String password});
 }
 
 base class AuthRepositoryImpl implements AuthRepository {

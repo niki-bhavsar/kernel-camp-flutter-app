@@ -1,8 +1,6 @@
 import 'package:firebase_app_check/firebase_app_check.dart';
 import 'package:flutter/foundation.dart';
 
-const kWebRecaptchaSiteKey = '6Lemcn0dAAAAABLkf6aiiHvpGD6x-zF3nOSDU2M8';
-
 class AppCheck {
   static AppCheck? _instance;
 
@@ -13,10 +11,16 @@ class AppCheck {
   activate() async {
     // Set default values
     await FirebaseAppCheck.instance.activate(
-      androidProvider: kDebugMode ? AndroidProvider.debug : AndroidProvider.playIntegrity,
-      appleProvider: kDebugMode ? AppleProvider.debug : AppleProvider.appAttestWithDeviceCheckFallback,
-      //webProvider: ReCaptchaV3Provider(kWebRecaptchaSiteKey),
+      androidProvider: _androidProvider(),
+      appleProvider: _appleProvider(),
     );
   }
 
+  AndroidProvider _androidProvider() {
+    return kDebugMode ? AndroidProvider.debug : AndroidProvider.playIntegrity;
+  }
+
+  AppleProvider _appleProvider() {
+    return kDebugMode ? AppleProvider.debug : AppleProvider.appAttestWithDeviceCheckFallback;
+  }
 }

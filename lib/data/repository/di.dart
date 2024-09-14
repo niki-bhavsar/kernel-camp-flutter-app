@@ -45,7 +45,7 @@ _registerServiceModules(GetIt getIt) {
     () => NotificationServices(),
   );
   getIt.registerLazySingleton<AlbumsServices>(
-        () => AlbumsServices(),
+    () => AlbumsServices(),
   );
 }
 
@@ -79,6 +79,6 @@ _registerRepositoryModules(GetIt getIt) {
   );
 
   getIt.registerLazySingleton<AlbumsRepository>(
-        () => AlbumsRepositoryImpl(getIt.get()),
+    () => AlbumsRepositoryImpl(getIt.get()),
   );
 }

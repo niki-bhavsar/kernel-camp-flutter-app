@@ -20,8 +20,7 @@ class ExpertiseListEntity {
   factory ExpertiseListEntity.fromRawJson(String str) =>
       ExpertiseListEntity.fromJson(json.decode(str));
 
-  factory ExpertiseListEntity.fromJson(Map<String, dynamic> json) =>
-      ExpertiseListEntity(
+  factory ExpertiseListEntity.fromJson(Map<String, dynamic> json) => ExpertiseListEntity(
         message: json["message"],
         status: json["status"],
         method: json["method"],

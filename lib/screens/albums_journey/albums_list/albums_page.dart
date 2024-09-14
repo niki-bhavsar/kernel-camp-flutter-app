@@ -23,7 +23,6 @@ class AlbumsPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
     return BlocProvider(
       create: (_) => AlbumsBloc(
         albumsRepository: GetIt.instance.get<AlbumsRepository>(),
@@ -36,64 +35,61 @@ class AlbumsPage extends StatelessWidget {
 class _AlbumsScaffold extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-
     return Scaffold(
         appBar: AppBar(
-            title: Text('albumsJourney_albumsScreen_title'.tr()),
-            centerTitle: false,),
-
-      body: BlocConsumer<AlbumsBloc, AlbumsState>(
-        listener: (context, state) {
-          if (state is AlbumsErrorState && state.isAuthError) {
-            context.navigateAndReplace(AppRoute.login);
-          }
-        },
-        builder: (context, state) {
-          if (state is AlbumsResultState) {
-            if (state.albums.isEmpty) {
+          title: Text('albumsJourney_albumsScreen_title'.tr()),
+          centerTitle: false,
+        ),
+        body: BlocConsumer<AlbumsBloc, AlbumsState>(
+          listener: (context, state) {
+            if (state is AlbumsErrorState && state.isAuthError) {
+              context.navigateAndReplace(AppRoute.login);
+            }
+          },
+          builder: (context, state) {
+            if (state is AlbumsResultState) {
+              if (state.albums.isEmpty) {
+                return StateView(
+                  title: 'albumsJourney_albumsScreen_title'.tr(),
+                  message: 'albumsJourney_albumsScreen_noData'.tr(),
+                );
+              } else {
+                return _AlbumsList(
+                  albumsYear: state.albums,
+                );
+              }
+            } else if (state is AlbumsErrorState) {
               return StateView(
-                title: 'albumsJourney_albumsScreen_title'.tr(),
-                message: 'albumsJourney_albumsScreen_noData'.tr(),
-              );
-            } else {
-              return _AlbumsList(
-                albumsYear: state.albums,
+                title: 'stateView_message'.tr(),
+                message: state.error,
               );
             }
-          } else if (state is AlbumsErrorState) {
-            return StateView(
-              title: 'stateView_message'.tr(),
-              message: state.error,
+            return ProgressView(
+              isLoading: state is AlbumsLoadingState,
+              child: const SizedBox(),
             );
-          }
-          return ProgressView(
-            isLoading: state is AlbumsLoadingState,
-            child: const SizedBox(),
-          );
-        },
-      ),
-
-      floatingActionButton:_addAlbumButton(context)
-    );
+          },
+        ),
+        floatingActionButton: _addAlbumButton(context));
   }
 }
 
 Widget _addAlbumButton(BuildContext context) {
   final sessionPref = GetIt.instance.get<SessionPref>();
-  String userId =  sessionPref.getUserId();
+  String userId = sessionPref.getUserId();
   if (userId == "433" || userId == "161" || userId == "49" || userId == "431") {
-    return  FloatingActionButton(
+    return FloatingActionButton(
       onPressed: () async {
         await Navigator.push(
           context,
           MaterialPageRoute(
-            builder: (context) => const AddAlbumsPage(album: null,),
+            builder: (context) => const AddAlbumsPage(
+              album: null,
+            ),
           ),
         );
         if (context.mounted) {
-          context
-              .read<AlbumsBloc>()
-              .add(AlbumsFetchEvent());
+          context.read<AlbumsBloc>().add(AlbumsFetchEvent());
         }
       },
       child: Icon(
@@ -101,7 +97,7 @@ Widget _addAlbumButton(BuildContext context) {
         color: Theme.of(context).colorScheme.surface,
       ),
     );
-  }else{
+  } else {
     return Container();
   }
 }
@@ -122,11 +118,9 @@ class _AlbumsList extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(albumsYear[index].year ??"",
-                style: Theme.of(context)
-                    .textTheme
-                    .titleMedium
-                    ?.copyWith(fontWeight: FontWeight.w600)),
+            Text(albumsYear[index].year ?? "",
+                style:
+                    Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600)),
             GridView.builder(
               gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: 2,
@@ -139,9 +133,9 @@ class _AlbumsList extends StatelessWidget {
               itemBuilder: (context, index) {
                 return _AlbumCard(
                   album: albums[index],
-                  onTap: () async{
+                  onTap: () async {
                     final sessionPref = GetIt.instance.get<SessionPref>();
-                    String userId =  sessionPref.getUserId();
+                    String userId = sessionPref.getUserId();
                     if (userId == "433" || userId == "161" || userId == "49" || userId == "431") {
                       await Navigator.push(
                         context,
@@ -150,17 +144,13 @@ class _AlbumsList extends StatelessWidget {
                         ),
                       );
                       if (context.mounted) {
-                        context
-                            .read<AlbumsBloc>()
-                            .add(AlbumsFetchEvent());
+                        context.read<AlbumsBloc>().add(AlbumsFetchEvent());
                       }
-                    } else{
-
-                        final Uri url = Uri.parse(albums[index].link ?? "");
-                        if (!await launchUrl(url)) {
-                          throw Exception('Could not launch $url');
-                        }
-
+                    } else {
+                      final Uri url = Uri.parse(albums[index].link ?? "");
+                      if (!await launchUrl(url)) {
+                        throw Exception('Could not launch $url');
+                      }
                     }
                   },
                 );
@@ -187,7 +177,7 @@ class _AlbumCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
         onTap: onTap,
-        child:  Column(
+        child: Column(
           mainAxisSize: MainAxisSize.min,
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -198,7 +188,9 @@ class _AlbumCard extends StatelessWidget {
               child: SizedBox(
                 width: MediaQuery.of(context).size.width,
                 height: 110,
-                child: album.coverImage == null ? _defaultImage : _albumCoverImage(album.coverImage ?? ""),
+                child: album.coverImage == null
+                    ? _defaultImage
+                    : _albumCoverImage(album.coverImage ?? ""),
               ),
             ),
             Container(
@@ -208,7 +200,8 @@ class _AlbumCard extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(album.title ?? "",
+                  Text(
+                    album.title ?? "",
                     style: Theme.of(context)
                         .textTheme
                         .titleMedium
@@ -216,8 +209,7 @@ class _AlbumCard extends StatelessWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
-                  Text(
-                      IntlUtil.formatBirthDate(album.startDate) ?? "", //"March 6",
+                  Text(IntlUtil.formatBirthDate(album.startDate) ?? "", //"March 6",
                       style: Theme.of(context)
                           .textTheme
                           .titleSmall
@@ -226,31 +218,22 @@ class _AlbumCard extends StatelessWidget {
               ),
             ),
           ],
-        )
-    )
-
-
-
-     ;
+        ));
   }
 
   Widget _albumCoverImage(String imageUrl) => CachedNetworkImage(
-    imageUrl: imageUrl ,
-    errorWidget: (context, url, error) {
-      return _defaultImage;
-    },
-    placeholder: (c, u) => _defaultImage,
-    fit: BoxFit.cover,
-  );
+        imageUrl: imageUrl,
+        errorWidget: (context, url, error) {
+          return _defaultImage;
+        },
+        placeholder: (c, u) => _defaultImage,
+        fit: BoxFit.cover,
+      );
 
   Widget get _defaultImage => Padding(
-    padding: const EdgeInsets.all(1.0),
-    child: SvgPicture.asset(
-      Assets.appLogoRectangle,
-    ),
-  );
+        padding: const EdgeInsets.all(1.0),
+        child: SvgPicture.asset(
+          Assets.appLogoRectangle,
+        ),
+      );
 }
-
-
-
-

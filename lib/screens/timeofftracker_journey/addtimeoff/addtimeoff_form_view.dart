@@ -82,9 +82,8 @@ class _AddTimeOffFormViewState extends State<AddTimeOffFormView> {
                 showSearchBox: true,
                 showSelectedItems: false,
                 searchFieldProps: TextFieldProps(
-                  decoration: InputDecoration(
-                      hintText: "Search TL/HOD",
-                      prefixIcon: Icon(Icons.search)),
+                  decoration:
+                      InputDecoration(hintText: "Search TL/HOD", prefixIcon: Icon(Icons.search)),
                   padding: EdgeInsets.fromLTRB(16.0, 30.0, 16.0, 0.0),
                   style: TextStyle(
                     fontSize: 16,
@@ -127,8 +126,7 @@ class _AddTimeOffFormViewState extends State<AddTimeOffFormView> {
     );
   }
 
-  void openDatePicker(
-      BuildContext context, bool isStartDate, AddTimeOffBloc bloc) {
+  void openDatePicker(BuildContext context, bool isStartDate, AddTimeOffBloc bloc) {
     showDatePicker(
       context: context,
       firstDate: DateTime.now(),
@@ -140,12 +138,10 @@ class _AddTimeOffFormViewState extends State<AddTimeOffFormView> {
       }
       if (isStartDate) {
         bloc.startDate = pickedDate;
-        bloc.startDatePickerController.text =
-            IntlUtil.convertDateToSting(pickedDate) ?? "";
+        bloc.startDatePickerController.text = IntlUtil.convertDateToSting(pickedDate) ?? "";
       } else {
         bloc.endDate = pickedDate;
-        bloc.endDatePickerController.text =
-            IntlUtil.convertDateToSting(pickedDate) ?? "";
+        bloc.endDatePickerController.text = IntlUtil.convertDateToSting(pickedDate) ?? "";
       }
     });
   }

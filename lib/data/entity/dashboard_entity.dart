@@ -2,8 +2,7 @@ import 'dart:convert';
 
 import 'package:kernel_camp/data/entity/model/dashboard.dart';
 
-DashboardEntity dashboardEntityFromJson(String str) =>
-    DashboardEntity.fromJson(json.decode(str));
+DashboardEntity dashboardEntityFromJson(String str) => DashboardEntity.fromJson(json.decode(str));
 
 class DashboardEntity {
   final String? message;
@@ -18,15 +17,12 @@ class DashboardEntity {
     required this.dashboardData,
   });
 
-  factory DashboardEntity.fromRawJson(String str) =>
-      DashboardEntity.fromJson(json.decode(str));
+  factory DashboardEntity.fromRawJson(String str) => DashboardEntity.fromJson(json.decode(str));
 
-  factory DashboardEntity.fromJson(Map<String, dynamic> json) =>
-      DashboardEntity(
+  factory DashboardEntity.fromJson(Map<String, dynamic> json) => DashboardEntity(
         message: json["message"],
         status: json["status"],
         method: json["method"],
-        dashboardData:
-            json["values"] == null ? null : Dashboard.fromJson(json["values"]),
+        dashboardData: json["values"] == null ? null : Dashboard.fromJson(json["values"]),
       );
 }

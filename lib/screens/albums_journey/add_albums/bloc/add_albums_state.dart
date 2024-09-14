@@ -6,8 +6,7 @@ class AddAlbumsLoadingState extends AddAlbumsState {}
 
 class AddAlbumsFetchProjectState extends AddAlbumsState {}
 
-class AddAlbumsResultState extends AddAlbumsState {
-}
+class AddAlbumsResultState extends AddAlbumsState {}
 
 class AddAlbumsErrorState extends AddAlbumsState {
   final String error;

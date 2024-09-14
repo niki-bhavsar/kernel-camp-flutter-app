@@ -47,8 +47,7 @@ class AddTimeCardPage extends StatelessWidget {
           if (timeCard != null) {
             bloc.descController.text = timeCard?.taskDescription ?? "";
             bloc.hoursController.text = timeCard?.taskHours.toString() ?? "";
-            bloc.datePickerController.text =
-                IntlUtil.convertDateToSting(timeCard?.taskDate) ?? "";
+            bloc.datePickerController.text = IntlUtil.convertDateToSting(timeCard?.taskDate) ?? "";
             bloc.taskId = timeCard?.trackerTaskId;
             bloc.projectId = timeCard?.projectId;
           }
@@ -66,14 +65,14 @@ class AddTimeCardPage extends StatelessWidget {
                 context.navigateAndReplace(AppRoute.login);
               } else if (state is AddTimeCardFetchProjectState) {
                 if (timeCard?.projectId != null) {
-                  context.read<AddTimeCardBloc>().add(
-                      FetchTaskEvent(projectId: timeCard?.projectId ?? ""));
+                  context
+                      .read<AddTimeCardBloc>()
+                      .add(FetchTaskEvent(projectId: timeCard?.projectId ?? ""));
                 }
               }
             },
             builder: (context, state) {
-              if (state is AddTimeCardResultState ||
-                  state is AddTimeCardFetchProjectState) {
+              if (state is AddTimeCardResultState || state is AddTimeCardFetchProjectState) {
                 return _AddTimeCardView(timeCard: timeCard, key: key);
               } else if (state is AddTimeCardErrorState) {
                 return StateView(
@@ -118,8 +117,7 @@ class _AddTimeCardViewState extends State<_AddTimeCardView> {
                 TextFormField(
                   controller: bloc.nameController,
                   decoration: InputDecoration(
-                    labelText:
-                        'timeTrackerJourney_addTimeCard_contactName'.tr(),
+                    labelText: 'timeTrackerJourney_addTimeCard_contactName'.tr(),
                   ),
                   onSaved: (String? value) {},
                   style: Theme.of(context).textTheme.titleMedium,
@@ -154,8 +152,7 @@ class _AddTimeCardViewState extends State<_AddTimeCardView> {
                       child: TextFormField(
                         controller: bloc.hoursController,
                         decoration: InputDecoration(
-                          labelText:
-                              'timeTrackerJourney_addTimeCard_hours'.tr(),
+                          labelText: 'timeTrackerJourney_addTimeCard_hours'.tr(),
                         ),
                         onChanged: (String? value) {
                           bloc.hoursController.text = value ?? "";
@@ -179,12 +176,9 @@ class _AddTimeCardViewState extends State<_AddTimeCardView> {
                       showSelectedItems: false,
                       searchFieldProps: TextFieldProps(
                         decoration: InputDecoration(
-                            hintText:
-                                'timeTrackerJourney_addTimeCard_searchProjects'
-                                    .tr(),
+                            hintText: 'timeTrackerJourney_addTimeCard_searchProjects'.tr(),
                             prefixIcon: const Icon(Icons.search)),
-                        padding:
-                            const EdgeInsets.fromLTRB(16.0, 30.0, 16.0, 0.0),
+                        padding: const EdgeInsets.fromLTRB(16.0, 30.0, 16.0, 0.0),
                         style: const TextStyle(
                           fontSize: 16,
                           letterSpacing: 0,
@@ -194,8 +188,7 @@ class _AddTimeCardViewState extends State<_AddTimeCardView> {
                   items: bloc.projects,
                   validator: (value) {
                     if (value == null) {
-                      return 'timeTrackerJourney_addTimeCard_projectValidation'
-                          .tr();
+                      return 'timeTrackerJourney_addTimeCard_projectValidation'.tr();
                     }
                     return null;
                   },
@@ -208,8 +201,7 @@ class _AddTimeCardViewState extends State<_AddTimeCardView> {
                       fontWeight: FontWeight.w600,
                     ),
                     dropdownSearchDecoration: InputDecoration(
-                      labelText:
-                          'timeTrackerJourney_addTimeCard_projectName'.tr(),
+                      labelText: 'timeTrackerJourney_addTimeCard_projectName'.tr(),
                       labelStyle: TextStyle(
                         color: Theme.of(context).colorScheme.primary,
                       ),
@@ -219,8 +211,9 @@ class _AddTimeCardViewState extends State<_AddTimeCardView> {
                     bloc.selectedTask = null;
                     bloc.selectedProject = project;
 
-                    context.read<AddTimeCardBloc>().add(
-                        FetchTaskEvent(projectId: project!.projectId ?? ""));
+                    context
+                        .read<AddTimeCardBloc>()
+                        .add(FetchTaskEvent(projectId: project!.projectId ?? ""));
                   },
                   selectedItem: bloc.selectedProject,
                 ),
@@ -231,8 +224,7 @@ class _AddTimeCardViewState extends State<_AddTimeCardView> {
                   autoValidateMode: bloc.autoValidateMode,
                   validator: (value) {
                     if (value == null) {
-                      return 'timeTrackerJourney_addTimeCard_taskValidation'
-                          .tr();
+                      return 'timeTrackerJourney_addTimeCard_taskValidation'.tr();
                     }
                     return null;
                   },
@@ -241,12 +233,10 @@ class _AddTimeCardViewState extends State<_AddTimeCardView> {
                       showSelectedItems: false,
                       searchFieldProps: TextFieldProps(
                         decoration: InputDecoration(
-                          hintText:
-                              'timeTrackerJourney_addTimeCard_searchTask'.tr(),
+                          hintText: 'timeTrackerJourney_addTimeCard_searchTask'.tr(),
                           prefixIcon: const Icon(Icons.search),
                         ),
-                        padding:
-                            const EdgeInsets.fromLTRB(16.0, 30.0, 16.0, 0.0),
+                        padding: const EdgeInsets.fromLTRB(16.0, 30.0, 16.0, 0.0),
                         style: const TextStyle(
                           fontSize: 16,
                           letterSpacing: 0,
@@ -280,8 +270,7 @@ class _AddTimeCardViewState extends State<_AddTimeCardView> {
                 TextFormField(
                   controller: bloc.descController,
                   decoration: InputDecoration(
-                    labelText:
-                        'timeTrackerJourney_addTimeCard_description'.tr(),
+                    labelText: 'timeTrackerJourney_addTimeCard_description'.tr(),
                   ),
                   // onChanged: (String? value) {
                   //   bloc.descController.text = value ?? "";
@@ -346,8 +335,7 @@ class _AddTimeCardViewState extends State<_AddTimeCardView> {
       if (pickedDate == null) {
         return;
       }
-      bloc.datePickerController.text =
-          IntlUtil.convertDateToSting(pickedDate) ?? "";
+      bloc.datePickerController.text = IntlUtil.convertDateToSting(pickedDate) ?? "";
     });
   }
 

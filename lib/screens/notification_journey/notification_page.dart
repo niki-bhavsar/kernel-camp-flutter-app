@@ -41,8 +41,7 @@ class _NotificationScaffold extends StatelessWidget {
         title: Text('notificationJourney_notification_title'.tr()),
         centerTitle: false,
         actions: [
-          BlocBuilder<NotificationBlock, NotificationState>(
-              builder: (context, state) {
+          BlocBuilder<NotificationBlock, NotificationState>(builder: (context, state) {
             if (state is NotificationResultState) {
               var bloc = context.read<NotificationBlock>();
               if (bloc.timeCards.isNotEmpty) {
@@ -136,9 +135,7 @@ class _NotificationScaffold extends StatelessWidget {
               child: Text('dialog_button_labelYes'.tr().toUpperCase()),
               onPressed: () async {
                 Navigator.of(context).pop();
-                rootContext
-                    .read<NotificationBlock>()
-                    .add(DeleteNotificationList());
+                rootContext.read<NotificationBlock>().add(DeleteNotificationList());
               },
             ),
           ],
@@ -171,10 +168,8 @@ class _NotificationCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final sessionPref = GetIt.instance.get<SessionPref>();
     String userId = (timeCard['data']['user_id']).toString();
-    String notificationType =
-        timeCard['data']['action'].toString().toLowerCase();
+    String notificationType = timeCard['data']['action'].toString().toLowerCase();
     return Card(
-      color: appCustomLightestGray,
       elevation: 1.0,
       margin: const EdgeInsets.symmetric(horizontal: 15, vertical: 5),
       child: ListTile(
@@ -182,15 +177,11 @@ class _NotificationCard extends StatelessWidget {
           // to expand
           title: Text(
             timeCard['title'] ?? "Test notification",
-            style: Theme.of(context)
-                .textTheme
-                .titleMedium
-                ?.copyWith(fontWeight: FontWeight.w400),
+            style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w400),
           ),
           subtitle: Text(
             timeCard['message'] ?? "notification message",
-            style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                fontWeight: FontWeight.w300, color: appCustomDarkGray),
+            style: Theme.of(context).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w300),
           ),
           leading: Container(
             width: 40, // adjust the width as needed
@@ -203,7 +194,8 @@ class _NotificationCard extends StatelessWidget {
                       : notificationType.contains("timecard")
                           ? Assets.icMissingHours
                           : notificationType.contains("timeoff")
-                          ? Assets.icTimeOffNotification : Assets.icGeneral,
+                              ? Assets.icTimeOffNotification
+                              : Assets.icGeneral,
               width: 40,
               height: 40,
               colorFilter: const ColorFilter.mode(
@@ -214,18 +206,14 @@ class _NotificationCard extends StatelessWidget {
           ),
           trailing: Text(
             calculateTimeAgo(timeCard['created_at'].toDate()),
-            style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                fontWeight: FontWeight.w300, color: appCustomDarkGray),
+            style: Theme.of(context).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w300),
           ),
           onTap: () => {
                 if (notificationType.contains("birthday") ||
                     notificationType.contains("anniversary"))
                   {
                     if (userId != sessionPref.getUserId())
-                      {
-                        context.navigateAndPush2(
-                            AppRoute.profile, userId.toString())
-                      }
+                      {context.navigateAndPush2(AppRoute.profile, userId.toString())}
                   }
                 else if (notificationType.contains("timecard"))
                   {context.navigateAndPush(AppRoute.timeTracker)}

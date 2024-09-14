@@ -21,9 +21,9 @@ class TextUtil {
   static bool isValidUrl(String? arg) {
     final userInput = arg?.trim();
     if (Uri.parse(userInput!).isAbsolute) {
-        return true;
+      return true;
     } else {
-    return false;
+      return false;
     }
   }
 }

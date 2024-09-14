@@ -13,8 +13,7 @@ class TimeOffTrackerEntity {
   factory TimeOffTrackerEntity.fromRawJson(String str) =>
       TimeOffTrackerEntity.fromJson(json.decode(str));
 
-  factory TimeOffTrackerEntity.fromJson(Map<String, dynamic> json) =>
-      TimeOffTrackerEntity(
+  factory TimeOffTrackerEntity.fromJson(Map<String, dynamic> json) => TimeOffTrackerEntity(
         message: json["message"],
         status: json["status"],
         method: json["method"],

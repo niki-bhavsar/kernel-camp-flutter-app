@@ -8,8 +8,7 @@ import 'bloc/calendar_events.dart';
 class CalendarBloc extends Bloc<CalendarEvents, CalendarState> {
   final DashboardRepository dashboardRepository;
 
-  CalendarBloc({required this.dashboardRepository})
-      : super(CalendarInitialState()) {
+  CalendarBloc({required this.dashboardRepository}) : super(CalendarInitialState()) {
     on<CalendarFetchEvent>(_handleCalendarFetchEvent);
   }
 

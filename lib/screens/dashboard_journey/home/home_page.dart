@@ -105,8 +105,7 @@ class _HomeView extends StatelessWidget {
       children: <Widget>[
         GestureDetector(
           onTap: () {
-            context.navigateAndPush2(
-                AppRoute.profile, sessionPref.getUserId().toString());
+            context.navigateAndPush2(AppRoute.profile, sessionPref.getUserId().toString());
           },
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 8),
@@ -135,26 +134,15 @@ class _HomeView extends StatelessWidget {
                         text: TextSpan(
                           children: <TextSpan>[
                             TextSpan(
-                                text:
-                                    'dashboardJourney_homeScreen_Welcome'.tr(),
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .bodyMedium
-                                    ?.copyWith(
-                                        fontWeight: FontWeight.w400,
-                                        color: Theme.of(context)
-                                            .colorScheme
-                                            .inverseSurface)),
+                                text: 'dashboardJourney_homeScreen_Welcome'.tr(),
+                                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                                    fontWeight: FontWeight.w400,
+                                    color: Theme.of(context).colorScheme.inverseSurface)),
                             TextSpan(
                                 text: userName.split(RegExp(" "))[0],
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .bodyMedium
-                                    ?.copyWith(
-                                        fontWeight: FontWeight.w600,
-                                        color: Theme.of(context)
-                                            .colorScheme
-                                            .primary))
+                                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                                    fontWeight: FontWeight.w600,
+                                    color: Theme.of(context).colorScheme.primary))
                           ],
                         ),
                       ),
@@ -162,8 +150,7 @@ class _HomeView extends StatelessWidget {
                         IntlUtil.convertToString(DateTime.now()) ?? "",
                         style: Theme.of(context).textTheme.titleSmall?.copyWith(
                               fontWeight: FontWeight.w400,
-                              color:
-                                  Theme.of(context).colorScheme.inverseSurface,
+                              color: Theme.of(context).colorScheme.inverseSurface,
                             ),
                       ),
                     ],
@@ -187,9 +174,7 @@ class _HomeView extends StatelessWidget {
             'dashboardJourney_homeScreen_Overview_title'.tr(),
             style: Theme.of(context).textTheme.titleMedium?.copyWith(
                   fontWeight: FontWeight.w600,
-                  color: Theme.of(context)
-                      .colorScheme
-                      .shadow, //appCustomBlackColor,
+                  color: Theme.of(context).colorScheme.shadow, //appCustomBlackColor,
                 ),
           ),
         ),
@@ -229,7 +214,6 @@ class _HomeView extends StatelessWidget {
             ],
           ),
         ),
-
         const SizedBox(height: 16),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 8),
@@ -237,8 +221,7 @@ class _HomeView extends StatelessWidget {
             'dashboardJourney_homeScreen_TodayEvent_title'.tr(),
             style: Theme.of(context).textTheme.titleMedium?.copyWith(
                 fontWeight: FontWeight.w600,
-                color:
-                    Theme.of(context).colorScheme.shadow //appCustomBlackColor,
+                color: Theme.of(context).colorScheme.shadow //appCustomBlackColor,
                 ),
           ),
         ),
@@ -249,22 +232,20 @@ class _HomeView extends StatelessWidget {
             onTap: () {
               context.navigateAndPush(AppRoute.calendarView);
             },
-            child: Container(
+            child: Card(
               margin: const EdgeInsets.symmetric(horizontal: 8),
-              padding: const EdgeInsets.symmetric(horizontal: 8),
-              height: 100,
-              decoration: BoxDecoration(
-                color: appCustomLightestGray,
-                borderRadius: BorderRadius.circular(8),
-              ),
-              child: Center(
-                child: Text(
+              child: SizedBox(
+                width: double.infinity,
+                height: 120,
+                child: Center(
+                  child: Text(
                     'dashboardJourney_homeScreen_TodayEvent_noData'.tr(),
                     textAlign: TextAlign.center,
                     style: Theme.of(context).textTheme.titleMedium?.copyWith(
                           fontWeight: FontWeight.w600,
-                          color: Colors.black,
-                        )),
+                        ),
+                  ),
+                ),
               ),
             ),
           )

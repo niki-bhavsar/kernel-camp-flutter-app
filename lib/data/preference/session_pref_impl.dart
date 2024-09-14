@@ -50,8 +50,8 @@ class SessionPrefImpl implements SessionPref {
   }
 
   @override
-  setUserName(String id) {
-    prefs.setString(_userName, id);
+  setUserName(String name) {
+    prefs.setString(_userName, name);
   }
 
   @override

@@ -7,8 +7,7 @@ class NotificationBlock extends Bloc<NotificationEvent, NotificationState> {
   final NotificationRepository notificationRepository;
   List<Map<String, dynamic>> timeCards = [];
 
-  NotificationBlock({required this.notificationRepository})
-      : super(NotificationInitialState()) {
+  NotificationBlock({required this.notificationRepository}) : super(NotificationInitialState()) {
     on<FetchNotificationList>(_handleNotificationListEvent);
     on<DeleteNotificationList>(_handleDeleteNotificationEvent);
   }
@@ -20,14 +19,12 @@ class NotificationBlock extends Bloc<NotificationEvent, NotificationState> {
     emit(NotificationLoadingState());
 
     final snapshot = await notificationRepository.getNotificationData();
-     List<Map<String, dynamic>> notifications = snapshot.docs
-            .map((doc) => doc.data() as Map<String, dynamic>)
-            .toList();
-    if(notifications.isEmpty){
-        timeCards = [];
-        emit(NotificationResultState());
-    }
-    else{
+    List<Map<String, dynamic>> notifications =
+        snapshot.docs.map((doc) => doc.data() as Map<String, dynamic>).toList();
+    if (notifications.isEmpty) {
+      timeCards = [];
+      emit(NotificationResultState());
+    } else {
       timeCards = notifications;
       emit(NotificationResultState());
     }
@@ -39,11 +36,10 @@ class NotificationBlock extends Bloc<NotificationEvent, NotificationState> {
   ) async {
     emit(NotificationLoadingState());
     final result = await notificationRepository.deleteNotificationList();
-    if(result){
-        timeCards = [];
-        emit(NotificationResultState());
-    }
-    else{
+    if (result) {
+      timeCards = [];
+      emit(NotificationResultState());
+    } else {
       emit(NotificationResultState());
     }
   }
