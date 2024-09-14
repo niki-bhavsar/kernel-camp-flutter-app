@@ -13,6 +13,8 @@ import 'package:kernel_camp/data/service/settings_service.dart';
 import 'package:kernel_camp/data/service/timecard_service.dart';
 import 'package:kernel_camp/data/service/timeoff_service.dart';
 
+import '../service/albums_service.dart';
+import 'albums_repository.dart';
 import 'auth_repository.dart';
 
 registerDataModules(GetIt getIt) {
@@ -41,6 +43,9 @@ _registerServiceModules(GetIt getIt) {
   );
   getIt.registerLazySingleton<NotificationServices>(
     () => NotificationServices(),
+  );
+  getIt.registerLazySingleton<AlbumsServices>(
+        () => AlbumsServices(),
   );
 }
 
@@ -71,5 +76,9 @@ _registerRepositoryModules(GetIt getIt) {
 
   getIt.registerLazySingleton<NotificationRepository>(
     () => NotificationRepositoryImpl(getIt.get(), getIt.get()),
+  );
+
+  getIt.registerLazySingleton<AlbumsRepository>(
+        () => AlbumsRepositoryImpl(getIt.get()),
   );
 }

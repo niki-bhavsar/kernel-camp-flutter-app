@@ -63,7 +63,8 @@ class _AddTimeOffPageState extends State<AddTimeOffPage> {
                   child: _AddTimeOffView(widget.managerArray));
             },
           ),
-        ));
+        )
+    );
   }
 }
 

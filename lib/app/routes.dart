@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:kernel_camp/screens/albums_journey/albums_page.dart';
+import 'package:kernel_camp/screens/albums_journey/albums_list/albums_page.dart';
 import 'package:kernel_camp/screens/authentication_journey/login_page.dart';
 import 'package:kernel_camp/screens/calendar_journey/calendar_page.dart';
 import 'package:kernel_camp/screens/dashboard_journey/dashboard_page.dart';

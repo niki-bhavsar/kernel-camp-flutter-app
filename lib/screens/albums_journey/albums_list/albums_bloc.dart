@@ -1,0 +1,33 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:kernel_camp/data/repository/albums_repository.dart';
+import '../../../data/entity/albums_list_entity.dart';
+import '../../../data/service/model/call_result.dart';
+import 'bloc/albums_event.dart';
+import 'bloc/albums_state.dart';
+
+class AlbumsBloc extends Bloc<AlbumsEvent, AlbumsState> {
+  final AlbumsRepository albumsRepository;
+
+  AlbumsBloc({required this.albumsRepository})
+      : super(AlbumsInitialState()) {
+    on<AlbumsFetchEvent>(_handleAlbumsFetchEvent);
+  }
+
+  _handleAlbumsFetchEvent(AlbumsFetchEvent event,
+      Emitter<AlbumsState> emit,) async {
+    emit(AlbumsLoadingState());
+
+    final result = await albumsRepository.getAlbums();
+
+    if (result is Failure<AlbumsListEntity>) {
+      final error = AlbumsErrorState(
+        error: result.cause,
+        isAuthError: result.isAuthError(),
+      );
+      emit(error);
+    } else if (result is Success<AlbumsListEntity>) {
+      final albumList = result.data.albumList.toList();
+      emit(AlbumsResultState(albums: albumList));
+    }
+  }
+}

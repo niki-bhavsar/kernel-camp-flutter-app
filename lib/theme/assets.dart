@@ -44,6 +44,8 @@ class Assets {
   static const String icBirthday = '$_baseImagePath/ic_birtday.svg';
   static const String icMissingHours = '$_baseImagePath/ic_missingHours.svg';
   static const String icGeneral = '$_baseImagePath/ic_general.svg';
+  static const String icLink = '$_baseImagePath/ic_link.svg';
+  static const String icDeleteAlbum = '$_baseImagePath/ic_delete_album.svg';
 
   static const String _baseLottiePath = 'assets/lottie';
   static const String animBalloons = '$_baseLottiePath/ballons.json';

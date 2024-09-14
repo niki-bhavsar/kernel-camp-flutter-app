@@ -63,6 +63,16 @@ class IntlUtil {
     }
   }
 
+
+  /// date format =  2020
+  static String? getYear(String? date) {
+    if (date == null || date.isEmpty) return null;
+    DateFormat format = DateFormat("yyyy-MM-dd");
+    DateTime datetime = format.parse(date);
+    DateFormat newFormat = DateFormat("yyyy");
+    return newFormat.format(datetime);
+  }
+
   static int daysBetween(DateTime from, DateTime to) {
     from = DateTime(from.year, from.month, from.day);
     to = DateTime(to.year, to.month, to.day);
