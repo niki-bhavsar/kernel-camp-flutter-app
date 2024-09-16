@@ -142,6 +142,7 @@
   "albumsJourney_addAlbums_description":"Description",
   "albumsJourney_addAlbums_successMessage":"Albums successfully added",
   "albumsJourney_editAlbums_successMessage":"Albums successfully edited",
+  "albumsJourney_deleteAlbums_successMessage":"Albums successfully deleted",
   "albumsJourney_addAlbums_titleValidation":"Please enter album title",
   "albumsJourney_addAlbums_startDateValidation":"Please select start date",
   "albumsJourney_addAlbums_endDateValidation":"Please select end date",

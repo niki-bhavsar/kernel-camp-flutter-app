@@ -83,7 +83,7 @@ Widget _addAlbumButton(BuildContext context) {
         await Navigator.push(
           context,
           MaterialPageRoute(
-            builder: (context) => const AddAlbumsPage(
+            builder: (context) => const AddEditAlbumPage(
               album: null,
             ),
           ),
@@ -140,7 +140,7 @@ class _AlbumsList extends StatelessWidget {
                       await Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (context) => AddAlbumsPage(album: albums[index]),
+                          builder: (context) => AddEditAlbumPage(album: albums[index]),
                         ),
                       );
                       if (context.mounted) {

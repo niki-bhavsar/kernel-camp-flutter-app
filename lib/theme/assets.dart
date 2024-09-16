@@ -3,6 +3,7 @@ class Assets {
   static const String appLogoSquare = '$_baseImagePath/ic_app_logo_square.svg';
   static const String appLogoRectangle = '$_baseImagePath/ic_app_logo_rectangle.svg';
   static const String icBeachAccess = '$_baseImagePath/ic_beach_access.svg';
+  static const String icAlbums = '$_baseImagePath/ic_albums.svg';
   static const String icCake = '$_baseImagePath/ic_cake.svg';
   static const String icCall = '$_baseImagePath/ic_call.svg';
   static const String icDiversity1 = '$_baseImagePath/ic_diversity_1.svg';

@@ -57,7 +57,7 @@ class AddAlbumsBloc extends Bloc<AddAlbumsEvent, AddAlbumsState> {
 
         autoValidateMode = AutovalidateMode.disabled;
 
-        emit(AddAlbumsResultState());
+        emit(AddAlbumsResultState(isDeleteAlbum: false));
       } else if (result is Failure<AddAlbumEntity>) {
         final error = AddAlbumsErrorState(
           error: result.cause,
@@ -100,7 +100,7 @@ class AddAlbumsBloc extends Bloc<AddAlbumsEvent, AddAlbumsState> {
 
         autoValidateMode = AutovalidateMode.disabled;
 
-        emit(AddAlbumsResultState());
+        emit(AddAlbumsResultState(isDeleteAlbum: false));
       } else if (result is Failure<AddAlbumEntity>) {
         final error = AddAlbumsErrorState(
           error: result.cause,
@@ -121,7 +121,7 @@ class AddAlbumsBloc extends Bloc<AddAlbumsEvent, AddAlbumsState> {
 
     final result = await albumsRepository.deleteAlbumsEntry(event.albumId);
     if (result is Success<AddAlbumEntity>) {
-      emit(AddAlbumsResultState());
+      emit(AddAlbumsResultState(isDeleteAlbum: true));
     } else if (result is Failure<AddAlbumEntity>) {
       final error = AddAlbumsErrorState(
         error: result.cause,

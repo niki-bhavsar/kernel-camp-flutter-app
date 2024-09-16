@@ -5,17 +5,32 @@
     
     
       
-      <testcase classname="fastlane.lanes" name="0: default_platform" time="0.000502">
+      <testcase classname="fastlane.lanes" name="0: default_platform" time="0.000144">
         
       </testcase>
     
       
-      <testcase classname="fastlane.lanes" name="1: Switch to android build_apk lane" time="0.000119">
+      <testcase classname="fastlane.lanes" name="1: Switch to android build_apk lane" time="0.00012">
         
       </testcase>
     
       
-      <testcase classname="fastlane.lanes" name="2: flutter build apk  --release --flavor production" time="12.213331">
+      <testcase classname="fastlane.lanes" name="2: flutter build apk  --release --flavor production" time="12.640268">
+        
+      </testcase>
+    
+      
+      <testcase classname="fastlane.lanes" name="3: pwd" time="0.008285">
+        
+      </testcase>
+    
+      
+      <testcase classname="fastlane.lanes" name="4: git log -1 --format=%B" time="0.022342">
+        
+      </testcase>
+    
+      
+      <testcase classname="fastlane.lanes" name="5: firebase_app_distribution" time="14.207027">
         
       </testcase>
     
