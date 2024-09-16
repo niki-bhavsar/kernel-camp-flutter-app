@@ -7,6 +7,7 @@ import 'package:get_it/get_it.dart';
 import 'package:kernel_camp/screens/albums_journey/add_albums/add_albums_page.dart';
 import 'package:kernel_camp/theme/assets.dart';
 import 'package:url_launcher/url_launcher.dart';
+
 import '../../../app/routes.dart';
 import '../../../data/entity/model/album.dart';
 import '../../../data/preference/session_pref.dart';
@@ -108,6 +109,7 @@ Widget _addAlbumButton(BuildContext context) {
 
 class _AlbumsList extends StatelessWidget {
   final List<AlbumYear> albumsYear;
+
   const _AlbumsList({required this.albumsYear});
 
   @override
@@ -122,9 +124,12 @@ class _AlbumsList extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(albumsYear[index].year ?? "",
-                style:
-                    Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600)),
+            Text(
+              albumsYear[index].year ?? "",
+              style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w600,
+                  ),
+            ),
             GridView.builder(
               gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: 2,
@@ -160,10 +165,6 @@ class _AlbumsList extends StatelessWidget {
                 );
               },
             ),
-            const Divider(height: 1),
-            const SizedBox(
-              height: 10,
-            )
           ],
         );
       },

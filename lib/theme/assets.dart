@@ -43,7 +43,7 @@ class Assets {
   static const String icMissingHours = '$_baseImagePath/ic_missingHours.svg';
   static const String icGeneral = '$_baseImagePath/ic_general.svg';
   static const String icLink = '$_baseImagePath/ic_link.svg';
-  static const String icDeleteAlbum = '$_baseImagePath/ic_delete_album.svg';
+  static const String icDeleteAlbum = '$_baseImagePath/ic_delete_forever.svg';
   static const String icTimeOffNotification = '$_baseImagePath/ic_timeoffNotification.svg';
   static const String icNetwork = '$_baseImagePath/ic_network.svg';
   static const String icFailure = '$_baseImagePath/ic_failure.svg';

@@ -42,7 +42,7 @@ class _HomeScaffold extends StatelessWidget {
         title: Text('dashboardJourney_homeScreen_title'.tr()),
         centerTitle: false,
         automaticallyImplyLeading: false,
-        actions: [
+        /*actions: [
           IconButton(
             onPressed: () {
               context.navigateAndPush(AppRoute.notification);
@@ -57,7 +57,7 @@ class _HomeScaffold extends StatelessWidget {
               ),
             ),
           ),
-        ],
+        ],*/
       ),
       body: BlocConsumer<HomeBloc, HomeState>(
         listener: (context, state) {

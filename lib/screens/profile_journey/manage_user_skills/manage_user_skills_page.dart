@@ -149,6 +149,7 @@ class _ManageUserSkillsCardState extends State<_ManageUserSkillsCard> {
     if (isChanged == false) {
       selectedIndex = widget.expertise.expertiseLevel;
     }
+    var skill = _skillsText(selectedIndex);
     return Container(
       color: Theme.of(context).colorScheme.surface,
       margin: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
@@ -160,16 +161,28 @@ class _ManageUserSkillsCardState extends State<_ManageUserSkillsCard> {
         trailing: PopupMenuButton<int>(
             child: Container(
               alignment: Alignment.center,
-              width: 150,
+              width: 141,
               height: 40,
               decoration: BoxDecoration(
                 color: _skillsBackgroundColor(selectedIndex),
                 borderRadius: BorderRadius.circular(100),
               ),
-              child: Text(
-                _skillsText(selectedIndex),
-                style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w400, color: Theme.of(context).colorScheme.surface),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    skill == "N/A" ? "Select" : skill,
+                    style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                        fontWeight: FontWeight.w500, color: Theme.of(context).colorScheme.surface),
+                  ),
+                  const SizedBox(width: 2),
+                  Icon(
+                    Icons.arrow_drop_down,
+                    size: 16,
+                    color: Colors.grey[800]!,
+                  )
+                ],
               ),
             ),
             onSelected: (value) {
@@ -224,8 +237,10 @@ Color _skillsBackgroundColor(int expertiseLevel) {
       return const Color(0xFFA0CFCD);
     case 2:
       return const Color(0xFFAED18D);
-    default:
+    case 3:
       return const Color(0xFF689F38);
+    default:
+      return const Color(0XFF9da09e);
   }
 }
 
