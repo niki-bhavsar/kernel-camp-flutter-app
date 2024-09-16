@@ -88,6 +88,7 @@ class AddAlbumsPage extends StatelessWidget {
                   Assets.icDeleteAlbum,
                   width: 24,
                   height: 24,
+                  colorFilter: const ColorFilter.mode(Colors.red, BlendMode.srcIn),
                 ),
               ),
           ]),

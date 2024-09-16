@@ -49,6 +49,10 @@ class _CalendarPageScaffold extends StatelessWidget {
             return StateView(
               title: 'stateView_message'.tr(),
               message: state.error,
+              action: 'tryAgain_button_title'.tr(),
+              onAction: () {
+                context.read<CalendarBloc>().add(CalendarFetchEvent());
+              },
             );
           }
           return ProgressView(

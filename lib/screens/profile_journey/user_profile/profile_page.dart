@@ -30,13 +30,14 @@ class ProfilePage extends StatelessWidget {
         contactRepository: GetIt.instance.get<ContactRepository>(),
         sessionPref: GetIt.instance.get<SessionPref>(),
       )..add(ProfileFetchEvent(contactId: profileId)),
-      child: const _ProfileScaffold(),
+      child: _ProfileScaffold(profileId),
     );
   }
 }
 
 class _ProfileScaffold extends StatelessWidget {
-  const _ProfileScaffold();
+  final String profileId;
+  const _ProfileScaffold(this.profileId);
 
   @override
   Widget build(BuildContext context) {
@@ -81,12 +82,6 @@ class _ProfileScaffold extends StatelessWidget {
                     ),
                 ],
               ),
-              // floatingActionButton: FloatingActionButton(
-              //   onPressed: () {
-              //     // Add your onPressed code here!
-              //   },
-              //   child: const Icon(Icons.person_add_outlined, color: appCustomWhiteColor,),
-              // ),
               body: Builder(
                 builder: (con) {
                   if (state is ProfileResultState) {
@@ -106,6 +101,10 @@ class _ProfileScaffold extends StatelessWidget {
                     return StateView(
                       title: 'stateView_message'.tr(),
                       message: state.error,
+                      action: 'tryAgain_button_title'.tr(),
+                      onAction: () {
+                        context.read<ProfileBloc>().add(ProfileFetchEvent(contactId: profileId));
+                      },
                     );
                   }
                   return ProgressView(

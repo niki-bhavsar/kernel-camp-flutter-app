@@ -93,6 +93,10 @@ class _TimeOffTrackerScaffold extends StatelessWidget {
             return StateView(
               title: 'stateView_message'.tr(),
               message: state.error,
+              action: 'tryAgain_button_title'.tr(),
+              onAction: () {
+                context.read<TimeOffTrackerBloc>().add(TimeOffTrackerFetchEvent());
+              },
             );
           }
           return ProgressView(

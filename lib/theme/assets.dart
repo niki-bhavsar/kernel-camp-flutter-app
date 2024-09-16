@@ -45,6 +45,8 @@ class Assets {
   static const String icLink = '$_baseImagePath/ic_link.svg';
   static const String icDeleteAlbum = '$_baseImagePath/ic_delete_album.svg';
   static const String icTimeOffNotification = '$_baseImagePath/ic_timeoffNotification.svg';
+  static const String icNetwork = '$_baseImagePath/ic_network.svg';
+  static const String icFailure = '$_baseImagePath/ic_failure.svg';
 
   static const String _baseLottiePath = 'assets/lottie';
   static const String animBalloons = '$_baseLottiePath/ballons.json';
