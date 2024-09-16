@@ -18,6 +18,8 @@ platform :android do
   lane :firebase_deploy do
      build_apk
      firebase_app_deploy
+     #release = lane_context[SharedValues::FIREBASE_APP_DISTRO_RELEASE]
+     #ENV["APP_BUILD_LINK"] = release[:firebaseConsoleUri]
   end
 
   desc "Build & deploy to PlayStore"

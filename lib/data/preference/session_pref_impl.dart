@@ -1,4 +1,6 @@
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:uuid/uuid.dart';
+
 import 'session_pref.dart';
 
 class SessionPrefImpl implements SessionPref {
@@ -9,6 +11,8 @@ class SessionPrefImpl implements SessionPref {
   static const String _userName = 'session.user_name';
   static const String _userImage = 'session.user_image';
   static const String _userDepartment = 'session.user_department';
+
+  static const String _deviceId = 'app.device_id';
 
   final SharedPreferences prefs;
 
@@ -27,6 +31,10 @@ class SessionPrefImpl implements SessionPref {
   @override
   clear() {
     prefs.remove(_isLoggedIn);
+    prefs.remove(_userId);
+    prefs.remove(_userName);
+    prefs.remove(_userImage);
+    prefs.remove(_userDepartment);
   }
 
   @override
@@ -77,5 +85,15 @@ class SessionPrefImpl implements SessionPref {
   @override
   String getUserDepartment() {
     return prefs.getString(_userDepartment) ?? "";
+  }
+
+  @override
+  String getDeviceId() {
+    return prefs.getString(_deviceId) ?? const Uuid().v4();
+  }
+
+  @override
+  setDeviceId(String id) {
+    prefs.setString(_deviceId, id);
   }
 }

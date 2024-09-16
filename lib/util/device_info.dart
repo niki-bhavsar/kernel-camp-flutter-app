@@ -1,13 +1,23 @@
 import 'dart:io';
 
 import 'package:device_info_plus/device_info_plus.dart';
+import 'package:firebase_app_installations/firebase_app_installations.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:get_it/get_it.dart';
+import 'package:kernel_camp/data/preference/session_pref.dart';
 import 'package:logging/logging.dart';
 
 class DeviceInfo {
+  static Future<String> getId() async {
+    if (kIsWeb) {
+      return GetIt.instance.get<SessionPref>().getDeviceId();
+    }
+    return FirebaseInstallations.instance.getId();
+  }
+
   static String getPlatform() {
     if (kIsWeb) {
-      return "Web";
+      return "web";
     } else {
       return Platform.operatingSystem;
     }
@@ -15,18 +25,15 @@ class DeviceInfo {
 
   static Future<String> getHardwareInfo() async {
     DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
-
     if (kIsWeb) {
-      return "Web";
+      WebBrowserInfo webBrowserInfo = await deviceInfo.webBrowserInfo;
+      // MacIntel|BrowserName.chrome
+      return "${webBrowserInfo.platform}|${webBrowserInfo.browserName}";
     } else if (Platform.isAndroid) {
-      printDeviceInfo();
-
       AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
       //Nokia|Nokia 7.1
       return "${androidInfo.brand}|${androidInfo.model}";
     } else if (Platform.isIOS) {
-      printDeviceInfo();
-
       IosDeviceInfo iosInfo = await deviceInfo.iosInfo;
       //iPhone|iPhone 8 Plus
       return "${iosInfo.model}|${iosInfo.name}";
@@ -38,7 +45,9 @@ class DeviceInfo {
   static Future<String> getSoftwareInfo() async {
     DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
     if (kIsWeb) {
-      return "Web";
+      WebBrowserInfo webBrowserInfo = await deviceInfo.webBrowserInfo;
+      // MacIntel|BrowserName.chrome
+      return webBrowserInfo.appVersion ?? "";
     } else if (Platform.isAndroid) {
       AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
       //9+28
@@ -55,13 +64,13 @@ class DeviceInfo {
     DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
     if (kIsWeb) {
       WebBrowserInfo webBrowserInfo = await deviceInfo.webBrowserInfo;
-      Logger.root.info(webBrowserInfo.data);
+      Logger.root.fine(webBrowserInfo.data);
     } else if (Platform.isAndroid) {
       AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
-      Logger.root.info(androidInfo.data);
+      Logger.root.fine(androidInfo.data);
     } else if (Platform.isIOS) {
       IosDeviceInfo iosInfo = await deviceInfo.iosInfo;
-      Logger.root.info(iosInfo.data);
+      Logger.root.fine(iosInfo.data);
     }
   }
 }

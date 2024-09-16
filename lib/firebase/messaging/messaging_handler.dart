@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
 import 'package:kernel_camp/data/entity/contact_entity.dart';
 import 'package:kernel_camp/data/entity/model/contact.dart';
+import 'package:kernel_camp/data/preference/session_pref.dart';
 import 'package:kernel_camp/data/repository/contact_repository.dart';
 import 'package:kernel_camp/data/service/model/call_result.dart';
 import 'package:share_plus/share_plus.dart';
@@ -164,8 +165,11 @@ class MessagingHandler {
   }
 
   static String getMessage(Contact contact, {bool isBirthday = true}) {
+    // Signature will be of logged in user
+    final sessionPref = GetIt.instance.get<SessionPref>();
+    String signature = "${sessionPref.getUserName()} | ${sessionPref.getUserDepartment()} Team";
+
     String message = "Hi ${contact.firstName}, ";
-    String signature = "${contact.fullName()} | ${contact.department} Team";
     if (isBirthday) {
       message +=
           "Wish you many many happy returns of the day! \uD83C\uDF89\uD83C\uDF82\n\n- $signature";
