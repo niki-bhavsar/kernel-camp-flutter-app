@@ -5,4 +5,4 @@ configurations:
     export_scheme: KernelCamp-PRD
     provisioning_profile_appstore: Kernel Camp - App Store
     provisioning_profile_firebase: Kernel Camp - Firebase
-    ipa_path: KernelCamp-PRD.ipa
+    ipa_path: Runner.ipa
