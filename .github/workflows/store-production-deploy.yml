@@ -135,7 +135,6 @@ jobs:
       - name: 📦 Setup Environment
         uses: ./.github/actions/setup-environment
         with:
-          dot_env: ${{ env.FLAVOR }}
           gh_access_token: ${{ secrets.GH_ACCESS_TOKEN }}
           ruby_working_dir: "./ios"
 
