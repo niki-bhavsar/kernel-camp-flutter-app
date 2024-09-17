@@ -68,6 +68,7 @@ def firebase_app_deploy()
         app: firebase_app_id,
         groups: "kernelequity",
         release_notes: release_note,
+        ipa_path: @configuration['ipa_path'],
         service_credentials_file: "./firebase_service_account.json",
     )
 end
@@ -85,6 +86,6 @@ def appstore_app_deploy()
          app_identifier: @configuration['bundle_identifier'],
          api_key: api_key,
          ipa: @configuration['ipa_path'],
-         verify_only: false,
+         verify_only: true,
     )
 end
