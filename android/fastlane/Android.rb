@@ -59,10 +59,10 @@ end
 def playstore_app_deploy()
     upload_to_play_store(
          package_name: @configuration['package_name'],
-         track: 'production', # production, beta, alpha, internal
+         track: 'alpha', # production, beta, alpha, internal
          release_status: 'draft', # completed, draft, halted, inProgress
-         rollout: 1,
          aab: ENV["APP_BUILD_FILE_PATH"],
          json_key: "./google_play_service_account.json",
+         validate_only: 'false'
     )
 end

@@ -35,14 +35,28 @@ def read_config_properties(flavor)
 end
 
 private_lane :build_adhoc_app do
-    export_option = @configuration['export_options_firebase'];
-    sh("flutter build ipa --release --export-options-plist=#{export_option}")
+    build_app(
+        scheme: @configuration['export_scheme'],
+        export_method: "ad-hoc",
+        export_options: {
+          provisioningProfiles: {
+            @configuration['bundle_identifier'] => @configuration['provisioning_profile_firebase'],
+          }
+        }
+    )
 end
 
 #https://docs.fastlane.tools/actions/build_app/
 private_lane :build_appstore_app do
-    export_option = @configuration['export_options_appstore'];
-    sh("flutter build ipa --release --export-options-plist=#{export_option}")
+    build_app(
+        scheme: @configuration['export_scheme'],
+        export_method: "app-store",
+        export_options: {
+          provisioningProfiles: {
+            @configuration['bundle_identifier'] => @configuration['provisioning_profile_appstore'],
+          }
+        }
+    )
 end
 
 # https://firebase.google.com/docs/app-distribution/android/distribute-fastlane
@@ -68,8 +82,9 @@ def appstore_app_deploy()
         in_house: false # optional but may be required if using match/sigh
     )
     upload_to_app_store(
-         ipa: "../build/ios/ipa/kernel_camp.ipa",
          app_identifier: @configuration['bundle_identifier'],
-         api_key: ENV['APPSTORE_CONNECT_KEY']
+         api_key: api_key,
+         ipa: @configuration['ipa_path'],
+         verify_only: false,
     )
 end

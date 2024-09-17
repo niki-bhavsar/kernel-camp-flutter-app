@@ -4,5 +4,5 @@ configurations:
     firebase_app_id: 1:636486050786:android:501452cc76e71789b04fbb
     task_build_apk: build apk  --release --flavor production
     task_build_aab: build appbundle --release --flavor production
-    apk_path:  ../build/app/outputs/apk/production/release/app-production-release.apk
-    aab_path:  ../build/app/outputs/bundle/productionRelease/app-production-release.aab
+    apk_path: ../build/app/outputs/apk/production/release/app-production-release.apk
+    aab_path: ../build/app/outputs/bundle/productionRelease/app-production-release.aab

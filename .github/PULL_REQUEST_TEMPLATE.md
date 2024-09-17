@@ -15,8 +15,8 @@
 ## ✅ Checklist
 <!-- Go over all the following points, and put an `x` in all the boxes that apply. -->
 <!-- If you're unsure about any of these, don't hesitate to ask. We're here to help! -->
-- [ ] My code follows the code style of this project. Ref: https://dart.dev/effective-dart/style
-- [ ] My code doesn't have any dart analysis errors. Ref: https://dart.dev/tools/dart-analyze
+- [ ] My code follows the code style of this project. [Click here](https://dart.dev/effective-dart/style) for more details.
+- [ ] My code doesn't have any dart analysis errors. [Click here](https://dart.dev/tools/dart-analyze) for more details.
 - [ ] My code follows the dart formatting style. 
 - [ ] My code follows the guideline for the localization.
 - [ ] I have verified the design changes in Dark Mode.
