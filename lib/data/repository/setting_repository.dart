@@ -8,8 +8,7 @@ import '../service/model/call_result.dart';
 abstract interface class SettingRepository {
   Future<bool> logout();
 
-  Future<CallResult<HolidayListEntity>> getHolidays(
-      String officeId, String year);
+  Future<CallResult<HolidayListEntity>> getHolidays(String officeId, String year);
 
   Future<CallResult<ChangePasswordEntity>> changePassword(
       String currentPassword, String newPassword);
@@ -28,8 +27,7 @@ base class SettingRepositoryImpl implements SettingRepository {
   }
 
   @override
-  Future<CallResult<HolidayListEntity>> getHolidays(
-      String officeId, String year) async {
+  Future<CallResult<HolidayListEntity>> getHolidays(String officeId, String year) async {
     return await settingsService.getHolidays(officeId, year);
   }
 

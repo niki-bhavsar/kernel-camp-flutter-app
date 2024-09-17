@@ -2,8 +2,7 @@ import 'dart:convert';
 
 import 'package:kernel_camp/data/entity/model/contact.dart';
 
-LoginEntity loginEntityFromJson(String str) =>
-    LoginEntity.fromJson(json.decode(str));
+LoginEntity loginEntityFromJson(String str) => LoginEntity.fromJson(json.decode(str));
 
 class LoginEntity {
   final String? message;
@@ -22,7 +21,6 @@ class LoginEntity {
         message: json["message"],
         status: json["status"],
         method: json["method"],
-        contact:
-            json["values"] == null ? null : Contact.fromJson(json["values"]),
+        contact: json["values"] == null ? null : Contact.fromJson(json["values"]),
       );
 }

@@ -7,15 +7,8 @@ import '../service/timeoff_service.dart';
 abstract interface class TimeOffRepository {
   Future<CallResult<TimeOffListEntity>> getTimeOffList();
 
-  Future<CallResult<TimeOffTrackerEntity>> addTimeOff(
-      String startDate,
-      String endDate,
-      int hours,
-      bool isFullDay,
-      int selectedTLHOd,
-      String details,
-      String leaveType,
-      String documentFile);
+  Future<CallResult<TimeOffTrackerEntity>> addTimeOff(String startDate, String endDate, int hours,
+      bool isFullDay, int selectedTLHOd, String details, String leaveType, String documentFile);
 }
 
 base class TimeOffRepositoryImpl implements TimeOffRepository {
@@ -39,7 +32,7 @@ base class TimeOffRepositoryImpl implements TimeOffRepository {
       String details,
       String leaveType,
       String documentFile) async {
-    return await timeOffService.addTimeOff(startDate, endDate, hours, isFullDay,
-        selectedTLHOd, details, leaveType, documentFile);
+    return await timeOffService.addTimeOff(
+        startDate, endDate, hours, isFullDay, selectedTLHOd, details, leaveType, documentFile);
   }
 }

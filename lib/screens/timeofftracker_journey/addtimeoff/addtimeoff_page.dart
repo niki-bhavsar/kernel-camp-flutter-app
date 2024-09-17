@@ -47,8 +47,7 @@ class _AddTimeOffPageState extends State<AddTimeOffPage> {
                 context.navigateAndReplace(AppRoute.login);
               }
               if (state is AddTimeOffResultState) {
-                context.showSnackBar(
-                    'timeOffJourney_addTimeOffScreen_successMessage'.tr());
+                context.showSnackBar('timeOffJourney_addTimeOffScreen_successMessage'.tr());
                 Timer(const Duration(seconds: 1), () {
                   Navigator.of(context).pop();
                 });
@@ -122,8 +121,7 @@ class _AddTimeOffViewState extends State<_AddTimeOffView> {
                               });
                             }),
                         Expanded(
-                          child: Text(
-                              'timeOffJourney_addTimeOffScreen_fullDay'.tr()),
+                          child: Text('timeOffJourney_addTimeOffScreen_fullDay'.tr()),
                         )
                       ],
                     ),
@@ -142,9 +140,7 @@ class _AddTimeOffViewState extends State<_AddTimeOffView> {
                                 bloc.hours = AppConstant.halfDayHours;
                               });
                             }),
-                        Expanded(
-                            child: Text(
-                                'timeOffJourney_addTimeOffScreen_halfDay'.tr()))
+                        Expanded(child: Text('timeOffJourney_addTimeOffScreen_halfDay'.tr()))
                       ],
                     ),
                   ),
@@ -182,9 +178,7 @@ class _AddTimeOffViewState extends State<_AddTimeOffView> {
                           color: Theme.of(context).colorScheme.inverseSurface),
                     ),
                     const Spacer(),
-                    IconButton(
-                        onPressed: () => _pickFiles(),
-                        icon: const Icon(Icons.add)),
+                    IconButton(onPressed: () => _pickFiles(), icon: const Icon(Icons.add)),
                   ],
                 ),
               if (_fileSelected)
@@ -194,16 +188,14 @@ class _AddTimeOffViewState extends State<_AddTimeOffView> {
                       Assets.icPdf,
                       width: 16,
                       height: 16,
-                      colorFilter: ColorFilter.mode(
-                          Theme.of(context).colorScheme.primary,
-                          BlendMode.dstIn),
+                      colorFilter:
+                          ColorFilter.mode(Theme.of(context).colorScheme.primary, BlendMode.dstIn),
                     ),
                     const SizedBox(width: 10),
                     Text(
                       _paths?.single.name ?? "",
                       style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                          fontWeight: FontWeight.w400,
-                          color: Theme.of(context).colorScheme.shadow),
+                          fontWeight: FontWeight.w400, color: Theme.of(context).colorScheme.shadow),
                     ),
                     const Spacer(),
                     IconButton(
@@ -213,17 +205,14 @@ class _AddTimeOffViewState extends State<_AddTimeOffView> {
                           width: 16,
                           height: 16,
                           colorFilter: ColorFilter.mode(
-                              Theme.of(context).colorScheme.primary,
-                              BlendMode.dstIn),
+                              Theme.of(context).colorScheme.primary, BlendMode.dstIn),
                         )),
                   ],
                 ),
               if (_fileSelected)
                 Divider(
                   height: 1,
-                  color: Theme.of(context)
-                      .colorScheme
-                      .shadow, //appCustomBlackColor,
+                  color: Theme.of(context).colorScheme.shadow, //appCustomBlackColor,
                 )
             ],
           ),
@@ -234,17 +223,14 @@ class _AddTimeOffViewState extends State<_AddTimeOffView> {
           child: FilledButton(
             onPressed: () {
               if (bloc.startDate.compareTo(bloc.endDate) > 0) {
-                context.showSnackBar(
-                    'timeOffJourney_addTimeOffScreen_dateValidation'.tr());
+                context.showSnackBar('timeOffJourney_addTimeOffScreen_dateValidation'.tr());
                 return;
               }
               KeyboardUtil.hideKeyboard(context);
               bloc.filePath = _paths?.single.path ?? "";
               context.read<AddTimeOffBloc>().add(AddTimeOffEntryEvent());
             },
-            child: Text('timeOffJourney_addTimeOffScreen_btnApplyLeave'
-                .tr()
-                .toUpperCase()),
+            child: Text('timeOffJourney_addTimeOffScreen_btnApplyLeave'.tr().toUpperCase()),
           ),
         ),
         const SizedBox(
@@ -262,9 +248,8 @@ class _AddTimeOffViewState extends State<_AddTimeOffView> {
       type: FileType.any,
       allowMultiple: false,
       onFileLoading: (FilePickerStatus status) => Logger(status as String),
-      allowedExtensions: (_extension?.isNotEmpty ?? false)
-          ? _extension?.replaceAll(' ', '').split(',')
-          : null,
+      allowedExtensions:
+          (_extension?.isNotEmpty ?? false) ? _extension?.replaceAll(' ', '').split(',') : null,
       dialogTitle: "",
       initialDirectory: "",
       lockParentWindow: _lockParentWindow,

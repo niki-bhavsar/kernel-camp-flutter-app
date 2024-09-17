@@ -53,8 +53,7 @@ class _CalendarCard extends StatelessWidget {
               height: 5,
               width: 5,
               decoration: BoxDecoration(
-                  color: Theme.of(context).colorScheme.primary,
-                  shape: BoxShape.circle),
+                  color: Theme.of(context).colorScheme.primary, shape: BoxShape.circle),
             ),
             const SizedBox(width: 5),
             Text(

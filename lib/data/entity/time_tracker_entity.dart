@@ -12,8 +12,7 @@ class TimeTrackerEntity {
     this.status,
   });
 
-  factory TimeTrackerEntity.fromJson(Map<String, dynamic> json) =>
-      TimeTrackerEntity(
+  factory TimeTrackerEntity.fromJson(Map<String, dynamic> json) => TimeTrackerEntity(
         message: json["message"],
         status: json["status"],
       );

@@ -5,8 +5,7 @@ import 'package:kernel_camp/data/entity/model/leave_info.dart';
 
 import 'model/manager.dart';
 
-TimeOffEntity timeOffEntityFromJson(String str) =>
-    TimeOffEntity.fromJson(json.decode(str));
+TimeOffEntity timeOffEntityFromJson(String str) => TimeOffEntity.fromJson(json.decode(str));
 
 class TimeOffEntity {
   final String? message;
@@ -23,8 +22,7 @@ class TimeOffEntity {
     required this.managers,
   });
 
-  factory TimeOffEntity.fromRawJson(String str) =>
-      TimeOffEntity.fromJson(json.decode(str));
+  factory TimeOffEntity.fromRawJson(String str) => TimeOffEntity.fromJson(json.decode(str));
 
   factory TimeOffEntity.fromJson(Map<String, dynamic> json) => TimeOffEntity(
       message: json["message"],
@@ -35,6 +33,5 @@ class TimeOffEntity {
           : LeaveInfo.fromJson(json["attrs"]["leave_info"]),
       managers: json["attrs"]["managers"] == null
           ? []
-          : List<Manager>.from(
-              json["attrs"]["managers"].map((x) => Manager.fromJson(x))));
+          : List<Manager>.from(json["attrs"]["managers"].map((x) => Manager.fromJson(x))));
 }

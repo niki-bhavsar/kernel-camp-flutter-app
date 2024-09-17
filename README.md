@@ -29,6 +29,16 @@ cd build/web
 python3 -m http.server 8000
 ```
 
+Retrieve iOS Staging App Version
+```sh  
+xcodebuild -target Runner -showBuildSettings  | grep -i 'MARKETING_VERSION' | sed 's/[ ]*MARKETING_VERSION = //'  
+```  
+
+Build AdHoc Production IPA
+```sh  
+flutter build ipa --release --export-options-plist="ios/ExportOptions-AppStore[PRD].plist"
+```
+
 flutter run --flavor dev --dart-define-from-file=.env/prod.json
 flutter run --dart-define-from-file=.env/prod.json
 

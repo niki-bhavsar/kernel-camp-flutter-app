@@ -2,8 +2,7 @@ import 'dart:convert';
 
 import 'package:kernel_camp/data/entity/model/contact.dart';
 
-ContactEntity contactEntityFromJson(String str) =>
-    ContactEntity.fromJson(json.decode(str));
+ContactEntity contactEntityFromJson(String str) => ContactEntity.fromJson(json.decode(str));
 
 class ContactEntity {
   final String? message;
@@ -18,8 +17,7 @@ class ContactEntity {
     required this.contact,
   });
 
-  factory ContactEntity.fromRawJson(String str) =>
-      ContactEntity.fromJson(json.decode(str));
+  factory ContactEntity.fromRawJson(String str) => ContactEntity.fromJson(json.decode(str));
 
   factory ContactEntity.fromJson(Map<String, dynamic> json) => ContactEntity(
         message: json["message"],

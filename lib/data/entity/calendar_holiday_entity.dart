@@ -20,8 +20,7 @@ class CalendarEventEntity {
   factory CalendarEventEntity.fromRawJson(String str) =>
       CalendarEventEntity.fromJson(json.decode(str));
 
-  factory CalendarEventEntity.fromJson(Map<String, dynamic> json) =>
-      CalendarEventEntity(
+  factory CalendarEventEntity.fromJson(Map<String, dynamic> json) => CalendarEventEntity(
         message: json["message"],
         status: json["status"],
         method: json["method"],

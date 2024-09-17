@@ -11,9 +11,7 @@ class AppTheme {
     filledButtonTheme: _filledButtonTheme,
     inputDecorationTheme: _inputDecorationTheme,
     visualDensity: VisualDensity.standard,
-    iconTheme: IconThemeData(
-      color: lightColorScheme.onSurface
-    ),
+    iconTheme: IconThemeData(color: lightColorScheme.onSurface),
     floatingActionButtonTheme: const FloatingActionButtonThemeData(
       backgroundColor: Color(0xff49672e),
     ),
@@ -27,9 +25,7 @@ class AppTheme {
     filledButtonTheme: _filledButtonTheme,
     inputDecorationTheme: _inputDecorationTheme,
     visualDensity: VisualDensity.standard,
-    iconTheme: IconThemeData(
-        color: darkColorScheme.onSurface
-    ),
+    iconTheme: IconThemeData(color: darkColorScheme.onSurface),
     floatingActionButtonTheme: const FloatingActionButtonThemeData(
       backgroundColor: Color(0xff49672e),
     ),

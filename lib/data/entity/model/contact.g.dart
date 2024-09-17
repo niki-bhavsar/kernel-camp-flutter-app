@@ -125,7 +125,5 @@ class ContactAdapter extends TypeAdapter<Contact> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      other is ContactAdapter &&
-          runtimeType == other.runtimeType &&
-          typeId == other.typeId;
+      other is ContactAdapter && runtimeType == other.runtimeType && typeId == other.typeId;
 }

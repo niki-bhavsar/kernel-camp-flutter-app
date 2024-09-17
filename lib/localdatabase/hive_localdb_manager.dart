@@ -23,7 +23,6 @@ class HiveLocaldbManager {
 //ModelClass registry
   _employeeAdapterRegister() async {
     Hive.registerAdapter(ContactAdapter());
-    await Hive.openBox<List<dynamic>>(
-        LocalDbConstant.localdatabaseEmployeeBoxes);
+    await Hive.openBox<List<dynamic>>(LocalDbConstant.localdatabaseEmployeeBoxes);
   }
 }

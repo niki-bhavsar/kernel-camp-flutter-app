@@ -2,8 +2,7 @@ import 'dart:convert';
 
 import 'package:kernel_camp/data/entity/model/project.dart';
 
-ProjectEntity projectEntityFromJson(String str) =>
-    ProjectEntity.fromJson(json.decode(str));
+ProjectEntity projectEntityFromJson(String str) => ProjectEntity.fromJson(json.decode(str));
 
 class ProjectEntity {
   final String? message;
@@ -18,8 +17,7 @@ class ProjectEntity {
     required this.project,
   });
 
-  factory ProjectEntity.fromRawJson(String str) =>
-      ProjectEntity.fromJson(json.decode(str));
+  factory ProjectEntity.fromRawJson(String str) => ProjectEntity.fromJson(json.decode(str));
 
   factory ProjectEntity.fromJson(Map<String, dynamic> json) => ProjectEntity(
         message: json["message"],

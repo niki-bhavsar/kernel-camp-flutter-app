@@ -32,8 +32,7 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
 
     final result = await contactRepository.getContact(event.contactId);
     if (result is Failure<ContactEntity>) {
-      final contactDetails =
-          EmployeeLocalData.getEmployeeDetail(event.contactId);
+      final contactDetails = EmployeeLocalData.getEmployeeDetail(event.contactId);
       if (contactDetails != null) {
         emit(ProfileResultState(contact: contactDetails, expertise: []));
       } else {
@@ -50,11 +49,8 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
   Future<List<Expertise>> _fetchExpertise(String contactId) async {
     final result = await contactRepository.getExpertise(contactId);
     if (result is Success<ExpertiseListEntity>) {
-      final list = result.data.expertise
-          .where((element) => element.hasExpertise)
-          .toList();
-      list.sort(
-          (e1, e2) => Comparable.compare(e2.expertiseLevel, e1.expertiseLevel));
+      final list = result.data.expertise.where((element) => element.hasExpertise).toList();
+      list.sort((e1, e2) => Comparable.compare(e2.expertiseLevel, e1.expertiseLevel));
       return list;
     }
     return [];

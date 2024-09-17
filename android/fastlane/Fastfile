@@ -1,0 +1,34 @@
+default_platform(:android)
+
+import("Android.rb")
+
+before_all do |lane, options|
+    skip_docs
+	read_android_params(options)
+end
+
+platform :android do
+
+  desc "Perform a PR check"
+  lane :pr_check do
+    build_apk
+  end
+
+  desc "Build & deploy to Firebase"
+  lane :firebase_deploy do
+     build_apk
+     firebase_app_deploy
+     #release = lane_context[SharedValues::FIREBASE_APP_DISTRO_RELEASE]
+     #ENV["APP_BUILD_LINK"] = release[:firebaseConsoleUri]
+  end
+
+  desc "Build & deploy to PlayStore"
+  lane :playstore_deploy do
+     build_app_bundle
+     playstore_app_deploy
+  end
+
+end
+
+
+

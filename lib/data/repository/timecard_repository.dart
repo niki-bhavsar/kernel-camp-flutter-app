@@ -14,14 +14,8 @@ abstract interface class TimeCardRepository {
 
   Future<CallResult<TaskListEntity>> getProjectTask(String projectId);
 
-  Future<CallResult<TimeTrackerEntity>> manageTimeTrackerEntry(
-      String trackerId,
-      String projectId,
-      String taskId,
-      String taskTitle,
-      String taskDesc,
-      String taskDate,
-      String taskHours);
+  Future<CallResult<TimeTrackerEntity>> manageTimeTrackerEntry(String trackerId, String projectId,
+      String taskId, String taskTitle, String taskDesc, String taskDate, String taskHours);
 }
 
 base class TimeCardRepositoryImpl implements TimeCardRepository {
@@ -47,14 +41,8 @@ base class TimeCardRepositoryImpl implements TimeCardRepository {
   }
 
   @override
-  Future<CallResult<TimeTrackerEntity>> manageTimeTrackerEntry(
-      String trackerId,
-      String projectId,
-      String taskId,
-      String taskTitle,
-      String taskDesc,
-      String taskDate,
-      String taskHours) async {
+  Future<CallResult<TimeTrackerEntity>> manageTimeTrackerEntry(String trackerId, String projectId,
+      String taskId, String taskTitle, String taskDesc, String taskDate, String taskHours) async {
     return await timeCardService.manageTimeTrackerEntry(
         trackerId, projectId, taskId, taskTitle, taskDesc, taskDate, taskHours);
   }

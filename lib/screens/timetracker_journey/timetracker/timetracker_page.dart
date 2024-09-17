@@ -10,6 +10,7 @@ import 'package:kernel_camp/screens/timetracker_journey/addtimecard/addtimecard_
 import 'package:kernel_camp/screens/timetracker_journey/timetracker/timetracker_bloc.dart';
 import 'package:kernel_camp/screens/timetracker_journey/timetracker/widget/timetracker_filter_page.dart';
 import 'package:kernel_camp/theme/assets.dart';
+import 'package:kernel_camp/util/text_util.dart';
 import 'package:kernel_camp/widget/progress.dart';
 import 'package:kernel_camp/widget/state_view.dart';
 import 'package:sticky_headers/sticky_headers.dart';
@@ -97,6 +98,10 @@ class _TimeTrackerScaffold extends StatelessWidget {
             return StateView(
               title: 'stateView_message'.tr(),
               message: state.error,
+              action: 'tryAgain_button_title'.tr(),
+              onAction: () {
+                context.read<TimetrackerBloc>().add(TimetrackerFetchEvent(filters: filter));
+              },
             );
           }
           return ProgressView(
@@ -114,9 +119,7 @@ class _TimeTrackerScaffold extends StatelessWidget {
             ),
           );
           if (context.mounted) {
-            context
-                .read<TimetrackerBloc>()
-                .add(TimetrackerFetchEvent(filters: filter));
+            context.read<TimetrackerBloc>().add(TimetrackerFetchEvent(filters: filter));
           }
         },
         child: Icon(
@@ -136,7 +139,7 @@ class _TimeTrackerScaffold extends StatelessWidget {
           bottom: MediaQuery.of(context).viewInsets.bottom,
         ),
         child: Container(
-          constraints: const BoxConstraints(maxHeight: 400),
+          constraints: const BoxConstraints(maxHeight: 450),
           child: TimetrackerFilterPage(
             filter: Map<String, String>.from(filter),
           ),
@@ -180,33 +183,24 @@ class _TimeTrackerList extends StatelessWidget {
                   header: Container(
                       color: Colors.transparent,
                       height: 50.0,
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 16.0, vertical: 10),
+                      padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 10),
                       alignment: Alignment.centerLeft,
                       child: Row(
                         children: <Widget>[
                           Text(
                             date,
                             textAlign: TextAlign.left,
-                            style: Theme.of(context)
-                                .textTheme
-                                .titleSmall
-                                ?.copyWith(
-                                    fontWeight: FontWeight.w600,
-                                    color:
-                                        Theme.of(context).colorScheme.outline),
+                            style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                                fontWeight: FontWeight.w600,
+                                color: Theme.of(context).colorScheme.outline),
                           ),
                           const Spacer(),
                           Text(
                             "${total.toString()} \n hours",
                             textAlign: TextAlign.center,
-                            style: Theme.of(context)
-                                .textTheme
-                                .titleSmall
-                                ?.copyWith(
-                                    fontWeight: FontWeight.w600,
-                                    color:
-                                        Theme.of(context).colorScheme.outline),
+                            style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                                fontWeight: FontWeight.w600,
+                                color: Theme.of(context).colorScheme.outline),
                           ),
                         ],
                       )),
@@ -244,22 +238,17 @@ class _TimeTrackerCard extends StatelessWidget {
         visualDensity: const VisualDensity(vertical: 3),
         // to expand
         title: Text(
-          timeCard.prjName ?? "",
-          style: Theme.of(context)
-              .textTheme
-              .titleMedium
-              ?.copyWith(fontWeight: FontWeight.w400),
+          TextUtil.unescape(timeCard.prjName ?? ""),
+          style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w400),
         ),
         subtitle: Text(
-          timeCard.taskTitle ?? "",
+          TextUtil.unescape(timeCard.taskTitle ?? ""),
           style: Theme.of(context).textTheme.titleSmall?.copyWith(
-              fontWeight: FontWeight.w300,
-              color: Theme.of(context).colorScheme.inverseSurface),
+              fontWeight: FontWeight.w300, color: Theme.of(context).colorScheme.inverseSurface),
         ),
         leading: Container(
           decoration: BoxDecoration(
-            border: Border.all(
-                color: Theme.of(context).colorScheme.surface, width: 1),
+            border: Border.all(color: Theme.of(context).colorScheme.surface, width: 1),
             color: Theme.of(context).colorScheme.primaryContainer,
             borderRadius: BorderRadius.circular(8),
           ),
@@ -312,10 +301,9 @@ class SelectedFilter extends StatelessWidget {
             value = projectName;
           }
           return InputChip(
-            label: Text(value),
+            label: Text(TextUtil.unescape(value)),
             labelStyle: Theme.of(context).textTheme.titleSmall?.copyWith(
-                fontWeight: FontWeight.w400,
-                color: Theme.of(context).colorScheme.primary),
+                fontWeight: FontWeight.w400, color: Theme.of(context).colorScheme.primary),
             deleteIcon: SvgPicture.asset(
               Assets.icDelete,
               width: 16,
@@ -323,9 +311,7 @@ class SelectedFilter extends StatelessWidget {
             ),
             onDeleted: () {
               filter.remove(item.key);
-              context
-                  .read<TimetrackerBloc>()
-                  .add(TimetrackerFetchEvent(filters: filter));
+              context.read<TimetrackerBloc>().add(TimetrackerFetchEvent(filters: filter));
             },
           );
         }).toList());

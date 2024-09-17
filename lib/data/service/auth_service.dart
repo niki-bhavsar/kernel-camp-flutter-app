@@ -1,7 +1,10 @@
+import 'package:flutter/foundation.dart';
 import 'package:kernel_camp/data/entity/login_entity.dart';
 import 'package:kernel_camp/data/service/model/call_result.dart';
 import 'package:kernel_camp/firebase/messaging.dart';
 import 'package:kernel_camp/util/device_info.dart';
+import 'package:package_info_plus/package_info_plus.dart';
+
 import '../../app/env.dart';
 import 'base_service.dart';
 
@@ -26,19 +29,19 @@ class AuthService extends BaseService {
   Future<Map<String, String>> getDeviceInfo() async {
     Map<String, String> params = {};
 
-    // PackageInfo packageInfo = await PackageInfo.fromPlatform();
-    String versionName = ""; //packageInfo.version;
-    String versionCode = ""; //packageInfo.buildNumber;
+    String versionName = "1.0.0";
+    if (!kIsWeb) {
+      PackageInfo packageInfo = await PackageInfo.fromPlatform();
+      versionName = packageInfo.version;
+    }
 
-    // todo: set fcm_token once firebase is integrated
     params["fcm_token"] = await messaging.getToken() ?? "";
-    // todo: set device_id once shared-pref is integrated
-    params["device_id"] = "1";
+    params["device_id"] = await DeviceInfo.getId();
 
     params["device_hardware"] = await DeviceInfo.getHardwareInfo();
     params["device_software"] = await DeviceInfo.getSoftwareInfo();
 
-    params["app_version"] = "$versionName+$versionCode";
+    params["app_version"] = versionName;
     params["dev_mode"] = 'false';
     params["dev_platform_type"] = "flutter";
     params["dev_platform"] = DeviceInfo.getPlatform();

@@ -15,8 +15,7 @@ abstract interface class ContactRepository {
 
   Future<CallResult<ExpertiseListEntity>> getExpertise(String contactId);
 
-  Future<CallResult<ExpertiseEntity>> saveExpertise(
-      List<Map<String, String>> expertiseList);
+  Future<CallResult<ExpertiseEntity>> saveExpertise(List<Map<String, String>> expertiseList);
 }
 
 base class ContactRepositoryImpl implements ContactRepository {
@@ -54,8 +53,7 @@ base class ContactRepositoryImpl implements ContactRepository {
   }
 
   @override
-  Future<CallResult<ExpertiseEntity>> saveExpertise(
-      List<Map<String, String>> expertiseList) async {
+  Future<CallResult<ExpertiseEntity>> saveExpertise(List<Map<String, String>> expertiseList) async {
     return await contactService.saveExpertise(expertiseList);
   }
 }

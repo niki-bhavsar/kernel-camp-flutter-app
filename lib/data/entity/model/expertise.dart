@@ -13,8 +13,7 @@ class Expertise {
     required this.expertiseLevel,
   });
 
-  factory Expertise.fromRawJson(String str) =>
-      Expertise.fromJson(json.decode(str));
+  factory Expertise.fromRawJson(String str) => Expertise.fromJson(json.decode(str));
 
   factory Expertise.fromJson(Map<String, dynamic> json) => Expertise(
         expertiseId: json["expertise_id"],

@@ -25,8 +25,7 @@ class TimeOffService extends BaseService {
       String details,
       String leaveType,
       String documentFile) async {
-    final uri =
-        Uri.parse("${Environment.baseUrl}?route=apiv2/timeoff/addTimeOff");
+    final uri = Uri.parse("${Environment.baseUrl}?route=apiv2/timeoff/addTimeOff");
     final sessionPref = GetIt.instance.get<SessionPref>();
     final Map<String, dynamic> params = {};
     params["start_date"] = startDate;

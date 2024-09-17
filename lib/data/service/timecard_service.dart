@@ -11,8 +11,7 @@ import 'model/call_result.dart';
 class TimeCardService extends BaseService {
   Future<CallResult<TimeCardListEntity>> getTimeCardData(
       String startDate, String endDate, String projectId) async {
-    final uri =
-        Uri.parse("${Environment.baseUrl}?route=api/dev/getTimeCardData");
+    final uri = Uri.parse("${Environment.baseUrl}?route=api/dev/getTimeCardData");
     final Map<String, String> params = {};
 
     final sessionPref = GetIt.instance.get<SessionPref>();
@@ -23,36 +22,24 @@ class TimeCardService extends BaseService {
     params["project_id"] = projectId;
 
     return safePostApiCall(
-        uri: uri,
-        params: params,
-        jsonParser: timeCardListEntityFromJson,
-        requiredLogin: true);
+        uri: uri, params: params, jsonParser: timeCardListEntityFromJson, requiredLogin: true);
   }
 
   Future<CallResult<ProjectListEntity>> getProjects() async {
-    final uri = Uri.parse(
-        "${Environment.baseUrl}?route=api/dev/getProjects&includedicontinueprj=false");
-    return safeGetApiCall(
-        uri: uri, jsonParser: projectListEntityFromJson, requiredLogin: true);
+    final uri =
+        Uri.parse("${Environment.baseUrl}?route=api/dev/getProjects&includedicontinueprj=false");
+    return safeGetApiCall(uri: uri, jsonParser: projectListEntityFromJson, requiredLogin: true);
   }
 
   Future<CallResult<TaskListEntity>> getProjectTask(String projectId) async {
-    final uri = Uri.parse(
-        "${Environment.baseUrl}?route=api/dev/getProjectTasks&project_id=$projectId");
-    return safeGetApiCall(
-        uri: uri, jsonParser: taskListEntityFromJson, requiredLogin: true);
+    final uri =
+        Uri.parse("${Environment.baseUrl}?route=api/dev/getProjectTasks&project_id=$projectId");
+    return safeGetApiCall(uri: uri, jsonParser: taskListEntityFromJson, requiredLogin: true);
   }
 
-  Future<CallResult<TimeTrackerEntity>> manageTimeTrackerEntry(
-      String trackerId,
-      String projectId,
-      String taskId,
-      String taskTitle,
-      String taskDesc,
-      String taskDate,
-      String taskHours) async {
-    final uri = Uri.parse(
-        "${Environment.baseUrl}?route=api/dev/manageTimeTrackerEntry");
+  Future<CallResult<TimeTrackerEntity>> manageTimeTrackerEntry(String trackerId, String projectId,
+      String taskId, String taskTitle, String taskDesc, String taskDate, String taskHours) async {
+    final uri = Uri.parse("${Environment.baseUrl}?route=api/dev/manageTimeTrackerEntry");
     final sessionPref = GetIt.instance.get<SessionPref>();
     Map<String, dynamic> params = {};
     params["project_id"] = projectId;
@@ -64,9 +51,6 @@ class TimeCardService extends BaseService {
     params["user_id"] = sessionPref.getUserId();
     params["time_tracker_id"] = trackerId;
     return safePostApiCall(
-        uri: uri,
-        params: params,
-        jsonParser: timeTrackerEntityFromJson,
-        requiredLogin: true);
+        uri: uri, params: params, jsonParser: timeTrackerEntityFromJson, requiredLogin: true);
   }
 }

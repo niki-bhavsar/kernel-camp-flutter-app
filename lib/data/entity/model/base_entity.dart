@@ -1,7 +1,6 @@
 import 'dart:convert';
 
-BaseEntity baseEntityFromJson(String str) =>
-    BaseEntity.fromJson(json.decode(str));
+BaseEntity baseEntityFromJson(String str) => BaseEntity.fromJson(json.decode(str));
 
 class BaseEntity {
   final String message;

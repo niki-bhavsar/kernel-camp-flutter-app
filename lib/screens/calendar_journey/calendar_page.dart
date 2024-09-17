@@ -49,6 +49,10 @@ class _CalendarPageScaffold extends StatelessWidget {
             return StateView(
               title: 'stateView_message'.tr(),
               message: state.error,
+              action: 'tryAgain_button_title'.tr(),
+              onAction: () {
+                context.read<CalendarBloc>().add(CalendarFetchEvent());
+              },
             );
           }
           return ProgressView(
@@ -88,9 +92,7 @@ class _CalendarViewState extends State<_CalendarView> {
   }
 
   List<CalendarEvent> _getEventsForDay(DateTime day) {
-    return widget.eventsArray
-        .where((event) => isSameDay(event.eventDate, day))
-        .toList();
+    return widget.eventsArray.where((event) => isSameDay(event.eventDate, day)).toList();
   }
 
   @override
@@ -100,37 +102,28 @@ class _CalendarViewState extends State<_CalendarView> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
         TableCalendar(
-          firstDay: DateTime(
-              currentDate.year - 10, currentDate.month, currentDate.day),
-          lastDay: DateTime(
-              currentDate.year + 10, currentDate.month, currentDate.day),
+          firstDay: DateTime(currentDate.year - 10, currentDate.month, currentDate.day),
+          lastDay: DateTime(currentDate.year + 10, currentDate.month, currentDate.day),
           focusedDay: _focusedDay,
           calendarFormat: _calendarFormat,
           rowHeight: 40,
           daysOfWeekStyle: DaysOfWeekStyle(
-            dowTextFormatter: (date, locale) =>
-                DateFormat.E(locale).format(date),
-            weekendStyle:
-                TextStyle(color: Theme.of(context).colorScheme.primary),
-            weekdayStyle:
-                TextStyle(color: Theme.of(context).colorScheme.primary),
+            dowTextFormatter: (date, locale) => DateFormat.E(locale).format(date),
+            weekendStyle: TextStyle(color: Theme.of(context).colorScheme.primary),
+            weekdayStyle: TextStyle(color: Theme.of(context).colorScheme.primary),
           ),
-          headerStyle: const HeaderStyle(
-              formatButtonVisible: false, titleCentered: true),
+          headerStyle: const HeaderStyle(formatButtonVisible: false, titleCentered: true),
           calendarStyle: CalendarStyle(
-            defaultTextStyle:
-                TextStyle(color: Theme.of(context).colorScheme.inverseSurface),
+            defaultTextStyle: TextStyle(color: Theme.of(context).colorScheme.inverseSurface),
             outsideDaysVisible: false,
             todayTextStyle: const TextStyle(color: Colors.white),
-            todayDecoration: BoxDecoration(
-                color: Theme.of(context).colorScheme.primary,
-                shape: BoxShape.circle),
+            todayDecoration:
+                BoxDecoration(color: Theme.of(context).colorScheme.primary, shape: BoxShape.circle),
             selectedDecoration: BoxDecoration(
-                color: Theme.of(context).colorScheme.primaryContainer,
-                shape: BoxShape.circle),
+                color: Theme.of(context).colorScheme.primaryContainer, shape: BoxShape.circle),
             holidayDecoration: BoxDecoration(
-                border: Border.fromBorderSide(BorderSide(
-                    color: Theme.of(context).colorScheme.primary, width: 1)),
+                border: Border.fromBorderSide(
+                    BorderSide(color: Theme.of(context).colorScheme.primary, width: 1)),
                 shape: BoxShape.circle),
           ),
           eventLoader: _getEventsForDay,
@@ -148,8 +141,7 @@ class _CalendarViewState extends State<_CalendarView> {
                       child: Container(
                         width: 5,
                         decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            color: Theme.of(context).colorScheme.primary),
+                            shape: BoxShape.circle, color: Theme.of(context).colorScheme.primary),
                       ),
                     );
                   });

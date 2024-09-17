@@ -19,13 +19,12 @@ class NotificationListEntity {
   factory NotificationListEntity.fromRawJson(String str) =>
       NotificationListEntity.fromJson(json.decode(str));
 
-  factory NotificationListEntity.fromJson(Map<String, dynamic> json) =>
-      NotificationListEntity(
+  factory NotificationListEntity.fromJson(Map<String, dynamic> json) => NotificationListEntity(
         message: json["message"],
         status: json["status"],
         timeCardList: json["values"]["timeCardData"] == null
             ? []
-            : List<NotificationCard>.from(json["values"]["timeCardData"]
-                .map((x) => NotificationCard.fromJson(x))),
+            : List<NotificationCard>.from(
+                json["values"]["timeCardData"].map((x) => NotificationCard.fromJson(x))),
       );
 }

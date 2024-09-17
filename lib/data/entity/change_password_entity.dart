@@ -11,8 +11,7 @@ class ChangePasswordEntity {
 
   ChangePasswordEntity({this.message, this.status, this.method, this.values});
 
-  factory ChangePasswordEntity.fromJson(Map<String, dynamic> json) =>
-      ChangePasswordEntity(
+  factory ChangePasswordEntity.fromJson(Map<String, dynamic> json) => ChangePasswordEntity(
         message: json["message"],
         status: json["status"],
         method: json["method"],

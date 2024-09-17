@@ -27,8 +27,7 @@ class AddTimeCardBloc extends Bloc<AddTimeCardEvent, AddTimeCardState> {
 
   AutovalidateMode autoValidateMode = AutovalidateMode.disabled;
 
-  AddTimeCardBloc({required this.timeCardRepository})
-      : super(AddTimeCardInitialState()) {
+  AddTimeCardBloc({required this.timeCardRepository}) : super(AddTimeCardInitialState()) {
     on<FetchProjectsEvent>(_handleFetchProjectsEvent);
     on<FetchTaskEvent>(_handleFetchTaskEvent);
     on<AddTimeCardEntryEvent>(_handleAddTimeCardEntryEvent);
@@ -53,8 +52,7 @@ class AddTimeCardBloc extends Bloc<AddTimeCardEvent, AddTimeCardState> {
       projects.addAll(result.data.projectList.toList());
 
       if (projectId != null) {
-        selectedProject =
-            projects.firstWhere((project) => project.projectId == projectId);
+        selectedProject = projects.firstWhere((project) => project.projectId == projectId);
         projectId = null;
       }
 

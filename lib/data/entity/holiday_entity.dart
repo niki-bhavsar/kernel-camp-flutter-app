@@ -2,8 +2,7 @@ import 'dart:convert';
 
 import 'package:kernel_camp/data/entity/model/holiday.dart';
 
-HolidayEntity holidayEntityFromJson(String str) =>
-    HolidayEntity.fromJson(json.decode(str));
+HolidayEntity holidayEntityFromJson(String str) => HolidayEntity.fromJson(json.decode(str));
 
 class HolidayEntity {
   final String? message;
@@ -18,8 +17,7 @@ class HolidayEntity {
     required this.holiday,
   });
 
-  factory HolidayEntity.fromRawJson(String str) =>
-      HolidayEntity.fromJson(json.decode(str));
+  factory HolidayEntity.fromRawJson(String str) => HolidayEntity.fromJson(json.decode(str));
 
   factory HolidayEntity.fromJson(Map<String, dynamic> json) => HolidayEntity(
         message: json["message"],

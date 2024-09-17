@@ -40,6 +40,13 @@ class SettingPage extends StatelessWidget {
       },
     ),
     SettingMenu(
+      title: 'settingsJourney_settingsScreen_menuAlbums'.tr(),
+      onTap: (context) {
+        context.navigateAndPush(AppRoute.albums);
+      },
+      icon: Assets.icAlbums,
+    ),
+    SettingMenu(
       title: 'settingsJourney_settingsScreen_menuAboutKernel'.tr(),
       icon: Assets.icInfo,
       onTap: (context) {

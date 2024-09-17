@@ -2,7 +2,11 @@ name: Perform PR Check
 
 on:
   pull_request:
-    types: [opened, synchronize]
+    types: [ opened, synchronize ]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build:
@@ -16,9 +20,13 @@ jobs:
       - name: 📦 Setup Environment
         uses: ./.github/actions/setup-environment
 
-      - name: 🛠️ Build with Android
+      - name: ✅ Performs static code analysis
         run: dart analyze --fatal-infos
 
-      #- name: 🛠️ Build with Web
-      #  run: flutter build web
-
+      - name: ✅ Check Dart formatting guidelines
+        run: |
+          if dart format --line-length 100 lib | grep -q "0 changed"; then
+            exit 0
+          else
+            exit 1
+          fi

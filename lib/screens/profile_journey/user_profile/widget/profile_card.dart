@@ -47,8 +47,7 @@ class ProfileView extends StatelessWidget {
   }
 
   bool _hasEmergenceInfo(Contact contact) =>
-      (contact.emergencyName ?? "").isNotEmpty ||
-      (contact.emergencyPhone ?? "").isNotEmpty;
+      (contact.emergencyName ?? "").isNotEmpty || (contact.emergencyPhone ?? "").isNotEmpty;
 }
 
 class _ProfileHeader extends StatelessWidget {
@@ -75,10 +74,8 @@ class _ProfileHeader extends StatelessWidget {
             children: [
               Text(
                 contact.fullName(),
-                style: Theme.of(context)
-                    .textTheme
-                    .titleMedium
-                    ?.copyWith(fontWeight: FontWeight.w600),
+                style:
+                    Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
               ),
               Text(
                 contact.email ?? "",
@@ -87,8 +84,7 @@ class _ProfileHeader extends StatelessWidget {
               Text(
                 "${contact.userRole ?? ""}\t|\t${contact.department ?? ""}",
                 style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                    fontWeight: FontWeight.w500,
-                    color: Theme.of(context).colorScheme.outline),
+                    fontWeight: FontWeight.w500, color: Theme.of(context).colorScheme.outline),
               ),
             ],
           ),
@@ -114,10 +110,7 @@ class _ProfileContactInfo extends StatelessWidget {
           children: [
             Text(
               'profileJourney_profileScreen_contactInfo'.tr(),
-              style: Theme.of(context)
-                  .textTheme
-                  .titleMedium
-                  ?.copyWith(fontWeight: FontWeight.bold),
+              style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
             ),
             _ProfileListTile(
               title: 'profileJourney_profileScreen_mobile'.tr(),
@@ -158,10 +151,7 @@ class _ProfileEmergencyContactInfo extends StatelessWidget {
           children: [
             Text(
               'profileJourney_profileScreen_emergencyInfo'.tr(),
-              style: Theme.of(context)
-                  .textTheme
-                  .titleMedium
-                  ?.copyWith(fontWeight: FontWeight.bold),
+              style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
             ),
             if ((contact.emergencyName ?? "").isNotEmpty)
               _ProfileListTile(
@@ -207,10 +197,7 @@ class _ProfileCompanyInfo extends StatelessWidget {
           children: [
             Text(
               'profileJourney_profileScreen_aboutInfo'.tr(),
-              style: Theme.of(context)
-                  .textTheme
-                  .titleMedium
-                  ?.copyWith(fontWeight: FontWeight.bold),
+              style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
             ),
             if (contact.birthDate != null)
               _ProfileListTile(
@@ -221,8 +208,7 @@ class _ProfileCompanyInfo extends StatelessWidget {
             if (contact.hireDate != null)
               _ProfileListTile(
                 title: 'profileJourney_profileScreen_sinceAtKernel'.tr(),
-                subtitle:
-                    IntlUtil.formatWorkAnniversary(contact.hireDate) ?? "",
+                subtitle: IntlUtil.formatWorkAnniversary(contact.hireDate) ?? "",
                 icon: Assets.icEvent,
               ),
             _ProfileListTile(
@@ -253,10 +239,7 @@ class _ProfileExpertise extends StatelessWidget {
           children: [
             Text(
               'profileJourney_profileScreen_skills'.tr(),
-              style: Theme.of(context)
-                  .textTheme
-                  .titleMedium
-                  ?.copyWith(fontWeight: FontWeight.bold),
+              style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 8),
             Wrap(

@@ -7,8 +7,7 @@ import '../service/model/call_result.dart';
 abstract interface class DashboardRepository {
   Future<CallResult<DashboardEntity>> getDashboardData();
 
-  Future<CallResult<CalendarEventListEntity>> getCalendarEvents(
-      String startDate, String endDate);
+  Future<CallResult<CalendarEventListEntity>> getCalendarEvents(String startDate, String endDate);
 }
 
 base class DashboardRepositoryImpl implements DashboardRepository {

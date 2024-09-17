@@ -1,9 +1,9 @@
 class Assets {
   static const String _baseImagePath = 'assets/images';
   static const String appLogoSquare = '$_baseImagePath/ic_app_logo_square.svg';
-  static const String appLogoRectangle =
-      '$_baseImagePath/ic_app_logo_rectangle.svg';
+  static const String appLogoRectangle = '$_baseImagePath/ic_app_logo_rectangle.svg';
   static const String icBeachAccess = '$_baseImagePath/ic_beach_access.svg';
+  static const String icAlbums = '$_baseImagePath/ic_albums.svg';
   static const String icCake = '$_baseImagePath/ic_cake.svg';
   static const String icCall = '$_baseImagePath/ic_call.svg';
   static const String icDiversity1 = '$_baseImagePath/ic_diversity_1.svg';
@@ -21,8 +21,7 @@ class Assets {
   static const String icPersonFilled = '$_baseImagePath/ic_person_filled.svg';
   static const String icSearch = '$_baseImagePath/ic_search.svg';
   static const String icSettings = '$_baseImagePath/ic_settings.svg';
-  static const String icSettingsFilled =
-      '$_baseImagePath/ic_settings_filled.svg';
+  static const String icSettingsFilled = '$_baseImagePath/ic_settings_filled.svg';
   static const String icTune = '$_baseImagePath/ic_tune.svg';
   static const String icFilter = '$_baseImagePath/ic_filter.svg';
   static const String icFilterRed = '$_baseImagePath/ic_filter_red.svg';
@@ -34,8 +33,7 @@ class Assets {
   static const String icTimeCard = '$_baseImagePath/ic_time_card.svg';
   static const String icTimeOff = '$_baseImagePath/ic_time_off.svg';
   static const String icRightArrow = '$_baseImagePath/ic_right_arrow.svg';
-  static const String icNotificationActive =
-      '$_baseImagePath/ic_notifications_active.svg';
+  static const String icNotificationActive = '$_baseImagePath/ic_notifications_active.svg';
   static const String icPdf = '$_baseImagePath/ic_pdf.svg';
   static const String icLocation = '$_baseImagePath/ic_location.svg';
   static const String icAlarm = '$_baseImagePath/ic_alarm.svg';
@@ -44,6 +42,11 @@ class Assets {
   static const String icBirthday = '$_baseImagePath/ic_birtday.svg';
   static const String icMissingHours = '$_baseImagePath/ic_missingHours.svg';
   static const String icGeneral = '$_baseImagePath/ic_general.svg';
+  static const String icLink = '$_baseImagePath/ic_link.svg';
+  static const String icDeleteAlbum = '$_baseImagePath/ic_delete_forever.svg';
+  static const String icTimeOffNotification = '$_baseImagePath/ic_timeoffNotification.svg';
+  static const String icNetwork = '$_baseImagePath/ic_network.svg';
+  static const String icFailure = '$_baseImagePath/ic_failure.svg';
 
   static const String _baseLottiePath = 'assets/lottie';
   static const String animBalloons = '$_baseLottiePath/ballons.json';

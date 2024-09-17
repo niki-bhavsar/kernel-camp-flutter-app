@@ -55,17 +55,14 @@ class CalendarEventListEntity {
       eventValues.add(dict);
     }
     for (var leave in leaves) {
-      DateTime startDate =
-          IntlUtil.parseWorkAnniversary(leave["start"]) as DateTime;
-      DateTime endDate =
-          IntlUtil.parseWorkAnniversary(leave["end"]) as DateTime;
+      DateTime startDate = IntlUtil.parseWorkAnniversary(leave["start"]) as DateTime;
+      DateTime endDate = IntlUtil.parseWorkAnniversary(leave["end"]) as DateTime;
       if (startDate != endDate) {
         final difference = endDate.difference(startDate).inDays;
         for (var i = 0; i <= difference; i++) {
           Map<String, String> dict = {};
           DateTime betweenDate = startDate.add(Duration(days: i));
-          String startDateString =
-              IntlUtil.convertDateToSting(betweenDate) ?? leave["start"];
+          String startDateString = IntlUtil.convertDateToSting(betweenDate) ?? leave["start"];
           dict["title"] = leave["title"];
           dict["event_type"] = "Leave";
           dict["start_date"] = startDateString;
@@ -89,8 +86,7 @@ class CalendarEventListEntity {
       method: json["method"],
       eventList: newResponse["values"] == null
           ? []
-          : List<CalendarEvent>.from(
-              newResponse["values"].map((x) => CalendarEvent.fromJson(x))),
+          : List<CalendarEvent>.from(newResponse["values"].map((x) => CalendarEvent.fromJson(x))),
     );
   }
 }

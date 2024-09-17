@@ -39,9 +39,7 @@ class _ManageUserSkillsScaffold extends StatelessWidget {
             onPressed: () {
               var bloc = context.read<ManageUserSkillsBloc>();
               if (bloc.selectedSkills.isNotEmpty) {
-                context
-                    .read<ManageUserSkillsBloc>()
-                    .add(ManageUserSkillsSaveEvent());
+                context.read<ManageUserSkillsBloc>().add(ManageUserSkillsSaveEvent());
               }
             },
             child: Text('profileJourney_manageSkills_saveButton_title'.tr()),
@@ -54,16 +52,12 @@ class _ManageUserSkillsScaffold extends StatelessWidget {
             context.navigateAndReplace(AppRoute.login);
           }
           if (state is ManageUserSkillsResultState && state.isSaveData) {
-            context
-                .read<ManageUserSkillsBloc>()
-                .add(ManageUserSkillsFetchEvent());
+            context.read<ManageUserSkillsBloc>().add(ManageUserSkillsFetchEvent());
           }
         },
         builder: (context, state) {
           if (state is ManageUserSkillsResultState && state.isSaveData) {
-            context.showSnackBar(
-                'profileJourney_manageProfileScreen_skills_successMessage'
-                    .tr());
+            context.showSnackBar('profileJourney_manageProfileScreen_skills_successMessage'.tr());
           }
           if (state is ManageUserSkillsResultState) {
             var bloc = context.read<ManageUserSkillsBloc>();
@@ -86,6 +80,10 @@ class _ManageUserSkillsScaffold extends StatelessWidget {
             return StateView(
               title: 'stateView_message'.tr(),
               message: state.error,
+              action: 'tryAgain_button_title'.tr(),
+              onAction: () {
+                context.read<ManageUserSkillsBloc>().add(ManageUserSkillsFetchEvent());
+              },
             );
           }
           return ProgressView(
@@ -151,31 +149,40 @@ class _ManageUserSkillsCardState extends State<_ManageUserSkillsCard> {
     if (isChanged == false) {
       selectedIndex = widget.expertise.expertiseLevel;
     }
+    var skill = _skillsText(selectedIndex);
     return Container(
       color: Theme.of(context).colorScheme.surface,
       margin: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
       child: ListTile(
         title: Text(
           widget.expertise.expertiseTitle,
-          style: Theme.of(context)
-              .textTheme
-              .titleMedium
-              ?.copyWith(fontWeight: FontWeight.w600),
+          style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
         ),
         trailing: PopupMenuButton<int>(
             child: Container(
               alignment: Alignment.center,
-              width: 150,
+              width: 141,
               height: 40,
               decoration: BoxDecoration(
                 color: _skillsBackgroundColor(selectedIndex),
                 borderRadius: BorderRadius.circular(100),
               ),
-              child: Text(
-                _skillsText(selectedIndex),
-                style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w400,
-                    color: Theme.of(context).colorScheme.surface),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    skill == "N/A" ? "Select" : skill,
+                    style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                        fontWeight: FontWeight.w500, color: Theme.of(context).colorScheme.surface),
+                  ),
+                  const SizedBox(width: 2),
+                  Icon(
+                    Icons.arrow_drop_down,
+                    size: 16,
+                    color: Colors.grey[800]!,
+                  )
+                ],
               ),
             ),
             onSelected: (value) {
@@ -230,8 +237,10 @@ Color _skillsBackgroundColor(int expertiseLevel) {
       return const Color(0xFFA0CFCD);
     case 2:
       return const Color(0xFFAED18D);
-    default:
+    case 3:
       return const Color(0xFF689F38);
+    default:
+      return const Color(0XFF9da09e);
   }
 }
 

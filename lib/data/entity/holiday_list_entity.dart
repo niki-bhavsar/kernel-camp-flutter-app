@@ -18,17 +18,14 @@ class HolidayListEntity {
     required this.holidayList,
   });
 
-  factory HolidayListEntity.fromRawJson(String str) =>
-      HolidayListEntity.fromJson(json.decode(str));
+  factory HolidayListEntity.fromRawJson(String str) => HolidayListEntity.fromJson(json.decode(str));
 
-  factory HolidayListEntity.fromJson(Map<String, dynamic> json) =>
-      HolidayListEntity(
+  factory HolidayListEntity.fromJson(Map<String, dynamic> json) => HolidayListEntity(
         message: json["message"],
         status: json["status"],
         method: json["method"],
         holidayList: json["values"] == null
             ? []
-            : List<Holiday>.from(
-                json["values"].map((x) => Holiday.fromJson(x))),
+            : List<Holiday>.from(json["values"].map((x) => Holiday.fromJson(x))),
       );
 }

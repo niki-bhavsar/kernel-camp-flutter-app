@@ -53,17 +53,14 @@ class _HolidayScaffold extends StatelessWidget {
                 filter.addAll(newFilter);
 
                 if (!context.mounted) return;
-                context
-                    .read<HolidayBloc>()
-                    .add(HolidayFetchEvent(filters: filter));
+                context.read<HolidayBloc>().add(HolidayFetchEvent(filters: filter));
               }
             },
             icon: SvgPicture.asset(
               Assets.icFilter,
               width: 24,
               height: 24,
-              colorFilter: ColorFilter.mode(
-                  Theme.of(context).colorScheme.primary, BlendMode.srcIn),
+              colorFilter: ColorFilter.mode(Theme.of(context).colorScheme.primary, BlendMode.srcIn),
             ),
           ),
         ],
@@ -91,6 +88,10 @@ class _HolidayScaffold extends StatelessWidget {
             return StateView(
               title: 'stateView_message'.tr(),
               message: state.error,
+              action: 'tryAgain_button_title'.tr(),
+              onAction: () {
+                context.read<HolidayBloc>().add(HolidayFetchEvent(filters: filter));
+              },
             );
           }
           return ProgressView(
@@ -168,21 +169,16 @@ class _HolidayCard extends StatelessWidget {
         visualDensity: const VisualDensity(vertical: 3), // to expand
         title: Text(
           holiday.title ?? "",
-          style: Theme.of(context)
-              .textTheme
-              .titleMedium
-              ?.copyWith(fontWeight: FontWeight.w400),
+          style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w400),
         ),
         subtitle: Text(
           IntlUtil.getWeekDay(holiday.holidayDate) ?? "", //"Monday",
           style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-              fontWeight: FontWeight.w300,
-              color: Theme.of(context).colorScheme.inverseSurface),
+              fontWeight: FontWeight.w300, color: Theme.of(context).colorScheme.inverseSurface),
         ),
         leading: Container(
           decoration: BoxDecoration(
-            border: Border.all(
-                color: Theme.of(context).colorScheme.surface, width: 1),
+            border: Border.all(color: Theme.of(context).colorScheme.surface, width: 1),
             color: dateColor,
             borderRadius: BorderRadius.circular(8),
           ),
@@ -191,13 +187,17 @@ class _HolidayCard extends StatelessWidget {
             children: [
               Text(
                 holiday.holidayDate.day.toString(),
-                style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                    fontWeight: FontWeight.w600, color: Colors.black),
+                style: Theme.of(context)
+                    .textTheme
+                    .titleLarge
+                    ?.copyWith(fontWeight: FontWeight.w600, color: Colors.black),
               ),
               Text(
                 IntlUtil.getMonth(holiday.holidayDate) ?? "", //"Jan"
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    fontWeight: FontWeight.w300, color: Colors.black),
+                style: Theme.of(context)
+                    .textTheme
+                    .bodyMedium
+                    ?.copyWith(fontWeight: FontWeight.w300, color: Colors.black),
               )
             ],
           ),
@@ -242,8 +242,7 @@ class SelectedFilter extends StatelessWidget {
           return InputChip(
             label: Text(value),
             labelStyle: Theme.of(context).textTheme.titleSmall?.copyWith(
-                fontWeight: FontWeight.w400,
-                color: Theme.of(context).colorScheme.primary),
+                fontWeight: FontWeight.w400, color: Theme.of(context).colorScheme.primary),
             deleteIcon: SvgPicture.asset(
               Assets.icDelete,
               width: 16,
@@ -251,9 +250,7 @@ class SelectedFilter extends StatelessWidget {
             ),
             onDeleted: () {
               filter.remove(item.key);
-              context
-                  .read<HolidayBloc>()
-                  .add(HolidayFetchEvent(filters: filter));
+              context.read<HolidayBloc>().add(HolidayFetchEvent(filters: filter));
             },
           );
         }).toList());

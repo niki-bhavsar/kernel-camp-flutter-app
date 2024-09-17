@@ -1,8 +1,7 @@
 import 'dart:convert';
 import 'package:kernel_camp/util/intl_util.dart';
 
-NotificationCard notificationFromJson(String str) =>
-    NotificationCard.fromJson(json.decode(str));
+NotificationCard notificationFromJson(String str) => NotificationCard.fromJson(json.decode(str));
 
 class NotificationCard {
   final String? billableHours;
@@ -48,8 +47,7 @@ class NotificationCard {
       this.trackerTaskId,
       this.tskUserId});
 
-  factory NotificationCard.fromJson(Map<String, dynamic> json) =>
-      NotificationCard(
+  factory NotificationCard.fromJson(Map<String, dynamic> json) => NotificationCard(
         billableHours: json["billableHours"],
         billComment: json["billcomment"],
         clientId: json["clientId"],
@@ -62,8 +60,7 @@ class NotificationCard {
         projectId: json["project_id"],
         taskDate: IntlUtil.parseWorkAnniversary(json["taskDate"]),
         taskDescription: json["taskDescription"],
-        taskHours:
-            json["taskHours"] == null ? 0.0 : double.parse(json["taskHours"]),
+        taskHours: json["taskHours"] == null ? 0.0 : double.parse(json["taskHours"]),
         taskIssue: json["taskIssue"],
         taskStatus: json["taskStatus"],
         taskTitle: json["taskTitle"],

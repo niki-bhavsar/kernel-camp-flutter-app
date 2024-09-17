@@ -8,8 +8,7 @@ import 'bloc/holiday_state.dart';
 class HolidayBloc extends Bloc<HolidayEvent, HolidayState> {
   final SettingRepository settingRepository;
 
-  HolidayBloc({required this.settingRepository})
-      : super(HolidayInitialState()) {
+  HolidayBloc({required this.settingRepository}) : super(HolidayInitialState()) {
     on<HolidayFetchEvent>(_handleHolidayFetchEvent);
   }
 

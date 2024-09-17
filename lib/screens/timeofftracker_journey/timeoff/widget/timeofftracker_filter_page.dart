@@ -10,8 +10,7 @@ class TimeOffTrackerFilterPage extends StatefulWidget {
   });
 
   @override
-  State<TimeOffTrackerFilterPage> createState() =>
-      _TimeOffTrackerFilterPageState();
+  State<TimeOffTrackerFilterPage> createState() => _TimeOffTrackerFilterPageState();
 }
 
 List<String> leaveArray = [
@@ -40,8 +39,7 @@ class _TimeOffTrackerFilterPageState extends State<TimeOffTrackerFilterPage> {
             padding: const EdgeInsets.all(20),
             child: Text('timeOffJourney_timeOffFilter_title'.tr(),
                 style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w600,
-                    color: Theme.of(context).colorScheme.primary)),
+                    fontWeight: FontWeight.w600, color: Theme.of(context).colorScheme.primary)),
           ),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -143,8 +141,7 @@ class _TimeOffTrackerFilterPageState extends State<TimeOffTrackerFilterPage> {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20),
             child: Divider(
-              color:
-                  Theme.of(context).colorScheme.outline, //appCustomLightGray,
+              color: Theme.of(context).colorScheme.outline, //appCustomLightGray,
               thickness: 1,
             ),
           ),
@@ -163,15 +160,10 @@ class _TimeOffTrackerFilterPageState extends State<TimeOffTrackerFilterPage> {
                         widget.filter.clear();
                         Navigator.pop(context, widget.filter);
                       },
-                      child: Text(
-                          'filter_reset_button_title'.tr().toUpperCase(),
-                          style: Theme.of(context)
-                              .textTheme
-                              .titleSmall
-                              ?.copyWith(
-                                  fontWeight: FontWeight.w500,
-                                  color:
-                                      Theme.of(context).colorScheme.primary))),
+                      child: Text('filter_reset_button_title'.tr().toUpperCase(),
+                          style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                              fontWeight: FontWeight.w500,
+                              color: Theme.of(context).colorScheme.primary))),
                 ),
                 const SizedBox(width: 10),
                 Expanded(

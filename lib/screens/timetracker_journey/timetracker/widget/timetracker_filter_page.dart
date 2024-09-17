@@ -6,8 +6,8 @@ import 'package:get_it/get_it.dart';
 import 'package:kernel_camp/app/routes.dart';
 import 'package:kernel_camp/data/entity/model/project.dart';
 import 'package:kernel_camp/data/preference/session_pref.dart';
-import 'package:kernel_camp/extension/buid_context_extension.dart';
 import 'package:kernel_camp/util/intl_util.dart';
+import 'package:kernel_camp/util/text_util.dart';
 import 'package:kernel_camp/widget/progress.dart';
 import 'package:kernel_camp/widget/state_view.dart';
 
@@ -73,8 +73,7 @@ class TimetrackerFilterPageView extends StatefulWidget {
   });
 
   @override
-  State<TimetrackerFilterPageView> createState() =>
-      _TimetrackerFilterPageViewState();
+  State<TimetrackerFilterPageView> createState() => _TimetrackerFilterPageViewState();
 }
 
 class _TimetrackerFilterPageViewState extends State<TimetrackerFilterPageView> {
@@ -93,8 +92,8 @@ class _TimetrackerFilterPageViewState extends State<TimetrackerFilterPageView> {
     startDatePickerController.text = widget.filter["start_date"] ?? "";
     endDatePickerController.text = widget.filter["end_date"] ?? "";
     if (widget.filter.containsKey("project_id")) {
-      bloc.selectedProject = bloc.projects.firstWhere(
-          (project) => project.projectId == widget.filter["project_id"]);
+      bloc.selectedProject =
+          bloc.projects.firstWhere((project) => project.projectId == widget.filter["project_id"]);
     }
     super.didChangeDependencies();
   }
@@ -102,192 +101,183 @@ class _TimetrackerFilterPageViewState extends State<TimetrackerFilterPageView> {
   @override
   Widget build(BuildContext context) {
     var bloc = context.read<TimetrackerBloc>();
-    return Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
-          Container(
-            alignment: Alignment.topLeft,
-            padding: const EdgeInsets.all(20),
-            child: Text('timeTrackerJourney_Filter_title'.tr(),
-                style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w600,
-                    color: Theme.of(context).colorScheme.primary)),
-          ),
-          Padding(
-            padding: const EdgeInsets.only(left: 20, right: 20),
-            child: TextFormField(
-              controller: nameController,
-              decoration: InputDecoration(
-                labelText: 'timeTrackerJourney_addTimeCard_contactName'.tr(),
+    return Form(
+        key: bloc.formKey,
+        child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              Container(
+                alignment: Alignment.topLeft,
+                padding: const EdgeInsets.all(20),
+                child: Text('timeTrackerJourney_Filter_title'.tr(),
+                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.w600, color: Theme.of(context).colorScheme.primary)),
               ),
-              style: Theme.of(context).textTheme.titleMedium,
-              textInputAction: TextInputAction.done,
-              readOnly: true,
-            ),
-          ),
-          Padding(
-              padding: const EdgeInsets.only(left: 20, right: 20, top: 20),
-              child: Row(
-                children: <Widget>[
-                  Expanded(
-                    flex: 1,
-                    child: TextFormField(
-                      controller: startDatePickerController,
-                      decoration: InputDecoration(
-                        labelText: 'timeTrackerJourney_Filter_startDate'.tr(),
-                      ),
-                      onSaved: (String? value) {},
-                      style: Theme.of(context).textTheme.titleMedium,
-                      textInputAction: TextInputAction.next,
-                      onTap: () {
-                        openDatePicker(context, true);
-                      },
-                    ),
+              Padding(
+                padding: const EdgeInsets.only(left: 20, right: 20),
+                child: TextFormField(
+                  controller: nameController,
+                  decoration: InputDecoration(
+                    labelText: 'timeTrackerJourney_addTimeCard_contactName'.tr(),
                   ),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    flex: 1,
-                    child: TextFormField(
-                      controller: endDatePickerController,
-                      decoration: InputDecoration(
-                        labelText: 'timeTrackerJourney_Filter_endDate'.tr(),
-                      ),
-                      onSaved: (String? value) {},
-                      style: Theme.of(context).textTheme.titleMedium,
-                      textInputAction: TextInputAction.next,
-                      onTap: () {
-                        openDatePicker(context, false);
-                      },
-                    ),
-                  )
-                ],
-              )),
-          Padding(
-              padding: const EdgeInsets.only(
-                  left: 20, right: 20, top: 20, bottom: 30),
-              child: DropdownSearch<Project>(
-                  key: UniqueKey(),
-                  popupProps: PopupProps.dialog(
-                      showSearchBox: true,
-                      showSelectedItems: false,
-                      searchFieldProps: TextFieldProps(
-                        decoration: InputDecoration(
-                            hintText:
-                                'timeTrackerJourney_addTimeCard_searchProjects'
-                                    .tr(),
-                            prefixIcon: const Icon(Icons.search)),
-                        padding:
-                            const EdgeInsets.fromLTRB(16.0, 30.0, 16.0, 0.0),
-                        style: const TextStyle(
+                  style: Theme.of(context).textTheme.titleMedium,
+                  textInputAction: TextInputAction.done,
+                  readOnly: true,
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.only(left: 20, right: 20, top: 20),
+                child: TextFormField(
+                  controller: startDatePickerController,
+                  decoration: InputDecoration(
+                    labelText: 'timeTrackerJourney_Filter_startDate'.tr(),
+                  ),
+                  onSaved: (String? value) {},
+                  style: Theme.of(context).textTheme.titleMedium,
+                  textInputAction: TextInputAction.next,
+                  onTap: () {
+                    openDatePicker(context, true);
+                  },
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.only(left: 20, right: 20, top: 20),
+                child: TextFormField(
+                  controller: endDatePickerController,
+                  decoration: InputDecoration(
+                    labelText: 'timeTrackerJourney_Filter_endDate'.tr(),
+                  ),
+                  onSaved: (String? value) {},
+                  style: Theme.of(context).textTheme.titleMedium,
+                  textInputAction: TextInputAction.next,
+                  autovalidateMode: bloc.autoValidateMode,
+                  validator: _endDateValidate,
+                  onTap: () {
+                    openDatePicker(context, false);
+                  },
+                ),
+              ),
+              Padding(
+                  padding: const EdgeInsets.only(left: 20, right: 20, top: 20, bottom: 30),
+                  child: DropdownSearch<Project>(
+                      key: UniqueKey(),
+                      popupProps: PopupProps.dialog(
+                          showSearchBox: true,
+                          showSelectedItems: false,
+                          searchFieldProps: TextFieldProps(
+                            decoration: InputDecoration(
+                                hintText: 'timeTrackerJourney_addTimeCard_searchProjects'.tr(),
+                                prefixIcon: const Icon(Icons.search)),
+                            padding: const EdgeInsets.fromLTRB(16.0, 30.0, 16.0, 0.0),
+                            style: const TextStyle(
+                              fontSize: 16,
+                              letterSpacing: 0,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          )),
+                      items: bloc.projects,
+                      itemAsString: (Project project) =>
+                          TextUtil.unescape(project.projectName ?? ""),
+                      dropdownDecoratorProps: DropDownDecoratorProps(
+                        baseStyle: const TextStyle(
                           fontSize: 16,
                           letterSpacing: 0,
                           fontWeight: FontWeight.w600,
                         ),
-                      )),
-                  items: bloc.projects,
-                  itemAsString: (Project project) => project.projectName ?? "",
-                  dropdownDecoratorProps: DropDownDecoratorProps(
-                    baseStyle: const TextStyle(
-                      fontSize: 16,
-                      letterSpacing: 0,
-                      fontWeight: FontWeight.w600,
-                    ),
-                    dropdownSearchDecoration: InputDecoration(
-                      labelText:
-                          'timeTrackerJourney_addTimeCard_projectName'.tr(),
-                      labelStyle: TextStyle(
-                        color: Theme.of(context).colorScheme.primary,
+                        dropdownSearchDecoration: InputDecoration(
+                          labelText: 'timeTrackerJourney_addTimeCard_projectName'.tr(),
+                          labelStyle: TextStyle(
+                            color: Theme.of(context).colorScheme.primary,
+                          ),
+                        ),
                       ),
-                    ),
-                  ),
-                  onChanged: (Project? project) async {
-                    bloc.selectedProject = project;
-                  },
-                  selectedItem: bloc.selectedProject)),
-          Padding(
-            // alignment: Alignment.topLeft,
-            padding: const EdgeInsets.only(left: 20, right: 20),
-            child: Divider(
-              color:
-                  Theme.of(context).colorScheme.outline, //appCustomLightGray,
-              thickness: 1,
-            ),
-          ),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: Row(
-              children: <Widget>[
-                Expanded(
-                  flex: 1,
-                  child: OutlinedButton(
-                      style: OutlinedButton.styleFrom(
-                        shape: const RoundedRectangleBorder(
-                            borderRadius: BorderRadius.all(Radius.circular(8))),
-                      ),
-                      onPressed: () {
-                        widget.filter.clear();
-                        startDatePickerController.text = "";
-                        endDatePickerController.text = "";
-                        bloc.selectedProject = null;
-                        setState(() {});
+                      onChanged: (Project? project) async {
+                        bloc.selectedProject = project;
                       },
-                      child: Text(
-                          'filter_reset_button_title'.tr().toUpperCase(),
-                          style: Theme.of(context)
-                              .textTheme
-                              .titleSmall
-                              ?.copyWith(
+                      selectedItem: bloc.selectedProject)),
+              Padding(
+                // alignment: Alignment.topLeft,
+                padding: const EdgeInsets.only(left: 20, right: 20),
+                child: Divider(
+                  color: Theme.of(context).colorScheme.outline, //appCustomLightGray,
+                  thickness: 1,
+                ),
+              ),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: Row(
+                  children: <Widget>[
+                    Expanded(
+                      flex: 1,
+                      child: OutlinedButton(
+                          style: OutlinedButton.styleFrom(
+                            shape: const RoundedRectangleBorder(
+                                borderRadius: BorderRadius.all(Radius.circular(8))),
+                          ),
+                          onPressed: () {
+                            widget.filter.clear();
+                            startDatePickerController.text = "";
+                            endDatePickerController.text = "";
+                            bloc.selectedProject = null;
+                            startDate = DateTime.now();
+                            endDate = DateTime.now();
+                            setState(() {});
+                          },
+                          child: Text('filter_reset_button_title'.tr().toUpperCase(),
+                              style: Theme.of(context).textTheme.titleSmall?.copyWith(
                                   fontWeight: FontWeight.w500,
-                                  color:
-                                      Theme.of(context).colorScheme.primary))),
-                ),
-                const SizedBox(width: 10),
-                Expanded(
-                  flex: 1,
-                  child: OutlinedButton(
-                    style: OutlinedButton.styleFrom(
-                      backgroundColor: Theme.of(context).colorScheme.primary,
-                      shape: const RoundedRectangleBorder(
-                          borderRadius: BorderRadius.all(Radius.circular(8))),
+                                  color: Theme.of(context).colorScheme.primary))),
                     ),
-                    onPressed: () {
-                      if (startDatePickerController.text.isNotEmpty) {
-                        widget.filter["start_date"] =
-                            startDatePickerController.text;
-                      }
-                      if (endDatePickerController.text.isNotEmpty) {
-                        widget.filter["end_date"] =
-                            endDatePickerController.text;
-                      }
-                      if (bloc.selectedProject != null) {
-                        widget.filter["project_id"] =
-                            bloc.selectedProject?.projectId ?? "";
-                        widget.filter["project_name"] =
-                            bloc.selectedProject?.projectName ?? "";
-                      }
-                      if (startDate.compareTo(endDate) > 0) {
-                        context.showSnackBar(
-                            'timeOffJourney_addTimeOffScreen_dateValidation'
-                                .tr());
-                        return;
-                      }
-                      Navigator.pop(
-                        context,
-                        widget.filter,
-                      );
-                    },
-                    child: Text('filter_submit_button_title'.tr().toUpperCase(),
-                        style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                            fontWeight: FontWeight.w500,
-                            color: Theme.of(context).colorScheme.surface)),
-                  ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      flex: 1,
+                      child: OutlinedButton(
+                        style: OutlinedButton.styleFrom(
+                          backgroundColor: Theme.of(context).colorScheme.primary,
+                          shape: const RoundedRectangleBorder(
+                              borderRadius: BorderRadius.all(Radius.circular(8))),
+                        ),
+                        onPressed: () {
+                          if (startDatePickerController.text.isNotEmpty) {
+                            widget.filter["start_date"] = startDatePickerController.text;
+                          }
+                          if (endDatePickerController.text.isNotEmpty) {
+                            widget.filter["end_date"] = endDatePickerController.text;
+                          }
+                          if (bloc.selectedProject != null) {
+                            widget.filter["project_id"] = bloc.selectedProject?.projectId ?? "";
+                            widget.filter["project_name"] = bloc.selectedProject?.projectName ?? "";
+                          }
+                          if (startDate.compareTo(endDate) > 0) {
+                            // context.showSnackBar(
+                            //     'timeOffJourney_addTimeOffScreen_dateValidation'
+                            //         .tr());
+                            final isValidForm = bloc.formKey.currentState?.validate() ?? false;
+                            if (!isValidForm) {
+                              bloc.autoValidateMode = AutovalidateMode.always;
+                            } else {
+                              bloc.autoValidateMode = AutovalidateMode.disabled;
+                            }
+
+                            return;
+                          }
+                          Navigator.pop(
+                            context,
+                            widget.filter,
+                          );
+                        },
+                        child: Text('filter_submit_button_title'.tr().toUpperCase(),
+                            style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                                fontWeight: FontWeight.w500,
+                                color: Theme.of(context).colorScheme.surface)),
+                      ),
+                    ),
+                  ],
                 ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 16)
-        ]);
+              ),
+              const SizedBox(height: 16)
+            ]));
   }
 
   void openDatePicker(BuildContext context, bool isStartDate) {
@@ -302,13 +292,21 @@ class _TimetrackerFilterPageViewState extends State<TimetrackerFilterPageView> {
       }
       if (isStartDate) {
         startDate = pickedDate;
-        startDatePickerController.text =
-            IntlUtil.convertDateToSting(pickedDate) ?? "";
+        startDatePickerController.text = IntlUtil.convertDateToSting(pickedDate) ?? "";
       } else {
         endDate = pickedDate;
-        endDatePickerController.text =
-            IntlUtil.convertDateToSting(pickedDate) ?? "";
+        endDatePickerController.text = IntlUtil.convertDateToSting(pickedDate) ?? "";
       }
     });
+  }
+
+  String? _endDateValidate(String? text) {
+    if (startDate.compareTo(endDate) > 0) {
+      // context.showSnackBar(
+      //     'timeOffJourney_addTimeOffScreen_dateValidation'
+      //         .tr());
+      return 'timeOffJourney_addTimeOffScreen_dateValidation'.tr();
+    }
+    return null;
   }
 }

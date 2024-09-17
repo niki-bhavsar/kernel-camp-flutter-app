@@ -22,22 +22,18 @@ class TimeOffListEntity {
     required this.managers,
   });
 
-  factory TimeOffListEntity.fromRawJson(String str) =>
-      TimeOffListEntity.fromJson(json.decode(str));
+  factory TimeOffListEntity.fromRawJson(String str) => TimeOffListEntity.fromJson(json.decode(str));
 
-  factory TimeOffListEntity.fromJson(Map<String, dynamic> json) =>
-      TimeOffListEntity(
-          message: json["message"],
-          status: json["status"],
-          timeOffList: json["values"] == null
-              ? []
-              : List<TimeOff>.from(
-                  json["values"].map((x) => TimeOff.fromJson(x))),
-          leaveInfo: json["attrs"]["leave_info"] == null
-              ? null
-              : LeaveInfo.fromJson(json["attrs"]["leave_info"]),
-          managers: json["attrs"]["managers"] == null
-              ? []
-              : List<Manager>.from(
-                  json["attrs"]["managers"].map((x) => Manager.fromJson(x))));
+  factory TimeOffListEntity.fromJson(Map<String, dynamic> json) => TimeOffListEntity(
+      message: json["message"],
+      status: json["status"],
+      timeOffList: json["values"] == null
+          ? []
+          : List<TimeOff>.from(json["values"].map((x) => TimeOff.fromJson(x))),
+      leaveInfo: json["attrs"]["leave_info"] == null
+          ? null
+          : LeaveInfo.fromJson(json["attrs"]["leave_info"]),
+      managers: json["attrs"]["managers"] == null
+          ? []
+          : List<Manager>.from(json["attrs"]["managers"].map((x) => Manager.fromJson(x))));
 }

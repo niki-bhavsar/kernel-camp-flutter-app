@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:kernel_camp/data/entity/model/project.dart';
 import 'package:kernel_camp/data/entity/model/time_card.dart';
@@ -11,12 +12,13 @@ import 'bloc/timetracker_state.dart';
 
 class TimetrackerBloc extends Bloc<TimetrackerEvent, TimetrackerState> {
   final TimeCardRepository timeCardRepository;
+  final formKey = GlobalKey<FormState>();
   List<Project> projects = [];
   Map<String, List<TimeCard>> timeCards = {};
   Project? selectedProject;
+  AutovalidateMode autoValidateMode = AutovalidateMode.disabled;
 
-  TimetrackerBloc({required this.timeCardRepository})
-      : super(TimetrackerInitialState()) {
+  TimetrackerBloc({required this.timeCardRepository}) : super(TimetrackerInitialState()) {
     on<TimetrackerFetchProjectsEvent>(_handleFetchProjectsEvent);
     on<TimetrackerFetchEvent>(_handleFetchTimeTrackerCardEvent);
   }
@@ -65,8 +67,7 @@ class TimetrackerBloc extends Bloc<TimetrackerEvent, TimetrackerState> {
     } else if (result is Success<TimeCardListEntity>) {
       final data = <String, List<TimeCard>>{};
       for (final timeCard in result.data.timeCardList) {
-        final date =
-            IntlUtil.timetrackerFormat(timeCard.taskDate); //timeCard.taskDate;
+        final date = IntlUtil.timetrackerFormat(timeCard.taskDate); //timeCard.taskDate;
         var list = data[date ?? ""];
         if (list == null) {
           list = <TimeCard>[];
