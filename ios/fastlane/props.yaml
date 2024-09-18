@@ -2,7 +2,7 @@ configurations:
   production:
     bundle_identifier: com.kernelequity.camp
     firebase_app_id: 1:636486050786:ios:5bf84c2d951c7246b04fbb
-    export_scheme: KernelCamp-PRD
+    export_scheme: KernelCamp[PRD]
     provisioning_profile_appstore: Kernel Camp - App Store
     provisioning_profile_firebase: Kernel Camp - Firebase
     ipa_path: Runner.ipa
