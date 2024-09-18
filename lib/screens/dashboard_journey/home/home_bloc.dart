@@ -25,7 +25,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
   ) async {
     emit(HomeLoadingState());
 
-    final result = await dashboardRepository.getCalendarEvents("", "");
+    final result = await dashboardRepository.getTodayCalendarEvents();
     if (result is Failure<CalendarEventListEntity>) {
       final error = HomeErrorState(
         error: result.cause,

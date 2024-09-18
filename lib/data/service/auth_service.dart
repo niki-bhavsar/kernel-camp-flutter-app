@@ -5,7 +5,6 @@ import 'package:kernel_camp/firebase/messaging.dart';
 import 'package:kernel_camp/util/device_info.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
-import '../../app/env.dart';
 import 'base_service.dart';
 
 class AuthService extends BaseService {
@@ -17,12 +16,11 @@ class AuthService extends BaseService {
     params["username"] = email;
     params["password"] = password;
 
-    final uri = Uri.parse("${Environment.baseUrl}?route=apiv2/auth/login");
+    final uri = toApiUri("apiv2/auth/login");
     return safePostApiCall<LoginEntity>(
       uri: uri,
       jsonParser: loginEntityFromJson,
       params: params,
-      requiredLogin: false,
     );
   }
 

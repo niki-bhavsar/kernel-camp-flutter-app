@@ -6,16 +6,16 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get_it/get_it.dart';
 import 'package:kernel_camp/app/routes.dart';
+import 'package:kernel_camp/data/entity/model/album.dart';
+import 'package:kernel_camp/data/repository/album_repository.dart';
 import 'package:kernel_camp/extension/buid_context_extension.dart';
-import 'package:url_launcher/url_launcher.dart';
+import 'package:kernel_camp/theme/assets.dart';
+import 'package:kernel_camp/util/intl_util.dart';
+import 'package:kernel_camp/util/keyboard_util.dart';
+import 'package:kernel_camp/util/text_util.dart';
+import 'package:kernel_camp/util/url_launcher_util.dart';
+import 'package:kernel_camp/widget/progress.dart';
 
-import '../../../data/entity/model/album.dart';
-import '../../../data/repository/albums_repository.dart';
-import '../../../theme/assets.dart';
-import '../../../util/intl_util.dart';
-import '../../../util/keyboard_util.dart';
-import '../../../util/text_util.dart';
-import '../../../widget/progress.dart';
 import 'add_albums_bloc.dart';
 import 'bloc/add_albums_event.dart';
 import 'bloc/add_albums_state.dart';
@@ -29,7 +29,7 @@ class AddEditAlbumPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (_) => AddAlbumsBloc(
-        albumsRepository: GetIt.instance.get<AlbumsRepository>(),
+        albumsRepository: GetIt.instance.get<AlbumRepository>(),
       ),
       child: AddAlbumsPage(album: album),
     );
@@ -65,10 +65,7 @@ class AddAlbumsPage extends StatelessWidget {
             if (album != null)
               IconButton(
                 onPressed: () async {
-                  final Uri url = Uri.parse(album?.link ?? "");
-                  if (!await launchUrl(url)) {
-                    throw Exception('Could not launch $url');
-                  }
+                  UrlLauncherUtil.openUrl(album?.link ?? "");
                 },
                 icon: SvgPicture.asset(Assets.icLink,
                     width: 24,

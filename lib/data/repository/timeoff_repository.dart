@@ -1,14 +1,22 @@
+import 'package:kernel_camp/data/entity/time_off_list_entity.dart';
+import 'package:kernel_camp/data/entity/time_off_tracker_entity.dart';
 import 'package:kernel_camp/data/preference/session_pref.dart';
-import '../entity/time_off_list_entity.dart';
-import '../entity/time_off_tracker_entity.dart';
-import '../service/model/call_result.dart';
-import '../service/timeoff_service.dart';
+import 'package:kernel_camp/data/service/model/call_result.dart';
+import 'package:kernel_camp/data/service/timeoff_service.dart';
 
 abstract interface class TimeOffRepository {
   Future<CallResult<TimeOffListEntity>> getTimeOffList();
 
-  Future<CallResult<TimeOffTrackerEntity>> addTimeOff(String startDate, String endDate, int hours,
-      bool isFullDay, int selectedTLHOd, String details, String leaveType, String documentFile);
+  Future<CallResult<TimeOffTrackerEntity>> addTimeOff(
+    String startDate,
+    String endDate,
+    int hours,
+    bool isFullDay,
+    int selectedTLHOd,
+    String details,
+    String leaveType,
+    String documentFile,
+  );
 }
 
 base class TimeOffRepositoryImpl implements TimeOffRepository {
@@ -24,15 +32,24 @@ base class TimeOffRepositoryImpl implements TimeOffRepository {
 
   @override
   Future<CallResult<TimeOffTrackerEntity>> addTimeOff(
-      String startDate,
-      String endDate,
-      int hours,
-      bool isFullDay,
-      int selectedTLHOd,
-      String details,
-      String leaveType,
-      String documentFile) async {
-    return await timeOffService.addTimeOff(
-        startDate, endDate, hours, isFullDay, selectedTLHOd, details, leaveType, documentFile);
+    String startDate,
+    String endDate,
+    int hours,
+    bool isFullDay,
+    int selectedTLHOd,
+    String details,
+    String leaveType,
+    String documentFile,
+  ) {
+    return timeOffService.addTimeOff(
+      startDate,
+      endDate,
+      hours,
+      isFullDay,
+      selectedTLHOd,
+      details,
+      leaveType,
+      documentFile,
+    );
   }
 }

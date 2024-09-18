@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_adaptive_scaffold/flutter_adaptive_scaffold.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:kernel_camp/firebase/messaging.dart';
+import 'package:kernel_camp/screens/albums_journey/albums_list/albums_page.dart';
 import 'package:kernel_camp/screens/dashboard_journey/home/home_page.dart';
 import 'package:kernel_camp/screens/employee_journey/employee_page.dart';
 import 'package:kernel_camp/screens/setting_journey/setting_page.dart';
@@ -66,6 +67,11 @@ class _DashboardPageState extends State<DashboardPage> {
           label: 'dashboardJourney_tabEmployee_title'.tr(),
         ),
         NavigationDestination(
+          icon: const _NavigationIcon(icon: Assets.icAlbums),
+          selectedIcon: const _NavigationIcon(icon: Assets.icAlbumsFilled),
+          label: 'dashboardJourney_tabAlbums_title'.tr(),
+        ),
+        NavigationDestination(
           icon: const _NavigationIcon(icon: Assets.icSettings),
           selectedIcon: const _NavigationIcon(icon: Assets.icSettingsFilled),
           label: 'dashboardJourney_tabSettings_title'.tr(),
@@ -80,6 +86,8 @@ class _DashboardPageState extends State<DashboardPage> {
     if (_selectedTab == 1) {
       return const EmployeePage();
     } else if (_selectedTab == 2) {
+      return const AlbumsPage();
+    } else if (_selectedTab == 3) {
       return const SettingPage();
     } else {
       return const HomePage();

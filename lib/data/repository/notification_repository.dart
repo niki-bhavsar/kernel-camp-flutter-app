@@ -15,12 +15,12 @@ base class NotificationRepositoryImpl implements NotificationRepository {
   NotificationRepositoryImpl(this.notificationServices, this.sessionPref);
 
   @override
-  Future<QuerySnapshot> getNotificationData() async {
-    return await notificationServices.getNotifications();
+  Future<QuerySnapshot> getNotificationData() {
+    return notificationServices.getNotifications();
   }
 
   @override
-  Future<bool> deleteNotificationList() async {
-    return await notificationServices.deleteUserNotifications();
+  Future<bool> deleteNotificationList() {
+    return notificationServices.deleteUserNotifications();
   }
 }

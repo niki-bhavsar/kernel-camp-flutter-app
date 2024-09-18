@@ -1,13 +1,14 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:kernel_camp/data/repository/albums_repository.dart';
+import 'package:kernel_camp/data/repository/album_repository.dart';
+
 import '../../../data/entity/add_album_entity.dart';
 import '../../../data/service/model/call_result.dart';
 import 'bloc/add_albums_event.dart';
 import 'bloc/add_albums_state.dart';
 
 class AddAlbumsBloc extends Bloc<AddAlbumsEvent, AddAlbumsState> {
-  final AlbumsRepository albumsRepository;
+  final AlbumRepository albumsRepository;
 
   final formKey = GlobalKey<FormState>();
   String? albumId;
@@ -36,15 +37,16 @@ class AddAlbumsBloc extends Bloc<AddAlbumsEvent, AddAlbumsState> {
     if (isValidForm) {
       emit(AddAlbumsLoadingState());
 
-      final result = await albumsRepository.addAlbumsEntry(
-          event.title,
-          event.startDate,
-          event.endDate,
-          event.description,
-          event.coverImage,
-          event.venueName,
-          event.venueLocation,
-          event.link);
+      final result = await albumsRepository.addOrUpdateAlbum(
+        event.title,
+        event.startDate,
+        event.endDate,
+        event.description,
+        event.coverImage,
+        event.venueName,
+        event.venueLocation,
+        event.link,
+      );
       if (result is Success<AddAlbumEntity>) {
         titleController.clear();
         startDatePickerController.clear();
@@ -78,16 +80,17 @@ class AddAlbumsBloc extends Bloc<AddAlbumsEvent, AddAlbumsState> {
     if (isValidForm) {
       emit(AddAlbumsLoadingState());
 
-      final result = await albumsRepository.updateAlbumsEntry(
-          event.albumId,
-          event.title,
-          event.startDate,
-          event.endDate,
-          event.description,
-          event.coverImage,
-          event.venueName,
-          event.venueLocation,
-          event.link);
+      final result = await albumsRepository.addOrUpdateAlbum(
+        albumId: event.albumId,
+        event.title,
+        event.startDate,
+        event.endDate,
+        event.description,
+        event.coverImage,
+        event.venueName,
+        event.venueLocation,
+        event.link,
+      );
       if (result is Success<AddAlbumEntity>) {
         titleController.clear();
         startDatePickerController.clear();
@@ -119,7 +122,7 @@ class AddAlbumsBloc extends Bloc<AddAlbumsEvent, AddAlbumsState> {
   ) async {
     emit(AddAlbumsLoadingState());
 
-    final result = await albumsRepository.deleteAlbumsEntry(event.albumId);
+    final result = await albumsRepository.deleteAlbum(event.albumId);
     if (result is Success<AddAlbumEntity>) {
       emit(AddAlbumsResultState(isDeleteAlbum: true));
     } else if (result is Failure<AddAlbumEntity>) {

@@ -1,12 +1,12 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:kernel_camp/data/repository/albums_repository.dart';
-import '../../../data/entity/albums_list_entity.dart';
-import '../../../data/service/model/call_result.dart';
+import 'package:kernel_camp/data/entity/albums_list_entity.dart';
+import 'package:kernel_camp/data/repository/album_repository.dart';
+import 'package:kernel_camp/data/service/model/call_result.dart';
 import 'bloc/albums_event.dart';
 import 'bloc/albums_state.dart';
 
 class AlbumsBloc extends Bloc<AlbumsEvent, AlbumsState> {
-  final AlbumsRepository albumsRepository;
+  final AlbumRepository albumsRepository;
 
   AlbumsBloc({required this.albumsRepository}) : super(AlbumsInitialState()) {
     on<AlbumsFetchEvent>(_handleAlbumsFetchEvent);

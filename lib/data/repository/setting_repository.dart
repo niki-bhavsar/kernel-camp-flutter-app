@@ -27,13 +27,15 @@ base class SettingRepositoryImpl implements SettingRepository {
   }
 
   @override
-  Future<CallResult<HolidayListEntity>> getHolidays(String officeId, String year) async {
-    return await settingsService.getHolidays(officeId, year);
+  Future<CallResult<HolidayListEntity>> getHolidays(String officeId, String year) {
+    return settingsService.getHolidays(officeId, year);
   }
 
   @override
   Future<CallResult<ChangePasswordEntity>> changePassword(
-      String currentPassword, String newPassword) async {
-    return await settingsService.changePassword(currentPassword, newPassword);
+    String currentPassword,
+    String newPassword,
+  ) {
+    return settingsService.changePassword(currentPassword, newPassword);
   }
 }

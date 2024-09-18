@@ -5,7 +5,12 @@ class IntlUtil {
   static DateTime? parseBirthDate(String? date) {
     if (date == null || date.isEmpty) return null;
     try {
+      //07/09/1992
       DateFormat format = DateFormat("MM/dd/yyyy");
+      if (date.contains("-")) {
+        //1988-08-15
+        format = DateFormat("yyyy-MM-dd");
+      }
       return format.parse(date);
     } catch (ex) {
       return null;

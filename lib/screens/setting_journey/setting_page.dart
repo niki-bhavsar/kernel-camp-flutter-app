@@ -40,13 +40,6 @@ class SettingPage extends StatelessWidget {
       },
     ),
     SettingMenu(
-      title: 'settingsJourney_settingsScreen_menuAlbums'.tr(),
-      onTap: (context) {
-        context.navigateAndPush(AppRoute.albums);
-      },
-      icon: Assets.icAlbums,
-    ),
-    SettingMenu(
       title: 'settingsJourney_settingsScreen_menuAboutKernel'.tr(),
       icon: Assets.icInfo,
       onTap: (context) {
@@ -95,7 +88,7 @@ class SettingPage extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 itemCount: _settingsMenus.length,
                 itemBuilder: (BuildContext context, int index) {
-                  return _SettingMenuCard(settingMenu: _settingsMenus[index]);
+                  return SettingMenuCard(settingMenu: _settingsMenus[index]);
                 },
                 separatorBuilder: (context, index) {
                   return const SizedBox(height: 8);
@@ -148,10 +141,10 @@ Future<void> _showLogoutDialog(BuildContext rootContext) {
   );
 }
 
-class _SettingMenuCard extends StatelessWidget {
+class SettingMenuCard extends StatelessWidget {
   final SettingMenu settingMenu;
 
-  const _SettingMenuCard({required this.settingMenu});
+  const SettingMenuCard({super.key, required this.settingMenu});
 
   @override
   Widget build(BuildContext context) {

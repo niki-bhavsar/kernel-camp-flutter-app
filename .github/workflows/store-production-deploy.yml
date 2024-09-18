@@ -94,7 +94,7 @@ jobs:
         run: |
           echo "${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT_BASE64 }}" | base64 --decode > google_play_service_account.json
 
-      - name: 🚀 Build & Deploy to Firebase
+      - name: 🚀 Build & Deploy to PlayStore
         working-directory: ./android
         run: bundle exec fastlane playstore_deploy
         env:

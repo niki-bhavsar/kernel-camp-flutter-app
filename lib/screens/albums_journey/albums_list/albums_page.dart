@@ -4,14 +4,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get_it/get_it.dart';
+import 'package:kernel_camp/app/env.dart';
+import 'package:kernel_camp/data/repository/album_repository.dart';
 import 'package:kernel_camp/screens/albums_journey/add_albums/add_albums_page.dart';
 import 'package:kernel_camp/theme/assets.dart';
-import 'package:url_launcher/url_launcher.dart';
+import 'package:kernel_camp/util/url_launcher_util.dart';
 
 import '../../../app/routes.dart';
 import '../../../data/entity/model/album.dart';
 import '../../../data/preference/session_pref.dart';
-import '../../../data/repository/albums_repository.dart';
 import '../../../util/intl_util.dart';
 import '../../../widget/progress.dart';
 import '../../../widget/state_view.dart';
@@ -26,7 +27,7 @@ class AlbumsPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (_) => AlbumsBloc(
-        albumsRepository: GetIt.instance.get<AlbumsRepository>(),
+        albumsRepository: GetIt.instance.get<AlbumRepository>(),
       )..add(AlbumsFetchEvent()),
       child: _AlbumsScaffold(),
     );
@@ -37,80 +38,96 @@ class _AlbumsScaffold extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        appBar: AppBar(
-          title: Text('albumsJourney_albumsScreen_title'.tr()),
-          centerTitle: false,
-        ),
-        body: BlocConsumer<AlbumsBloc, AlbumsState>(
-          listener: (context, state) {
-            if (state is AlbumsErrorState && state.isAuthError) {
-              context.navigateAndReplace(AppRoute.login);
-            }
-          },
-          builder: (context, state) {
-            if (state is AlbumsResultState) {
-              if (state.albums.isEmpty) {
-                return StateView(
-                  title: 'albumsJourney_albumsScreen_title'.tr(),
-                  message: 'albumsJourney_albumsScreen_noData'.tr(),
-                );
-              } else {
-                return _AlbumsList(
-                  albumsYear: state.albums,
-                );
-              }
-            } else if (state is AlbumsErrorState) {
+      appBar: AppBar(
+        title: Text('albumsJourney_albumsScreen_title'.tr()),
+        centerTitle: false,
+        automaticallyImplyLeading: false,
+      ),
+      body: BlocConsumer<AlbumsBloc, AlbumsState>(
+        listener: (context, state) {
+          if (state is AlbumsErrorState && state.isAuthError) {
+            context.navigateAndReplace(AppRoute.login);
+          }
+        },
+        builder: (context, state) {
+          if (state is AlbumsResultState) {
+            if (state.albums.isEmpty) {
               return StateView(
-                title: 'stateView_message'.tr(),
-                message: state.error,
-                action: 'tryAgain_button_title'.tr(),
-                onAction: () {
-                  context.read<AlbumsBloc>().add(AlbumsFetchEvent());
+                title: 'albumsJourney_albumsScreen_title'.tr(),
+                message: 'albumsJourney_albumsScreen_noData'.tr(),
+              );
+            } else {
+              return _AlbumsList(
+                albumsYear: state.albums,
+                albumClick: (album) {
+                  _addOrEditAlbum(context, album: album);
                 },
               );
             }
-            return ProgressView(
-              isLoading: state is AlbumsLoadingState,
-              child: const SizedBox(),
+          } else if (state is AlbumsErrorState) {
+            return StateView(
+              title: 'stateView_message'.tr(),
+              message: state.error,
+              action: 'tryAgain_button_title'.tr(),
+              onAction: () {
+                context.read<AlbumsBloc>().add(AlbumsFetchEvent());
+              },
             );
-          },
-        ),
-        floatingActionButton: _addAlbumButton(context));
+          }
+          return ProgressView(
+            isLoading: state is AlbumsLoadingState,
+            child: const SizedBox(),
+          );
+        },
+      ),
+      floatingActionButton: _addAlbumButton(context),
+    );
   }
-}
 
-Widget _addAlbumButton(BuildContext context) {
-  final sessionPref = GetIt.instance.get<SessionPref>();
-  String userId = sessionPref.getUserId();
-  if (userId == "433" || userId == "161" || userId == "49" || userId == "431") {
+  Widget? _addAlbumButton(BuildContext context) {
+    if (!_hasModifyAccess()) return null;
     return FloatingActionButton(
       onPressed: () async {
-        await Navigator.push(
-          context,
-          MaterialPageRoute(
-            builder: (context) => const AddEditAlbumPage(
-              album: null,
-            ),
-          ),
-        );
-        if (context.mounted) {
-          context.read<AlbumsBloc>().add(AlbumsFetchEvent());
-        }
+        _addOrEditAlbum(context);
       },
       child: Icon(
         Icons.add,
         color: Theme.of(context).colorScheme.surface,
       ),
     );
-  } else {
-    return Container();
+  }
+
+  bool _hasModifyAccess() {
+    final sessionPref = GetIt.instance.get<SessionPref>();
+    String userId = sessionPref.getUserId();
+    return Environment.privilegeAlbumAccess.contains(userId);
+  }
+
+  _addOrEditAlbum(BuildContext context, {Album? album}) async {
+    if (_hasModifyAccess()) {
+      await Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (context) => AddEditAlbumPage(album: album),
+        ),
+      );
+      if (context.mounted) {
+        context.read<AlbumsBloc>().add(AlbumsFetchEvent());
+      }
+    } else {
+      UrlLauncherUtil.openUrl(album?.link ?? "");
+    }
   }
 }
 
 class _AlbumsList extends StatelessWidget {
   final List<AlbumYear> albumsYear;
+  final ValueChanged<Album> albumClick;
 
-  const _AlbumsList({required this.albumsYear});
+  const _AlbumsList({
+    required this.albumsYear,
+    required this.albumClick,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -140,27 +157,11 @@ class _AlbumsList extends StatelessWidget {
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
               itemBuilder: (context, index) {
+                var album = albums[index];
                 return _AlbumCard(
                   album: albums[index],
-                  onTap: () async {
-                    final sessionPref = GetIt.instance.get<SessionPref>();
-                    String userId = sessionPref.getUserId();
-                    if (userId == "433" || userId == "161" || userId == "49" || userId == "431") {
-                      await Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => AddEditAlbumPage(album: albums[index]),
-                        ),
-                      );
-                      if (context.mounted) {
-                        context.read<AlbumsBloc>().add(AlbumsFetchEvent());
-                      }
-                    } else {
-                      final Uri url = Uri.parse(albums[index].link ?? "");
-                      if (!await launchUrl(url)) {
-                        throw Exception('Could not launch $url');
-                      }
-                    }
+                  onTap: () {
+                    albumClick.call(album);
                   },
                 );
               },
@@ -176,7 +177,10 @@ class _AlbumCard extends StatelessWidget {
   final Album album;
   final VoidCallback? onTap;
 
-  const _AlbumCard({required this.album, this.onTap});
+  const _AlbumCard({
+    required this.album,
+    this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {

@@ -74,6 +74,7 @@ def firebase_app_deploy()
 end
 
 # https://docs.fastlane.tools/actions/upload_to_app_store/
+# https://docs.fastlane.tools/actions/upload_to_testflight/
 def appstore_app_deploy()
     api_key = app_store_connect_api_key(
         key_id: read_param("app_store_connect_api_key_id"),
@@ -86,6 +87,6 @@ def appstore_app_deploy()
          app_identifier: @configuration['bundle_identifier'],
          api_key: api_key,
          ipa: @configuration['ipa_path'],
-         verify_only: true,
+         verify_only: false,
     )
 end
