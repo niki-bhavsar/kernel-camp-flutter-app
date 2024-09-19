@@ -14,7 +14,7 @@ class HorizontalSpace extends StatelessWidget {
 class VerticalSpace extends StatelessWidget {
   final double height;
 
-  const VerticalSpace({this.height = 32, super.key});
+  const VerticalSpace({this.height = 24, super.key});
 
   @override
   Widget build(BuildContext context) {

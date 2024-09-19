@@ -159,7 +159,7 @@ class _TimetrackerFilterPageViewState extends State<TimetrackerFilterPageView> {
                 ),
               ),
               Padding(
-                  padding: const EdgeInsets.only(left: 20, right: 20, top: 20, bottom: 30),
+                  padding: const EdgeInsets.only(left: 20, right: 20, top: 20, bottom: 20),
                   child: DropdownSearch<Project>(
                       key: UniqueKey(),
                       popupProps: PopupProps.dialog(

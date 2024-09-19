@@ -5,6 +5,7 @@ import 'package:kernel_camp/data/repository/notification_repository.dart';
 import 'package:kernel_camp/data/repository/setting_repository.dart';
 import 'package:kernel_camp/data/repository/timecard_repository.dart';
 import 'package:kernel_camp/data/repository/timeoff_repository.dart';
+import 'package:kernel_camp/data/service/album_service.dart';
 import 'package:kernel_camp/data/service/auth_service.dart';
 import 'package:kernel_camp/data/service/contact_service.dart';
 import 'package:kernel_camp/data/service/dashboard_service.dart';
@@ -13,8 +14,7 @@ import 'package:kernel_camp/data/service/settings_service.dart';
 import 'package:kernel_camp/data/service/timecard_service.dart';
 import 'package:kernel_camp/data/service/timeoff_service.dart';
 
-import '../service/albums_service.dart';
-import 'albums_repository.dart';
+import 'album_repository.dart';
 import 'auth_repository.dart';
 
 registerDataModules(GetIt getIt) {
@@ -44,8 +44,8 @@ _registerServiceModules(GetIt getIt) {
   getIt.registerLazySingleton<NotificationServices>(
     () => NotificationServices(),
   );
-  getIt.registerLazySingleton<AlbumsServices>(
-    () => AlbumsServices(),
+  getIt.registerLazySingleton<AlbumServices>(
+    () => AlbumServices(),
   );
 }
 
@@ -78,7 +78,7 @@ _registerRepositoryModules(GetIt getIt) {
     () => NotificationRepositoryImpl(getIt.get(), getIt.get()),
   );
 
-  getIt.registerLazySingleton<AlbumsRepository>(
-    () => AlbumsRepositoryImpl(getIt.get()),
+  getIt.registerLazySingleton<AlbumRepository>(
+    () => AlbumRepositoryImpl(getIt.get()),
   );
 }

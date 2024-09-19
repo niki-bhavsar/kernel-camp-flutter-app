@@ -12,6 +12,7 @@ import 'package:kernel_camp/screens/employee_journey/employee_bloc.dart';
 import 'package:kernel_camp/theme/assets.dart';
 import 'package:kernel_camp/widget/circle_profile_avatar.dart';
 import 'package:kernel_camp/widget/progress.dart';
+import 'package:kernel_camp/widget/scaffold_body.dart';
 import 'package:kernel_camp/widget/state_view.dart';
 
 class EmployeePage extends StatelessWidget {
@@ -33,50 +34,54 @@ class _EmployeeScaffold extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Employees'),
-        centerTitle: false,
-        automaticallyImplyLeading: false,
-        actions: [
-          IconButton(
-            onPressed: () {
-              context.navigateAndPush(AppRoute.searchEmployee);
-            },
-            icon: SvgPicture.asset(
-              Assets.icSearch,
-              width: 24,
-              height: 24,
-              colorFilter: ColorFilter.mode(
-                Theme.of(context).colorScheme.primary,
-                BlendMode.srcIn,
+    return ScaffoldBody(
+      child: Scaffold(
+        backgroundColor: Colors.transparent,
+        appBar: AppBar(
+          title: const Text('Employees'),
+          centerTitle: false,
+          forceMaterialTransparency: true,
+          automaticallyImplyLeading: false,
+          actions: [
+            IconButton(
+              onPressed: () {
+                context.navigateAndPush(AppRoute.searchEmployee);
+              },
+              icon: SvgPicture.asset(
+                Assets.icSearch,
+                width: 24,
+                height: 24,
+                colorFilter: ColorFilter.mode(
+                  Theme.of(context).colorScheme.primary,
+                  BlendMode.srcIn,
+                ),
               ),
             ),
-          ),
-        ],
-      ),
-      body: BlocConsumer<EmployeeBloc, EmployeeState>(
-        listener: (context, state) {
-          if (state is EmployeeErrorState && state.isAuthError) {
-            context.navigateAndReplace(AppRoute.login);
-          }
-        },
-        builder: (context, state) {
-          if (state is EmployeeResultState) {
-            return _EmployeeList(
-              contacts: state.contacts,
+          ],
+        ),
+        body: BlocConsumer<EmployeeBloc, EmployeeState>(
+          listener: (context, state) {
+            if (state is EmployeeErrorState && state.isAuthError) {
+              context.navigateAndReplace(AppRoute.login);
+            }
+          },
+          builder: (context, state) {
+            if (state is EmployeeResultState) {
+              return _EmployeeList(
+                contacts: state.contacts,
+              );
+            } else if (state is EmployeeErrorState) {
+              return StateView(
+                title: 'stateView_message'.tr(),
+                message: state.error,
+              );
+            }
+            return ProgressView(
+              isLoading: state is EmployeeLoadingState,
+              child: const SizedBox(),
             );
-          } else if (state is EmployeeErrorState) {
-            return StateView(
-              title: 'stateView_message'.tr(),
-              message: state.error,
-            );
-          }
-          return ProgressView(
-            isLoading: state is EmployeeLoadingState,
-            child: const SizedBox(),
-          );
-        },
+          },
+        ),
       ),
     );
   }
@@ -90,7 +95,7 @@ class _EmployeeList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListView.separated(
-      padding: const EdgeInsets.symmetric(horizontal: 16),
+      padding: const EdgeInsets.symmetric(horizontal: 12),
       itemCount: contacts.length,
       itemBuilder: (BuildContext context, int index) {
         return _EmployeeCard(contact: contacts[index]);
@@ -110,8 +115,12 @@ class _EmployeeCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
+      elevation: 0,
       child: ListTile(
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
+        ),
+        contentPadding: const EdgeInsets.symmetric(horizontal: 12),
         title: Text(
           contact.fullName(),
           style: Theme.of(context).textTheme.titleSmall,

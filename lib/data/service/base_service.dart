@@ -1,97 +1,67 @@
 import 'dart:async';
-import 'dart:convert';
 import 'dart:io';
 
+import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
-import 'package:http/http.dart';
+import 'package:kernel_camp/app/env.dart';
 import 'package:kernel_camp/data/entity/model/base_entity.dart';
 import 'package:kernel_camp/data/exception/http_exception.dart';
 import 'package:kernel_camp/data/preference/session_pref.dart';
-import 'package:kernel_camp/data/service/client/auth_client.dart';
 import 'package:kernel_camp/util/app_utils.dart';
 import 'package:logging/logging.dart';
 
-import '../../app/env.dart';
-import 'client/http_client.dart';
+import 'client/auth_interceptor.dart';
 import 'model/call_result.dart';
 
 class BaseService {
-  handleResponse(Response response) {
-    Logger.root.info("Response Code: ${response.statusCode}");
-    Logger.root.info("Response Body: ${response.body}");
+  Dio? dio;
 
-    const defaultMsg = "Something went wrong!";
-    if (response.statusCode == 500) {
-      throw HttpException(
-        cause: defaultMsg,
-        code: response.statusCode,
-        error: ErrorCause.serverError,
-      );
-    } else if (response.statusCode == 401) {
-      GetIt.instance.get<SessionPref>().clear();
+  BaseService() {
+    final options = BaseOptions(
+      connectTimeout: const Duration(seconds: 30),
+      receiveTimeout: const Duration(minutes: 3),
+      responseType: ResponseType.plain,
+      receiveDataWhenStatusError: true,
+    );
+    dio = Dio(options);
+    dio?.interceptors.add(AuthInterceptor());
+  }
 
-      throw HttpException(
-        cause: "You're logged out. Please login again.",
-        code: response.statusCode,
-        error: ErrorCause.authError,
-      );
-    } else if (response.statusCode != 200) {
-      final baseEntity = baseEntityFromJson(response.body);
-      throw HttpException(
-        cause: baseEntity.message.replaceAll("\\n", "\n"),
-        code: response.statusCode,
-        entity: baseEntity,
-        error: ErrorCause.clientError,
-      );
-    } else if (response.statusCode == 200) {
-      final baseEntity = baseEntityFromJson(response.body);
-      if (!baseEntity.isSuccess) {
-        throw HttpException(
-          cause: baseEntity.message.replaceAll("\\n", "\n"),
-          code: response.statusCode,
-          entity: baseEntity,
-          error: ErrorCause.clientError,
-        );
-      }
-    }
+  Uri toApiUri(
+    String route, {
+    Map<String, String>? params,
+  }) {
+    params ??= {};
+    params['route'] = route;
+    return Uri.parse(Environment.baseUrl).replace(queryParameters: params);
   }
 
   Future<CallResult<T>> safeMultipartApiCall<T>({
-    bool requiredLogin = false,
     required Uri uri,
     Map<String, dynamic>? params,
     required Map<String, String> files,
     required T Function(String arg) jsonParser,
   }) async {
     try {
-      Logger.root.info("Request Url: $uri");
-      Logger.root.info("Request Method: POST");
-      Logger.root.info("Request Params: $params");
+      Logger.root.fine("Request Params: $params");
 
-      MultipartRequest request = MultipartRequest("POST", uri);
-
-      final sessionPref = GetIt.instance.get<SessionPref>();
-      final headers = <String, String>{
-        'Authorization': "Basic ${Environment.authCredential}",
-        'Auth-Token': sessionPref.getAuthToken()
-      };
-
-      request.headers.addAll(headers);
-
-      files.forEach((key, path) async {
-        request.files.add(await MultipartFile.fromPath(key, path));
+      Map<String, dynamic> formParam = {};
+      params?.forEach((key, value) {
+        formParam[key] = value;
       });
 
-      params?.forEach((key, value) async {
-        request.fields[key] = value.toString();
+      await Future.forEach(files.entries, (entry) async {
+        formParam[entry.key] = await MultipartFile.fromFile(entry.value);
       });
 
-      StreamedResponse streamedResponse = await request.send();
-      Response response = await Response.fromStream(streamedResponse);
+      Response? response = await dio?.post(
+        uri.toString(),
+        data: FormData.fromMap(formParam),
+      );
 
-      handleResponse(response);
+      _handleResponse(response);
 
-      return Success(jsonParser.call(response.body));
+      return Success(jsonParser.call(response?.data.toString() ?? ""));
     } on Exception catch (exception, stacktrace) {
       return _parseError(exception, stacktrace);
     } catch (error, stacktrace) {
@@ -101,25 +71,21 @@ class BaseService {
   }
 
   Future<CallResult<T>> safePostApiCall<T>({
-    bool requiredLogin = false,
     required Uri uri,
     required Map<String, dynamic> params,
     required T Function(String arg) jsonParser,
   }) async {
     try {
-      Logger.root.info("Request Url: $uri");
-      Logger.root.info("Request Method: POST");
-      Logger.root.info("Request Params: $params");
+      Logger.root.fine("Request Params: $params");
 
-      final client = requiredLogin ? authClient : httpClient;
-      Response response = await client.post(
-        uri,
-        body: params,
+      Response? response = await dio?.post(
+        uri.toString(),
+        data: params,
       );
 
-      handleResponse(response);
+      _handleResponse(response);
 
-      return Success(jsonParser.call(response.body));
+      return Success(jsonParser.call(response?.data.toString() ?? ""));
     } on Exception catch (exception, stacktrace) {
       return _parseError(exception, stacktrace);
     } catch (error, stacktrace) {
@@ -129,25 +95,20 @@ class BaseService {
   }
 
   Future<CallResult<T>> safePutApiCall<T>({
-    bool requiredLogin = false,
     required Uri uri,
     required Map<String, dynamic> params,
     required T Function(String arg) jsonParser,
   }) async {
     try {
-      Logger.root.info("Request Url: $uri");
-      Logger.root.info("Request Method: POST");
       Logger.root.info("Request Params: $params");
-
-      final client = requiredLogin ? authClient : httpClient;
-      Response response = await client.put(
-        uri,
-        body: jsonEncode(params),
+      Response? response = await dio?.put(
+        uri.toString(),
+        data: params,
       );
 
-      handleResponse(response);
+      _handleResponse(response);
 
-      return Success(jsonParser.call(response.body));
+      return Success(jsonParser.call(response?.data.toString() ?? ""));
     } on Exception catch (exception, stacktrace) {
       return _parseError(exception, stacktrace);
     } catch (error, stacktrace) {
@@ -158,15 +119,14 @@ class BaseService {
 
   Future<CallResult<T>> safeGetApiCall<T>({
     required Uri uri,
-    bool requiredLogin = false,
     required T Function(String arg) jsonParser,
   }) async {
     try {
-      Logger.root.info("Request Url: $uri");
-      final client = requiredLogin ? authClient : httpClient;
-      final response = await client.get(uri);
-      handleResponse(response);
-      return Success(jsonParser.call(response.body));
+      Response? response = await dio?.get(uri.toString());
+
+      _handleResponse(response);
+
+      return Success(jsonParser.call(response?.data.toString() ?? ""));
     } on Exception catch (exception, stacktrace) {
       return _parseError(exception, stacktrace);
     } catch (error, stacktrace) {
@@ -200,6 +160,21 @@ class BaseService {
         entity: error.entity,
         error: ErrorCause.timeoutError,
       );
+    } else if (error is DioException) {
+      try {
+        HttpException? exception = _handleResponse(error.response);
+        if (exception != null) {
+          return Failure(
+            exception.cause,
+            code: exception.code,
+            entity: exception.entity,
+            error: ErrorCause.timeoutError,
+          );
+        }
+        return _genericFailure(error.response);
+      } catch (e) {
+        return _genericFailure(error.response);
+      }
     } else if (error is Exception) {
       return Failure(
         error.toString(),
@@ -212,4 +187,49 @@ class BaseService {
       );
     }
   }
+
+  HttpException? _handleResponse(Response? response) {
+    const defaultMsg = "Something went wrong!";
+    final statusCode = response?.statusCode ?? 0;
+    if (statusCode == 500) {
+      return HttpException(
+        cause: defaultMsg,
+        code: statusCode,
+        error: ErrorCause.serverError,
+      );
+    } else if (statusCode == 401) {
+      GetIt.instance.get<SessionPref>().clear();
+
+      return HttpException(
+        cause: "You're logged out. Please login again.",
+        code: statusCode,
+        error: ErrorCause.authError,
+      );
+    } else if (statusCode == 200) {
+      final baseEntity = baseEntityFromJson(response?.data);
+      if (!baseEntity.isSuccess) {
+        throw HttpException(
+          cause: baseEntity.message.replaceAll("\\n", "\n"),
+          code: statusCode,
+          entity: baseEntity,
+          error: ErrorCause.clientError,
+        );
+      }
+    } else if (statusCode != 200) {
+      final baseEntity = baseEntityFromJson(response?.data);
+      return HttpException(
+        cause: baseEntity.message.replaceAll("\\n", "\n"),
+        code: statusCode,
+        entity: baseEntity,
+        error: ErrorCause.clientError,
+      );
+    }
+    return null;
+  }
+
+  CallResult<T> _genericFailure<T>(Response? response) => Failure(
+        response?.statusMessage ?? "Something went wrong!",
+        code: response?.statusCode ?? 0,
+        error: ErrorCause.unknownError,
+      );
 }

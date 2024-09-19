@@ -9,10 +9,10 @@ import 'package:kernel_camp/data/repository/dashboard_repository.dart';
 import 'package:kernel_camp/screens/dashboard_journey/home/bloc/home_event.dart';
 import 'package:kernel_camp/screens/dashboard_journey/home/widget/home_list_page.dart';
 import 'package:kernel_camp/screens/dashboard_journey/home/widget/home_overview_card.dart';
+import 'package:kernel_camp/widget/scaffold_body.dart';
 
 import '../../../data/preference/session_pref.dart';
 import '../../../theme/assets.dart';
-import '../../../theme/colors.dart';
 import '../../../util/intl_util.dart';
 import '../../../widget/circle_profile_avatar.dart';
 import '../../../widget/progress.dart';
@@ -29,7 +29,9 @@ class HomePage extends StatelessWidget {
       create: (_) => HomeBloc(
         dashboardRepository: GetIt.instance.get<DashboardRepository>(),
       )..add(HomeFetchDashboardDataEvent()),
-      child: _HomeScaffold(),
+      child: ScaffoldBody(
+        child: _HomeScaffold(),
+      ),
     );
   }
 }
@@ -38,11 +40,13 @@ class _HomeScaffold extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.transparent,
       appBar: AppBar(
         title: Text('dashboardJourney_homeScreen_title'.tr()),
         centerTitle: false,
+        forceMaterialTransparency: true,
         automaticallyImplyLeading: false,
-        /*actions: [
+        actions: [
           IconButton(
             onPressed: () {
               context.navigateAndPush(AppRoute.notification);
@@ -51,13 +55,9 @@ class _HomeScaffold extends StatelessWidget {
               Assets.icNotificationActive,
               width: 24,
               height: 24,
-              colorFilter: const ColorFilter.mode(
-                appCustomGreenColor,
-                BlendMode.dstIn,
-              ),
             ),
           ),
-        ],*/
+        ],
       ),
       body: BlocConsumer<HomeBloc, HomeState>(
         listener: (context, state) {
@@ -71,7 +71,10 @@ class _HomeScaffold extends StatelessWidget {
               context.read<HomeBloc>().add(HomeFetchCalendarEvent());
               return const SizedBox();
             } else {
-              return _HomeView();
+              return Padding(
+                padding: const EdgeInsets.all(8),
+                child: _HomeView(),
+              );
             }
           } else if (state is HomeErrorState) {
             return StateView(
@@ -140,7 +143,7 @@ class _HomeView extends StatelessWidget {
                             TextSpan(
                                 text: 'dashboardJourney_homeScreen_Welcome'.tr(),
                                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                                    fontWeight: FontWeight.w400,
+                                    fontWeight: FontWeight.w600,
                                     color: Theme.of(context).colorScheme.inverseSurface)),
                             TextSpan(
                                 text: userName.split(RegExp(" "))[0],
@@ -152,8 +155,7 @@ class _HomeView extends StatelessWidget {
                       ),
                       Text(
                         IntlUtil.convertToString(DateTime.now()) ?? "",
-                        style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                              fontWeight: FontWeight.w400,
+                        style: Theme.of(context).textTheme.labelMedium?.copyWith(
                               color: Theme.of(context).colorScheme.inverseSurface,
                             ),
                       ),
@@ -182,7 +184,7 @@ class _HomeView extends StatelessWidget {
                 ),
           ),
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: 8),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 8),
           child: Row(
@@ -190,7 +192,9 @@ class _HomeView extends StatelessWidget {
               Expanded(
                 flex: 1,
                 child: HomeOverviewCard(
-                  cardColor: appCustomPinkColor,
+                  cardColor: isDarkMode(context)
+                      ? Theme.of(context).colorScheme.onInverseSurface
+                      : Theme.of(context).colorScheme.errorContainer,
                   countColor: Theme.of(context).colorScheme.error,
                   cardCount: dashboardData?.timeTracker.toString() ?? "",
                   cardImage: Assets.icTimeCard,
@@ -200,11 +204,13 @@ class _HomeView extends StatelessWidget {
                   },
                 ),
               ),
-              const SizedBox(width: 24),
+              const SizedBox(width: 16),
               Expanded(
                 flex: 1,
                 child: HomeOverviewCard(
-                  cardColor: Theme.of(context).colorScheme.primaryContainer,
+                  cardColor: isDarkMode(context)
+                      ? Theme.of(context).colorScheme.onInverseSurface
+                      : Theme.of(context).colorScheme.primaryContainer,
                   countColor: Theme.of(context).colorScheme.primary,
                   cardCount:
                       "${dashboardData?.leaveInfo?.totalAvailable.toString() ?? ""}/${dashboardData?.leaveInfo?.totalLeaves.toString() ?? ""}",
@@ -232,12 +238,14 @@ class _HomeView extends StatelessWidget {
         if (bloc.eventsList.isNotEmpty)
           HomeListPage(eventArray: bloc.eventsList)
         else
-          GestureDetector(
-            onTap: () {
-              context.navigateAndPush(AppRoute.calendarView);
-            },
-            child: Card(
-              margin: const EdgeInsets.symmetric(horizontal: 8),
+          Card(
+            margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+            elevation: 0,
+            clipBehavior: Clip.hardEdge,
+            child: InkWell(
+              onTap: () {
+                context.navigateAndPush(AppRoute.calendarView);
+              },
               child: SizedBox(
                 width: double.infinity,
                 height: 120,
@@ -245,8 +253,8 @@ class _HomeView extends StatelessWidget {
                   child: Text(
                     'dashboardJourney_homeScreen_TodayEvent_noData'.tr(),
                     textAlign: TextAlign.center,
-                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                          fontWeight: FontWeight.w600,
+                    style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                          fontWeight: FontWeight.w500,
                         ),
                   ),
                 ),
@@ -256,4 +264,6 @@ class _HomeView extends StatelessWidget {
       ],
     );
   }
+
+  bool isDarkMode(BuildContext context) => Theme.of(context).brightness == Brightness.dark;
 }

@@ -62,15 +62,15 @@ class TimeOff {
   Color statusColor() {
     Color statusColor;
     if (status == "Approved") {
-      statusColor = Colors.green; //appCustomGreenColor;
+      statusColor = Colors.green[400]!; //appCustomGreenColor;
     } else if (status == "Rejected") {
-      statusColor = Colors.red; //appCustomRedColor;
+      statusColor = Colors.red[400]!; //appCustomRedColor;
     } else if (status == "Cancelled") {
-      statusColor = Colors.grey; //appCustomLightGray;
+      statusColor = Colors.grey[400]!; //appCustomLightGray;
     } else if (status == "Pending") {
-      statusColor = Colors.yellow; //appCustomYellowColor;
+      statusColor = Colors.yellow[400]!; //appCustomYellowColor;
     } else {
-      statusColor = Colors.grey; //appCustomGrayColor;
+      statusColor = Colors.grey[400]!; //appCustomGrayColor;
     }
     return statusColor;
   }

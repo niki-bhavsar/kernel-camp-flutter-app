@@ -1,25 +1,25 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:kernel_camp/app/routes.dart';
-import 'model/manage_profile_menu.dart';
+import 'package:kernel_camp/screens/setting_journey/model/setting_menu.dart';
+import 'package:kernel_camp/screens/setting_journey/setting_page.dart';
+import 'package:kernel_camp/theme/assets.dart';
+import 'package:kernel_camp/widget/scaffold_body.dart';
 
 class ManageProfilePage extends StatelessWidget {
   const ManageProfilePage({super.key});
 
-  static final List<ManageProfileMenu> _menus = <ManageProfileMenu>[
-    // ManageProfileMenu(
-    //   title: 'profileJourney_manageProfileScreen_info'.tr(),
-    //   onTap: (context) {
-    //   },
-    // ),
-    ManageProfileMenu(
+  static final List<SettingMenu> _menus = <SettingMenu>[
+    SettingMenu(
       title: 'profileJourney_manageProfileScreen_skills'.tr(),
+      icon: Assets.icMilitaryTech,
       onTap: (context) {
         context.navigateAndPush(AppRoute.manageUserSkills);
       },
     ),
-    ManageProfileMenu(
+    SettingMenu(
       title: 'profileJourney_manageProfileScreen_changePassword'.tr(),
+      icon: Assets.icPassword,
       onTap: (context) {
         context.navigateAndPush(AppRoute.changePassword);
       },
@@ -28,46 +28,26 @@ class ManageProfilePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Text('profileJourney_manageProfileScreen_title'.tr()),
-        centerTitle: false,
-      ),
-      body: ListView.separated(
-        padding: const EdgeInsets.symmetric(horizontal: 16),
-        itemCount: _menus.length,
-        itemBuilder: (BuildContext context, int index) {
-          return _ManageProfileMenuCard(menu: _menus[index]);
-        },
-        separatorBuilder: (context, index) {
-          return const SizedBox(height: 8);
-        },
-      ),
-    );
-  }
-}
-
-class _ManageProfileMenuCard extends StatelessWidget {
-  final ManageProfileMenu menu;
-
-  const _ManageProfileMenuCard({required this.menu});
-
-  @override
-  Widget build(BuildContext context) {
-    return Card(
-      child: ListTile(
-        contentPadding: const EdgeInsets.symmetric(
-          horizontal: 16,
-          vertical: 8,
+    return ScaffoldBody(
+      child: Scaffold(
+        backgroundColor: Colors.transparent,
+        appBar: AppBar(
+          title: Text('profileJourney_manageProfileScreen_title'.tr()),
+          centerTitle: false,
+          forceMaterialTransparency: true,
         ),
-        title: Text(
-          menu.title,
-          style: Theme.of(context).textTheme.titleMedium,
+        body: ListView.separated(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          itemCount: _menus.length,
+          itemBuilder: (BuildContext context, int index) {
+            return SettingMenuCard(
+              settingMenu: _menus[index],
+            );
+          },
+          separatorBuilder: (context, index) {
+            return const SizedBox(height: 16);
+          },
         ),
-        trailing: const Icon(Icons.navigate_next_rounded),
-        onTap: () {
-          menu.onTap(context);
-        },
       ),
     );
   }

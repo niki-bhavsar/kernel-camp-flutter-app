@@ -1,5 +1,6 @@
 import 'package:kernel_camp/data/preference/session_pref.dart';
 import 'package:kernel_camp/data/service/contact_service.dart';
+
 import '../entity/contact_entity.dart';
 import '../entity/contact_list_entity.dart';
 import '../entity/expertise_entity.dart';
@@ -38,22 +39,22 @@ base class ContactRepositoryImpl implements ContactRepository {
   }
 
   @override
-  Future<CallResult<ContactListEntity>> getContacts() async {
-    return await contactService.getContacts();
+  Future<CallResult<ContactListEntity>> getContacts() {
+    return contactService.getContacts();
   }
 
   @override
-  Future<CallResult<ContactEntity>> getContact(String contactId) async {
-    return await contactService.getContact(contactId);
+  Future<CallResult<ContactEntity>> getContact(String contactId) {
+    return contactService.getContact(contactId);
   }
 
   @override
-  Future<CallResult<ExpertiseListEntity>> getExpertise(String contactId) async {
-    return await contactService.getExpertise(contactId);
+  Future<CallResult<ExpertiseListEntity>> getExpertise(String contactId) {
+    return contactService.getExpertise(contactId);
   }
 
   @override
-  Future<CallResult<ExpertiseEntity>> saveExpertise(List<Map<String, String>> expertiseList) async {
-    return await contactService.saveExpertise(expertiseList);
+  Future<CallResult<ExpertiseEntity>> saveExpertise(List<Map<String, String>> expertiseList) {
+    return contactService.saveExpertise(expertiseList);
   }
 }

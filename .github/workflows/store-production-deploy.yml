@@ -94,7 +94,7 @@ jobs:
         run: |
           echo "${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT_BASE64 }}" | base64 --decode > google_play_service_account.json
 
-      - name: 🚀 Build & Deploy to Firebase
+      - name: 🚀 Build & Deploy to PlayStore
         working-directory: ./android
         run: bundle exec fastlane playstore_deploy
         env:
@@ -166,7 +166,7 @@ jobs:
       - name: 🚧 Get app version
         working-directory: ./ios
         run: |
-          echo "VERSION_NAME=$(xcodebuild -target Runner -scheme KernelCamp-PRD -showBuildSettings  | grep -i 'MARKETING_VERSION' | sed 's/[ ]*MARKETING_VERSION = //')" >> $GITHUB_ENV
+          echo "VERSION_NAME=$(xcodebuild -target Runner -scheme 'KernelCamp[PRD]' -showBuildSettings  | grep -i 'MARKETING_VERSION' | sed 's/[ ]*MARKETING_VERSION = //')" >> $GITHUB_ENV
 
       - name: 🔔 Notify release on google chat
         uses: ./.github/actions/notify-google-chat

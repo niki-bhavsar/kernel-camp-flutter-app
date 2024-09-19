@@ -1,4 +1,5 @@
 import 'dart:async';
+
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -8,9 +9,11 @@ import 'package:kernel_camp/data/repository/setting_repository.dart';
 import 'package:kernel_camp/extension/buid_context_extension.dart';
 import 'package:kernel_camp/screens/profile_journey/change_password/bloc/change_password_state.dart';
 import 'package:kernel_camp/screens/profile_journey/change_password/change_password_bloc.dart';
-import '../../../util/keyboard_util.dart';
-import '../../../util/text_util.dart';
-import '../../../widget/progress.dart';
+import 'package:kernel_camp/util/keyboard_util.dart';
+import 'package:kernel_camp/util/text_util.dart';
+import 'package:kernel_camp/widget/progress.dart';
+import 'package:kernel_camp/widget/scaffold_body.dart';
+
 import 'bloc/change_password_event.dart';
 
 class ChangePasswordPage extends StatelessWidget {
@@ -18,10 +21,13 @@ class ChangePasswordPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return ScaffoldBody(
+      child: Scaffold(
+        backgroundColor: Colors.transparent,
         appBar: AppBar(
           title: Text('profileJourney_manageProfileScreen_changePassword'.tr()),
           centerTitle: false,
+          forceMaterialTransparency: true,
         ),
         body: BlocProvider(
           create: (_) => ChangePasswordBloc(
@@ -44,10 +50,14 @@ class ChangePasswordPage extends StatelessWidget {
             },
             builder: (context, state) {
               return ProgressView(
-                  isLoading: state is ChangePasswordLoadingState, child: _ChangePasswordView());
+                isLoading: state is ChangePasswordLoadingState,
+                child: _ChangePasswordView(),
+              );
             },
           ),
-        ));
+        ),
+      ),
+    );
   }
 }
 
@@ -57,9 +67,9 @@ class _ChangePasswordView extends StatefulWidget {
 }
 
 class _ChangePasswordViewState extends State<_ChangePasswordView> {
-  String newPassword = "";
-
-  String confirmPassword = "";
+  bool _currentPasswordObscureText = true;
+  bool _newPasswordObscureText = true;
+  bool _confirmPasswordObscureText = true;
 
   @override
   Widget build(BuildContext context) {
@@ -78,40 +88,69 @@ class _ChangePasswordViewState extends State<_ChangePasswordView> {
                   controller: bloc.currentPasswordController,
                   decoration: InputDecoration(
                     labelText: 'profileJourney_changePasswordScreen_currentPassword'.tr(),
+                    prefixIcon: const Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 16.0),
+                      child: Icon(Icons.password_outlined),
+                    ),
+                    suffixIcon: _suffixIcon(
+                      obscureText: _currentPasswordObscureText,
+                      onPressed: () {
+                        setState(() {
+                          _currentPasswordObscureText = !_currentPasswordObscureText;
+                        });
+                      },
+                    ),
                   ),
-                  onSaved: (String? value) {},
                   style: Theme.of(context).textTheme.titleMedium,
                   textInputAction: TextInputAction.done,
-                  obscureText: true,
+                  obscureText: _currentPasswordObscureText,
                   validator: _currentPasswordValidator,
                 ),
-                const SizedBox(
-                  height: 20,
-                ),
+                const SizedBox(height: 24),
                 TextFormField(
                   controller: bloc.newPasswordController,
                   decoration: InputDecoration(
                     labelText: 'profileJourney_changePasswordScreen_newPassword'.tr(),
+                    prefixIcon: const Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 16.0),
+                      child: Icon(Icons.password_outlined),
+                    ),
+                    suffixIcon: _suffixIcon(
+                      obscureText: _newPasswordObscureText,
+                      onPressed: () {
+                        setState(() {
+                          _newPasswordObscureText = !_newPasswordObscureText;
+                        });
+                      },
+                    ),
                   ),
-                  onSaved: (String? value) {},
                   style: Theme.of(context).textTheme.titleMedium,
                   textInputAction: TextInputAction.done,
-                  obscureText: true,
+                  obscureText: _newPasswordObscureText,
                   validator: _newPasswordValidator,
                 ),
-                // ),
-                const SizedBox(
-                  height: 20,
-                ),
+                const SizedBox(height: 24),
                 TextFormField(
                   controller: bloc.confirmPasswordController,
                   decoration: InputDecoration(
+                    prefixIcon: const Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 16.0),
+                      child: Icon(Icons.password_outlined),
+                    ),
+                    suffixIcon: _suffixIcon(
+                      obscureText: _confirmPasswordObscureText,
+                      onPressed: () {
+                        setState(() {
+                          _confirmPasswordObscureText = !_newPasswordObscureText;
+                        });
+                      },
+                    ),
                     labelText: 'profileJourney_changePasswordScreen_confirmPassword'.tr(),
                   ),
                   onSaved: (String? value) {},
                   style: Theme.of(context).textTheme.titleMedium,
                   textInputAction: TextInputAction.done,
-                  obscureText: true,
+                  obscureText: _confirmPasswordObscureText,
                   validator: _confirmPasswordValidator,
                 ),
               ],
@@ -128,10 +167,20 @@ class _ChangePasswordViewState extends State<_ChangePasswordView> {
               child: Text('filter_submit_button_title'.tr().toUpperCase()),
             ),
           ),
-          const SizedBox(
-            height: 24,
-          ),
+          const SizedBox(height: 24),
         ],
+      ),
+    );
+  }
+
+  Widget _suffixIcon({required bool obscureText, VoidCallback? onPressed}) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16.0),
+      child: IconButton(
+        icon: Icon(obscureText ? Icons.visibility_rounded : Icons.visibility_off_rounded),
+        onPressed: () {
+          onPressed?.call();
+        },
       ),
     );
   }
@@ -144,7 +193,6 @@ class _ChangePasswordViewState extends State<_ChangePasswordView> {
   }
 
   String? _newPasswordValidator(String? text) {
-    newPassword = text ?? "";
     if (TextUtil.isBlank(text)) {
       return 'profileJourney_changePasswordScreen_newPassword_validation'.tr();
     }
@@ -152,6 +200,7 @@ class _ChangePasswordViewState extends State<_ChangePasswordView> {
   }
 
   String? _confirmPasswordValidator(String? text) {
+    final newPassword = context.read<ChangePasswordBloc>().newPasswordController.text;
     if (TextUtil.isBlank(text)) {
       return 'profileJourney_changePasswordScreen_confirmPassword_validation'.tr();
     } else if (newPassword != text) {

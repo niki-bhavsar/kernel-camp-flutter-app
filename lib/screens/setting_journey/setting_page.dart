@@ -12,6 +12,7 @@ import 'package:kernel_camp/screens/setting_journey/setting_bloc.dart';
 import 'package:kernel_camp/theme/assets.dart';
 import 'package:kernel_camp/util/url_launcher_util.dart';
 import 'package:kernel_camp/widget/progress.dart';
+import 'package:kernel_camp/widget/scaffold_body.dart';
 
 import 'model/setting_menu.dart';
 
@@ -40,13 +41,6 @@ class SettingPage extends StatelessWidget {
       },
     ),
     SettingMenu(
-      title: 'settingsJourney_settingsScreen_menuAlbums'.tr(),
-      onTap: (context) {
-        context.navigateAndPush(AppRoute.albums);
-      },
-      icon: Assets.icAlbums,
-    ),
-    SettingMenu(
       title: 'settingsJourney_settingsScreen_menuAboutKernel'.tr(),
       icon: Assets.icInfo,
       onTap: (context) {
@@ -71,38 +65,42 @@ class SettingPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Text('settingsJourney_settingsScreen_title'.tr()),
-        centerTitle: false,
-        automaticallyImplyLeading: false,
-      ),
-      body: BlocProvider(
-        create: (_) => SettingBloc(
-          settingRepository: GetIt.instance.get<SettingRepository>(),
+    return ScaffoldBody(
+      child: Scaffold(
+        backgroundColor: Colors.transparent,
+        appBar: AppBar(
+          title: Text('settingsJourney_settingsScreen_title'.tr()),
+          centerTitle: false,
+          automaticallyImplyLeading: false,
+          forceMaterialTransparency: true,
         ),
-        child: BlocConsumer<SettingBloc, SettingState>(
-          listenWhen: (previous, current) {
-            return current is SettingLogoutState;
-          },
-          listener: (context, state) {
-            context.navigateAndReplace(AppRoute.login);
-          },
-          builder: (context, state) {
-            return ProgressView(
-              isLoading: state is SettingLoadingState,
-              child: ListView.separated(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                itemCount: _settingsMenus.length,
-                itemBuilder: (BuildContext context, int index) {
-                  return _SettingMenuCard(settingMenu: _settingsMenus[index]);
-                },
-                separatorBuilder: (context, index) {
-                  return const SizedBox(height: 8);
-                },
-              ),
-            );
-          },
+        body: BlocProvider(
+          create: (_) => SettingBloc(
+            settingRepository: GetIt.instance.get<SettingRepository>(),
+          ),
+          child: BlocConsumer<SettingBloc, SettingState>(
+            listenWhen: (previous, current) {
+              return current is SettingLogoutState;
+            },
+            listener: (context, state) {
+              context.navigateAndReplace(AppRoute.login);
+            },
+            builder: (context, state) {
+              return ProgressView(
+                isLoading: state is SettingLoadingState,
+                child: ListView.separated(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  itemCount: _settingsMenus.length,
+                  itemBuilder: (BuildContext context, int index) {
+                    return SettingMenuCard(settingMenu: _settingsMenus[index]);
+                  },
+                  separatorBuilder: (context, index) {
+                    return const SizedBox(height: 16);
+                  },
+                ),
+              );
+            },
+          ),
         ),
       ),
     );
@@ -148,43 +146,45 @@ Future<void> _showLogoutDialog(BuildContext rootContext) {
   );
 }
 
-class _SettingMenuCard extends StatelessWidget {
+class SettingMenuCard extends StatelessWidget {
   final SettingMenu settingMenu;
 
-  const _SettingMenuCard({required this.settingMenu});
+  const SettingMenuCard({super.key, required this.settingMenu});
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      child: ListTile(
-        contentPadding: const EdgeInsets.symmetric(
-          horizontal: 16,
-          vertical: 8,
-        ),
-        title: Text(
-          settingMenu.title,
-          style: Theme.of(context).textTheme.titleMedium,
-        ),
-        trailing: const Icon(Icons.navigate_next_rounded),
-        leading: CircleAvatar(
-          backgroundColor: Theme.of(context).colorScheme.primaryContainer,
-          child: Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: SvgPicture.asset(
-              settingMenu.icon,
-              width: 24,
-              height: 24,
-              colorFilter: ColorFilter.mode(
-                Theme.of(context).colorScheme.onSurface,
-                BlendMode.srcIn,
-              ),
+    return ListTile(
+      tileColor: Theme.of(context).colorScheme.onInverseSurface,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+      ),
+      contentPadding: const EdgeInsets.symmetric(
+        horizontal: 16,
+        vertical: 8,
+      ),
+      title: Text(
+        settingMenu.title,
+        style: Theme.of(context).textTheme.titleMedium,
+      ),
+      trailing: const Icon(Icons.navigate_next_rounded),
+      leading: CircleAvatar(
+        backgroundColor: Theme.of(context).colorScheme.primaryContainer,
+        child: Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: SvgPicture.asset(
+            settingMenu.icon,
+            width: 24,
+            height: 24,
+            colorFilter: ColorFilter.mode(
+              Theme.of(context).colorScheme.onSurface,
+              BlendMode.srcIn,
             ),
           ),
         ),
-        onTap: () {
-          settingMenu.onTap(context);
-        },
       ),
+      onTap: () {
+        settingMenu.onTap(context);
+      },
     );
   }
 }

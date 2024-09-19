@@ -1,12 +1,14 @@
+import 'package:collection/collection.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:kernel_camp/data/repository/albums_repository.dart';
-import '../../../data/entity/albums_list_entity.dart';
-import '../../../data/service/model/call_result.dart';
+import 'package:kernel_camp/data/entity/albums_list_entity.dart';
+import 'package:kernel_camp/data/repository/album_repository.dart';
+import 'package:kernel_camp/data/service/model/call_result.dart';
+
 import 'bloc/albums_event.dart';
 import 'bloc/albums_state.dart';
 
 class AlbumsBloc extends Bloc<AlbumsEvent, AlbumsState> {
-  final AlbumsRepository albumsRepository;
+  final AlbumRepository albumsRepository;
 
   AlbumsBloc({required this.albumsRepository}) : super(AlbumsInitialState()) {
     on<AlbumsFetchEvent>(_handleAlbumsFetchEvent);
@@ -27,8 +29,9 @@ class AlbumsBloc extends Bloc<AlbumsEvent, AlbumsState> {
       );
       emit(error);
     } else if (result is Success<AlbumsListEntity>) {
-      final albumList = result.data.albumList.toList();
-      emit(AlbumsResultState(albums: albumList));
+      result.data.albumList.sort((a, b) => b.startDate.compareTo(a.startDate));
+      final albums = groupBy(result.data.albumList, (album) => album.startDate.year);
+      emit(AlbumsResultState(albums: albums));
     }
   }
 }

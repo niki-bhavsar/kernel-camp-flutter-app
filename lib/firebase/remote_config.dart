@@ -19,6 +19,17 @@ class RemoteConfig {
 
     // Fetch and activate the remote config values
     try {
+      var configSettings = RemoteConfigSettings(
+        fetchTimeout: const Duration(minutes: 1),
+        minimumFetchInterval: const Duration(hours: 1),
+      );
+      if (kDebugMode) {
+        configSettings = RemoteConfigSettings(
+          fetchTimeout: const Duration(minutes: 1),
+          minimumFetchInterval: const Duration(minutes: 5),
+        );
+      }
+      await _firebaseRemoteConfig.setConfigSettings(configSettings);
       await _firebaseRemoteConfig.fetchAndActivate();
     } catch (e) {
       if (kDebugMode) {
@@ -30,4 +41,6 @@ class RemoteConfig {
   String? getBaseUrl() => _firebaseRemoteConfig.getString('api_base_url');
 
   String? getAuthCredential() => _firebaseRemoteConfig.getString('auth_credential');
+
+  String? getPrivilegeAlbumAccess() => _firebaseRemoteConfig.getString('manage_album_access');
 }
