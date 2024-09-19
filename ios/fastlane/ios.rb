@@ -76,6 +76,9 @@ end
 # https://docs.fastlane.tools/actions/upload_to_app_store/
 # https://docs.fastlane.tools/actions/upload_to_testflight/
 def appstore_app_deploy()
+    release_note = sh('git log -1 --format=%B')
+    puts release_note
+
     api_key = app_store_connect_api_key(
         key_id: read_param("app_store_connect_api_key_id"),
         issuer_id: read_param("app_store_connect_api_issuer_id"),
@@ -83,10 +86,13 @@ def appstore_app_deploy()
         duration: 1200, # optional (maximum 1200)
         in_house: false # optional but may be required if using match/sigh
     )
-    upload_to_app_store(
-         app_identifier: @configuration['bundle_identifier'],
-         api_key: api_key,
-         ipa: @configuration['ipa_path'],
-         verify_only: false,
+
+    upload_to_testflight(
+      api_key: api_key,
+      app_identifier: @configuration['bundle_identifier'],
+      ipa: @configuration['ipa_path'],
+      changelog: release_note,
+      skip_submission: true,
+      skip_waiting_for_build_processing: true,
     )
 end
