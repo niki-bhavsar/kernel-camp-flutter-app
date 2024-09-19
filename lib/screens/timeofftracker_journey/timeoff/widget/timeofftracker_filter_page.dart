@@ -31,38 +31,46 @@ List<String> typeArray = [
 class _TimeOffTrackerFilterPageState extends State<TimeOffTrackerFilterPage> {
   @override
   Widget build(BuildContext context) {
-    return Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
-          Container(
-            padding: const EdgeInsets.all(20),
-            child: Text('timeOffJourney_timeOffFilter_title'.tr(),
-                style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w600, color: Theme.of(context).colorScheme.primary)),
-          ),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 20),
-            child: Text('timeOffJourney_timeOffFilter_showLeave'.tr(),
-                style: Theme.of(context).textTheme.titleMedium?.copyWith(
+    return Padding(
+      padding: const EdgeInsets.all(16),
+      child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            const SizedBox(height: 8),
+            Text(
+              'timeOffJourney_timeOffFilter_title'.tr(),
+              style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w600,
+                    color: Theme.of(context).colorScheme.primary,
+                  ),
+            ),
+            const SizedBox(height: 16),
+            Text(
+              'timeOffJourney_timeOffFilter_showLeave'.tr(),
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                     fontWeight: FontWeight.w500,
-                    color: Theme.of(context).colorScheme.onSurfaceVariant)),
-          ),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 20),
-            child: Wrap(
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  ),
+            ),
+            Wrap(
               spacing: 10,
               alignment: WrapAlignment.start,
               children: List<Widget>.generate(
                 leaveArray.length,
                 (int index) {
                   return ChoiceChip(
+                    checkmarkColor: Theme.of(context).colorScheme.onPrimary,
                     selectedColor: Theme.of(context).colorScheme.primary,
-                    label: Text(leaveArray[index],
-                        style: Theme.of(context)
-                            .textTheme
-                            .titleSmall
-                            ?.copyWith(fontWeight: FontWeight.w400)),
+                    label: Text(
+                      leaveArray[index],
+                      style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                            fontWeight: FontWeight.w400,
+                            color: widget.filter["leave"] == leaveArray[index]
+                                ? Theme.of(context).colorScheme.onPrimary
+                                : Theme.of(context).colorScheme.primary,
+                          ),
+                    ),
                     selected: widget.filter["leave"] == leaveArray[index],
                     onSelected: (bool selected) {
                       setState(() {
@@ -73,28 +81,32 @@ class _TimeOffTrackerFilterPageState extends State<TimeOffTrackerFilterPage> {
                 },
               ).toList(),
             ),
-          ),
-          Container(
-              padding: const EdgeInsets.only(left: 20, top: 20),
-              child: Text('timeOffJourney_timeOffFilter_leaveStatus'.tr(),
-                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.w500,
-                      color: Theme.of(context).colorScheme.onSurfaceVariant))),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 20),
-            child: Wrap(
+            const SizedBox(height: 16),
+            Text(
+              'timeOffJourney_timeOffFilter_leaveStatus'.tr(),
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    fontWeight: FontWeight.w500,
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  ),
+            ),
+            Wrap(
               spacing: 10,
               alignment: WrapAlignment.start,
               children: List<Widget>.generate(
                 statusArray.length,
                 (int index) {
                   return ChoiceChip(
+                    checkmarkColor: Theme.of(context).colorScheme.onPrimary,
                     selectedColor: Theme.of(context).colorScheme.primary,
-                    label: Text(statusArray[index],
-                        style: Theme.of(context)
-                            .textTheme
-                            .titleSmall
-                            ?.copyWith(fontWeight: FontWeight.w400)),
+                    label: Text(
+                      statusArray[index],
+                      style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                            fontWeight: FontWeight.w400,
+                            color: widget.filter["status"] == statusArray[index]
+                                ? Theme.of(context).colorScheme.onPrimary
+                                : Theme.of(context).colorScheme.primary,
+                          ),
+                    ),
                     selected: widget.filter["status"] == statusArray[index],
                     onSelected: (bool selected) {
                       setState(() {
@@ -105,28 +117,32 @@ class _TimeOffTrackerFilterPageState extends State<TimeOffTrackerFilterPage> {
                 },
               ).toList(),
             ),
-          ),
-          Container(
-              padding: const EdgeInsets.only(left: 20, top: 20),
-              child: Text('timeOffJourney_timeOffFilter_leaveType'.tr(),
-                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.w500,
-                      color: Theme.of(context).colorScheme.onSurfaceVariant))),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 20),
-            child: Wrap(
+            const SizedBox(height: 16),
+            Text(
+              'timeOffJourney_timeOffFilter_leaveType'.tr(),
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    fontWeight: FontWeight.w500,
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  ),
+            ),
+            Wrap(
               spacing: 10,
               alignment: WrapAlignment.start,
               children: List<Widget>.generate(
                 typeArray.length,
                 (int index) {
                   return ChoiceChip(
+                    checkmarkColor: Theme.of(context).colorScheme.onPrimary,
                     selectedColor: Theme.of(context).colorScheme.primary,
-                    label: Text(typeArray[index],
-                        style: Theme.of(context)
-                            .textTheme
-                            .titleSmall
-                            ?.copyWith(fontWeight: FontWeight.w400)),
+                    label: Text(
+                      typeArray[index],
+                      style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                            fontWeight: FontWeight.w400,
+                            color: widget.filter["type"] == typeArray[index]
+                                ? Theme.of(context).colorScheme.onPrimary
+                                : Theme.of(context).colorScheme.primary,
+                          ),
+                    ),
                     selected: widget.filter["type"] == typeArray[index],
                     onSelected: (bool selected) {
                       setState(() {
@@ -137,33 +153,30 @@ class _TimeOffTrackerFilterPageState extends State<TimeOffTrackerFilterPage> {
                 },
               ).toList(),
             ),
-          ),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20),
-            child: Divider(
+            Divider(
               color: Theme.of(context).colorScheme.outline, //appCustomLightGray,
               thickness: 1,
             ),
-          ),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: Row(
+            Row(
               children: <Widget>[
                 Expanded(
                   flex: 1,
                   child: OutlinedButton(
-                      style: OutlinedButton.styleFrom(
-                        shape: const RoundedRectangleBorder(
-                            borderRadius: BorderRadius.all(Radius.circular(8))),
-                      ),
-                      onPressed: () {
-                        widget.filter.clear();
-                        Navigator.pop(context, widget.filter);
-                      },
-                      child: Text('filter_reset_button_title'.tr().toUpperCase(),
-                          style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                              fontWeight: FontWeight.w500,
-                              color: Theme.of(context).colorScheme.primary))),
+                    style: OutlinedButton.styleFrom(
+                      shape: const RoundedRectangleBorder(
+                          borderRadius: BorderRadius.all(Radius.circular(8))),
+                    ),
+                    onPressed: () {
+                      widget.filter.clear();
+                      Navigator.pop(context, widget.filter);
+                    },
+                    child: Text(
+                      'filter_reset_button_title'.tr().toUpperCase(),
+                      style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                          fontWeight: FontWeight.w500,
+                          color: Theme.of(context).colorScheme.primary),
+                    ),
+                  ),
                 ),
                 const SizedBox(width: 10),
                 Expanded(
@@ -172,21 +185,26 @@ class _TimeOffTrackerFilterPageState extends State<TimeOffTrackerFilterPage> {
                     style: OutlinedButton.styleFrom(
                       backgroundColor: Theme.of(context).colorScheme.primary,
                       shape: const RoundedRectangleBorder(
-                          borderRadius: BorderRadius.all(Radius.circular(8))),
+                        borderRadius: BorderRadius.all(
+                          Radius.circular(8),
+                        ),
+                      ),
                     ),
                     onPressed: () {
                       Navigator.pop(context, widget.filter);
                     },
-                    child: Text('filter_submit_button_title'.tr().toUpperCase(),
-                        style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                            fontWeight: FontWeight.w500,
-                            color: Theme.of(context).colorScheme.surface)),
+                    child: Text(
+                      'filter_submit_button_title'.tr().toUpperCase(),
+                      style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                          fontWeight: FontWeight.w500,
+                          color: Theme.of(context).colorScheme.surface),
+                    ),
                   ),
                 ),
               ],
             ),
-          ),
-          const SizedBox(height: 16)
-        ]);
+            const SizedBox(height: 16)
+          ]),
+    );
   }
 }

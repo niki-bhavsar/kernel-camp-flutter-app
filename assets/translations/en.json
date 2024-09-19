@@ -45,7 +45,7 @@
   "dashboardJourney_homeScreen_TimeOff_title":"Time Off",
   "dashboardJourney_homeScreen_TimeOffRequest_title":"Time Off Requests",
   "dashboardJourney_homeScreen_TodayEvent_title":"Today's Events",
-  "dashboardJourney_homeScreen_TodayEvent_noData":"No Events",
+  "dashboardJourney_homeScreen_TodayEvent_noData":"No events for Today.\nClick here to view all!",
   "employeeJourney_employeeScreen_noData":"No employee Found",
   "employeeJourney_employeeScreen_Search":"Search Employee",
   "profileJourney_profileScreen_title":"Profile",

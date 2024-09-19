@@ -56,10 +56,13 @@ class _HolidayFilterPageState extends State<HolidayFilterPage> {
                 height: 24,
               ),
               const SizedBox(width: 4),
-              Text('holidayJourney_holiday_filter_location'.tr(),
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+              Text(
+                'holidayJourney_holiday_filter_location'.tr(),
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                       fontWeight: FontWeight.w500,
-                      color: Theme.of(context).colorScheme.onSurfaceVariant))
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
+                    ),
+              )
             ],
           )),
       Container(

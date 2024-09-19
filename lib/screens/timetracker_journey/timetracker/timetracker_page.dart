@@ -10,6 +10,7 @@ import 'package:kernel_camp/screens/timetracker_journey/addtimecard/addtimecard_
 import 'package:kernel_camp/screens/timetracker_journey/timetracker/timetracker_bloc.dart';
 import 'package:kernel_camp/screens/timetracker_journey/timetracker/widget/timetracker_filter_page.dart';
 import 'package:kernel_camp/theme/assets.dart';
+import 'package:kernel_camp/util/intl_util.dart';
 import 'package:kernel_camp/util/text_util.dart';
 import 'package:kernel_camp/widget/progress.dart';
 import 'package:kernel_camp/widget/scaffold_body.dart';
@@ -24,7 +25,12 @@ class TimeTrackerPage extends StatelessWidget {
   final Map<String, String> _filter = {};
   final Project selectedProject = Project();
 
-  TimeTrackerPage({super.key});
+  TimeTrackerPage({super.key}) {
+    DateTime now = DateTime.now();
+    DateTime startOfMonth = DateTime(now.year, now.month, 1);
+    _filter["start_date"] = IntlUtil.convertDateToSting(startOfMonth) ?? "";
+    _filter["end_date"] = IntlUtil.convertDateToSting(DateTime.now()) ?? "";
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -144,7 +150,7 @@ class _TimeTrackerScaffold extends StatelessWidget {
           bottom: MediaQuery.of(context).viewInsets.bottom,
         ),
         child: Container(
-          constraints: const BoxConstraints(maxHeight: 450),
+          constraints: const BoxConstraints(maxHeight: 500),
           child: TimetrackerFilterPage(
             filter: Map<String, String>.from(filter),
           ),

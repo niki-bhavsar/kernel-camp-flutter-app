@@ -6,15 +6,18 @@ class TimeOffBalanceCard extends StatefulWidget {
   final double totalLeave;
   final String cardText;
   final Color cardColor;
+  final Color textColor;
   final String cardImage;
 
-  const TimeOffBalanceCard(
-      {super.key,
-      required this.cardImage,
-      required this.cardText,
-      required this.cardColor,
-      required this.availableLeave,
-      required this.totalLeave});
+  const TimeOffBalanceCard({
+    super.key,
+    required this.cardImage,
+    required this.cardText,
+    required this.cardColor,
+    required this.textColor,
+    required this.availableLeave,
+    required this.totalLeave,
+  });
 
   @override
   State<TimeOffBalanceCard> createState() => _TimeOffBalanceCardState();
@@ -23,18 +26,14 @@ class TimeOffBalanceCard extends StatefulWidget {
 class _TimeOffBalanceCardState extends State<TimeOffBalanceCard> {
   @override
   Widget build(BuildContext context) {
-    return Container(
-      height: 90,
-      decoration: BoxDecoration(
-        border: Border.all(color: Theme.of(context).colorScheme.surface, width: 1),
-        color: widget.cardColor,
-        borderRadius: BorderRadius.circular(8),
-      ),
-      child: Row(
-        children: <Widget>[
-          Expanded(
-            child: Container(
-              padding: const EdgeInsets.only(left: 10),
+    return Card(
+      color: widget.cardColor,
+      elevation: 0,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+        child: Row(
+          children: <Widget>[
+            Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -43,33 +42,40 @@ class _TimeOffBalanceCardState extends State<TimeOffBalanceCard> {
                     widget.cardImage,
                     width: 24,
                     height: 24,
+                    colorFilter: ColorFilter.mode(
+                      widget.textColor,
+                      BlendMode.srcIn,
+                    ),
                   ),
+                  const SizedBox(height: 4),
                   Text(
                     widget.cardText,
                     style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                          fontWeight: FontWeight.w600,
-                          color: Theme.of(context).colorScheme.surface,
+                          fontWeight: FontWeight.w500,
+                          color: widget.textColor,
                         ),
                   ),
                   Text(
                     "${widget.totalLeave} Leaves",
-                    style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                        fontWeight: FontWeight.w300, color: Theme.of(context).colorScheme.surface),
+                    style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                          color: widget.textColor,
+                        ),
                   ),
                 ],
               ),
             ),
-          ),
-          Expanded(
-              child: Container(
-            alignment: Alignment.center,
-            child: Text(
-              "${widget.availableLeave}",
-              style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                  fontWeight: FontWeight.w600, color: Theme.of(context).colorScheme.surface),
-            ),
-          ))
-        ],
+            Container(
+              alignment: Alignment.center,
+              child: Text(
+                "${widget.availableLeave}",
+                style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                      fontWeight: FontWeight.w600,
+                      color: widget.textColor,
+                    ),
+              ),
+            )
+          ],
+        ),
       ),
     );
   }

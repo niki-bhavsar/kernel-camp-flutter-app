@@ -105,40 +105,57 @@ class _CalendarViewState extends State<_CalendarView> {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: <Widget>[
-        TableCalendar(
-          firstDay: DateTime(currentDate.year - 10, currentDate.month, currentDate.day),
-          lastDay: DateTime(currentDate.year + 10, currentDate.month, currentDate.day),
-          focusedDay: _focusedDay,
-          calendarFormat: _calendarFormat,
-          rowHeight: 40,
-          daysOfWeekStyle: DaysOfWeekStyle(
-            dowTextFormatter: (date, locale) => DateFormat.E(locale).format(date),
-            weekendStyle: TextStyle(color: Theme.of(context).colorScheme.primary),
-            weekdayStyle: TextStyle(color: Theme.of(context).colorScheme.primary),
-          ),
-          headerStyle: const HeaderStyle(formatButtonVisible: false, titleCentered: true),
-          calendarStyle: CalendarStyle(
-            defaultTextStyle: TextStyle(color: Theme.of(context).colorScheme.inverseSurface),
-            outsideDaysVisible: false,
-            todayTextStyle: const TextStyle(color: Colors.white),
-            todayDecoration:
-                BoxDecoration(color: Theme.of(context).colorScheme.primary, shape: BoxShape.circle),
-            selectedDecoration: BoxDecoration(
-                color: Theme.of(context).colorScheme.primaryContainer, shape: BoxShape.circle),
-            holidayDecoration: BoxDecoration(
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          TableCalendar(
+            firstDay: DateTime(currentDate.year - 3, currentDate.month, currentDate.day),
+            lastDay: DateTime(currentDate.year + 1, currentDate.month, currentDate.day),
+            focusedDay: _focusedDay,
+            calendarFormat: _calendarFormat,
+            daysOfWeekStyle: DaysOfWeekStyle(
+              dowTextFormatter: (date, locale) => DateFormat.E(locale).format(date),
+              weekendStyle: TextStyle(
+                color: Colors.grey[500],
+                fontWeight: FontWeight.w600,
+              ),
+              weekdayStyle: TextStyle(
+                color: Theme.of(context).colorScheme.primary,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            headerStyle: const HeaderStyle(formatButtonVisible: false, titleCentered: true),
+            calendarStyle: CalendarStyle(
+              defaultTextStyle: TextStyle(color: Theme.of(context).colorScheme.inverseSurface),
+              outsideDaysVisible: false,
+              todayTextStyle: const TextStyle(color: Colors.white),
+              weekendTextStyle: TextStyle(color: Colors.grey[500]),
+              todayDecoration: BoxDecoration(
+                color: Theme.of(context).colorScheme.primary,
+                shape: BoxShape.circle,
+              ),
+              selectedDecoration: BoxDecoration(
+                color: Theme.of(context).colorScheme.primaryContainer,
+                shape: BoxShape.circle,
+              ),
+              holidayDecoration: BoxDecoration(
                 border: Border.fromBorderSide(
-                    BorderSide(color: Theme.of(context).colorScheme.primary, width: 1)),
-                shape: BoxShape.circle),
-          ),
-          eventLoader: _getEventsForDay,
-          calendarBuilders: CalendarBuilders(
-            markerBuilder: (BuildContext context, date, events) {
-              if (events.isEmpty) return const SizedBox();
-              return ListView.builder(
+                  BorderSide(
+                    color: Theme.of(context).colorScheme.error,
+                    width: 1,
+                  ),
+                ),
+                shape: BoxShape.circle,
+              ),
+            ),
+            eventLoader: _getEventsForDay,
+            calendarBuilders: CalendarBuilders(
+              markerBuilder: (BuildContext context, date, events) {
+                if (events.isEmpty) return const SizedBox();
+                return ListView.builder(
                   shrinkWrap: true,
                   scrollDirection: Axis.horizontal,
                   itemCount: 1,
@@ -147,40 +164,44 @@ class _CalendarViewState extends State<_CalendarView> {
                       margin: const EdgeInsets.only(top: 32),
                       padding: const EdgeInsets.all(1),
                       child: Container(
-                        width: 5,
+                        width: 4,
                         decoration: BoxDecoration(
-                            shape: BoxShape.circle, color: Theme.of(context).colorScheme.primary),
+                          shape: BoxShape.circle,
+                          color: Theme.of(context).colorScheme.primary,
+                        ),
                       ),
                     );
-                  });
+                  },
+                );
+              },
+            ),
+            selectedDayPredicate: (day) {
+              return isSameDay(_selectedDay, day);
+            },
+            onDaySelected: (selectedDay, focusedDay) {
+              if (!isSameDay(_selectedDay, selectedDay)) {
+                setState(() {
+                  _selectedDay = selectedDay;
+                  _focusedDay = focusedDay;
+                });
+                _selectedEvents.value = _getEventsForDay(selectedDay);
+              }
+            },
+            onFormatChanged: (format) {
+              if (_calendarFormat != format) {
+                setState(() {
+                  _calendarFormat = format;
+                });
+              }
+            },
+            onPageChanged: (focusedDay) {
+              _focusedDay = focusedDay;
             },
           ),
-          selectedDayPredicate: (day) {
-            return isSameDay(_selectedDay, day);
-          },
-          onDaySelected: (selectedDay, focusedDay) {
-            if (!isSameDay(_selectedDay, selectedDay)) {
-              setState(() {
-                _selectedDay = selectedDay;
-                _focusedDay = focusedDay;
-              });
-              _selectedEvents.value = _getEventsForDay(selectedDay);
-            }
-          },
-          onFormatChanged: (format) {
-            if (_calendarFormat != format) {
-              setState(() {
-                _calendarFormat = format;
-              });
-            }
-          },
-          onPageChanged: (focusedDay) {
-            _focusedDay = focusedDay;
-          },
-        ),
-        const SizedBox(height: 10.0),
-        CalendarListPage(selectedEvents: _selectedEvents),
-      ],
+          const SizedBox(height: 10.0),
+          CalendarListPage(selectedEvents: _selectedEvents),
+        ],
+      ),
     );
   }
 }

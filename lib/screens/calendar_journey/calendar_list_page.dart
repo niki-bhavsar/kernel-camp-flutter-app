@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
+
 import '../../data/entity/model/calendar_event.dart';
-import '../../theme/colors.dart';
 
 class CalendarListPage extends StatelessWidget {
   final ValueNotifier<List<CalendarEvent>> selectedEvents;
+
   const CalendarListPage({super.key, required this.selectedEvents});
 
   @override
@@ -14,7 +15,9 @@ class CalendarListPage extends StatelessWidget {
 
 class _CalendarListView extends StatelessWidget {
   final ValueNotifier<List<CalendarEvent>> selectedEvents;
+
   const _CalendarListView({required this.selectedEvents});
+
   @override
   Widget build(BuildContext context) {
     return Expanded(
@@ -25,7 +28,7 @@ class _CalendarListView extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 1),
                 itemCount: value.length,
                 itemBuilder: (BuildContext context, int index) {
-                  return _CalendarCard(eve: value[index]);
+                  return CalendarCard(event: value[index]);
                 },
                 separatorBuilder: (context, index) {
                   return const SizedBox(height: 0);
@@ -35,37 +38,42 @@ class _CalendarListView extends StatelessWidget {
   }
 }
 
-class _CalendarCard extends StatelessWidget {
-  final CalendarEvent eve;
-  const _CalendarCard({required this.eve});
+class CalendarCard extends StatelessWidget {
+  final CalendarEvent event;
+  final VoidCallback? onPressed;
+
+  const CalendarCard({
+    super.key,
+    required this.event,
+    this.onPressed,
+  });
+
   @override
   Widget build(BuildContext context) {
-    return Card(
-      color: appCustomLightBlueColor,
-      elevation: 1.0,
-      margin: const EdgeInsets.symmetric(horizontal: 15, vertical: 8),
+    return Padding(
+      padding: const EdgeInsets.all(8.0),
       child: ListTile(
-        visualDensity: const VisualDensity(vertical: 1), // to expand
-        title: Row(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            Container(
-              height: 5,
-              width: 5,
-              decoration: BoxDecoration(
-                  color: Theme.of(context).colorScheme.primary, shape: BoxShape.circle),
-            ),
-            const SizedBox(width: 5),
-            Text(
-              eve.title ?? "",
-              style: Theme.of(context)
-                  .textTheme
-                  .bodyMedium
-                  ?.copyWith(fontWeight: FontWeight.w300, color: Colors.black),
-            ),
-          ],
+        onTap: onPressed,
+        tileColor: Theme.of(context).colorScheme.onInverseSurface,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12),
         ),
-        onTap: () {},
+        minLeadingWidth: 6,
+        contentPadding: const EdgeInsets.symmetric(horizontal: 16),
+        leading: Container(
+          height: 6,
+          width: 6,
+          decoration: BoxDecoration(
+            color: Theme.of(context).colorScheme.primary,
+            shape: BoxShape.circle,
+          ),
+        ),
+        title: Text(
+          event.title ?? "",
+          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                fontWeight: FontWeight.w400,
+              ),
+        ),
       ),
     );
   }
