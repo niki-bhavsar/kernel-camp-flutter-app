@@ -6,6 +6,7 @@ import 'package:kernel_camp/app/routes.dart';
 import 'package:kernel_camp/data/entity/model/expertise.dart';
 import 'package:kernel_camp/extension/buid_context_extension.dart';
 import 'package:kernel_camp/screens/profile_journey/manage_user_skills/bloc/manage_user_skills_state.dart';
+import 'package:kernel_camp/widget/scaffold_body.dart';
 
 import '../../../data/repository/contact_repository.dart';
 import '../../../widget/progress.dart';
@@ -22,7 +23,9 @@ class ManageUserSkillsPage extends StatelessWidget {
       create: (_) => ManageUserSkillsBloc(
         contactRepository: GetIt.instance.get<ContactRepository>(),
       )..add(ManageUserSkillsFetchEvent()),
-      child: _ManageUserSkillsScaffold(),
+      child: ScaffoldBody(
+        child: _ManageUserSkillsScaffold(),
+      ),
     );
   }
 }
@@ -31,7 +34,9 @@ class _ManageUserSkillsScaffold extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.transparent,
       appBar: AppBar(
+        forceMaterialTransparency: true,
         title: Text('profileJourney_manageProfileScreen_skills'.tr()),
         centerTitle: false,
         actions: [

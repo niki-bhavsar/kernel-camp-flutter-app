@@ -9,6 +9,7 @@ import 'package:kernel_camp/data/repository/album_repository.dart';
 import 'package:kernel_camp/screens/albums_journey/add_albums/add_albums_page.dart';
 import 'package:kernel_camp/theme/assets.dart';
 import 'package:kernel_camp/util/url_launcher_util.dart';
+import 'package:kernel_camp/widget/scaffold_body.dart';
 
 import '../../../app/routes.dart';
 import '../../../data/entity/model/album.dart';
@@ -37,50 +38,54 @@ class AlbumsPage extends StatelessWidget {
 class _AlbumsScaffold extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Text('albumsJourney_albumsScreen_title'.tr()),
-        centerTitle: false,
-        automaticallyImplyLeading: false,
-      ),
-      body: BlocConsumer<AlbumsBloc, AlbumsState>(
-        listener: (context, state) {
-          if (state is AlbumsErrorState && state.isAuthError) {
-            context.navigateAndReplace(AppRoute.login);
-          }
-        },
-        builder: (context, state) {
-          if (state is AlbumsResultState) {
-            if (state.albums.isEmpty) {
+    return ScaffoldBody(
+      child: Scaffold(
+        backgroundColor: Colors.transparent,
+        appBar: AppBar(
+          title: Text('albumsJourney_albumsScreen_title'.tr()),
+          centerTitle: false,
+          forceMaterialTransparency: true,
+          automaticallyImplyLeading: false,
+        ),
+        body: BlocConsumer<AlbumsBloc, AlbumsState>(
+          listener: (context, state) {
+            if (state is AlbumsErrorState && state.isAuthError) {
+              context.navigateAndReplace(AppRoute.login);
+            }
+          },
+          builder: (context, state) {
+            if (state is AlbumsResultState) {
+              if (state.albums.isEmpty) {
+                return StateView(
+                  title: 'albumsJourney_albumsScreen_title'.tr(),
+                  message: 'albumsJourney_albumsScreen_noData'.tr(),
+                );
+              } else {
+                return _AlbumsList(
+                  albums: state.albums,
+                  albumClick: (album) {
+                    _addOrEditAlbum(context, album: album);
+                  },
+                );
+              }
+            } else if (state is AlbumsErrorState) {
               return StateView(
-                title: 'albumsJourney_albumsScreen_title'.tr(),
-                message: 'albumsJourney_albumsScreen_noData'.tr(),
-              );
-            } else {
-              return _AlbumsList(
-                albumsYear: state.albums,
-                albumClick: (album) {
-                  _addOrEditAlbum(context, album: album);
+                title: 'stateView_message'.tr(),
+                message: state.error,
+                action: 'tryAgain_button_title'.tr(),
+                onAction: () {
+                  context.read<AlbumsBloc>().add(AlbumsFetchEvent());
                 },
               );
             }
-          } else if (state is AlbumsErrorState) {
-            return StateView(
-              title: 'stateView_message'.tr(),
-              message: state.error,
-              action: 'tryAgain_button_title'.tr(),
-              onAction: () {
-                context.read<AlbumsBloc>().add(AlbumsFetchEvent());
-              },
+            return ProgressView(
+              isLoading: state is AlbumsLoadingState,
+              child: const SizedBox(),
             );
-          }
-          return ProgressView(
-            isLoading: state is AlbumsLoadingState,
-            child: const SizedBox(),
-          );
-        },
+          },
+        ),
+        floatingActionButton: _addAlbumButton(context),
       ),
-      floatingActionButton: _addAlbumButton(context),
     );
   }
 
@@ -121,51 +126,61 @@ class _AlbumsScaffold extends StatelessWidget {
 }
 
 class _AlbumsList extends StatelessWidget {
-  final List<AlbumYear> albumsYear;
+  final Map<int, List<Album>> albums;
   final ValueChanged<Album> albumClick;
 
   const _AlbumsList({
-    required this.albumsYear,
+    required this.albums,
     required this.albumClick,
   });
 
+  int getCrossAxisCount(BuildContext context) {
+    final deviceWidth = MediaQuery.of(context).size.width;
+    if (deviceWidth < 600) return 2;
+    return (deviceWidth / 300).toInt();
+  }
+
   @override
   Widget build(BuildContext context) {
+    var keys = albums.keys.toList();
     return ListView.builder(
       padding: const EdgeInsets.symmetric(horizontal: 16),
-      itemCount: albumsYear.length,
+      itemCount: albums.keys.length,
       itemBuilder: (BuildContext context, int index) {
-        final List<Album> albums = albumsYear[index].album;
+        int year = keys[index];
+        final List<Album> yearAlbums = albums[keys[index]] ?? [];
         return Column(
           mainAxisSize: MainAxisSize.min,
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              albumsYear[index].year ?? "",
+              year.toString(),
               style: Theme.of(context).textTheme.titleMedium?.copyWith(
                     fontWeight: FontWeight.w600,
                   ),
             ),
             GridView.builder(
-              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 2,
-                crossAxisSpacing: 8.0,
-                mainAxisSpacing: 8.0,
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                childAspectRatio: 6 / 5,
+                crossAxisCount: getCrossAxisCount(context),
+                crossAxisSpacing: 16,
+                mainAxisSpacing: 16,
               ),
-              itemCount: albums.length,
+              itemCount: yearAlbums.length,
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
               itemBuilder: (context, index) {
-                var album = albums[index];
+                Album album = yearAlbums[index];
                 return _AlbumCard(
-                  album: albums[index],
+                  album: album,
                   onTap: () {
                     albumClick.call(album);
                   },
                 );
               },
             ),
+            const SizedBox(height: 16),
           ],
         );
       },
@@ -184,50 +199,55 @@ class _AlbumCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-        onTap: onTap,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          mainAxisAlignment: MainAxisAlignment.center,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Card(
-              elevation: 1,
+    return GestureDetector(
+      onTap: onTap,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        mainAxisAlignment: MainAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Flexible(
+            child: Card(
+              elevation: 0,
+              color: Theme.of(context).colorScheme.onInverseSurface,
               clipBehavior: Clip.hardEdge,
-              child: SizedBox(
-                width: MediaQuery.of(context).size.width,
-                height: 110,
-                child: album.coverImage == null
-                    ? _defaultImage
-                    : _albumCoverImage(album.coverImage ?? ""),
+              margin: EdgeInsets.zero,
+              child: InkWell(
+                onTap: onTap,
+                child: SizedBox(
+                  width: MediaQuery.of(context).size.width,
+                  child: album.coverImage == null
+                      ? _defaultImage
+                      : _albumCoverImage(album.coverImage ?? ""),
+                ),
               ),
             ),
-            Container(
-              margin: const EdgeInsets.symmetric(horizontal: 8),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    album.title ?? "",
-                    style: Theme.of(context)
-                        .textTheme
-                        .titleMedium
-                        ?.copyWith(fontWeight: FontWeight.w400),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                  Text(IntlUtil.formatBirthDate(album.startDate) ?? "", //"March 6",
-                      style: Theme.of(context)
-                          .textTheme
-                          .titleSmall
-                          ?.copyWith(fontWeight: FontWeight.w400)),
-                ],
+          ),
+          Column(
+            mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const SizedBox(height: 4),
+              Text(
+                album.title ?? "",
+                style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                      fontWeight: FontWeight.w500,
+                    ),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
               ),
-            ),
-          ],
-        ));
+              Text(
+                IntlUtil.formatBirthDate(album.startDate) ?? "", //"March 6",
+                style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                      fontWeight: FontWeight.w400,
+                    ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
   }
 
   Widget _albumCoverImage(String imageUrl) => CachedNetworkImage(
@@ -240,7 +260,7 @@ class _AlbumCard extends StatelessWidget {
       );
 
   Widget get _defaultImage => Padding(
-        padding: const EdgeInsets.all(1.0),
+        padding: const EdgeInsets.all(24.0),
         child: SvgPicture.asset(
           Assets.appLogoRectangle,
         ),

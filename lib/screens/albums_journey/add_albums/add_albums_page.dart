@@ -15,6 +15,7 @@ import 'package:kernel_camp/util/keyboard_util.dart';
 import 'package:kernel_camp/util/text_util.dart';
 import 'package:kernel_camp/util/url_launcher_util.dart';
 import 'package:kernel_camp/widget/progress.dart';
+import 'package:kernel_camp/widget/scaffold_body.dart';
 
 import 'add_albums_bloc.dart';
 import 'bloc/add_albums_event.dart';
@@ -31,7 +32,9 @@ class AddEditAlbumPage extends StatelessWidget {
       create: (_) => AddAlbumsBloc(
         albumsRepository: GetIt.instance.get<AlbumRepository>(),
       ),
-      child: AddAlbumsPage(album: album),
+      child: ScaffoldBody(
+        child: AddAlbumsPage(album: album),
+      ),
     );
   }
 }
@@ -56,11 +59,13 @@ class AddAlbumsPage extends StatelessWidget {
       bloc.descController.text = album?.description ?? "";
     }
     return Scaffold(
+      backgroundColor: Colors.transparent,
       appBar: AppBar(
           title: Text(album != null
               ? 'albumsJourney_editAlbums_title'.tr()
               : 'albumsJourney_addAlbums_title'.tr()),
           centerTitle: false,
+          forceMaterialTransparency: true,
           actions: [
             if (album != null)
               IconButton(

@@ -1,11 +1,11 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:kernel_camp/data/entity/model/notification.dart';
 import 'package:kernel_camp/data/preference/session_pref.dart';
 import 'package:kernel_camp/data/service/notification_services.dart';
 
 abstract interface class NotificationRepository {
-  Future<QuerySnapshot> getNotificationData();
+  Future<List<Notification>> getNotifications();
 
-  Future<bool> deleteNotificationList();
+  Future deleteNotificationList();
 }
 
 base class NotificationRepositoryImpl implements NotificationRepository {
@@ -15,12 +15,12 @@ base class NotificationRepositoryImpl implements NotificationRepository {
   NotificationRepositoryImpl(this.notificationServices, this.sessionPref);
 
   @override
-  Future<QuerySnapshot> getNotificationData() {
+  Future<List<Notification>> getNotifications() {
     return notificationServices.getNotifications();
   }
 
   @override
-  Future<bool> deleteNotificationList() {
+  Future deleteNotificationList() {
     return notificationServices.deleteUserNotifications();
   }
 }

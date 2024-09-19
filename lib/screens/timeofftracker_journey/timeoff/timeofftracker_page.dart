@@ -2,27 +2,30 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:get_it/get_it.dart';
+import 'package:kernel_camp/app/routes.dart';
 import 'package:kernel_camp/data/entity/model/leave_info.dart';
 import 'package:kernel_camp/data/entity/model/manager.dart';
 import 'package:kernel_camp/data/entity/model/time_off.dart';
 import 'package:kernel_camp/data/entity/time_off_list_entity.dart';
 import 'package:kernel_camp/data/repository/timeoff_repository.dart';
+import 'package:kernel_camp/screens/timeofftracker_journey/timeoff/timeofftracker_bloc.dart';
 import 'package:kernel_camp/screens/timeofftracker_journey/timeoff/widget/timeoffbalance_card.dart';
 import 'package:kernel_camp/screens/timeofftracker_journey/timeoff/widget/timeofftracker_filter_page.dart';
 import 'package:kernel_camp/theme/assets.dart';
 import 'package:kernel_camp/theme/colors.dart';
-import 'package:kernel_camp/screens/timeofftracker_journey/timeoff/timeofftracker_bloc.dart';
-import 'package:get_it/get_it.dart';
-import 'package:kernel_camp/widget/progress.dart';
-import 'package:kernel_camp/widget/state_view.dart';
-import 'package:kernel_camp/app/routes.dart';
 import 'package:kernel_camp/util/intl_util.dart';
+import 'package:kernel_camp/widget/progress.dart';
+import 'package:kernel_camp/widget/scaffold_body.dart';
+import 'package:kernel_camp/widget/state_view.dart';
+
 import '../addtimeoff/addtimeoff_page.dart';
 import 'bloc/timeofftracker_event.dart';
 import 'bloc/timeofftracker_state.dart';
 
 class TimeOffTrackerPage extends StatelessWidget {
   final Map<String, String> _filter = {};
+
   TimeOffTrackerPage({super.key});
 
   @override
@@ -31,7 +34,9 @@ class TimeOffTrackerPage extends StatelessWidget {
       create: (_) => TimeOffTrackerBloc(
         timeOffRepository: GetIt.instance.get<TimeOffRepository>(),
       )..add(TimeOffTrackerFetchEvent()),
-      child: _TimeOffTrackerScaffold(_filter),
+      child: ScaffoldBody(
+        child: _TimeOffTrackerScaffold(_filter),
+      ),
     );
   }
 }
@@ -45,9 +50,11 @@ class _TimeOffTrackerScaffold extends StatelessWidget {
   Widget build(BuildContext context) {
     List<Manager>? managerArray;
     return Scaffold(
+      backgroundColor: Colors.transparent,
       appBar: AppBar(
         title: Text('timeOffJourney_timeOffScreen_title'.tr()),
         centerTitle: false,
+        forceMaterialTransparency: true,
         actions: [
           IconButton(
             onPressed: () async {
@@ -142,6 +149,7 @@ class _TimeOffTrackerLeaveBalanceView extends StatelessWidget {
   final TimeOffListEntity timeOffList;
 
   const _TimeOffTrackerLeaveBalanceView({required this.filter, required this.timeOffList});
+
   @override
   Widget build(BuildContext context) {
     LeaveInfo? leaveInfo = timeOffList.leaveInfo;
@@ -230,6 +238,7 @@ class _TimeOffTrackerList extends StatelessWidget {
 
 class _TimeOffTrackerCard extends StatelessWidget {
   final TimeOff? timeOff;
+
   const _TimeOffTrackerCard({required this.timeOff});
 
   @override

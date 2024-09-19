@@ -1,6 +1,6 @@
+import 'package:kernel_camp/data/entity/model/base_entity.dart';
 import 'package:kernel_camp/data/service/model/call_result.dart';
 
-import '../entity/add_album_entity.dart';
 import '../entity/albums_list_entity.dart';
 import 'base_service.dart';
 
@@ -13,7 +13,7 @@ class AlbumServices extends BaseService {
     );
   }
 
-  Future<CallResult<AddAlbumEntity>> addOrUpdateAlbum(
+  Future<CallResult<BaseEntity>> addOrUpdateAlbum(
     String title,
     String startDate,
     String endDate,
@@ -44,17 +44,17 @@ class AlbumServices extends BaseService {
     return safePostApiCall(
       uri: uri,
       params: params,
-      jsonParser: addAlbumEntityFromJson,
+      jsonParser: baseEntityFromJson,
     );
   }
 
-  Future<CallResult<AddAlbumEntity>> deleteAlbum(String albumId) {
+  Future<CallResult<BaseEntity>> deleteAlbum(String albumId) {
     final uri = toApiUri("apiv2/album/delete");
     Map<String, dynamic> params = {"album_id": albumId};
     return safePostApiCall(
       uri: uri,
       params: params,
-      jsonParser: addAlbumEntityFromJson,
+      jsonParser: baseEntityFromJson,
     );
   }
 }

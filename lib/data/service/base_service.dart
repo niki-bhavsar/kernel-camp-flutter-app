@@ -2,8 +2,11 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:dio/dio.dart';
+import 'package:get_it/get_it.dart';
 import 'package:kernel_camp/app/env.dart';
+import 'package:kernel_camp/data/entity/model/base_entity.dart';
 import 'package:kernel_camp/data/exception/http_exception.dart';
+import 'package:kernel_camp/data/preference/session_pref.dart';
 import 'package:kernel_camp/util/app_utils.dart';
 import 'package:logging/logging.dart';
 
@@ -56,6 +59,8 @@ class BaseService {
         data: FormData.fromMap(formParam),
       );
 
+      _handleResponse(response);
+
       return Success(jsonParser.call(response?.data.toString() ?? ""));
     } on Exception catch (exception, stacktrace) {
       return _parseError(exception, stacktrace);
@@ -78,6 +83,8 @@ class BaseService {
         data: params,
       );
 
+      _handleResponse(response);
+
       return Success(jsonParser.call(response?.data.toString() ?? ""));
     } on Exception catch (exception, stacktrace) {
       return _parseError(exception, stacktrace);
@@ -99,6 +106,8 @@ class BaseService {
         data: params,
       );
 
+      _handleResponse(response);
+
       return Success(jsonParser.call(response?.data.toString() ?? ""));
     } on Exception catch (exception, stacktrace) {
       return _parseError(exception, stacktrace);
@@ -114,6 +123,9 @@ class BaseService {
   }) async {
     try {
       Response? response = await dio?.get(uri.toString());
+
+      _handleResponse(response);
+
       return Success(jsonParser.call(response?.data.toString() ?? ""));
     } on Exception catch (exception, stacktrace) {
       return _parseError(exception, stacktrace);
@@ -148,6 +160,21 @@ class BaseService {
         entity: error.entity,
         error: ErrorCause.timeoutError,
       );
+    } else if (error is DioException) {
+      try {
+        HttpException? exception = _handleResponse(error.response);
+        if (exception != null) {
+          return Failure(
+            exception.cause,
+            code: exception.code,
+            entity: exception.entity,
+            error: ErrorCause.timeoutError,
+          );
+        }
+        return _genericFailure(error.response);
+      } catch (e) {
+        return _genericFailure(error.response);
+      }
     } else if (error is Exception) {
       return Failure(
         error.toString(),
@@ -160,4 +187,49 @@ class BaseService {
       );
     }
   }
+
+  HttpException? _handleResponse(Response? response) {
+    const defaultMsg = "Something went wrong!";
+    final statusCode = response?.statusCode ?? 0;
+    if (statusCode == 500) {
+      return HttpException(
+        cause: defaultMsg,
+        code: statusCode,
+        error: ErrorCause.serverError,
+      );
+    } else if (statusCode == 401) {
+      GetIt.instance.get<SessionPref>().clear();
+
+      return HttpException(
+        cause: "You're logged out. Please login again.",
+        code: statusCode,
+        error: ErrorCause.authError,
+      );
+    } else if (statusCode == 200) {
+      final baseEntity = baseEntityFromJson(response?.data);
+      if (!baseEntity.isSuccess) {
+        throw HttpException(
+          cause: baseEntity.message.replaceAll("\\n", "\n"),
+          code: statusCode,
+          entity: baseEntity,
+          error: ErrorCause.clientError,
+        );
+      }
+    } else if (statusCode != 200) {
+      final baseEntity = baseEntityFromJson(response?.data);
+      return HttpException(
+        cause: baseEntity.message.replaceAll("\\n", "\n"),
+        code: statusCode,
+        entity: baseEntity,
+        error: ErrorCause.clientError,
+      );
+    }
+    return null;
+  }
+
+  CallResult<T> _genericFailure<T>(Response? response) => Failure(
+        response?.statusMessage ?? "Something went wrong!",
+        code: response?.statusCode ?? 0,
+        error: ErrorCause.unknownError,
+      );
 }

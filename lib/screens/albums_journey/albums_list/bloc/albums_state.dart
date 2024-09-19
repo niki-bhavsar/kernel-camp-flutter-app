@@ -7,7 +7,7 @@ class AlbumsInitialState extends AlbumsState {}
 class AlbumsLoadingState extends AlbumsState {}
 
 class AlbumsResultState extends AlbumsState {
-  final List<AlbumYear> albums;
+  final Map<int, List<Album>> albums;
 
   AlbumsResultState({
     required this.albums,

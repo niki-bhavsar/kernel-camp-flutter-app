@@ -7,6 +7,7 @@ import 'package:kernel_camp/data/repository/dashboard_repository.dart';
 import 'package:kernel_camp/screens/calendar_journey/bloc/calendar_events.dart';
 import 'package:kernel_camp/screens/calendar_journey/bloc/calendar_state.dart';
 import 'package:kernel_camp/screens/calendar_journey/calendar_bloc.dart';
+import 'package:kernel_camp/widget/scaffold_body.dart';
 import 'package:table_calendar/table_calendar.dart';
 
 import '../../data/entity/model/calendar_event.dart';
@@ -23,7 +24,9 @@ class CalendarPage extends StatelessWidget {
       create: (_) => CalendarBloc(
         dashboardRepository: GetIt.instance.get<DashboardRepository>(),
       )..add(CalendarFetchEvent()),
-      child: _CalendarPageScaffold(),
+      child: ScaffoldBody(
+        child: _CalendarPageScaffold(),
+      ),
     );
   }
 }
@@ -32,9 +35,11 @@ class _CalendarPageScaffold extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.transparent,
       appBar: AppBar(
         title: Text('calendarJourney_calendarScreen_title'.tr()),
         centerTitle: false,
+        forceMaterialTransparency: true,
       ),
       body: BlocConsumer<CalendarBloc, CalendarState>(
         listener: (context, state) {
@@ -67,7 +72,9 @@ class _CalendarPageScaffold extends StatelessWidget {
 
 class _CalendarView extends StatefulWidget {
   final List<CalendarEvent> eventsArray;
+
   const _CalendarView(this.eventsArray);
+
   @override
   State<_CalendarView> createState() => _CalendarViewState();
 }
@@ -78,6 +85,7 @@ class _CalendarViewState extends State<_CalendarView> {
   DateTime? _selectedDay;
   DateTime currentDate = DateTime.now();
   late final ValueNotifier<List<CalendarEvent>> _selectedEvents;
+
   @override
   void initState() {
     super.initState();

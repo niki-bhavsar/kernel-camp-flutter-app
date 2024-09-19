@@ -13,6 +13,7 @@ import 'package:kernel_camp/extension/buid_context_extension.dart';
 import 'package:kernel_camp/util/intl_util.dart';
 import 'package:kernel_camp/util/text_util.dart';
 import 'package:kernel_camp/widget/progress.dart';
+import 'package:kernel_camp/widget/scaffold_body.dart';
 import 'package:kernel_camp/widget/state_view.dart';
 
 import '../../../data/entity/model/time_card.dart';
@@ -33,64 +34,69 @@ class AddTimeCardPage extends StatelessWidget {
       create: (_) => AddTimeCardBloc(
         timeCardRepository: GetIt.instance.get<TimeCardRepository>(),
       )..add(FetchProjectsEvent()),
-      child: Scaffold(
-        appBar: AppBar(
-          title: Text(timeCard != null
-              ? 'timeTrackerJourney_editTimeCard_title'.tr()
-              : 'timeTrackerJourney_addTimeCard_title'.tr()),
-          centerTitle: false,
-        ),
-        body: Builder(builder: (context) {
-          var bloc = context.read<AddTimeCardBloc>();
-          var sessionPref = GetIt.instance.get<SessionPref>();
-          bloc.nameController.text = sessionPref.getUserName();
-          if (timeCard != null) {
-            bloc.descController.text = timeCard?.taskDescription ?? "";
-            bloc.hoursController.text = timeCard?.taskHours.toString() ?? "";
-            bloc.datePickerController.text = IntlUtil.convertDateToSting(timeCard?.taskDate) ?? "";
-            bloc.taskId = timeCard?.trackerTaskId;
-            bloc.projectId = timeCard?.projectId;
-          }
+      child: ScaffoldBody(
+        child: Scaffold(
+          backgroundColor: Colors.transparent,
+          appBar: AppBar(
+            title: Text(timeCard != null
+                ? 'timeTrackerJourney_editTimeCard_title'.tr()
+                : 'timeTrackerJourney_addTimeCard_title'.tr()),
+            centerTitle: false,
+            forceMaterialTransparency: true,
+          ),
+          body: Builder(builder: (context) {
+            var bloc = context.read<AddTimeCardBloc>();
+            var sessionPref = GetIt.instance.get<SessionPref>();
+            bloc.nameController.text = sessionPref.getUserName();
+            if (timeCard != null) {
+              bloc.descController.text = timeCard?.taskDescription ?? "";
+              bloc.hoursController.text = timeCard?.taskHours.toString() ?? "";
+              bloc.datePickerController.text =
+                  IntlUtil.convertDateToSting(timeCard?.taskDate) ?? "";
+              bloc.taskId = timeCard?.trackerTaskId;
+              bloc.projectId = timeCard?.projectId;
+            }
 
-          return BlocConsumer<AddTimeCardBloc, AddTimeCardState>(
-            listener: (context, state) {
-              if (state is AddTimeCardResultState && state.isAddTimeCardEntry) {
-                context.showSnackBar(timeCard == null
-                    ? 'timeTrackerJourney_addTimeCard_successMessage'.tr()
-                    : 'timeTrackerJourney_ediTimeCard_successMessage'.tr());
-                Timer(const Duration(seconds: 1), () {
-                  Navigator.of(context).pop();
-                });
-              } else if (state is AddTimeCardErrorState && state.isAuthError) {
-                context.navigateAndReplace(AppRoute.login);
-              } else if (state is AddTimeCardFetchProjectState) {
-                if (timeCard?.projectId != null) {
-                  context
-                      .read<AddTimeCardBloc>()
-                      .add(FetchTaskEvent(projectId: timeCard?.projectId ?? ""));
+            return BlocConsumer<AddTimeCardBloc, AddTimeCardState>(
+              listener: (context, state) {
+                if (state is AddTimeCardResultState && state.isAddTimeCardEntry) {
+                  context.showSnackBar(timeCard == null
+                      ? 'timeTrackerJourney_addTimeCard_successMessage'.tr()
+                      : 'timeTrackerJourney_ediTimeCard_successMessage'.tr());
+                  Timer(const Duration(seconds: 1), () {
+                    Navigator.of(context).pop();
+                  });
+                } else if (state is AddTimeCardErrorState && state.isAuthError) {
+                  context.navigateAndReplace(AppRoute.login);
+                } else if (state is AddTimeCardFetchProjectState) {
+                  if (timeCard?.projectId != null) {
+                    context
+                        .read<AddTimeCardBloc>()
+                        .add(FetchTaskEvent(projectId: timeCard?.projectId ?? ""));
+                  }
                 }
-              }
-            },
-            builder: (context, state) {
-              if (state is AddTimeCardResultState || state is AddTimeCardFetchProjectState) {
-                return _AddTimeCardView(timeCard: timeCard, key: key);
-              } else if (state is AddTimeCardErrorState) {
-                return StateView(
-                  title: 'stateView_message'.tr(),
-                  message: state.error,
-                  action: 'tryAgain_button_title'.tr(),
-                  onAction: () {
-                    context.read<AddTimeCardBloc>().add(FetchProjectsEvent());
-                  },
+              },
+              builder: (context, state) {
+                if (state is AddTimeCardResultState || state is AddTimeCardFetchProjectState) {
+                  return _AddTimeCardView(timeCard: timeCard, key: key);
+                } else if (state is AddTimeCardErrorState) {
+                  return StateView(
+                    title: 'stateView_message'.tr(),
+                    message: state.error,
+                    action: 'tryAgain_button_title'.tr(),
+                    onAction: () {
+                      context.read<AddTimeCardBloc>().add(FetchProjectsEvent());
+                    },
+                  );
+                }
+                return ProgressView(
+                  isLoading: state is AddTimeCardLoadingState,
+                  child: const SizedBox(),
                 );
-              }
-              return ProgressView(
-                isLoading: state is AddTimeCardLoadingState,
-                child: const SizedBox(),
-              );
-            },
-          );
-        }),
+              },
+            );
+          }),
+        ),
       ),
     );
   }

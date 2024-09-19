@@ -9,7 +9,7 @@ class AuthInterceptor extends Interceptor {
   @override
   onRequest(RequestOptions options, RequestInterceptorHandler handler) async {
     Logger.root.info('REQUEST[${options.method}] => PATH: ${options.path}');
-    options.headers['Content-Type'] = 'application/json';
+    options.headers['Content-Type'] = 'application/x-www-form-urlencoded';
     options.headers['Accept'] = 'application/json';
 
     options.headers['Authorization'] = "Basic ${Environment.authCredential}";

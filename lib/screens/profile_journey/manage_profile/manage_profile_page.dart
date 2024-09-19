@@ -4,6 +4,7 @@ import 'package:kernel_camp/app/routes.dart';
 import 'package:kernel_camp/screens/setting_journey/model/setting_menu.dart';
 import 'package:kernel_camp/screens/setting_journey/setting_page.dart';
 import 'package:kernel_camp/theme/assets.dart';
+import 'package:kernel_camp/widget/scaffold_body.dart';
 
 class ManageProfilePage extends StatelessWidget {
   const ManageProfilePage({super.key});
@@ -27,22 +28,26 @@ class ManageProfilePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Text('profileJourney_manageProfileScreen_title'.tr()),
-        centerTitle: false,
-      ),
-      body: ListView.separated(
-        padding: const EdgeInsets.symmetric(horizontal: 16),
-        itemCount: _menus.length,
-        itemBuilder: (BuildContext context, int index) {
-          return SettingMenuCard(
-            settingMenu: _menus[index],
-          );
-        },
-        separatorBuilder: (context, index) {
-          return const SizedBox(height: 8);
-        },
+    return ScaffoldBody(
+      child: Scaffold(
+        backgroundColor: Colors.transparent,
+        appBar: AppBar(
+          title: Text('profileJourney_manageProfileScreen_title'.tr()),
+          centerTitle: false,
+          forceMaterialTransparency: true,
+        ),
+        body: ListView.separated(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          itemCount: _menus.length,
+          itemBuilder: (BuildContext context, int index) {
+            return SettingMenuCard(
+              settingMenu: _menus[index],
+            );
+          },
+          separatorBuilder: (context, index) {
+            return const SizedBox(height: 16);
+          },
+        ),
       ),
     );
   }

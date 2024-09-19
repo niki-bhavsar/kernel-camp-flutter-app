@@ -10,6 +10,15 @@ import 'messaging/messaging_handler.dart';
 Messaging messaging = Messaging();
 
 class Messaging {
+  static const birthdayNotificationSelf = 'BIRTHDAY_NOTIFICATION_SELF';
+  static const birthdayNotificationOther = 'BIRTHDAY_NOTIFICATION_OTHERS';
+  static const workAnniversaryNotificationSelf = 'WORK_ANNIVERSARY_NOTIFICATION_SELF';
+  static const workAnniversaryNotificationOthers = 'WORK_ANNIVERSARY_NOTIFICATION_OTHERS';
+  static const leaveNotification = 'LEAVE_NOTIFICATION';
+  static const holidayNotification = 'HOLIDAY_NOTIFICATION';
+  static const albumAnniversaryNotification = 'ALBUM_ANNIVERSARY_NOTIFICATION';
+  static const newAlbumNotification = 'NEW_ALBUM_NOTIFICATION';
+
   setup() async {
     // FirebaseMessaging.onMessage.listen(_handleMessage);
     // FirebaseMessaging.onMessageOpenedApp.listen(_handleMessage);
@@ -49,22 +58,22 @@ class Messaging {
     );
 
     switch (data['action']) {
-      case "BIRTHDAY_NOTIFICATION_SELF":
+      case birthdayNotificationSelf:
         handler.showSelfBirthdayAlert();
         return;
-      case "BIRTHDAY_NOTIFICATION_OTHERS":
+      case birthdayNotificationOther:
         handler.showOthersBirthdayAlert();
         return;
-      case "WORK_ANNIVERSARY_NOTIFICATION_SELF":
+      case workAnniversaryNotificationSelf:
         handler.showSelfWorkAnniversaryAlert();
         return;
-      case "WORK_ANNIVERSARY_NOTIFICATION_OTHERS":
+      case workAnniversaryNotificationOthers:
         handler.showOthersWorkAnniversaryAlert();
         return;
-      case "LEAVE_NOTIFICATION":
+      case leaveNotification:
         handler.showLeaveAlert();
         return;
-      case "HOLIDAY_NOTIFICATION":
+      case holidayNotification:
         handler.showHolidayAlert();
         return;
       default:

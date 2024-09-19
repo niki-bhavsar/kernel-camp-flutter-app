@@ -12,6 +12,7 @@ import 'package:kernel_camp/screens/timetracker_journey/timetracker/widget/timet
 import 'package:kernel_camp/theme/assets.dart';
 import 'package:kernel_camp/util/text_util.dart';
 import 'package:kernel_camp/widget/progress.dart';
+import 'package:kernel_camp/widget/scaffold_body.dart';
 import 'package:kernel_camp/widget/state_view.dart';
 import 'package:sticky_headers/sticky_headers.dart';
 
@@ -31,7 +32,9 @@ class TimeTrackerPage extends StatelessWidget {
       create: (_) => TimetrackerBloc(
         timeCardRepository: GetIt.instance.get<TimeCardRepository>(),
       )..add(TimetrackerFetchEvent(filters: _filter)),
-      child: _TimeTrackerScaffold(_filter, selectedProject),
+      child: ScaffoldBody(
+        child: _TimeTrackerScaffold(_filter, selectedProject),
+      ),
     );
   }
 }
@@ -45,7 +48,9 @@ class _TimeTrackerScaffold extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.transparent,
       appBar: AppBar(
+        forceMaterialTransparency: true,
         title: Text('timeTrackerJourney_timeTracker_title'.tr()),
         actions: [
           IconButton(
@@ -181,9 +186,7 @@ class _TimeTrackerList extends StatelessWidget {
                 }
                 return StickyHeader(
                   header: Container(
-                      color: Colors.transparent,
-                      height: 50.0,
-                      padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 10),
+                      padding: const EdgeInsets.all(16.0),
                       alignment: Alignment.centerLeft,
                       child: Row(
                         children: <Widget>[
@@ -191,21 +194,22 @@ class _TimeTrackerList extends StatelessWidget {
                             date,
                             textAlign: TextAlign.left,
                             style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                                fontWeight: FontWeight.w600,
-                                color: Theme.of(context).colorScheme.outline),
+                                  fontWeight: FontWeight.w600,
+                                  color: Theme.of(context).colorScheme.onPrimaryContainer,
+                                ),
                           ),
                           const Spacer(),
                           Text(
-                            "${total.toString()} \n hours",
+                            total.toString(),
                             textAlign: TextAlign.center,
                             style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                                fontWeight: FontWeight.w600,
-                                color: Theme.of(context).colorScheme.outline),
+                                  fontWeight: FontWeight.w600,
+                                  color: Theme.of(context).colorScheme.onPrimaryContainer,
+                                ),
                           ),
                         ],
                       )),
                   content: ListView.builder(
-                    padding: const EdgeInsets.symmetric(horizontal: 1),
                     shrinkWrap: true,
                     physics: const ClampingScrollPhysics(),
                     itemCount: timeCards.length,
@@ -230,21 +234,25 @@ class _TimeTrackerCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      color: Theme.of(context).colorScheme.surface,
-      elevation: 1.0,
-      margin: const EdgeInsets.symmetric(horizontal: 15, vertical: 8),
+    return Container(
+      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       child: ListTile(
-        visualDensity: const VisualDensity(vertical: 3),
-        // to expand
+        tileColor: Theme.of(context).colorScheme.onInverseSurface,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
+        ),
         title: Text(
           TextUtil.unescape(timeCard.prjName ?? ""),
-          style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w400),
+          style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                fontWeight: FontWeight.w500,
+              ),
         ),
         subtitle: Text(
           TextUtil.unescape(timeCard.taskTitle ?? ""),
-          style: Theme.of(context).textTheme.titleSmall?.copyWith(
-              fontWeight: FontWeight.w300, color: Theme.of(context).colorScheme.inverseSurface),
+          style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                fontWeight: FontWeight.w400,
+                color: Theme.of(context).colorScheme.inverseSurface,
+              ),
         ),
         leading: Container(
           decoration: BoxDecoration(
@@ -252,28 +260,29 @@ class _TimeTrackerCard extends StatelessWidget {
             color: Theme.of(context).colorScheme.primaryContainer,
             borderRadius: BorderRadius.circular(8),
           ),
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+          padding: const EdgeInsets.all(10),
           child: Column(
             children: [
               Text(
-                "${timeCard.taskHours.toString()} \n hours",
+                "${timeCard.taskHours.toString()}\nhours",
                 textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                    fontWeight: FontWeight.w500,
-                    color: Theme.of(context).colorScheme.inverseSurface),
+                style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                      fontWeight: FontWeight.w500,
+                      color: Theme.of(context).colorScheme.inverseSurface,
+                    ),
               ),
             ],
           ),
         ),
         onTap: () {
-          if (timeCard.projectId != "330" && timeCard.clientId != "321") {
+          /*if (timeCard.projectId != "330" && timeCard.clientId != "321") {
             Navigator.push(
               context,
               MaterialPageRoute(
                 builder: (context) => AddTimeCardPage(timeCard: timeCard),
               ),
             );
-          }
+          }*/
         },
       ),
     );

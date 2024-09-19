@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import 'colors.dart';
 import 'typography.dart';
 
@@ -10,10 +11,16 @@ class AppTheme {
     textTheme: AppTypography.textTheme,
     filledButtonTheme: _filledButtonTheme,
     inputDecorationTheme: _inputDecorationTheme,
+    listTileTheme: _listTileThemeData,
     visualDensity: VisualDensity.standard,
-    iconTheme: IconThemeData(color: lightColorScheme.onSurface),
-    floatingActionButtonTheme: const FloatingActionButtonThemeData(
-      backgroundColor: Color(0xff49672e),
+    iconTheme: IconThemeData(
+      color: lightColorScheme.onSurface,
+    ),
+    cardTheme: CardTheme(
+      color: lightColorScheme.onInverseSurface,
+    ),
+    floatingActionButtonTheme: FloatingActionButtonThemeData(
+      backgroundColor: lightColorScheme.primary,
     ),
   );
 
@@ -24,10 +31,20 @@ class AppTheme {
     textTheme: AppTypography.textTheme,
     filledButtonTheme: _filledButtonTheme,
     inputDecorationTheme: _inputDecorationTheme,
+    listTileTheme: _listTileThemeData,
     visualDensity: VisualDensity.standard,
     iconTheme: IconThemeData(color: darkColorScheme.onSurface),
-    floatingActionButtonTheme: const FloatingActionButtonThemeData(
-      backgroundColor: Color(0xff49672e),
+    cardTheme: CardTheme(
+      color: darkColorScheme.onInverseSurface,
+    ),
+    floatingActionButtonTheme: FloatingActionButtonThemeData(
+      backgroundColor: darkColorScheme.primary,
+    ),
+  );
+
+  static final ListTileThemeData _listTileThemeData = ListTileThemeData(
+    shape: RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(16),
     ),
   );
 
@@ -55,6 +72,7 @@ class AppTheme {
     ),
     filled: true,
     isDense: true,
+    contentPadding: EdgeInsets.all(16),
   );
 
   static const BorderRadius _defaultBorderRadius = BorderRadius.all(

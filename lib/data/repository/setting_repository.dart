@@ -22,6 +22,8 @@ base class SettingRepositoryImpl implements SettingRepository {
 
   @override
   Future<bool> logout() async {
+    await settingsService.logout();
+    sessionPref.clear();
     sessionPref.setLoggedIn(false);
     return true;
   }

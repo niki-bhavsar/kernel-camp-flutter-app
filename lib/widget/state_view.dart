@@ -80,9 +80,9 @@ class StateView extends StatelessWidget {
           if (action != null)
             ElevatedButton(
               style: ButtonStyle(
-                  padding: WidgetStateProperty.all(const EdgeInsets.all(12)),
-                  backgroundColor:
-                      WidgetStateProperty.all(Theme.of(context).colorScheme.primaryContainer)),
+                padding: WidgetStateProperty.all(const EdgeInsets.all(12)),
+                backgroundColor: WidgetStateProperty.all(Theme.of(context).colorScheme.primary),
+              ),
               onPressed: () {
                 onAction?.call();
               },

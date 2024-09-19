@@ -12,6 +12,7 @@ import 'package:kernel_camp/screens/profile_journey/change_password/change_passw
 import 'package:kernel_camp/util/keyboard_util.dart';
 import 'package:kernel_camp/util/text_util.dart';
 import 'package:kernel_camp/widget/progress.dart';
+import 'package:kernel_camp/widget/scaffold_body.dart';
 
 import 'bloc/change_password_event.dart';
 
@@ -20,36 +21,40 @@ class ChangePasswordPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Text('profileJourney_manageProfileScreen_changePassword'.tr()),
-        centerTitle: false,
-      ),
-      body: BlocProvider(
-        create: (_) => ChangePasswordBloc(
-          settingRepository: GetIt.instance.get<SettingRepository>(),
+    return ScaffoldBody(
+      child: Scaffold(
+        backgroundColor: Colors.transparent,
+        appBar: AppBar(
+          title: Text('profileJourney_manageProfileScreen_changePassword'.tr()),
+          centerTitle: false,
+          forceMaterialTransparency: true,
         ),
-        child: BlocConsumer<ChangePasswordBloc, ChangePasswordState>(
-          listener: (context, state) {
-            if (state is ChangePasswordErrorState && state.isAuthError) {
-              context.navigateAndReplace(AppRoute.login);
-            }
-            if (state is ChangePasswordResultState) {
-              context.showSnackBar('profileJourney_changePasswordScreen_success_message'.tr());
-              Timer(const Duration(seconds: 1), () {
-                Navigator.of(context).pop();
-              });
-            }
-            if (state is ChangePasswordErrorState) {
-              context.showSnackBar(state.error);
-            }
-          },
-          builder: (context, state) {
-            return ProgressView(
-              isLoading: state is ChangePasswordLoadingState,
-              child: _ChangePasswordView(),
-            );
-          },
+        body: BlocProvider(
+          create: (_) => ChangePasswordBloc(
+            settingRepository: GetIt.instance.get<SettingRepository>(),
+          ),
+          child: BlocConsumer<ChangePasswordBloc, ChangePasswordState>(
+            listener: (context, state) {
+              if (state is ChangePasswordErrorState && state.isAuthError) {
+                context.navigateAndReplace(AppRoute.login);
+              }
+              if (state is ChangePasswordResultState) {
+                context.showSnackBar('profileJourney_changePasswordScreen_success_message'.tr());
+                Timer(const Duration(seconds: 1), () {
+                  Navigator.of(context).pop();
+                });
+              }
+              if (state is ChangePasswordErrorState) {
+                context.showSnackBar(state.error);
+              }
+            },
+            builder: (context, state) {
+              return ProgressView(
+                isLoading: state is ChangePasswordLoadingState,
+                child: _ChangePasswordView(),
+              );
+            },
+          ),
         ),
       ),
     );

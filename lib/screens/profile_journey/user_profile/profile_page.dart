@@ -11,6 +11,7 @@ import 'package:kernel_camp/screens/profile_journey/user_profile/widget/profile_
 import 'package:kernel_camp/theme/assets.dart';
 import 'package:kernel_camp/util/intl_util.dart';
 import 'package:kernel_camp/widget/progress.dart';
+import 'package:kernel_camp/widget/scaffold_body.dart';
 import 'package:kernel_camp/widget/state_view.dart';
 import 'package:lottie/lottie.dart';
 import 'package:share_plus/share_plus.dart';
@@ -30,13 +31,16 @@ class ProfilePage extends StatelessWidget {
         contactRepository: GetIt.instance.get<ContactRepository>(),
         sessionPref: GetIt.instance.get<SessionPref>(),
       )..add(ProfileFetchEvent(contactId: profileId)),
-      child: _ProfileScaffold(profileId),
+      child: ScaffoldBody(
+        child: _ProfileScaffold(profileId),
+      ),
     );
   }
 }
 
 class _ProfileScaffold extends StatelessWidget {
   final String profileId;
+
   const _ProfileScaffold(this.profileId);
 
   @override
@@ -46,9 +50,11 @@ class _ProfileScaffold extends StatelessWidget {
         return Stack(
           children: [
             Scaffold(
+              backgroundColor: Colors.transparent,
               appBar: AppBar(
                 title: Text('profileJourney_profileScreen_title'.tr()),
                 centerTitle: false,
+                forceMaterialTransparency: true,
                 actions: [
                   if (state is ProfileResultState && _isBirthdayToday(state.contact))
                     IconButton(

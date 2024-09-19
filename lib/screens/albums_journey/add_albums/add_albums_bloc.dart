@@ -1,8 +1,8 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:kernel_camp/data/entity/model/base_entity.dart';
 import 'package:kernel_camp/data/repository/album_repository.dart';
 
-import '../../../data/entity/add_album_entity.dart';
 import '../../../data/service/model/call_result.dart';
 import 'bloc/add_albums_event.dart';
 import 'bloc/add_albums_state.dart';
@@ -47,7 +47,7 @@ class AddAlbumsBloc extends Bloc<AddAlbumsEvent, AddAlbumsState> {
         event.venueLocation,
         event.link,
       );
-      if (result is Success<AddAlbumEntity>) {
+      if (result is Success<BaseEntity>) {
         titleController.clear();
         startDatePickerController.clear();
         endDatePickerController.clear();
@@ -60,7 +60,7 @@ class AddAlbumsBloc extends Bloc<AddAlbumsEvent, AddAlbumsState> {
         autoValidateMode = AutovalidateMode.disabled;
 
         emit(AddAlbumsResultState(isDeleteAlbum: false));
-      } else if (result is Failure<AddAlbumEntity>) {
+      } else if (result is Failure<BaseEntity>) {
         final error = AddAlbumsErrorState(
           error: result.cause,
           isAuthError: result.isAuthError(),
@@ -91,7 +91,7 @@ class AddAlbumsBloc extends Bloc<AddAlbumsEvent, AddAlbumsState> {
         event.venueLocation,
         event.link,
       );
-      if (result is Success<AddAlbumEntity>) {
+      if (result is Success<BaseEntity>) {
         titleController.clear();
         startDatePickerController.clear();
         endDatePickerController.clear();
@@ -104,7 +104,7 @@ class AddAlbumsBloc extends Bloc<AddAlbumsEvent, AddAlbumsState> {
         autoValidateMode = AutovalidateMode.disabled;
 
         emit(AddAlbumsResultState(isDeleteAlbum: false));
-      } else if (result is Failure<AddAlbumEntity>) {
+      } else if (result is Failure<BaseEntity>) {
         final error = AddAlbumsErrorState(
           error: result.cause,
           isAuthError: result.isAuthError(),
@@ -123,9 +123,9 @@ class AddAlbumsBloc extends Bloc<AddAlbumsEvent, AddAlbumsState> {
     emit(AddAlbumsLoadingState());
 
     final result = await albumsRepository.deleteAlbum(event.albumId);
-    if (result is Success<AddAlbumEntity>) {
+    if (result is Success<BaseEntity>) {
       emit(AddAlbumsResultState(isDeleteAlbum: true));
-    } else if (result is Failure<AddAlbumEntity>) {
+    } else if (result is Failure<BaseEntity>) {
       final error = AddAlbumsErrorState(
         error: result.cause,
         isAuthError: result.isAuthError(),

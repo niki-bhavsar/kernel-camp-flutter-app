@@ -11,7 +11,9 @@ import 'package:kernel_camp/theme/assets.dart';
 import 'package:kernel_camp/theme/colors.dart';
 import 'package:kernel_camp/util/intl_util.dart';
 import 'package:kernel_camp/widget/progress.dart';
+import 'package:kernel_camp/widget/scaffold_body.dart';
 import 'package:kernel_camp/widget/state_view.dart';
+
 import 'bloc/holiday_event.dart';
 import 'bloc/holiday_state.dart';
 import 'holiday_bloc.dart';
@@ -19,6 +21,7 @@ import 'holiday_filter_page.dart';
 
 class HolidayPage extends StatelessWidget {
   final Map<String, String> _filter = {};
+
   HolidayPage({super.key});
 
   @override
@@ -27,7 +30,9 @@ class HolidayPage extends StatelessWidget {
       create: (_) => HolidayBloc(
         settingRepository: GetIt.instance.get<SettingRepository>(),
       )..add(HolidayFetchEvent(filters: _filter)),
-      child: _HolidayScaffold(_filter),
+      child: ScaffoldBody(
+        child: _HolidayScaffold(_filter),
+      ),
     );
   }
 }
@@ -40,7 +45,9 @@ class _HolidayScaffold extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.transparent,
       appBar: AppBar(
+        forceMaterialTransparency: true,
         title: Text('holidayJourney_holidayScreen_title'.tr()),
         centerTitle: false,
         actions: [
@@ -166,7 +173,8 @@ class _HolidayCard extends StatelessWidget {
       elevation: 1.0,
       margin: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
       child: ListTile(
-        visualDensity: const VisualDensity(vertical: 3), // to expand
+        visualDensity: const VisualDensity(vertical: 3),
+        // to expand
         title: Text(
           holiday.title ?? "",
           style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w400),

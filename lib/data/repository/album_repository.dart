@@ -1,13 +1,13 @@
 import 'package:kernel_camp/data/entity/albums_list_entity.dart';
+import 'package:kernel_camp/data/entity/model/base_entity.dart';
 import 'package:kernel_camp/data/service/album_service.dart';
 
-import '../entity/add_album_entity.dart';
 import '../service/model/call_result.dart';
 
 abstract interface class AlbumRepository {
   Future<CallResult<AlbumsListEntity>> getAlbums();
 
-  Future<CallResult<AddAlbumEntity>> addOrUpdateAlbum(
+  Future<CallResult<BaseEntity>> addOrUpdateAlbum(
     String title,
     String startDate,
     String endDate,
@@ -19,7 +19,7 @@ abstract interface class AlbumRepository {
     String? albumId,
   });
 
-  Future<CallResult<AddAlbumEntity>> deleteAlbum(String albumId);
+  Future<CallResult<BaseEntity>> deleteAlbum(String albumId);
 }
 
 base class AlbumRepositoryImpl implements AlbumRepository {
@@ -33,7 +33,7 @@ base class AlbumRepositoryImpl implements AlbumRepository {
   }
 
   @override
-  Future<CallResult<AddAlbumEntity>> addOrUpdateAlbum(
+  Future<CallResult<BaseEntity>> addOrUpdateAlbum(
     String title,
     String startDate,
     String endDate,
@@ -58,7 +58,7 @@ base class AlbumRepositoryImpl implements AlbumRepository {
   }
 
   @override
-  Future<CallResult<AddAlbumEntity>> deleteAlbum(String albumId) {
+  Future<CallResult<BaseEntity>> deleteAlbum(String albumId) {
     return albumsServices.deleteAlbum(albumId);
   }
 }

@@ -9,6 +9,7 @@ import 'package:kernel_camp/data/repository/dashboard_repository.dart';
 import 'package:kernel_camp/screens/dashboard_journey/home/bloc/home_event.dart';
 import 'package:kernel_camp/screens/dashboard_journey/home/widget/home_list_page.dart';
 import 'package:kernel_camp/screens/dashboard_journey/home/widget/home_overview_card.dart';
+import 'package:kernel_camp/widget/scaffold_body.dart';
 
 import '../../../data/preference/session_pref.dart';
 import '../../../theme/assets.dart';
@@ -29,7 +30,9 @@ class HomePage extends StatelessWidget {
       create: (_) => HomeBloc(
         dashboardRepository: GetIt.instance.get<DashboardRepository>(),
       )..add(HomeFetchDashboardDataEvent()),
-      child: _HomeScaffold(),
+      child: ScaffoldBody(
+        child: _HomeScaffold(),
+      ),
     );
   }
 }
@@ -38,11 +41,13 @@ class _HomeScaffold extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.transparent,
       appBar: AppBar(
         title: Text('dashboardJourney_homeScreen_title'.tr()),
         centerTitle: false,
+        forceMaterialTransparency: true,
         automaticallyImplyLeading: false,
-        /*actions: [
+        actions: [
           IconButton(
             onPressed: () {
               context.navigateAndPush(AppRoute.notification);
@@ -57,7 +62,7 @@ class _HomeScaffold extends StatelessWidget {
               ),
             ),
           ),
-        ],*/
+        ],
       ),
       body: BlocConsumer<HomeBloc, HomeState>(
         listener: (context, state) {
@@ -140,7 +145,7 @@ class _HomeView extends StatelessWidget {
                             TextSpan(
                                 text: 'dashboardJourney_homeScreen_Welcome'.tr(),
                                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                                    fontWeight: FontWeight.w400,
+                                    fontWeight: FontWeight.w500,
                                     color: Theme.of(context).colorScheme.inverseSurface)),
                             TextSpan(
                                 text: userName.split(RegExp(" "))[0],

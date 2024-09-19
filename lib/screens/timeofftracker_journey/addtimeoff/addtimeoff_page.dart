@@ -12,6 +12,7 @@ import 'package:kernel_camp/data/entity/model/manager.dart';
 import 'package:kernel_camp/data/repository/timeoff_repository.dart';
 import 'package:kernel_camp/extension/buid_context_extension.dart';
 import 'package:kernel_camp/util/keyboard_util.dart';
+import 'package:kernel_camp/widget/scaffold_body.dart';
 import 'package:logging/logging.dart';
 
 import '../../../theme/assets.dart';
@@ -32,37 +33,41 @@ class AddTimeOffPage extends StatefulWidget {
 class _AddTimeOffPageState extends State<AddTimeOffPage> {
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-        appBar: AppBar(
-          title: Text('timeOffJourney_addTimeOffScreen_title'.tr()),
-          centerTitle: false,
-        ),
-        body: BlocProvider(
-          create: (_) => AddTimeOffBloc(
-            timeoffRepository: GetIt.instance.get<TimeOffRepository>(),
+    return ScaffoldBody(
+      child: Scaffold(
+          backgroundColor: Colors.transparent,
+          appBar: AppBar(
+            title: Text('timeOffJourney_addTimeOffScreen_title'.tr()),
+            centerTitle: false,
+            forceMaterialTransparency: true,
           ),
-          child: BlocConsumer<AddTimeOffBloc, AddTimeOffState>(
-            listener: (context, state) {
-              if (state is AddTimeOffErrorState && state.isAuthError) {
-                context.navigateAndReplace(AppRoute.login);
-              }
-              if (state is AddTimeOffResultState) {
-                context.showSnackBar('timeOffJourney_addTimeOffScreen_successMessage'.tr());
-                Timer(const Duration(seconds: 1), () {
-                  Navigator.of(context).pop();
-                });
-              }
-              if (state is AddTimeOffErrorState && !state.isAuthError) {
-                context.showSnackBar(state.error);
-              }
-            },
-            builder: (context, state) {
-              return ProgressView(
-                  isLoading: state is AddTimeOffLoadingState,
-                  child: _AddTimeOffView(widget.managerArray));
-            },
-          ),
-        ));
+          body: BlocProvider(
+            create: (_) => AddTimeOffBloc(
+              timeoffRepository: GetIt.instance.get<TimeOffRepository>(),
+            ),
+            child: BlocConsumer<AddTimeOffBloc, AddTimeOffState>(
+              listener: (context, state) {
+                if (state is AddTimeOffErrorState && state.isAuthError) {
+                  context.navigateAndReplace(AppRoute.login);
+                }
+                if (state is AddTimeOffResultState) {
+                  context.showSnackBar('timeOffJourney_addTimeOffScreen_successMessage'.tr());
+                  Timer(const Duration(seconds: 1), () {
+                    Navigator.of(context).pop();
+                  });
+                }
+                if (state is AddTimeOffErrorState && !state.isAuthError) {
+                  context.showSnackBar(state.error);
+                }
+              },
+              builder: (context, state) {
+                return ProgressView(
+                    isLoading: state is AddTimeOffLoadingState,
+                    child: _AddTimeOffView(widget.managerArray));
+              },
+            ),
+          )),
+    );
   }
 }
 

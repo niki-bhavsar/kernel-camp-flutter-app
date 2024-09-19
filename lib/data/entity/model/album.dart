@@ -47,8 +47,8 @@ class Album {
   factory Album.fromJson(Map<String, dynamic> json) => Album(
         albumId: json["album_id"],
         description: json["description"],
-        startDate: IntlUtil.parseWorkAnniversary(json["start_date"]) as DateTime,
-        endDate: IntlUtil.parseWorkAnniversary(json["end_date"]) as DateTime,
+        startDate: IntlUtil.parseDateTime(json["start_date"]) as DateTime,
+        endDate: IntlUtil.parseDateTime(json["end_date"]) as DateTime,
         title: json["title"],
         coverImage: json["cover_image"],
         venueName: json["venue_name"],

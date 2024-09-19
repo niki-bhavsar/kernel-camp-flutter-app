@@ -68,6 +68,17 @@ class IntlUtil {
     }
   }
 
+  /// Work Anniversary format = 2024-07-19 00:00:00
+  static DateTime? parseDateTime(String? date) {
+    if (date == null || date.isEmpty) return null;
+    DateFormat format = DateFormat("yyyy-MM-dd HH:mm:ss");
+    try {
+      return format.parse(date);
+    } catch (ex) {
+      return null;
+    }
+  }
+
   /// date format =  2020
   static String? getYear(String? date) {
     if (date == null || date.isEmpty) return null;
