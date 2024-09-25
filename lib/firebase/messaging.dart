@@ -18,6 +18,7 @@ class Messaging {
   static const holidayNotification = 'HOLIDAY_NOTIFICATION';
   static const albumAnniversaryNotification = 'ALBUM_ANNIVERSARY_NOTIFICATION';
   static const newAlbumNotification = 'NEW_ALBUM_NOTIFICATION';
+  static const appUpdateNotification = 'APP_UPDATE_NOTIFICATION';
 
   setup() async {
     // FirebaseMessaging.onMessage.listen(_handleMessage);
@@ -59,22 +60,25 @@ class Messaging {
 
     switch (data['action']) {
       case birthdayNotificationSelf:
-        handler.showSelfBirthdayAlert();
+        handler.showGeneralAlert();
         return;
       case birthdayNotificationOther:
         handler.showOthersBirthdayAlert();
         return;
       case workAnniversaryNotificationSelf:
-        handler.showSelfWorkAnniversaryAlert();
+        handler.showGeneralAlert();
         return;
       case workAnniversaryNotificationOthers:
         handler.showOthersWorkAnniversaryAlert();
         return;
       case leaveNotification:
-        handler.showLeaveAlert();
+        handler.showGeneralAlert();
         return;
       case holidayNotification:
-        handler.showHolidayAlert();
+        handler.showGeneralAlert();
+        return;
+      case appUpdateNotification:
+        handler.showAppUpdateAlert();
         return;
       default:
         handler.showGeneralAlert();

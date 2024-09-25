@@ -28,12 +28,6 @@ class SettingPage extends StatelessWidget {
         context.navigateAndPush(AppRoute.manageProfile);
       },
     ),
-    // SettingMenu(
-    //   title: 'settingsJourney_settingsScreen_menuManageNotifications'.tr(),
-    //   icon: Assets.icNotification,
-    //   onTap: (context) {
-    //   },
-    // ),
     SettingMenu(
       title: 'settingsJourney_settingsScreen_menuHolidays'.tr(),
       icon: Assets.icBeachAccess,
@@ -50,7 +44,7 @@ class SettingPage extends StatelessWidget {
     ),
     SettingMenu(
       title: 'settingsJourney_settingsScreen_menuCompanyPolicy'.tr(),
-      icon: Assets.icInfo,
+      icon: Assets.icHardDrive,
       onTap: (context) {
         UrlLauncherUtil.openUrl(Environment.companyPolicyUrl);
       },

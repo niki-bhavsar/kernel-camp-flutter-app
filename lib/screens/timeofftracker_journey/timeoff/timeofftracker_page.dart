@@ -241,7 +241,7 @@ class _TimeOffTrackerList extends StatelessWidget {
         ),
         Expanded(
           child: ListView.separated(
-            padding: const EdgeInsets.symmetric(horizontal: 1),
+            padding: const EdgeInsets.only(bottom: 72),
             itemCount: timeOffList?.length ?? 0,
             itemBuilder: (BuildContext context, int index) {
               return _TimeOffTrackerCard(timeOff: timeOffList?[index]);

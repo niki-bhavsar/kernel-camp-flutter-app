@@ -5,11 +5,12 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:kernel_camp/data/entity/model/contact.dart';
 import 'package:kernel_camp/data/entity/model/expertise.dart';
 import 'package:kernel_camp/extension/buid_context_extension.dart';
-import 'package:kernel_camp/screens/profile_journey/user_profile/widget/fullscreen_image.dart';
 import 'package:kernel_camp/theme/assets.dart';
 import 'package:kernel_camp/util/intl_util.dart';
 import 'package:kernel_camp/widget/circle_profile_avatar.dart';
 import 'package:url_launcher/url_launcher.dart';
+
+import 'profile_image.dart';
 
 class ProfileView extends StatelessWidget {
   final Contact contact;
@@ -60,7 +61,7 @@ class _ProfileHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () => {
-        showFullScreenImage(context, contact.image ?? ""),
+        ProfileImage.showImage(context, contact.image ?? ""),
       },
       child: Padding(
         padding: const EdgeInsets.all(8.0),
@@ -69,8 +70,7 @@ class _ProfileHeader extends StatelessWidget {
           children: [
             CircleProfileAvatar(
               imageUrl: contact.image ?? "",
-              width: 76,
-              height: 76,
+              size: 76,
             ),
             const SizedBox(width: 16),
             Column(
@@ -101,27 +101,7 @@ class _ProfileHeader extends StatelessWidget {
     );
   }
 
-  void showFullScreenImage(BuildContext context, String imageUrl) {
-    showGeneralDialog(
-      context: context,
-      barrierLabel: "ImageDialog",
-      barrierDismissible: true,
-      barrierColor: Colors.black.withOpacity(0.5),
-      transitionDuration: const Duration(milliseconds: 300),
-      pageBuilder: (context, anim1, anim2) {
-        return const Center(); // Empty widget required for pageBuilder
-      },
-      transitionBuilder: (context, anim1, anim2, child) {
-        return Transform.scale(
-          scale: anim1.value,
-          child: Opacity(
-            opacity: anim1.value,
-            child: FullscreenImage(imageUrl: imageUrl),
-          ),
-        );
-      },
-    );
-  }
+
 }
 
 class _ProfileContactInfo extends StatelessWidget {

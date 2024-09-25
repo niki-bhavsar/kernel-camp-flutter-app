@@ -24,8 +24,7 @@ class EmployeeCard extends StatelessWidget {
         leading: Hero(
           tag: contact.fullName(),
           child: CircleProfileAvatar(
-            width: 48,
-            height: 48,
+            size: 48,
             imageUrl: contact.image,
           ),
         ),

@@ -23,7 +23,7 @@ class _HomeListView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Expanded(
-      child: ListView.separated(
+      child: ListView.builder(
         itemCount: eventArray.length,
         itemBuilder: (BuildContext context, int index) {
           return CalendarCard(
@@ -32,9 +32,6 @@ class _HomeListView extends StatelessWidget {
               context.navigateAndPush(AppRoute.calendarView);
             },
           );
-        },
-        separatorBuilder: (context, index) {
-          return const SizedBox(height: 8);
         },
       ),
     );

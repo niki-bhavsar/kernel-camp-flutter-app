@@ -13,6 +13,7 @@ class Assets {
   static const String icEvent = '$_baseImagePath/ic_event.svg';
   static const String icHome = '$_baseImagePath/ic_home.svg';
   static const String icHomeFilled = '$_baseImagePath/ic_home_filled.svg';
+  static const String icHardDrive = '$_baseImagePath/ic_hard_drive.svg';
   static const String icInfo = '$_baseImagePath/ic_info.svg';
   static const String icLogout = '$_baseImagePath/ic_logout.svg';
   static const String icMail = '$_baseImagePath/ic_mail.svg';

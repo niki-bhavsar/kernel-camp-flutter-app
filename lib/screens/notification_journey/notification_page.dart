@@ -11,10 +11,10 @@ import 'package:kernel_camp/screens/notification_journey/bloc/notification_event
 import 'package:kernel_camp/screens/notification_journey/bloc/notification_state.dart';
 import 'package:kernel_camp/theme/assets.dart';
 import 'package:kernel_camp/util/url_launcher_util.dart';
+import 'package:kernel_camp/widget/circle_profile_avatar.dart';
 import 'package:kernel_camp/widget/progress.dart';
 import 'package:kernel_camp/widget/state_view.dart';
 
-import '../../widget/circle_profile_avatar.dart';
 import 'notification_bloc.dart';
 
 class NotificationPage extends StatelessWidget {
@@ -53,20 +53,20 @@ class _NotificationScaffold extends StatelessWidget {
         },
         builder: (context, state) {
           if (state is NotificationResultState) {
-            var bloc = context.read<NotificationBloc>();
-            if (bloc.notifications.isEmpty) {
+            if (state.list.isEmpty) {
               return StateView(
-                  title: 'notificationJourney_notification_title'.tr(),
-                  message: 'notificationJourney_notification_nofound'.tr(),
-                  action: 'action_try_again'.tr(),
-                  onAction: () {
-                    context.read<NotificationBloc>().add(FetchNotificationList());
-                  });
+                title: 'notificationJourney_notification_title'.tr(),
+                message: 'notificationJourney_notification_nofound'.tr(),
+                action: 'action_try_again'.tr(),
+                onAction: () {
+                  context.read<NotificationBloc>().add(FetchNotificationList());
+                },
+              );
             }
             return ListView.builder(
-              itemCount: bloc.notifications.length,
+              itemCount: state.list.length,
               itemBuilder: (context, index) {
-                return _NotificationCard(notification: bloc.notifications[index]);
+                return _NotificationCard(notification: state.list[index]);
               },
             );
           } else if (state is NotificationErrorState) {
@@ -133,6 +133,8 @@ class _NotificationCard extends StatelessWidget {
               style: Theme.of(context).textTheme.bodySmall?.copyWith(
                     fontWeight: FontWeight.w400,
                   ),
+              maxLines: 4,
+              overflow: TextOverflow.ellipsis,
             ),
             const SizedBox(height: 2),
             Align(
@@ -146,7 +148,7 @@ class _NotificationCard extends StatelessWidget {
             ),
           ],
         ),
-        leading: _showProfileImage(notification),
+        leading: _notificationIcon(),
         onTap: () {
           _handleNotificationClick(context);
         },
@@ -154,39 +156,36 @@ class _NotificationCard extends StatelessWidget {
     );
   }
 
-  Widget? _showProfileImage(model.Notification? notification) {
-    if (notification?.data['action'] == "HOLIDAY_NOTIFICATION" ||
-        notification?.data['action'] == "LEAVE_NOTIFICATION") {
-      return Container(
-          width: 48, alignment: Alignment.center, child: SvgPicture.asset(Assets.icGeneral));
-    } else {
-      return CircleProfileAvatar(
-        width: 48,
-        height: 48,
-        imageUrl: notification?.image,
-      );
+  Widget _notificationIcon() {
+    switch (notification.data['action']) {
+      case Messaging.birthdayNotificationSelf:
+      case Messaging.birthdayNotificationOther:
+        return _circleProfileAvatar(
+          notification.icon,
+          Assets.icBirthday,
+        );
+      case Messaging.workAnniversaryNotificationSelf:
+      case Messaging.workAnniversaryNotificationOthers:
+        return _circleProfileAvatar(
+          notification.icon,
+          Assets.icCelebration,
+        );
+      case Messaging.leaveNotification:
+        return _circleProfileAvatar(
+          notification.icon,
+          Assets.icGeneral,
+        );
+      case Messaging.holidayNotification:
+      case Messaging.albumAnniversaryNotification:
+      case Messaging.newAlbumNotification:
+      default:
+        return Container(
+          width: 48, // adjust the width as needed
+          alignment: Alignment.center,
+          child: SvgPicture.asset(Assets.icGeneral),
+        );
     }
   }
-
-  // String _notificationIcon() {
-  //   switch (notification.data['action']) {
-  //     case Messaging.birthdayNotificationSelf:
-  //     case Messaging.birthdayNotificationOther:
-  //       return Assets.icBirthday;
-  //     case Messaging.workAnniversaryNotificationSelf:
-  //     case Messaging.workAnniversaryNotificationOthers:
-  //       return Assets.icCelebration;
-  //     case Messaging.leaveNotification:
-  //       return Assets.icGeneral;
-  //     case Messaging.holidayNotification:
-  //       return Assets.icGeneral;
-  //     case Messaging.albumAnniversaryNotification:
-  //     case Messaging.newAlbumNotification:
-  //       return Assets.icGeneral;
-  //     default:
-  //       return Assets.icGeneral;
-  //   }
-  // }
 
   _handleNotificationClick(BuildContext context) {
     switch (notification.data['action']) {
@@ -201,8 +200,28 @@ class _NotificationCard extends StatelessWidget {
       case Messaging.albumAnniversaryNotification:
         UrlLauncherUtil.openUrl(notification.data['album_link'].toString());
         return;
+      case Messaging.appUpdateNotification:
+        UrlLauncherUtil.openStoreUrl();
+        return;
       default:
         return;
     }
+  }
+
+  Widget _circleProfileAvatar(String? iconUrl, String assets) {
+    return Stack(
+      children: [
+        SvgPicture.asset(
+          assets,
+          width: 48,
+          height: 48,
+        ),
+        CircleProfileAvatar(
+          size: 38.5,
+          imageUrl: iconUrl,
+          placeholderAsset: assets,
+        ),
+      ],
+    );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:kernel_camp/data/entity/model/contact.dart';
+import 'package:kernel_camp/extension/collections_extension.dart';
 import 'package:kernel_camp/localdatabase/local_db_boxes.dart';
 import 'package:kernel_camp/localdatabase/local_db_constant.dart';
 
@@ -16,6 +17,10 @@ class EmployeeLocalData {
           employeeHiveBox.get(LocalDbConstant.localdatabaseEmployeeKey)?.cast() ?? []);
     }
     return [];
+  }
+
+  static Map<String?, Contact> getEmployeeMap() {
+    return getEmployeeData().associateBy((contact) => contact.id);
   }
 
   static Contact? getEmployeeDetail(String userId) {

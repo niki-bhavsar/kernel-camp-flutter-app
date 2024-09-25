@@ -230,9 +230,6 @@ class _AddTimeOffViewState extends State<_AddTimeOffView> {
               if (bloc.startDate.compareTo(bloc.endDate) > 0) {
                 context.showSnackBar('timeOffJourney_addTimeOffScreen_dateValidation'.tr());
                 return;
-              } else if (_sickLeave && !_fileSelected) {
-                context.showSnackBar('timeOffJourney_addTimeOffScreen_fileValidation'.tr());
-                return;
               }
               KeyboardUtil.hideKeyboard(context);
               bloc.filePath = _paths?.single.path ?? "";

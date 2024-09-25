@@ -187,6 +187,7 @@ class _TimeTrackerList extends StatelessWidget {
           child: ListView.builder(
               itemCount: timeCardDates.length,
               shrinkWrap: true,
+              padding: const EdgeInsets.only(bottom: 72),
               itemBuilder: (BuildContext context, int index) {
                 final date = timeCardDates[index];
                 final timeCards = bloc.timeCards[date] ?? [];
@@ -244,8 +245,9 @@ class _TimeTrackerCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return Card(
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      elevation: 0,
       child: ListTile(
         tileColor: Theme.of(context).colorScheme.onInverseSurface,
         shape: RoundedRectangleBorder(

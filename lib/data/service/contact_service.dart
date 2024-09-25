@@ -47,6 +47,7 @@ class ContactService extends BaseService {
       uri: uri,
       params: params,
       jsonParser: expertiseEntityFromJson,
+      contentType: "application/json",
     );
   }
 }
