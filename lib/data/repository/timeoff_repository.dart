@@ -39,7 +39,7 @@ base class TimeOffRepositoryImpl implements TimeOffRepository {
     int selectedTLHOd,
     String details,
     String leaveType,
-    String documentFile,
+    String? documentFile,
   ) {
     return timeOffService.addTimeOff(
       startDate,

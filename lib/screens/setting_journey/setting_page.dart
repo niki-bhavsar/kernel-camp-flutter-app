@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get_it/get_it.dart';
 import 'package:kernel_camp/app/app_constant.dart';
+import 'package:kernel_camp/app/env.dart';
 import 'package:kernel_camp/app/routes.dart';
 import 'package:kernel_camp/data/repository/setting_repository.dart';
 import 'package:kernel_camp/screens/setting_journey/bloc/setting_event.dart';
@@ -27,12 +28,6 @@ class SettingPage extends StatelessWidget {
         context.navigateAndPush(AppRoute.manageProfile);
       },
     ),
-    // SettingMenu(
-    //   title: 'settingsJourney_settingsScreen_menuManageNotifications'.tr(),
-    //   icon: Assets.icNotification,
-    //   onTap: (context) {
-    //   },
-    // ),
     SettingMenu(
       title: 'settingsJourney_settingsScreen_menuHolidays'.tr(),
       icon: Assets.icBeachAccess,
@@ -45,6 +40,13 @@ class SettingPage extends StatelessWidget {
       icon: Assets.icInfo,
       onTap: (context) {
         UrlLauncherUtil.openUrl(AppConstant.aboutKernelCampUrl);
+      },
+    ),
+    SettingMenu(
+      title: 'settingsJourney_settingsScreen_menuCompanyPolicy'.tr(),
+      icon: Assets.icHardDrive,
+      onTap: (context) {
+        UrlLauncherUtil.openUrl(Environment.companyPolicyUrl);
       },
     ),
     SettingMenu(

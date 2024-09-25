@@ -68,7 +68,7 @@ class TimeOff {
     } else if (status == "Cancelled") {
       statusColor = Colors.grey[400]!; //appCustomLightGray;
     } else if (status == "Pending") {
-      statusColor = Colors.yellow[400]!; //appCustomYellowColor;
+      statusColor = Colors.yellow[800]!; //appCustomYellowColor;
     } else {
       statusColor = Colors.grey[400]!; //appCustomGrayColor;
     }

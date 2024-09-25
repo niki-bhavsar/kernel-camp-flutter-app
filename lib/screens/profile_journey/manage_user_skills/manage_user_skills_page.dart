@@ -75,6 +75,10 @@ class _ManageUserSkillsScaffold extends StatelessWidget {
               return StateView(
                 title: 'profileJourney_manageProfileScreen_skills'.tr(),
                 message: 'profileJourney_manageProfileScreen_noData'.tr(),
+                action: 'action_try_again'.tr(),
+                onAction: () {
+                  context.read<ManageUserSkillsBloc>().add(ManageUserSkillsFetchEvent());
+                },
               );
             } else {
               return _ManageUserSkillsList(

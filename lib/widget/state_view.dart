@@ -22,6 +22,18 @@ class StateView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    String? newTitle = "";
+    String? iconName = "";
+    if (message!.contains("It seems you're not online")) {
+      newTitle = 'common_networkError_title'.tr();
+      iconName = Assets.icNetwork;
+    } else if (message!.contains("Found")) {
+      newTitle = title;
+      iconName = Assets.icNoData;
+    } else {
+      newTitle = 'stateView_message'.tr();
+      iconName = Assets.icFailure;
+    }
     return Container(
       alignment: Alignment.center,
       padding: const EdgeInsets.all(24.0),
@@ -30,23 +42,9 @@ class StateView extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         mainAxisSize: MainAxisSize.max,
         children: <Widget>[
-          // Card(
-          //   elevation: 0,
-          //   shape: RoundedRectangleBorder(
-          //     side: BorderSide(color: Colors.grey[200]!, width: 1),
-          //     borderRadius: BorderRadius.circular(120),
-          //   ),
-          //   color: Theme.of(context).primaryColor.withOpacity(0.3),
-          //   clipBehavior: Clip.hardEdge,
-          //   child:
-          // Container(
-          //   // color: Colors.red,
-          //         width: 144,
-          //         height: 144,
-          //         padding: const EdgeInsets.all(32.0),
-          //         child:
           SvgPicture.asset(
-            message!.contains("It seems you're not online") ? Assets.icNetwork : Assets.icFailure,
+            iconName,
+            // message!.contains("It seems you're not online") ? Assets.icNetwork : Assets.icFailure,
             width: 114,
             height: 114,
             // fit: BoxFit.fitWidth,
@@ -58,10 +56,7 @@ class StateView extends StatelessWidget {
 
           if (title != null)
             Text(
-              message!.contains("It seems you're not online")
-                  ? 'common_networkError_title'.tr()
-                  : 'stateView_message'.tr(),
-              // title ?? "",
+              newTitle!,
               textAlign: TextAlign.center,
               style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
             ),

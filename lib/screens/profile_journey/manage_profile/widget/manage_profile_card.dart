@@ -64,8 +64,7 @@ class _ProfileHeader extends StatelessWidget {
         children: [
           CircleProfileAvatar(
             imageUrl: contact.image ?? "",
-            width: 76,
-            height: 76,
+            size: 76,
           ),
           const SizedBox(width: 16),
           Column(

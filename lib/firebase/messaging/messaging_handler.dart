@@ -5,6 +5,7 @@ import 'package:kernel_camp/data/entity/model/contact.dart';
 import 'package:kernel_camp/data/preference/session_pref.dart';
 import 'package:kernel_camp/data/repository/contact_repository.dart';
 import 'package:kernel_camp/data/service/model/call_result.dart';
+import 'package:kernel_camp/util/url_launcher_util.dart';
 import 'package:share_plus/share_plus.dart';
 
 class MessagingHandler {
@@ -20,16 +21,6 @@ class MessagingHandler {
     required this.data,
   });
 
-  showSelfBirthdayAlert() {
-    _showAlert(
-      title,
-      message,
-      positiveClick: () {
-        Navigator.of(context).pop();
-      },
-    );
-  }
-
   showOthersBirthdayAlert() {
     String? userId = data['user_id'];
     _showAlert(
@@ -42,16 +33,6 @@ class MessagingHandler {
       },
       negativeAction: "Cancel",
       negativeClick: () {
-        Navigator.of(context).pop();
-      },
-    );
-  }
-
-  showSelfWorkAnniversaryAlert() {
-    _showAlert(
-      title,
-      message,
-      positiveClick: () {
         Navigator.of(context).pop();
       },
     );
@@ -74,30 +55,23 @@ class MessagingHandler {
     );
   }
 
-  showLeaveAlert() {
-    // todo: save notification
+  showAppUpdateAlert() {
     _showAlert(
       title,
       message,
+      positiveAction: "Update",
       positiveClick: () {
         Navigator.of(context).pop();
+        UrlLauncherUtil.openStoreUrl();
       },
-    );
-  }
-
-  showHolidayAlert() {
-    // todo: save notification
-    _showAlert(
-      title,
-      message,
-      positiveClick: () {
+      negativeAction: "Cancel",
+      negativeClick: () {
         Navigator.of(context).pop();
       },
     );
   }
 
   showGeneralAlert() {
-    // todo: save notification
     _showAlert(
       title,
       message,
@@ -131,7 +105,10 @@ class MessagingHandler {
             if (negativeAction != null)
               TextButton(
                 style: TextButton.styleFrom(
-                  textStyle: Theme.of(context).textTheme.labelLarge,
+                  textStyle: Theme.of(context)
+                      .textTheme
+                      .labelMedium
+                      ?.copyWith(fontWeight: FontWeight.w600),
                 ),
                 child: Text(negativeAction.toUpperCase()),
                 onPressed: () {
@@ -140,9 +117,12 @@ class MessagingHandler {
               ),
             TextButton(
               style: TextButton.styleFrom(
-                textStyle: Theme.of(context).textTheme.labelLarge,
+                textStyle:
+                    Theme.of(context).textTheme.labelMedium?.copyWith(fontWeight: FontWeight.w600),
               ),
-              child: Text(positiveAction.toUpperCase()),
+              child: Text(
+                positiveAction.toUpperCase(),
+              ),
               onPressed: () {
                 positiveClick?.call();
               },

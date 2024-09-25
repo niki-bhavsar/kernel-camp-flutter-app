@@ -127,7 +127,7 @@ jobs:
   build-ios:
     runs-on: macos-latest
     timeout-minutes: 45
-    if: ${{ github.event_name == 'push' || github.event.inputs.deploy_ios == 'true' }}
+    if: ${{ github.event.inputs.deploy_ios == 'true' }}
     steps:
       - name: 📚 Checkout Repo
         uses: actions/checkout@v4

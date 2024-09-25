@@ -3,6 +3,7 @@ class Notification {
   final String message;
   final DateTime createAt;
   final Map<String, dynamic> data;
+  String? icon;
 
   Notification({
     required this.title,

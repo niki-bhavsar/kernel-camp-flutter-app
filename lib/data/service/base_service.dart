@@ -41,6 +41,7 @@ class BaseService {
     Map<String, dynamic>? params,
     required Map<String, String> files,
     required T Function(String arg) jsonParser,
+    String? contentType = 'application/x-www-form-urlencoded',
   }) async {
     try {
       Logger.root.fine("Request Params: $params");
@@ -54,6 +55,7 @@ class BaseService {
         formParam[entry.key] = await MultipartFile.fromFile(entry.value);
       });
 
+      dio?.options.headers['Content-Type'] = contentType;
       Response? response = await dio?.post(
         uri.toString(),
         data: FormData.fromMap(formParam),
@@ -74,10 +76,12 @@ class BaseService {
     required Uri uri,
     required Map<String, dynamic> params,
     required T Function(String arg) jsonParser,
+    String? contentType = 'application/x-www-form-urlencoded',
   }) async {
     try {
       Logger.root.fine("Request Params: $params");
 
+      dio?.options.headers['Content-Type'] = contentType;
       Response? response = await dio?.post(
         uri.toString(),
         data: params,
@@ -98,9 +102,11 @@ class BaseService {
     required Uri uri,
     required Map<String, dynamic> params,
     required T Function(String arg) jsonParser,
+    String? contentType = 'application/x-www-form-urlencoded',
   }) async {
     try {
       Logger.root.info("Request Params: $params");
+      dio?.options.headers['Content-Type'] = contentType;
       Response? response = await dio?.put(
         uri.toString(),
         data: params,

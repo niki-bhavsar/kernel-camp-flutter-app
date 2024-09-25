@@ -31,7 +31,7 @@ class TimeOffService extends BaseService {
     int selectedTLHOd,
     String details,
     String leaveType,
-    String documentFile,
+    String? documentFile,
   ) {
     final uri = toApiUri("apiv2/timeoff/addTimeOff");
 
@@ -47,7 +47,11 @@ class TimeOffService extends BaseService {
       "leave_type": leaveType,
     };
 
-    final Map<String, String> files = {"document_file": documentFile};
+    final Map<String, String> files = {};
+    if (documentFile != null && documentFile.isNotEmpty) {
+      files["document_file"] = documentFile;
+    }
+
     return safeMultipartApiCall(
       uri: uri,
       params: params,

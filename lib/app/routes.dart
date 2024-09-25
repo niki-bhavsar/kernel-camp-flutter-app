@@ -8,6 +8,7 @@ import 'package:kernel_camp/screens/employee_journey/employee_search/employee_se
 import 'package:kernel_camp/screens/holiday_journey/holiday_page.dart';
 import 'package:kernel_camp/screens/notification_journey/notification_page.dart';
 import 'package:kernel_camp/screens/privacy_policy/privacy_policy_page.dart';
+import 'package:kernel_camp/screens/profile_journey/manage_personal_preference/manage_personal_preference_page.dart';
 import 'package:kernel_camp/screens/profile_journey/manage_profile/manage_profile_page.dart';
 import 'package:kernel_camp/screens/profile_journey/manage_user_skills/manage_user_skills_page.dart';
 import 'package:kernel_camp/screens/splash_journey/splash_page.dart';
@@ -32,6 +33,7 @@ enum AppRoute {
   changePassword(route: "change_password"),
   albums(route: "albums"),
   manageUserSkills(route: "manage_user_skills"),
+  managePersonalPreference(route: "manage_personal_preference"),
   searchEmployee(route: "searchEmployee"),
   privacyPolicy(route: "privacy-policy");
 
@@ -110,6 +112,11 @@ class AppRouter {
       name: AppRoute.manageUserSkills.route,
       path: AppRoute.manageUserSkills.route,
       builder: (context, state) => const ManageUserSkillsPage(),
+    ),
+    GoRoute(
+      name: AppRoute.managePersonalPreference.route,
+      path: AppRoute.managePersonalPreference.route,
+      builder: (context, state) => const ManagePersonalPreferencePage(),
     ),
     GoRoute(
       name: AppRoute.searchEmployee.route,

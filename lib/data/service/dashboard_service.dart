@@ -1,6 +1,7 @@
 import 'package:kernel_camp/data/entity/calendar_holiday_list_entity.dart';
 import 'package:kernel_camp/data/entity/dashboard_entity.dart';
 
+import '../entity/contact_list_entity.dart';
 import 'base_service.dart';
 import 'model/call_result.dart';
 
@@ -21,5 +22,13 @@ class DashboardService extends BaseService {
       "end_date": endDate,
     });
     return safeGetApiCall(uri: uri, jsonParser: eventListEntityFromJson);
+  }
+
+  Future<CallResult<ContactListEntity>> getContacts() {
+    final uri = toApiUri("apiv2/contact/get");
+    return safeGetApiCall(
+      uri: uri,
+      jsonParser: contactListEntityFromJson,
+    );
   }
 }

@@ -4,9 +4,10 @@ import 'package:kernel_camp/data/repository/notification_repository.dart';
 import 'package:kernel_camp/screens/notification_journey/bloc/notification_event.dart';
 import 'package:kernel_camp/screens/notification_journey/bloc/notification_state.dart';
 
+import '../employee_journey/employee_local_data.dart';
+
 class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
   final NotificationRepository notificationRepository;
-  List<Notification> notifications = [];
 
   NotificationBloc({required this.notificationRepository}) : super(NotificationInitialState()) {
     on<FetchNotificationList>(_handleNotificationListEvent);
@@ -19,8 +20,13 @@ class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
   ) async {
     emit(NotificationLoadingState());
 
-    notifications = await notificationRepository.getNotifications();
-    emit(NotificationResultState());
+    List<Notification> notifications = await notificationRepository.getNotifications();
+    final employeeMap = EmployeeLocalData.getEmployeeMap();
+    final newList = notifications.map((item) {
+      item.icon = employeeMap[item.data["user_id"]]?.image;
+      return item;
+    }).toList();
+    emit(NotificationResultState(list: newList));
   }
 
   void _handleDeleteNotificationEvent(
@@ -29,7 +35,8 @@ class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
   ) async {
     emit(NotificationLoadingState());
     await notificationRepository.deleteNotificationList();
-    notifications = [];
-    emit(NotificationResultState());
+    emit(NotificationResultState(list: []));
   }
 }
+
+class Dynamic {}

@@ -15,6 +15,8 @@ class RemoteConfig {
     await _firebaseRemoteConfig.setDefaults({
       'api_base_url': 'https://kerneltracker.kernelequity.com/index.php/',
       'auth_credential': 'a2VybmVsdHJhY2tlcjprZXJuZWx0cmFja2VyQDA4MTY=',
+      'company_policy':
+          'https://docs.google.com/document/d/13rmWelK4E1xNe22sU-K_N-UJA-5yhPcp4jyGDXx3oCY',
     });
 
     // Fetch and activate the remote config values
@@ -43,4 +45,6 @@ class RemoteConfig {
   String? getAuthCredential() => _firebaseRemoteConfig.getString('auth_credential');
 
   String? getPrivilegeAlbumAccess() => _firebaseRemoteConfig.getString('manage_album_access');
+
+  String? getCompanyPoliciesUrl() => _firebaseRemoteConfig.getString('company_policy');
 }

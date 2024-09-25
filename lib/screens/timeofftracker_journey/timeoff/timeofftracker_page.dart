@@ -86,9 +86,12 @@ class _TimeOffTrackerScaffold extends StatelessWidget {
             managerArray = state.timeOffList.managers;
             if (state.timeOffList.timeOffList.isEmpty) {
               return StateView(
-                title: 'timeOffJourney_timeOffScreen_title'.tr(),
-                message: 'timeOffJourney_timeOffScreen_noData'.tr(),
-              );
+                  title: 'timeOffJourney_timeOffScreen_title'.tr(),
+                  message: 'timeOffJourney_timeOffScreen_noData'.tr(),
+                  action: 'action_try_again'.tr(),
+                  onAction: () {
+                    context.read<TimeOffTrackerBloc>().add(TimeOffTrackerFetchEvent());
+                  });
             } else {
               return _TimeOffTrackerLeaveBalanceView(
                 filter: filter,
@@ -238,7 +241,7 @@ class _TimeOffTrackerList extends StatelessWidget {
         ),
         Expanded(
           child: ListView.separated(
-            padding: const EdgeInsets.symmetric(horizontal: 1),
+            padding: const EdgeInsets.only(bottom: 72),
             itemCount: timeOffList?.length ?? 0,
             itemBuilder: (BuildContext context, int index) {
               return _TimeOffTrackerCard(timeOff: timeOffList?[index]);

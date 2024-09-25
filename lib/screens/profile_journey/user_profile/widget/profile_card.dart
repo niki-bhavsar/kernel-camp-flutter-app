@@ -10,6 +10,8 @@ import 'package:kernel_camp/util/intl_util.dart';
 import 'package:kernel_camp/widget/circle_profile_avatar.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import 'profile_image.dart';
+
 class ProfileView extends StatelessWidget {
   final Contact contact;
   final List<Expertise> expertise;
@@ -57,41 +59,49 @@ class _ProfileHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.all(8.0),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          CircleProfileAvatar(
-            imageUrl: contact.image ?? "",
-            width: 76,
-            height: 76,
-          ),
-          const SizedBox(width: 16),
-          Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                contact.fullName(),
-                style:
-                    Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
-              ),
-              Text(
-                contact.email ?? "",
-                style: Theme.of(context).textTheme.bodyMedium,
-              ),
-              Text(
-                "${contact.userRole ?? ""}\t|\t${contact.department ?? ""}",
-                style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                    fontWeight: FontWeight.w500, color: Theme.of(context).colorScheme.outline),
-              ),
-            ],
-          ),
-        ],
+    return GestureDetector(
+      onTap: () => {
+        ProfileImage.showImage(context, contact.image ?? ""),
+      },
+      child: Padding(
+        padding: const EdgeInsets.all(8.0),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            CircleProfileAvatar(
+              imageUrl: contact.image ?? "",
+              size: 76,
+            ),
+            const SizedBox(width: 16),
+            Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  contact.fullName(),
+                  style: Theme.of(context)
+                      .textTheme
+                      .titleMedium
+                      ?.copyWith(fontWeight: FontWeight.w600),
+                ),
+                Text(
+                  contact.email ?? "",
+                  style: Theme.of(context).textTheme.bodyMedium,
+                ),
+                Text(
+                  "${contact.userRole ?? ""}\t|\t${contact.department ?? ""}",
+                  style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                      fontWeight: FontWeight.w500, color: Theme.of(context).colorScheme.outline),
+                ),
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }
+
+
 }
 
 class _ProfileContactInfo extends StatelessWidget {

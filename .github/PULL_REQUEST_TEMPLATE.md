@@ -20,4 +20,6 @@
 - [ ] My code follows the dart formatting style. 
 - [ ] My code follows the guideline for the localization.
 - [ ] I have verified the design changes in Dark Mode.
-- [ ] I have verified changes in Android, iOS and Web Devices.
+- [ ] I have verified changes in Android.
+- [ ] I have verified changes in iPhone.
+- [ ] I have verified changes in Web.

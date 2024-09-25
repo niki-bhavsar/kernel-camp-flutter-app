@@ -126,8 +126,7 @@ class _HomeView extends StatelessWidget {
               mainAxisSize: MainAxisSize.max,
               children: <Widget>[
                 CircleProfileAvatar(
-                  width: 42,
-                  height: 42,
+                  size: 42,
                   imageUrl: userImage,
                 ),
                 const SizedBox(width: 8),

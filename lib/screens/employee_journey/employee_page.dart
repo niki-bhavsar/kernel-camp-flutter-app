@@ -130,8 +130,7 @@ class _EmployeeCard extends StatelessWidget {
           style: Theme.of(context).textTheme.bodySmall,
         ),
         leading: CircleProfileAvatar(
-          width: 48,
-          height: 48,
+          size: 48,
           imageUrl: contact.image,
         ),
         onTap: () {

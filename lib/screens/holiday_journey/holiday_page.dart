@@ -84,6 +84,10 @@ class _HolidayScaffold extends StatelessWidget {
               return StateView(
                 title: 'holidayJourney_holidayScreen_title'.tr(),
                 message: 'holidayJourney_holidayScreen_noData'.tr(),
+                action: 'action_try_again'.tr(),
+                onAction: () {
+                  context.read<HolidayBloc>().add(HolidayFetchEvent(filters: filter));
+                },
               );
             } else {
               return _HolidayList(
