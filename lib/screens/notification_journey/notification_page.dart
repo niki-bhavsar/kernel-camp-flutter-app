@@ -14,6 +14,7 @@ import 'package:kernel_camp/util/url_launcher_util.dart';
 import 'package:kernel_camp/widget/progress.dart';
 import 'package:kernel_camp/widget/state_view.dart';
 
+import '../../widget/circle_profile_avatar.dart';
 import 'notification_bloc.dart';
 
 class NotificationPage extends StatelessWidget {
@@ -55,9 +56,12 @@ class _NotificationScaffold extends StatelessWidget {
             var bloc = context.read<NotificationBloc>();
             if (bloc.notifications.isEmpty) {
               return StateView(
-                title: 'stateView_message'.tr(),
-                message: 'notificationJourney_notification_nofound'.tr(),
-              );
+                  title: 'notificationJourney_notification_title'.tr(),
+                  message: 'notificationJourney_notification_nofound'.tr(),
+                  action: 'action_try_again'.tr(),
+                  onAction: () {
+                    context.read<NotificationBloc>().add(FetchNotificationList());
+                  });
             }
             return ListView.builder(
               itemCount: bloc.notifications.length,
@@ -142,11 +146,7 @@ class _NotificationCard extends StatelessWidget {
             ),
           ],
         ),
-        leading: Container(
-          width: 48, // adjust the width as needed
-          alignment: Alignment.center,
-          child: SvgPicture.asset(_notificationIcon()),
-        ),
+        leading: _showProfileImage(notification),
         onTap: () {
           _handleNotificationClick(context);
         },
@@ -154,25 +154,39 @@ class _NotificationCard extends StatelessWidget {
     );
   }
 
-  String _notificationIcon() {
-    switch (notification.data['action']) {
-      case Messaging.birthdayNotificationSelf:
-      case Messaging.birthdayNotificationOther:
-        return Assets.icBirthday;
-      case Messaging.workAnniversaryNotificationSelf:
-      case Messaging.workAnniversaryNotificationOthers:
-        return Assets.icCelebration;
-      case Messaging.leaveNotification:
-        return Assets.icGeneral;
-      case Messaging.holidayNotification:
-        return Assets.icGeneral;
-      case Messaging.albumAnniversaryNotification:
-      case Messaging.newAlbumNotification:
-        return Assets.icGeneral;
-      default:
-        return Assets.icGeneral;
+  Widget? _showProfileImage(model.Notification? notification) {
+    if (notification?.data['action'] == "HOLIDAY_NOTIFICATION" ||
+        notification?.data['action'] == "LEAVE_NOTIFICATION") {
+      return Container(
+          width: 48, alignment: Alignment.center, child: SvgPicture.asset(Assets.icGeneral));
+    } else {
+      return CircleProfileAvatar(
+        width: 48,
+        height: 48,
+        imageUrl: notification?.image,
+      );
     }
   }
+
+  // String _notificationIcon() {
+  //   switch (notification.data['action']) {
+  //     case Messaging.birthdayNotificationSelf:
+  //     case Messaging.birthdayNotificationOther:
+  //       return Assets.icBirthday;
+  //     case Messaging.workAnniversaryNotificationSelf:
+  //     case Messaging.workAnniversaryNotificationOthers:
+  //       return Assets.icCelebration;
+  //     case Messaging.leaveNotification:
+  //       return Assets.icGeneral;
+  //     case Messaging.holidayNotification:
+  //       return Assets.icGeneral;
+  //     case Messaging.albumAnniversaryNotification:
+  //     case Messaging.newAlbumNotification:
+  //       return Assets.icGeneral;
+  //     default:
+  //       return Assets.icGeneral;
+  //   }
+  // }
 
   _handleNotificationClick(BuildContext context) {
     switch (notification.data['action']) {

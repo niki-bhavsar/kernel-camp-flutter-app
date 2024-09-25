@@ -4,6 +4,7 @@ import 'package:kernel_camp/data/service/dashboard_service.dart';
 import 'package:kernel_camp/util/intl_util.dart';
 
 import '../entity/calendar_holiday_list_entity.dart';
+import '../entity/contact_list_entity.dart';
 import '../service/model/call_result.dart';
 
 abstract interface class DashboardRepository {
@@ -15,6 +16,8 @@ abstract interface class DashboardRepository {
   );
 
   Future<CallResult<CalendarEventListEntity>> getTodayCalendarEvents();
+
+  Future<CallResult<ContactListEntity>> getContacts();
 }
 
 base class DashboardRepositoryImpl implements DashboardRepository {
@@ -41,5 +44,10 @@ base class DashboardRepositoryImpl implements DashboardRepository {
   Future<CallResult<CalendarEventListEntity>> getTodayCalendarEvents() {
     String date = IntlUtil.convertDateToSting(DateTime.now()) ?? "";
     return getCalendarEvents(date, date);
+  }
+
+  @override
+  Future<CallResult<ContactListEntity>> getContacts() {
+    return dashboardService.getContacts();
   }
 }

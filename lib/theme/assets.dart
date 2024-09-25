@@ -49,6 +49,8 @@ class Assets {
   static const String icTimeOffNotification = '$_baseImagePath/ic_timeoffNotification.svg';
   static const String icNetwork = '$_baseImagePath/ic_network.svg';
   static const String icFailure = '$_baseImagePath/ic_failure.svg';
+  static const String icPreference = '$_baseImagePath/ic_preference.svg';
+  static const String icNoData = '$_baseImagePath/ic_noData.svg';
   static const String imgBackground = '$_baseImagePath/img_background.png';
 
   static const String _baseLottiePath = 'assets/lottie';

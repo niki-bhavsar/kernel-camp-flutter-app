@@ -57,9 +57,12 @@ class _AlbumsScaffold extends StatelessWidget {
             if (state is AlbumsResultState) {
               if (state.albums.isEmpty) {
                 return StateView(
-                  title: 'albumsJourney_albumsScreen_title'.tr(),
-                  message: 'albumsJourney_albumsScreen_noData'.tr(),
-                );
+                    title: 'albumsJourney_albumsScreen_title'.tr(),
+                    message: 'albumsJourney_albumsScreen_noData'.tr(),
+                    action: 'action_try_again'.tr(),
+                    onAction: () {
+                      context.read<AlbumsBloc>().add(AlbumsFetchEvent());
+                    });
               } else {
                 return _AlbumsList(
                   albums: state.albums,

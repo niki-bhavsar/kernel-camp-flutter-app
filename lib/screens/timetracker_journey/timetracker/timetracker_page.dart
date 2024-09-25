@@ -98,6 +98,10 @@ class _TimeTrackerScaffold extends StatelessWidget {
               return StateView(
                 title: 'timeTrackerJourney_timeTracker_title'.tr(),
                 message: 'timeTrackerJourney_timeTracker_noData'.tr(),
+                action: 'action_try_again'.tr(),
+                onAction: () {
+                  context.read<TimetrackerBloc>().add(TimetrackerFetchEvent(filters: filter));
+                },
               );
             } else {
               return _TimeTrackerList(

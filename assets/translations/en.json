@@ -8,6 +8,7 @@
   "filter_reset_button_title":"Reset",
   "filter_submit_button_title":"Submit",
   "delete_button_title":"Delete",
+  "action_try_again": "Try Again",
   "authJourney_loginScreen_title":"Login to your account",
   "authJourney_loginScreen_button_labelLogin":"Login",
   "authJourney_loginScreen_loginForm_hintEmail":"Email",
@@ -74,6 +75,7 @@
   "timeOffJourney_addTimeOffScreen_attachment":"Attachment",
   "timeOffJourney_addTimeOffScreen_successMessage":"Timeoff successfully applied",
   "timeOffJourney_addTimeOffScreen_dateValidation":"End date cannot be before the start date.",
+  "timeOffJourney_addTimeOffScreen_fileValidation":"Please add attachment.",
   "timeOffJourney_addTimeOffScreen_btnApplyLeave":"Apply for leave",
   "timeOffJourney_timeOffScreen_title":"Time Off Tracker",
   "timeOffJourney_timeOffScreen_leaveBalance":"Leave Balance",
@@ -118,9 +120,10 @@
   "timeOffJourney_timeOffScreen_noData":"No time off data Found",
   "holidayJourney_holidayScreen_noData":"No holidays Found",
   "profileJourney_manageProfileScreen_title":"Manage Profile",
-  "profileJourney_manageProfileScreen_noData":"No skills found",
+  "profileJourney_manageProfileScreen_noData":"No skills Found",
   "profileJourney_manageProfileScreen_info":"Personal Information",
   "profileJourney_manageProfileScreen_skills":"Manage Skills",
+  "profileJourney_manageProfileScreen_preferences":"Personal Preferences",
   "profileJourney_manageSkills_saveButton_title":"Save",
   "profileJourney_manageProfileScreen_skills_successMessage":"Expertises/Specialities saved successfully",
   "profileJourney_manageProfileScreen_changePassword":"Change Password",
@@ -163,7 +166,7 @@
   "notificationJourney_notification_title":"Notifications",
   "notificationJourney_deleteAllNotificationdialog_title":"Remove Notifications",
   "notificationJourney_deleteNotificationDialog_message":"Are you sure you want to delete all notification?",
-  "notificationJourney_notification_nofound":"No notifications found.",
+  "notificationJourney_notification_nofound":"No notifications Found.",
   "dialog_button_labelYes":"Yes"
 
 

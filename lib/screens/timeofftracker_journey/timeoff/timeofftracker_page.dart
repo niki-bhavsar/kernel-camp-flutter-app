@@ -86,9 +86,12 @@ class _TimeOffTrackerScaffold extends StatelessWidget {
             managerArray = state.timeOffList.managers;
             if (state.timeOffList.timeOffList.isEmpty) {
               return StateView(
-                title: 'timeOffJourney_timeOffScreen_title'.tr(),
-                message: 'timeOffJourney_timeOffScreen_noData'.tr(),
-              );
+                  title: 'timeOffJourney_timeOffScreen_title'.tr(),
+                  message: 'timeOffJourney_timeOffScreen_noData'.tr(),
+                  action: 'action_try_again'.tr(),
+                  onAction: () {
+                    context.read<TimeOffTrackerBloc>().add(TimeOffTrackerFetchEvent());
+                  });
             } else {
               return _TimeOffTrackerLeaveBalanceView(
                 filter: filter,

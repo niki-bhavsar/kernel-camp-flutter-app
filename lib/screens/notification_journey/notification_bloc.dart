@@ -3,6 +3,7 @@ import 'package:kernel_camp/data/entity/model/notification.dart';
 import 'package:kernel_camp/data/repository/notification_repository.dart';
 import 'package:kernel_camp/screens/notification_journey/bloc/notification_event.dart';
 import 'package:kernel_camp/screens/notification_journey/bloc/notification_state.dart';
+import '../employee_journey/employee_local_data.dart';
 
 class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
   final NotificationRepository notificationRepository;
@@ -19,7 +20,15 @@ class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
   ) async {
     emit(NotificationLoadingState());
 
-    notifications = await notificationRepository.getNotifications();
+    List<Notification> tempNotifications = await notificationRepository.getNotifications();
+
+    final localData = EmployeeLocalData.getEmployeeData();
+    for (Notification notification in tempNotifications) {
+      final emp =
+          localData.firstWhere((contact) => contact.employeeId == notification.data["user_id"]);
+      notification.image = emp.image ?? "";
+      notifications.add(notification);
+    }
     emit(NotificationResultState());
   }
 
@@ -33,3 +42,5 @@ class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
     emit(NotificationResultState());
   }
 }
+
+class Dynamic {}
