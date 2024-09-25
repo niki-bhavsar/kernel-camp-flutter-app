@@ -5,6 +5,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:kernel_camp/data/entity/model/contact.dart';
 import 'package:kernel_camp/data/entity/model/expertise.dart';
 import 'package:kernel_camp/extension/buid_context_extension.dart';
+import 'package:kernel_camp/screens/profile_journey/user_profile/widget/fullscreen_image.dart';
 import 'package:kernel_camp/theme/assets.dart';
 import 'package:kernel_camp/util/intl_util.dart';
 import 'package:kernel_camp/widget/circle_profile_avatar.dart';
@@ -57,39 +58,68 @@ class _ProfileHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.all(8.0),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          CircleProfileAvatar(
-            imageUrl: contact.image ?? "",
-            width: 76,
-            height: 76,
-          ),
-          const SizedBox(width: 16),
-          Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                contact.fullName(),
-                style:
-                    Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
-              ),
-              Text(
-                contact.email ?? "",
-                style: Theme.of(context).textTheme.bodyMedium,
-              ),
-              Text(
-                "${contact.userRole ?? ""}\t|\t${contact.department ?? ""}",
-                style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                    fontWeight: FontWeight.w500, color: Theme.of(context).colorScheme.outline),
-              ),
-            ],
-          ),
-        ],
+    return GestureDetector(
+      onTap: () => {
+        showFullScreenImage(context, contact.image ?? ""),
+      },
+      child: Padding(
+        padding: const EdgeInsets.all(8.0),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            CircleProfileAvatar(
+              imageUrl: contact.image ?? "",
+              width: 76,
+              height: 76,
+            ),
+            const SizedBox(width: 16),
+            Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  contact.fullName(),
+                  style: Theme.of(context)
+                      .textTheme
+                      .titleMedium
+                      ?.copyWith(fontWeight: FontWeight.w600),
+                ),
+                Text(
+                  contact.email ?? "",
+                  style: Theme.of(context).textTheme.bodyMedium,
+                ),
+                Text(
+                  "${contact.userRole ?? ""}\t|\t${contact.department ?? ""}",
+                  style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                      fontWeight: FontWeight.w500, color: Theme.of(context).colorScheme.outline),
+                ),
+              ],
+            ),
+          ],
+        ),
       ),
+    );
+  }
+
+  void showFullScreenImage(BuildContext context, String imageUrl) {
+    showGeneralDialog(
+      context: context,
+      barrierLabel: "ImageDialog",
+      barrierDismissible: true,
+      barrierColor: Colors.black.withOpacity(0.5),
+      transitionDuration: const Duration(milliseconds: 300),
+      pageBuilder: (context, anim1, anim2) {
+        return const Center(); // Empty widget required for pageBuilder
+      },
+      transitionBuilder: (context, anim1, anim2, child) {
+        return Transform.scale(
+          scale: anim1.value,
+          child: Opacity(
+            opacity: anim1.value,
+            child: FullscreenImage(imageUrl: imageUrl),
+          ),
+        );
+      },
     );
   }
 }

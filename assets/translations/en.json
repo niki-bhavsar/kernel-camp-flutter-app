@@ -23,6 +23,7 @@
   "settingsJourney_settingsScreen_menuAlbums":"Albums",
   "settingsJourney_settingsScreen_menuAboutKernel":"About Kernel Camp",
   "settingsJourney_settingsScreen_menuPrivacyPolicy":"Privacy Policy",
+  "settingsJourney_settingsScreen_menuCompanyPolicy":"Company Policies",
   "settingsJourney_settingsScreen_menuLogout":"Logout",
   "settingsJourney_logoutDialog_title":"Logout",
   "settingsJourney_logoutDialog_message":"Are you sure you want to logout?",
