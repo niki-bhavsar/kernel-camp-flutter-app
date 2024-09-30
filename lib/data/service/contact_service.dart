@@ -1,3 +1,4 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:kernel_camp/data/entity/contact_entity.dart';
 import 'package:kernel_camp/data/entity/contact_list_entity.dart';
 import 'package:kernel_camp/data/entity/expertise_list_entity.dart';
@@ -49,5 +50,16 @@ class ContactService extends BaseService {
       jsonParser: expertiseEntityFromJson,
       contentType: "application/json",
     );
+  }
+
+  Future<Map<String, dynamic>> getUserPreference(String userId) async {
+    final FirebaseFirestore fireStore = FirebaseFirestore.instance;
+    CollectionReference userPreference = fireStore.collection('user_preferences');
+    var data = await userPreference.doc(userId).get();
+    if (data.data() != null) {
+      return data.data() as Map<String, dynamic>;
+    } else {
+      return {};
+    }
   }
 }

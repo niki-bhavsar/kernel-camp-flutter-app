@@ -2,6 +2,7 @@ import 'package:kernel_camp/data/entity/login_entity.dart';
 import 'package:kernel_camp/data/preference/session_pref.dart';
 import 'package:kernel_camp/data/service/auth_service.dart';
 import 'package:kernel_camp/data/service/model/call_result.dart';
+import 'package:kernel_camp/util/intl_util.dart';
 
 abstract interface class AuthRepository {
   Future<CallResult<LoginEntity>> login({required String email, required String password});
@@ -28,6 +29,7 @@ base class AuthRepositoryImpl implements AuthRepository {
         sessionPref.setUserName(contact.fullName());
         sessionPref.setUserImage(contact.image ?? "");
         sessionPref.setUserDepartment(contact.department ?? "");
+        sessionPref.setUserAge(IntlUtil.getAge(contact.birthDate) ?? 0);
       }
     }
     return response;

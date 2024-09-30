@@ -175,7 +175,7 @@ class _HolidayCard extends StatelessWidget {
     return Card(
       color: Theme.of(context).colorScheme.surface,
       elevation: 1.0,
-      margin: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
+      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       child: ListTile(
         visualDensity: const VisualDensity(vertical: 3),
         // to expand

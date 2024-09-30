@@ -91,11 +91,13 @@ class _ProfileScaffold extends StatelessWidget {
               body: Builder(
                 builder: (con) {
                   if (state is ProfileResultState) {
+                    var bloc = context.read<ProfileBloc>();
                     return Stack(
                       children: [
                         ProfileView(
                           contact: state.contact,
                           expertise: state.expertise,
+                          showBirthDate: bloc.showBirthDate,
                         ),
                         if (_isBirthdayToday(state.contact))
                           IgnorePointer(child: Lottie.asset(Assets.animBalloons)),

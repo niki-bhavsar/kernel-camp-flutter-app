@@ -23,6 +23,13 @@ class IntlUtil {
     return format.format(pickedDate);
   }
 
+  // September 26, 2024, 10:24 AM
+  static String? convertDateToStingLastAccessTime(DateTime? pickedDate) {
+    if (pickedDate == null) return null;
+    DateFormat format = DateFormat("MMMM dd, yyyy, hh:mm a");
+    return format.format(pickedDate);
+  }
+
   // "Monday, May 13, 2024",
   static String? convertToString(DateTime? date) {
     if (date == null) return null;
@@ -50,11 +57,23 @@ class IntlUtil {
     return format.format(datetime);
   }
 
+  static String? formatBirthDateWithYear(DateTime? datetime) {
+    if (datetime == null) return null;
+    DateFormat format = DateFormat("dd MMMM yyyy");
+    return format.format(datetime);
+  }
+
   /// date format = 24 April
   static String? timetrackerFormat(DateTime? datetime) {
     if (datetime == null) return null;
     DateFormat format = DateFormat("MMMM dd yyyy");
     return format.format(datetime);
+  }
+
+  static int? getAge(DateTime? birthDate) {
+    DateTime now = DateTime.now();
+    int age = (now.year - birthDate!.year);
+    return age;
   }
 
   /// Work Anniversary format = 2023-10-2023
@@ -74,6 +93,17 @@ class IntlUtil {
     DateFormat format = DateFormat("yyyy-MM-dd HH:mm:ss");
     try {
       return format.parse(date);
+    } catch (ex) {
+      return null;
+    }
+  }
+
+  /// Work Anniversary format = 2024-07-19 00:00:00
+  static DateTime? parseToLocalDateTime(String? date) {
+    if (date == null || date.isEmpty) return null;
+    DateFormat format = DateFormat("yyyy-MM-dd HH:mm:ss");
+    try {
+      return format.parse(date, true).toLocal();
     } catch (ex) {
       return null;
     }

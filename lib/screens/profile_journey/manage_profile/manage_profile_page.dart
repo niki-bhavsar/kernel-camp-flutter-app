@@ -10,13 +10,6 @@ class ManageProfilePage extends StatelessWidget {
   const ManageProfilePage({super.key});
 
   static final List<SettingMenu> _menus = <SettingMenu>[
-    // SettingMenu(
-    //   title: 'profileJourney_manageProfileScreen_preferences'.tr(),
-    //   icon: Assets.icPreference,
-    //   onTap: (context) {
-    //     context.navigateAndPush(AppRoute.managePersonalPreference);
-    //   },
-    // ),
     SettingMenu(
       title: 'profileJourney_manageProfileScreen_skills'.tr(),
       icon: Assets.icMilitaryTech,
@@ -29,6 +22,20 @@ class ManageProfilePage extends StatelessWidget {
       icon: Assets.icPassword,
       onTap: (context) {
         context.navigateAndPush(AppRoute.changePassword);
+      },
+    ),
+    SettingMenu(
+      title: 'profileJourney_manageProfileScreen_preferences'.tr(),
+      icon: Assets.icPreference,
+      onTap: (context) {
+        context.navigateAndPush(AppRoute.managePersonalPreference);
+      },
+    ),
+    SettingMenu(
+      title: 'profileJourney_manageProfileScreen_linkedDevice'.tr(),
+      icon: Assets.icLinkedDevice,
+      onTap: (context) {
+        context.navigateAndPush(AppRoute.linkedDevices);
       },
     ),
   ];

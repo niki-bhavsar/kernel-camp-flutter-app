@@ -52,7 +52,12 @@ class Assets {
   static const String icFailure = '$_baseImagePath/ic_failure.svg';
   static const String icPreference = '$_baseImagePath/ic_preference.svg';
   static const String icNoData = '$_baseImagePath/ic_noData.svg';
+  static const String icAndroid = '$_baseImagePath/ic_android.svg';
+  static const String icIOS = '$_baseImagePath/ic_ios.svg';
+  static const String icWeb = '$_baseImagePath/ic_web.svg';
+  static const String icLinkedDevice = '$_baseImagePath/ic_linkedDevices.svg';
   static const String imgBackground = '$_baseImagePath/img_background.png';
+  static const String imgBackgroundDark = '$_baseImagePath/img_background_dark.png';
 
   static const String _baseLottiePath = 'assets/lottie';
   static const String animBalloons = '$_baseLottiePath/ballons.json';

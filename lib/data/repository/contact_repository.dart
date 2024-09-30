@@ -1,6 +1,7 @@
 import 'package:kernel_camp/data/preference/session_pref.dart';
 import 'package:kernel_camp/data/service/contact_service.dart';
 
+import '../../util/intl_util.dart';
 import '../entity/contact_entity.dart';
 import '../entity/contact_list_entity.dart';
 import '../entity/expertise_entity.dart';
@@ -17,6 +18,8 @@ abstract interface class ContactRepository {
   Future<CallResult<ExpertiseListEntity>> getExpertise(String contactId);
 
   Future<CallResult<ExpertiseEntity>> saveExpertise(List<Map<String, String>> expertiseList);
+
+  Future<Map<String, dynamic>> getUserPreference(String userId);
 }
 
 base class ContactRepositoryImpl implements ContactRepository {
@@ -34,6 +37,7 @@ base class ContactRepositoryImpl implements ContactRepository {
       sessionPref.setUserId(contact.id ?? "");
       sessionPref.setUserName(contact.fullName());
       sessionPref.setUserDepartment(contact.department ?? "");
+      sessionPref.setUserAge(IntlUtil.getAge(contact.birthDate) ?? 0);
     }
     return response;
   }
@@ -56,5 +60,10 @@ base class ContactRepositoryImpl implements ContactRepository {
   @override
   Future<CallResult<ExpertiseEntity>> saveExpertise(List<Map<String, String>> expertiseList) {
     return contactService.saveExpertise(expertiseList);
+  }
+
+  @override
+  Future<Map<String, dynamic>> getUserPreference(String userId) {
+    return contactService.getUserPreference(userId);
   }
 }

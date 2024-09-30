@@ -124,6 +124,7 @@
   "profileJourney_manageProfileScreen_info":"Personal Information",
   "profileJourney_manageProfileScreen_skills":"Manage Skills",
   "profileJourney_manageProfileScreen_preferences":"Personal Preferences",
+  "profileJourney_manageProfileScreen_linkedDevice":"Linked Devices",
   "profileJourney_manageSkills_saveButton_title":"Save",
   "profileJourney_manageProfileScreen_skills_successMessage":"Expertises/Specialities saved successfully",
   "profileJourney_manageProfileScreen_changePassword":"Change Password",
@@ -135,6 +136,9 @@
   "profileJourney_changePasswordScreen_confirmPassword_validation":"Please enter confirm password",
   "profileJourney_changePasswordScreen_password_match":"Password does not match",
   "profileJourney_changePasswordScreen_success_message":"Password updated successfully.",
+  "profileJourney_managePreferenceScreen_secreteMessage":"Your secret is with me.",
+  "profileJourney_managePreferenceScreen_displayYear":"Display my birth year",
+
   "albumsJourney_albumsScreen_title":"Albums",
   "albumsJourney_albumsScreen_noData":"No albums Found",
   "albumsJourney_addAlbums_title":"Add Albums",
@@ -167,7 +171,8 @@
   "notificationJourney_deleteAllNotificationdialog_title":"Remove Notifications",
   "notificationJourney_deleteNotificationDialog_message":"Are you sure you want to delete all notification?",
   "notificationJourney_notification_nofound":"No notifications Found.",
-  "dialog_button_labelYes":"Yes"
-
-
+  "dialog_button_labelYes":"Yes",
+  "profileJourney_linkedDeviceScreen_noData":"No linked devices Found",
+  "profileJourney_linkedDeviceScreen_removeDevice_title": "Remove Device",
+  "profileJourney_linkedDeviceScreen_removeDevice_message":"Are you sure you want to remove active session from"
 }
