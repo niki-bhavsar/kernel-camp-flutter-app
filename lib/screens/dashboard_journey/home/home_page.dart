@@ -9,6 +9,7 @@ import 'package:kernel_camp/data/repository/dashboard_repository.dart';
 import 'package:kernel_camp/screens/dashboard_journey/home/bloc/home_event.dart';
 import 'package:kernel_camp/screens/dashboard_journey/home/widget/home_list_page.dart';
 import 'package:kernel_camp/screens/dashboard_journey/home/widget/home_overview_card.dart';
+import 'package:kernel_camp/screens/dashboard_journey/home/widget/home_state_view.dart';
 import 'package:kernel_camp/widget/scaffold_body.dart';
 
 import '../../../data/preference/session_pref.dart';
@@ -76,20 +77,9 @@ class _HomeScaffold extends StatelessWidget {
                 child: _HomeView(),
               );
             }
-          } else if (state is HomeErrorState) {
-            return StateView(
-              title: 'stateView_message'.tr(),
-              message: state.error,
-              action: 'tryAgain_button_title'.tr(),
-              onAction: () {
-                context.read<HomeBloc>().add(HomeFetchDashboardDataEvent());
-              },
-            );
+          } else {
+            return HomeStateView(state: state);
           }
-          return ProgressView(
-            isLoading: state is HomeLoadingState,
-            child: const SizedBox(),
-          );
         },
       ),
     );

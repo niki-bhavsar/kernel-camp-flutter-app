@@ -12,6 +12,7 @@ import 'package:kernel_camp/data/repository/timeoff_repository.dart';
 import 'package:kernel_camp/screens/timeofftracker_journey/timeoff/timeofftracker_bloc.dart';
 import 'package:kernel_camp/screens/timeofftracker_journey/timeoff/widget/timeoffbalance_card.dart';
 import 'package:kernel_camp/screens/timeofftracker_journey/timeoff/widget/timeofftracker_filter_page.dart';
+import 'package:kernel_camp/screens/timeofftracker_journey/timeoff/widget/timeofftracker_state_view.dart';
 import 'package:kernel_camp/theme/assets.dart';
 import 'package:kernel_camp/util/intl_util.dart';
 import 'package:kernel_camp/widget/progress.dart';
@@ -82,36 +83,16 @@ class _TimeOffTrackerScaffold extends StatelessWidget {
           }
         },
         builder: (context, state) {
-          if (state is TimeOffTrackerResultState) {
+          if (state is TimeOffTrackerResultState && state.timeOffList.timeOffList.isNotEmpty) {
             managerArray = state.timeOffList.managers;
-            if (state.timeOffList.timeOffList.isEmpty) {
-              return StateView(
-                  title: 'timeOffJourney_timeOffScreen_title'.tr(),
-                  message: 'timeOffJourney_timeOffScreen_noData'.tr(),
-                  action: 'action_try_again'.tr(),
-                  onAction: () {
-                    context.read<TimeOffTrackerBloc>().add(TimeOffTrackerFetchEvent());
-                  });
-            } else {
               return _TimeOffTrackerLeaveBalanceView(
                 filter: filter,
                 timeOffList: state.timeOffList,
               );
-            }
-          } else if (state is TimeOffTrackerErrorState) {
-            return StateView(
-              title: 'stateView_message'.tr(),
-              message: state.error,
-              action: 'tryAgain_button_title'.tr(),
-              onAction: () {
-                context.read<TimeOffTrackerBloc>().add(TimeOffTrackerFetchEvent());
-              },
-            );
+
+          } else {
+            return TimeOffTrackerStateView(state: state);
           }
-          return ProgressView(
-            isLoading: state is TimeOffTrackerLoadingState,
-            child: const SizedBox(),
-          );
         },
       ),
       floatingActionButton: FloatingActionButton(

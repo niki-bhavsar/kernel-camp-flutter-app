@@ -5,6 +5,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get_it/get_it.dart';
 import 'package:kernel_camp/app/routes.dart';
 import 'package:kernel_camp/data/entity/model/device.dart';
+import 'package:kernel_camp/screens/profile_journey/linked_devices/widget/linked_devices_state_view.dart';
 import 'package:kernel_camp/theme/assets.dart';
 import 'package:kernel_camp/util/intl_util.dart';
 import 'package:kernel_camp/widget/progress.dart';
@@ -48,33 +49,12 @@ class _LinkedDevicesScaffold extends StatelessWidget {
           }
         },
         builder: (context, state) {
-          if (state is LinkedDevicesResultState) {
-            final devices = context.read<LinkedDevicesBloc>().deviceInfoList;
-            if (devices.isEmpty) {
-              return StateView(
-                  title: 'profileJourney_manageProfileScreen_linkedDevice'.tr(),
-                  message: 'profileJourney_linkedDeviceScreen_noData'.tr(),
-                  action: 'action_try_again'.tr(),
-                  onAction: () {
-                    context.read<LinkedDevicesBloc>().add(LinkedDevicesFetchEvent());
-                  });
-            } else {
+          final devices = context.read<LinkedDevicesBloc>().deviceInfoList;
+          if (state is LinkedDevicesResultState && devices.isNotEmpty) {
               return _LinkedDevicesList(devices: devices);
-            }
-          } else if (state is LinkedDevicesErrorState) {
-            return StateView(
-              title: 'stateView_message'.tr(),
-              message: state.error,
-              action: 'tryAgain_button_title'.tr(),
-              onAction: () {
-                context.read<LinkedDevicesBloc>().add(LinkedDevicesFetchEvent());
-              },
-            );
+          } else {
+            return LinkedDevicesStateView(state: state);
           }
-          return ProgressView(
-            isLoading: state is LinkedDevicesLoadingState,
-            child: const SizedBox(),
-          );
         },
       ),
     );

@@ -7,6 +7,7 @@ import 'package:get_it/get_it.dart';
 import 'package:kernel_camp/app/env.dart';
 import 'package:kernel_camp/data/repository/album_repository.dart';
 import 'package:kernel_camp/screens/albums_journey/add_albums/add_albums_page.dart';
+import 'package:kernel_camp/screens/albums_journey/albums_list/widget/albums_state_view.dart';
 import 'package:kernel_camp/theme/assets.dart';
 import 'package:kernel_camp/util/url_launcher_util.dart';
 import 'package:kernel_camp/widget/scaffold_body.dart';
@@ -54,37 +55,16 @@ class _AlbumsScaffold extends StatelessWidget {
             }
           },
           builder: (context, state) {
-            if (state is AlbumsResultState) {
-              if (state.albums.isEmpty) {
-                return StateView(
-                    title: 'albumsJourney_albumsScreen_title'.tr(),
-                    message: 'albumsJourney_albumsScreen_noData'.tr(),
-                    action: 'action_try_again'.tr(),
-                    onAction: () {
-                      context.read<AlbumsBloc>().add(AlbumsFetchEvent());
-                    });
-              } else {
-                return _AlbumsList(
-                  albums: state.albums,
-                  albumClick: (album) {
-                    _addOrEditAlbum(context, album: album);
-                  },
-                );
-              }
-            } else if (state is AlbumsErrorState) {
-              return StateView(
-                title: 'stateView_message'.tr(),
-                message: state.error,
-                action: 'tryAgain_button_title'.tr(),
-                onAction: () {
-                  context.read<AlbumsBloc>().add(AlbumsFetchEvent());
+            if (state is AlbumsResultState && state.albums.isNotEmpty) {
+              return _AlbumsList(
+                albums: state.albums,
+                albumClick: (album) {
+                  _addOrEditAlbum(context, album: album);
                 },
               );
+            } else {
+              return AlbumsStateView(state: state);
             }
-            return ProgressView(
-              isLoading: state is AlbumsLoadingState,
-              child: const SizedBox(),
-            );
           },
         ),
         floatingActionButton: _addAlbumButton(context),

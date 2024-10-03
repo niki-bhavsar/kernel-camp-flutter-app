@@ -7,6 +7,7 @@ import 'package:kernel_camp/app/routes.dart';
 import 'package:kernel_camp/data/entity/model/holiday.dart';
 import 'package:kernel_camp/data/repository/setting_repository.dart';
 import 'package:kernel_camp/extension/buid_context_extension.dart';
+import 'package:kernel_camp/screens/holiday_journey/widget/holiday_state_view.dart';
 import 'package:kernel_camp/theme/assets.dart';
 import 'package:kernel_camp/theme/colors.dart';
 import 'package:kernel_camp/util/intl_util.dart';
@@ -17,7 +18,7 @@ import 'package:kernel_camp/widget/state_view.dart';
 import 'bloc/holiday_event.dart';
 import 'bloc/holiday_state.dart';
 import 'holiday_bloc.dart';
-import 'holiday_filter_page.dart';
+import 'widget/holiday_filter_page.dart';
 
 class HolidayPage extends StatelessWidget {
   final Map<String, String> _filter = {};
@@ -79,36 +80,15 @@ class _HolidayScaffold extends StatelessWidget {
           }
         },
         builder: (context, state) {
-          if (state is HolidayResultState) {
-            if (state.holidays.isEmpty) {
-              return StateView(
-                title: 'holidayJourney_holidayScreen_title'.tr(),
-                message: 'holidayJourney_holidayScreen_noData'.tr(),
-                action: 'action_try_again'.tr(),
-                onAction: () {
-                  context.read<HolidayBloc>().add(HolidayFetchEvent(filters: filter));
-                },
-              );
-            } else {
+          if (state is HolidayResultState && state.holidays.isNotEmpty) {
               return _HolidayList(
                 holidays: state.holidays,
                 filter: filter,
               );
-            }
-          } else if (state is HolidayErrorState) {
-            return StateView(
-              title: 'stateView_message'.tr(),
-              message: state.error,
-              action: 'tryAgain_button_title'.tr(),
-              onAction: () {
-                context.read<HolidayBloc>().add(HolidayFetchEvent(filters: filter));
-              },
-            );
+          } else {
+            return HolidayStateView(state: state, filter: filter,);
           }
-          return ProgressView(
-            isLoading: state is HolidayLoadingState,
-            child: const SizedBox(),
-          );
+
         },
       ),
     );

@@ -7,13 +7,14 @@ import 'package:kernel_camp/data/repository/dashboard_repository.dart';
 import 'package:kernel_camp/screens/calendar_journey/bloc/calendar_events.dart';
 import 'package:kernel_camp/screens/calendar_journey/bloc/calendar_state.dart';
 import 'package:kernel_camp/screens/calendar_journey/calendar_bloc.dart';
+import 'package:kernel_camp/screens/calendar_journey/widget/calendar_state_view.dart';
 import 'package:kernel_camp/widget/scaffold_body.dart';
 import 'package:table_calendar/table_calendar.dart';
 
 import '../../data/entity/model/calendar_event.dart';
 import '../../widget/progress.dart';
 import '../../widget/state_view.dart';
-import 'calendar_list_page.dart';
+import 'widget/calendar_list_page.dart';
 
 class CalendarPage extends StatelessWidget {
   const CalendarPage({super.key});
@@ -50,20 +51,9 @@ class _CalendarPageScaffold extends StatelessWidget {
         builder: (context, state) {
           if (state is CalendarResultState) {
             return _CalendarView(state.events);
-          } else if (state is CalendarErrorState) {
-            return StateView(
-              title: 'stateView_message'.tr(),
-              message: state.error,
-              action: 'tryAgain_button_title'.tr(),
-              onAction: () {
-                context.read<CalendarBloc>().add(CalendarFetchEvent());
-              },
-            );
+          }  else {
+            return CalendarStateView(state: state);
           }
-          return ProgressView(
-            isLoading: state is CalendarLoadingState,
-            child: const SizedBox(),
-          );
         },
       ),
     );

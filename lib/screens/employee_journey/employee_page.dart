@@ -9,6 +9,7 @@ import 'package:kernel_camp/data/repository/contact_repository.dart';
 import 'package:kernel_camp/screens/employee_journey/bloc/employee_event.dart';
 import 'package:kernel_camp/screens/employee_journey/bloc/employee_state.dart';
 import 'package:kernel_camp/screens/employee_journey/employee_bloc.dart';
+import 'package:kernel_camp/screens/employee_journey/widget/employee_state_view.dart';
 import 'package:kernel_camp/theme/assets.dart';
 import 'package:kernel_camp/widget/circle_profile_avatar.dart';
 import 'package:kernel_camp/widget/progress.dart';
@@ -38,7 +39,9 @@ class _EmployeeScaffold extends StatelessWidget {
       child: Scaffold(
         backgroundColor: Colors.transparent,
         appBar: AppBar(
-          title: const Text('Employees'),
+          title:  Text(
+              'dashboardJourney_tabEmployee_title'.tr()
+          ),
           centerTitle: false,
           forceMaterialTransparency: true,
           automaticallyImplyLeading: false,
@@ -66,20 +69,13 @@ class _EmployeeScaffold extends StatelessWidget {
             }
           },
           builder: (context, state) {
-            if (state is EmployeeResultState) {
+            if (state is EmployeeResultState && state.contacts.isNotEmpty ) {
               return _EmployeeList(
                 contacts: state.contacts,
               );
-            } else if (state is EmployeeErrorState) {
-              return StateView(
-                title: 'stateView_message'.tr(),
-                message: state.error,
-              );
+            }else{
+              return EmployeeStateView(state: state);
             }
-            return ProgressView(
-              isLoading: state is EmployeeLoadingState,
-              child: const SizedBox(),
-            );
           },
         ),
       ),

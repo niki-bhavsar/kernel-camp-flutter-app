@@ -6,6 +6,7 @@ import 'package:kernel_camp/app/routes.dart';
 import 'package:kernel_camp/data/entity/model/expertise.dart';
 import 'package:kernel_camp/extension/buid_context_extension.dart';
 import 'package:kernel_camp/screens/profile_journey/manage_user_skills/bloc/manage_user_skills_state.dart';
+import 'package:kernel_camp/screens/profile_journey/manage_user_skills/widget/manage_user_skills_state_view.dart';
 import 'package:kernel_camp/widget/scaffold_body.dart';
 
 import '../../../data/repository/contact_repository.dart';
@@ -61,44 +62,22 @@ class _ManageUserSkillsScaffold extends StatelessWidget {
           }
         },
         builder: (context, state) {
+          var bloc = context.read<ManageUserSkillsBloc>();
+          for (var skill in bloc.expertises) {
+            if (skill.expertiseLevel > 0) {
+              bloc.selectedSkills.add(skill);
+            }
+          }
           if (state is ManageUserSkillsResultState && state.isSaveData) {
             context.showSnackBar('profileJourney_manageProfileScreen_skills_successMessage'.tr());
           }
-          if (state is ManageUserSkillsResultState) {
-            var bloc = context.read<ManageUserSkillsBloc>();
-            for (var skill in bloc.expertises) {
-              if (skill.expertiseLevel > 0) {
-                bloc.selectedSkills.add(skill);
-              }
-            }
-            if (bloc.expertises.isEmpty) {
-              return StateView(
-                title: 'profileJourney_manageProfileScreen_skills'.tr(),
-                message: 'profileJourney_manageProfileScreen_noData'.tr(),
-                action: 'action_try_again'.tr(),
-                onAction: () {
-                  context.read<ManageUserSkillsBloc>().add(ManageUserSkillsFetchEvent());
-                },
-              );
-            } else {
+          if (state is ManageUserSkillsResultState && bloc.expertises.isNotEmpty) {
               return _ManageUserSkillsList(
                 expertises: bloc.expertises,
               );
-            }
-          } else if (state is ManageUserSkillsErrorState) {
-            return StateView(
-              title: 'stateView_message'.tr(),
-              message: state.error,
-              action: 'tryAgain_button_title'.tr(),
-              onAction: () {
-                context.read<ManageUserSkillsBloc>().add(ManageUserSkillsFetchEvent());
-              },
-            );
+          } else {
+            return ManageUserSkillsStateView(state: state);
           }
-          return ProgressView(
-            isLoading: state is ManageUserSkillsLoadingState,
-            child: const SizedBox(),
-          );
         },
       ),
     );

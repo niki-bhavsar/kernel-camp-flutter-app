@@ -9,6 +9,7 @@
   "filter_submit_button_title":"Submit",
   "delete_button_title":"Delete",
   "action_try_again": "Try Again",
+  "noData_message":"No data Found",
   "authJourney_loginScreen_title":"Login to your account",
   "authJourney_loginScreen_button_labelLogin":"Login",
   "authJourney_loginScreen_loginForm_hintEmail":"Email",

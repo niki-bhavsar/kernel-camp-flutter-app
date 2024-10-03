@@ -9,6 +9,7 @@ import 'package:kernel_camp/data/repository/notification_repository.dart';
 import 'package:kernel_camp/firebase/messaging.dart';
 import 'package:kernel_camp/screens/notification_journey/bloc/notification_event.dart';
 import 'package:kernel_camp/screens/notification_journey/bloc/notification_state.dart';
+import 'package:kernel_camp/screens/notification_journey/widget/notification_state_view.dart';
 import 'package:kernel_camp/theme/assets.dart';
 import 'package:kernel_camp/util/url_launcher_util.dart';
 import 'package:kernel_camp/widget/circle_profile_avatar.dart';
@@ -52,37 +53,16 @@ class _NotificationScaffold extends StatelessWidget {
           }
         },
         builder: (context, state) {
-          if (state is NotificationResultState) {
-            if (state.list.isEmpty) {
-              return StateView(
-                title: 'notificationJourney_notification_title'.tr(),
-                message: 'notificationJourney_notification_nofound'.tr(),
-                action: 'action_try_again'.tr(),
-                onAction: () {
-                  context.read<NotificationBloc>().add(FetchNotificationList());
-                },
-              );
-            }
+          if (state is NotificationResultState && state.list.isNotEmpty) {
             return ListView.builder(
               itemCount: state.list.length,
               itemBuilder: (context, index) {
                 return _NotificationCard(notification: state.list[index]);
               },
             );
-          } else if (state is NotificationErrorState) {
-            return StateView(
-              title: 'stateView_message'.tr(),
-              message: state.error,
-              action: 'tryAgain_button_title'.tr(),
-              onAction: () {
-                context.read<NotificationBloc>().add(FetchNotificationList());
-              },
-            );
+          } else {
+            return NotificationStateView(state: state);
           }
-          return ProgressView(
-            isLoading: state is NotificationLoadingState,
-            child: const SizedBox(),
-          );
         },
       ),
     );

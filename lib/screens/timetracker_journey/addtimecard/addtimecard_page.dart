@@ -10,6 +10,7 @@ import 'package:kernel_camp/data/entity/model/project.dart';
 import 'package:kernel_camp/data/entity/model/task.dart';
 import 'package:kernel_camp/data/preference/session_pref.dart';
 import 'package:kernel_camp/extension/buid_context_extension.dart';
+import 'package:kernel_camp/screens/timetracker_journey/addtimecard/widget/addtimecard_state_view.dart';
 import 'package:kernel_camp/util/intl_util.dart';
 import 'package:kernel_camp/util/text_util.dart';
 import 'package:kernel_camp/widget/progress.dart';
@@ -79,20 +80,9 @@ class AddTimeCardPage extends StatelessWidget {
               builder: (context, state) {
                 if (state is AddTimeCardResultState || state is AddTimeCardFetchProjectState) {
                   return _AddTimeCardView(timeCard: timeCard, key: key);
-                } else if (state is AddTimeCardErrorState) {
-                  return StateView(
-                    title: 'stateView_message'.tr(),
-                    message: state.error,
-                    action: 'tryAgain_button_title'.tr(),
-                    onAction: () {
-                      context.read<AddTimeCardBloc>().add(FetchProjectsEvent());
-                    },
-                  );
+                } else {
+                  return AddTimeCardStateView(state: state);
                 }
-                return ProgressView(
-                  isLoading: state is AddTimeCardLoadingState,
-                  child: const SizedBox(),
-                );
               },
             );
           }),

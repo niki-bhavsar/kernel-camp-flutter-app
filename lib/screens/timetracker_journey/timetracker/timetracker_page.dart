@@ -9,12 +9,11 @@ import 'package:kernel_camp/data/entity/model/time_card.dart';
 import 'package:kernel_camp/screens/timetracker_journey/addtimecard/addtimecard_page.dart';
 import 'package:kernel_camp/screens/timetracker_journey/timetracker/timetracker_bloc.dart';
 import 'package:kernel_camp/screens/timetracker_journey/timetracker/widget/timetracker_filter_page.dart';
+import 'package:kernel_camp/screens/timetracker_journey/timetracker/widget/timetracker_state_view.dart';
 import 'package:kernel_camp/theme/assets.dart';
 import 'package:kernel_camp/util/intl_util.dart';
 import 'package:kernel_camp/util/text_util.dart';
-import 'package:kernel_camp/widget/progress.dart';
 import 'package:kernel_camp/widget/scaffold_body.dart';
-import 'package:kernel_camp/widget/state_view.dart';
 import 'package:sticky_headers/sticky_headers.dart';
 
 import '../../../data/repository/timecard_repository.dart';
@@ -91,38 +90,16 @@ class _TimeTrackerScaffold extends StatelessWidget {
           }
         },
         builder: (context, state) {
-          if (state is TimetrackerResultState) {
-            var bloc = context.read<TimetrackerBloc>();
-            var timeCardDates = bloc.timeCards.keys.toList();
-            if (timeCardDates.isEmpty) {
-              return StateView(
-                title: 'timeTrackerJourney_timeTracker_title'.tr(),
-                message: 'timeTrackerJourney_timeTracker_noData'.tr(),
-                action: 'action_try_again'.tr(),
-                onAction: () {
-                  context.read<TimetrackerBloc>().add(TimetrackerFetchEvent(filters: filter));
-                },
-              );
-            } else {
+          var bloc = context.read<TimetrackerBloc>();
+          var timeCardDates = bloc.timeCards.keys.toList();
+          if (state is TimetrackerResultState && timeCardDates.isNotEmpty) {
               return _TimeTrackerList(
                 filter: filter,
                 selectedProject: selectedProject,
               );
-            }
-          } else if (state is TimetrackerErrorState) {
-            return StateView(
-              title: 'stateView_message'.tr(),
-              message: state.error,
-              action: 'tryAgain_button_title'.tr(),
-              onAction: () {
-                context.read<TimetrackerBloc>().add(TimetrackerFetchEvent(filters: filter));
-              },
-            );
+          } else{
+            return TimetrackerStateView(state: state, filter: filter);
           }
-          return ProgressView(
-            isLoading: state is TimetrackerLoadingState,
-            child: const SizedBox(),
-          );
         },
       ),
       floatingActionButton: FloatingActionButton(
