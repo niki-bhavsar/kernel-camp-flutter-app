@@ -11,9 +11,7 @@ import 'package:kernel_camp/screens/holiday_journey/widget/holiday_state_view.da
 import 'package:kernel_camp/theme/assets.dart';
 import 'package:kernel_camp/theme/colors.dart';
 import 'package:kernel_camp/util/intl_util.dart';
-import 'package:kernel_camp/widget/progress.dart';
 import 'package:kernel_camp/widget/scaffold_body.dart';
-import 'package:kernel_camp/widget/state_view.dart';
 
 import 'bloc/holiday_event.dart';
 import 'bloc/holiday_state.dart';
@@ -81,14 +79,16 @@ class _HolidayScaffold extends StatelessWidget {
         },
         builder: (context, state) {
           if (state is HolidayResultState && state.holidays.isNotEmpty) {
-              return _HolidayList(
-                holidays: state.holidays,
-                filter: filter,
-              );
+            return _HolidayList(
+              holidays: state.holidays,
+              filter: filter,
+            );
           } else {
-            return HolidayStateView(state: state, filter: filter,);
+            return HolidayStateView(
+              state: state,
+              filter: filter,
+            );
           }
-
         },
       ),
     );

@@ -7,32 +7,29 @@ import '../bloc/employee_event.dart';
 import '../bloc/employee_state.dart';
 import '../employee_bloc.dart';
 
-
 class EmployeeStateView extends StatelessWidget {
   final EmployeeState state;
 
-
-  const EmployeeStateView(
-      {super.key, required this.state});
+  const EmployeeStateView({super.key, required this.state});
 
   @override
   Widget build(BuildContext context) {
     var st = state;
-      if (st is EmployeeLoadingState) {
-        return const ProgressView(
-          isLoading: true,
-          child:  SizedBox(),
-        );
-      } else if (st is EmployeeErrorState) {
-        return StateView(
-          title: 'stateView_message'.tr(),
-          message: st.error,
-          action: 'tryAgain_button_title'.tr(),
-          onAction: () {
-            context.read<EmployeeBloc>().add(EmployeeFetchEvent());
-          },
-        );
-      }
+    if (st is EmployeeLoadingState) {
+      return const ProgressView(
+        isLoading: true,
+        child: SizedBox(),
+      );
+    } else if (st is EmployeeErrorState) {
+      return StateView(
+        title: 'stateView_message'.tr(),
+        message: st.error,
+        action: 'tryAgain_button_title'.tr(),
+        onAction: () {
+          context.read<EmployeeBloc>().add(EmployeeFetchEvent());
+        },
+      );
+    }
 
     return StateView(
         title: 'dashboardJourney_tabEmployee_title'.tr(),

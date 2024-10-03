@@ -13,8 +13,6 @@ import 'package:kernel_camp/screens/notification_journey/widget/notification_sta
 import 'package:kernel_camp/theme/assets.dart';
 import 'package:kernel_camp/util/url_launcher_util.dart';
 import 'package:kernel_camp/widget/circle_profile_avatar.dart';
-import 'package:kernel_camp/widget/progress.dart';
-import 'package:kernel_camp/widget/state_view.dart';
 
 import 'notification_bloc.dart';
 

@@ -13,9 +13,7 @@ import 'package:kernel_camp/extension/buid_context_extension.dart';
 import 'package:kernel_camp/screens/timetracker_journey/addtimecard/widget/addtimecard_state_view.dart';
 import 'package:kernel_camp/util/intl_util.dart';
 import 'package:kernel_camp/util/text_util.dart';
-import 'package:kernel_camp/widget/progress.dart';
 import 'package:kernel_camp/widget/scaffold_body.dart';
-import 'package:kernel_camp/widget/state_view.dart';
 
 import '../../../data/entity/model/time_card.dart';
 import '../../../data/repository/timecard_repository.dart';

@@ -7,13 +7,10 @@ import '../addtimecard_bloc.dart';
 import '../bloc/addtimecard_event.dart';
 import '../bloc/addtimecard_state.dart';
 
-
-
 class AddTimeCardStateView extends StatelessWidget {
   final AddTimeCardState state;
 
-  const AddTimeCardStateView(
-      {super.key, required this.state});
+  const AddTimeCardStateView({super.key, required this.state});
 
   @override
   Widget build(BuildContext context) {

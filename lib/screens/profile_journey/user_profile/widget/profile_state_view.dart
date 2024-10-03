@@ -11,27 +11,26 @@ class ProfileStateView extends StatelessWidget {
   final ProfileState state;
   final String profileId;
 
-  const ProfileStateView(
-      {super.key, required this.state, required this.profileId});
+  const ProfileStateView({super.key, required this.state, required this.profileId});
 
   @override
   Widget build(BuildContext context) {
     var st = state;
-      if (st is ProfileLoadingState) {
-        return const ProgressView(
-          isLoading: true,
-          child:  SizedBox(),
-        );
-      } else if (st is ProfileErrorState) {
-        return StateView(
-          title: 'stateView_message'.tr(),
-          message: st.error,
-          action: 'tryAgain_button_title'.tr(),
-          onAction: () {
-            context.read<ProfileBloc>().add(ProfileFetchEvent(contactId: profileId));
-          },
-        );
-      }
+    if (st is ProfileLoadingState) {
+      return const ProgressView(
+        isLoading: true,
+        child: SizedBox(),
+      );
+    } else if (st is ProfileErrorState) {
+      return StateView(
+        title: 'stateView_message'.tr(),
+        message: st.error,
+        action: 'tryAgain_button_title'.tr(),
+        onAction: () {
+          context.read<ProfileBloc>().add(ProfileFetchEvent(contactId: profileId));
+        },
+      );
+    }
 
     return StateView(
         title: 'profileJourney_profileScreen_title'.tr(),

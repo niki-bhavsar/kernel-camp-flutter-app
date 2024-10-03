@@ -93,11 +93,11 @@ class _TimeTrackerScaffold extends StatelessWidget {
           var bloc = context.read<TimetrackerBloc>();
           var timeCardDates = bloc.timeCards.keys.toList();
           if (state is TimetrackerResultState && timeCardDates.isNotEmpty) {
-              return _TimeTrackerList(
-                filter: filter,
-                selectedProject: selectedProject,
-              );
-          } else{
+            return _TimeTrackerList(
+              filter: filter,
+              selectedProject: selectedProject,
+            );
+          } else {
             return TimetrackerStateView(state: state, filter: filter);
           }
         },

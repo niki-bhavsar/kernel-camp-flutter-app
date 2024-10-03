@@ -11,9 +11,7 @@ import 'package:kernel_camp/screens/profile_journey/user_profile/widget/profile_
 import 'package:kernel_camp/screens/profile_journey/user_profile/widget/profile_state_view.dart';
 import 'package:kernel_camp/theme/assets.dart';
 import 'package:kernel_camp/util/intl_util.dart';
-import 'package:kernel_camp/widget/progress.dart';
 import 'package:kernel_camp/widget/scaffold_body.dart';
-import 'package:kernel_camp/widget/state_view.dart';
 import 'package:lottie/lottie.dart';
 import 'package:share_plus/share_plus.dart';
 

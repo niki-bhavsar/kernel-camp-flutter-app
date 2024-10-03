@@ -8,10 +8,7 @@ import 'package:kernel_camp/extension/buid_context_extension.dart';
 import 'package:kernel_camp/screens/profile_journey/manage_user_skills/bloc/manage_user_skills_state.dart';
 import 'package:kernel_camp/screens/profile_journey/manage_user_skills/widget/manage_user_skills_state_view.dart';
 import 'package:kernel_camp/widget/scaffold_body.dart';
-
 import '../../../data/repository/contact_repository.dart';
-import '../../../widget/progress.dart';
-import '../../../widget/state_view.dart';
 import 'bloc/manage_user_skills_event.dart';
 import 'manage_user_skills_bloc.dart';
 
@@ -72,9 +69,9 @@ class _ManageUserSkillsScaffold extends StatelessWidget {
             context.showSnackBar('profileJourney_manageProfileScreen_skills_successMessage'.tr());
           }
           if (state is ManageUserSkillsResultState && bloc.expertises.isNotEmpty) {
-              return _ManageUserSkillsList(
-                expertises: bloc.expertises,
-              );
+            return _ManageUserSkillsList(
+              expertises: bloc.expertises,
+            );
           } else {
             return ManageUserSkillsStateView(state: state);
           }

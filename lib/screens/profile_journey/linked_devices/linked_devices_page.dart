@@ -8,9 +8,7 @@ import 'package:kernel_camp/data/entity/model/device.dart';
 import 'package:kernel_camp/screens/profile_journey/linked_devices/widget/linked_devices_state_view.dart';
 import 'package:kernel_camp/theme/assets.dart';
 import 'package:kernel_camp/util/intl_util.dart';
-import 'package:kernel_camp/widget/progress.dart';
 import 'package:kernel_camp/widget/scaffold_body.dart';
-import 'package:kernel_camp/widget/state_view.dart';
 import '../../../data/repository/setting_repository.dart';
 import 'bloc/linked_devices_event.dart';
 import 'bloc/linked_devices_state.dart';
@@ -51,7 +49,7 @@ class _LinkedDevicesScaffold extends StatelessWidget {
         builder: (context, state) {
           final devices = context.read<LinkedDevicesBloc>().deviceInfoList;
           if (state is LinkedDevicesResultState && devices.isNotEmpty) {
-              return _LinkedDevicesList(devices: devices);
+            return _LinkedDevicesList(devices: devices);
           } else {
             return LinkedDevicesStateView(state: state);
           }

@@ -12,9 +12,7 @@ import 'package:kernel_camp/screens/employee_journey/employee_bloc.dart';
 import 'package:kernel_camp/screens/employee_journey/widget/employee_state_view.dart';
 import 'package:kernel_camp/theme/assets.dart';
 import 'package:kernel_camp/widget/circle_profile_avatar.dart';
-import 'package:kernel_camp/widget/progress.dart';
 import 'package:kernel_camp/widget/scaffold_body.dart';
-import 'package:kernel_camp/widget/state_view.dart';
 
 class EmployeePage extends StatelessWidget {
   const EmployeePage({super.key});
@@ -39,9 +37,7 @@ class _EmployeeScaffold extends StatelessWidget {
       child: Scaffold(
         backgroundColor: Colors.transparent,
         appBar: AppBar(
-          title:  Text(
-              'dashboardJourney_tabEmployee_title'.tr()
-          ),
+          title: Text('dashboardJourney_tabEmployee_title'.tr()),
           centerTitle: false,
           forceMaterialTransparency: true,
           automaticallyImplyLeading: false,
@@ -69,11 +65,11 @@ class _EmployeeScaffold extends StatelessWidget {
             }
           },
           builder: (context, state) {
-            if (state is EmployeeResultState && state.contacts.isNotEmpty ) {
+            if (state is EmployeeResultState && state.contacts.isNotEmpty) {
               return _EmployeeList(
                 contacts: state.contacts,
               );
-            }else{
+            } else {
               return EmployeeStateView(state: state);
             }
           },

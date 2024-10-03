@@ -15,10 +15,7 @@ import 'package:kernel_camp/screens/timeofftracker_journey/timeoff/widget/timeof
 import 'package:kernel_camp/screens/timeofftracker_journey/timeoff/widget/timeofftracker_state_view.dart';
 import 'package:kernel_camp/theme/assets.dart';
 import 'package:kernel_camp/util/intl_util.dart';
-import 'package:kernel_camp/widget/progress.dart';
 import 'package:kernel_camp/widget/scaffold_body.dart';
-import 'package:kernel_camp/widget/state_view.dart';
-
 import '../addtimeoff/addtimeoff_page.dart';
 import 'bloc/timeofftracker_event.dart';
 import 'bloc/timeofftracker_state.dart';
@@ -85,11 +82,10 @@ class _TimeOffTrackerScaffold extends StatelessWidget {
         builder: (context, state) {
           if (state is TimeOffTrackerResultState && state.timeOffList.timeOffList.isNotEmpty) {
             managerArray = state.timeOffList.managers;
-              return _TimeOffTrackerLeaveBalanceView(
-                filter: filter,
-                timeOffList: state.timeOffList,
-              );
-
+            return _TimeOffTrackerLeaveBalanceView(
+              filter: filter,
+              timeOffList: state.timeOffList,
+            );
           } else {
             return TimeOffTrackerStateView(state: state);
           }

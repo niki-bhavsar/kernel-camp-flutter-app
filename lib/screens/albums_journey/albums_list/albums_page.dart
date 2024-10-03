@@ -16,8 +16,6 @@ import '../../../app/routes.dart';
 import '../../../data/entity/model/album.dart';
 import '../../../data/preference/session_pref.dart';
 import '../../../util/intl_util.dart';
-import '../../../widget/progress.dart';
-import '../../../widget/state_view.dart';
 import 'albums_bloc.dart';
 import 'bloc/albums_event.dart';
 import 'bloc/albums_state.dart';

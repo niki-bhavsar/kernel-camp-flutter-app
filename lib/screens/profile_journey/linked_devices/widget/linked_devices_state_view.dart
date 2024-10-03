@@ -10,27 +10,26 @@ import '../linked_devices_bloc.dart';
 class LinkedDevicesStateView extends StatelessWidget {
   final LinkedDevicesState state;
 
-  const LinkedDevicesStateView(
-      {super.key, required this.state});
+  const LinkedDevicesStateView({super.key, required this.state});
 
   @override
   Widget build(BuildContext context) {
     var st = state;
-      if (st is LinkedDevicesLoadingState) {
-        return const ProgressView(
-          isLoading: true,
-          child:  SizedBox(),
-        );
-      } else if (st is LinkedDevicesErrorState) {
-        return StateView(
-          title: 'stateView_message'.tr(),
-          message: st.error,
-          action: 'tryAgain_button_title'.tr(),
-          onAction: () {
-            context.read<LinkedDevicesBloc>().add(LinkedDevicesFetchEvent());
-          },
-        );
-      }
+    if (st is LinkedDevicesLoadingState) {
+      return const ProgressView(
+        isLoading: true,
+        child: SizedBox(),
+      );
+    } else if (st is LinkedDevicesErrorState) {
+      return StateView(
+        title: 'stateView_message'.tr(),
+        message: st.error,
+        action: 'tryAgain_button_title'.tr(),
+        onAction: () {
+          context.read<LinkedDevicesBloc>().add(LinkedDevicesFetchEvent());
+        },
+      );
+    }
 
     return StateView(
         title: 'profileJourney_manageProfileScreen_linkedDevice'.tr(),

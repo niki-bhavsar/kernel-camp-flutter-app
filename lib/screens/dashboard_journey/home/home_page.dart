@@ -16,8 +16,6 @@ import '../../../data/preference/session_pref.dart';
 import '../../../theme/assets.dart';
 import '../../../util/intl_util.dart';
 import '../../../widget/circle_profile_avatar.dart';
-import '../../../widget/progress.dart';
-import '../../../widget/state_view.dart';
 import 'bloc/home_state.dart';
 import 'home_bloc.dart';
 
