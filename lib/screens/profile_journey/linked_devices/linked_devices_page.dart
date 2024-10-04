@@ -1,13 +1,11 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:get_it/get_it.dart';
 import 'package:kernel_camp/app/routes.dart';
 import 'package:kernel_camp/data/entity/model/device.dart';
+import 'package:kernel_camp/screens/profile_journey/linked_devices/widget/linked_device_card.dart';
 import 'package:kernel_camp/screens/profile_journey/linked_devices/widget/linked_devices_state_view.dart';
-import 'package:kernel_camp/theme/assets.dart';
-import 'package:kernel_camp/util/intl_util.dart';
 import 'package:kernel_camp/widget/scaffold_body.dart';
 import '../../../data/repository/setting_repository.dart';
 import 'bloc/linked_devices_event.dart';
@@ -70,110 +68,8 @@ class _LinkedDevicesList extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 8),
       itemCount: devices.length,
       itemBuilder: (BuildContext context, int index) {
-        return _LinkedDevicesCard(
+        return LinkedDevicesCard(
           device: devices[index],
-        );
-      },
-    );
-  }
-}
-
-class _LinkedDevicesCard extends StatelessWidget {
-  final Device device;
-
-  const _LinkedDevicesCard({required this.device});
-
-  @override
-  Widget build(BuildContext context) {
-    String strIcon = "";
-    if (device.devPlatform == "web") {
-      strIcon = Assets.icWeb;
-    } else if (device.devPlatform == "ios") {
-      strIcon = Assets.icIOS;
-    } else {
-      strIcon = Assets.icAndroid;
-    }
-    return Card(
-        elevation: 0,
-        margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
-        child: ListTile(
-          visualDensity: const VisualDensity(vertical: 1),
-          contentPadding: const EdgeInsets.symmetric(horizontal: 8),
-          title: Text(
-            device.deviceHardware ?? "",
-            style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                  fontWeight: FontWeight.w500,
-                  color: Theme.of(context).colorScheme.shadow,
-                ),
-          ),
-          subtitle: Text(
-            "Last active on ${IntlUtil.convertDateToStingLastAccessTime(device.lastAccessTime) ?? ""}",
-            style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                  fontWeight: FontWeight.w400,
-                  color: Theme.of(context).colorScheme.shadow,
-                ),
-          ),
-          leading: CircleAvatar(
-            backgroundColor: Theme.of(context).colorScheme.primaryContainer,
-            child: Padding(
-              padding: const EdgeInsets.all(8.0),
-              child: SvgPicture.asset(
-                strIcon,
-                width: 24,
-                height: 24,
-                colorFilter: ColorFilter.mode(
-                  Theme.of(context).colorScheme.onSurface,
-                  BlendMode.srcIn,
-                ),
-              ),
-            ),
-          ),
-          onTap: () {
-            _showLogoutDialog(context, device);
-          },
-        ));
-  }
-
-  Future<void> _showLogoutDialog(BuildContext rootContext, Device device) {
-    return showDialog<void>(
-      context: rootContext,
-      builder: (BuildContext context) {
-        return AlertDialog(
-          title: Text(
-            'profileJourney_linkedDeviceScreen_removeDevice_title'.tr(),
-            style: Theme.of(context).textTheme.titleMedium,
-          ),
-          content: Text(
-            '${'profileJourney_linkedDeviceScreen_removeDevice_message'.tr()} "${device.deviceHardware}"?',
-            style: Theme.of(context).textTheme.bodyMedium,
-          ),
-          actions: <Widget>[
-            TextButton(
-              style: TextButton.styleFrom(
-                textStyle:
-                    Theme.of(context).textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w600),
-              ),
-              child: Text('dialog_button_labelCancel'.tr().toUpperCase()),
-              onPressed: () {
-                Navigator.of(context).pop();
-              },
-            ),
-            TextButton(
-              style: TextButton.styleFrom(
-                textStyle:
-                    Theme.of(context).textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w600),
-              ),
-              child: Text('settingsJourney_logoutDialog_title'.tr().toUpperCase()),
-              onPressed: () {
-                Navigator.of(context).pop();
-                if (device.id != null) {
-                  rootContext
-                      .read<LinkedDevicesBloc>()
-                      .add(LinkedDevicesLogoutEvent(device.id ?? ""));
-                }
-              },
-            ),
-          ],
         );
       },
     );
