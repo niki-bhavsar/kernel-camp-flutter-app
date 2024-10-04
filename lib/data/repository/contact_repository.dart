@@ -1,3 +1,4 @@
+import 'package:kernel_camp/data/entity/profile_update_entity.dart';
 import 'package:kernel_camp/data/preference/session_pref.dart';
 import 'package:kernel_camp/data/service/contact_service.dart';
 
@@ -20,6 +21,10 @@ abstract interface class ContactRepository {
   Future<CallResult<ExpertiseEntity>> saveExpertise(List<Map<String, String>> expertiseList);
 
   Future<Map<String, dynamic>> getUserPreference(String userId);
+
+  Future<CallResult<ProfileUpdateEntity>> updateProfile(Map<String, dynamic> param);
+
+  Future<CallResult<ProfileUpdateEntity>> updateProfileImage(String imagePath);
 }
 
 base class ContactRepositoryImpl implements ContactRepository {
@@ -65,5 +70,24 @@ base class ContactRepositoryImpl implements ContactRepository {
   @override
   Future<Map<String, dynamic>> getUserPreference(String userId) {
     return contactService.getUserPreference(userId);
+  }
+
+  @override
+  Future<CallResult<ProfileUpdateEntity>> updateProfile(
+    Map<String, dynamic> param,
+  ) async {
+    return contactService.updateProfile(param);
+  }
+
+  @override
+  Future<CallResult<ProfileUpdateEntity>> updateProfileImage(
+    String imagePath,
+  ) async {
+    final response = await contactService.updateProfileImage(imagePath);
+
+    return response;
+    // if (response is Success<ProfileUpdateEntity>) {
+    //   //userCubit.state?.profileImageUrl = response.data.contact.image;
+    // }
   }
 }

@@ -11,6 +11,13 @@ class ManageProfilePage extends StatelessWidget {
 
   static final List<SettingMenu> _menus = <SettingMenu>[
     SettingMenu(
+      title: 'profileJourney_profileEditForm_title'.tr(),
+      icon: Assets.icPerson,
+      onTap: (context) {
+        context.navigateAndPush(AppRoute.editProfile);
+      },
+    ),
+    SettingMenu(
       title: 'profileJourney_manageProfileScreen_skills'.tr(),
       icon: Assets.icMilitaryTech,
       onTap: (context) {

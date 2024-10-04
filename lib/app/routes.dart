@@ -12,6 +12,7 @@ import 'package:kernel_camp/screens/profile_journey/linked_devices/linked_device
 import 'package:kernel_camp/screens/profile_journey/manage_personal_preference/manage_personal_preference_page.dart';
 import 'package:kernel_camp/screens/profile_journey/manage_profile/manage_profile_page.dart';
 import 'package:kernel_camp/screens/profile_journey/manage_user_skills/manage_user_skills_page.dart';
+import 'package:kernel_camp/screens/profile_journey/profile_edit/profile_edit_page.dart';
 import 'package:kernel_camp/screens/splash_journey/splash_page.dart';
 import 'package:kernel_camp/screens/timetracker_journey/timetracker/timetracker_page.dart';
 
@@ -25,6 +26,7 @@ enum AppRoute {
   login(route: "login"),
   dashboard(route: "dashboard"),
   profile(route: "profile"),
+  editProfile(route: "profileEdit"),
   holiday(route: "holiday"),
   timeTracker(route: "time_tracker"),
   timeOffTracker(route: "time_off_tracker"),
@@ -74,6 +76,11 @@ class AppRouter {
       builder: (context, state) => ProfilePage(
         profileId: state.pathParameters["profileId"] ?? "",
       ),
+    ),
+    GoRoute(
+      name: AppRoute.editProfile.route,
+      path: AppRoute.editProfile.route,
+      builder: (context, state) => const ProfileEditPage(),
     ),
     GoRoute(
       name: AppRoute.holiday.route,

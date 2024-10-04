@@ -2,6 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:kernel_camp/data/entity/contact_entity.dart';
 import 'package:kernel_camp/data/entity/contact_list_entity.dart';
 import 'package:kernel_camp/data/entity/expertise_list_entity.dart';
+import 'package:kernel_camp/data/entity/profile_update_entity.dart';
 import 'package:kernel_camp/data/service/model/call_result.dart';
 
 import '../entity/expertise_entity.dart';
@@ -61,5 +62,28 @@ class ContactService extends BaseService {
     } else {
       return {};
     }
+  }
+
+  Future<CallResult<ProfileUpdateEntity>> updateProfile(Map<String, dynamic> param) {
+    final uri = toApiUri("apiv2/profile/update");
+    return safePostApiCall<ProfileUpdateEntity>(
+      uri: uri,
+      params: param,
+      jsonParser: profileUpdateEntityFromJson,
+    );
+  }
+
+  Future<CallResult<ProfileUpdateEntity>> updateProfileImage(String imagePath) {
+    final uri = toApiUri("apiv2/profile/changeAvatar");
+
+    final files = <String, String>{
+      "profile_pic": imagePath,
+    };
+
+    return safeMultipartApiCall<ProfileUpdateEntity>(
+      uri: uri,
+      files: files,
+      jsonParser: profileUpdateEntityFromJson,
+    );
   }
 }

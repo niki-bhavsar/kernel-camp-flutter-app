@@ -114,7 +114,6 @@ class _ChangePasswordViewState extends State<ChangePasswordView> {
               child: Text('filter_submit_button_title'.tr().toUpperCase()),
             ),
           ),
-          const SizedBox(height: 24),
         ],
       ),
     );

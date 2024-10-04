@@ -1,6 +1,6 @@
-import 'package:easy_web_view/easy_web_view.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_widget_from_html/flutter_widget_from_html.dart';
 import 'package:kernel_camp/widget/scaffold_body.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
@@ -12,10 +12,7 @@ class PrivacyPolicyPage extends StatelessWidget {
     final lightMode = Theme.of(context).brightness == Brightness.light;
     var hex = lightMode ? "#1B1C18" : "#E3E3DB";
     if (kIsWeb) {
-      return EasyWebView(
-        src: getHtmlContent(hex),
-        onLoaded: (controller) {},
-      );
+      return HtmlWidget(getHtmlContent(hex));
     }
 
     final controller = WebViewController()

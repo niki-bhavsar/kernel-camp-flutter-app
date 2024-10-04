@@ -2,6 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
+
 import '../../../../data/entity/model/device.dart';
 import '../../../../theme/assets.dart';
 import '../../../../util/intl_util.dart';
@@ -10,8 +11,9 @@ import '../linked_devices_bloc.dart';
 
 class LinkedDevicesCard extends StatelessWidget {
   final Device device;
+  final bool isActive;
 
-  const LinkedDevicesCard({super.key, required this.device});
+  const LinkedDevicesCard({super.key, required this.device, this.isActive = false});
 
   @override
   Widget build(BuildContext context) {
@@ -23,18 +25,45 @@ class LinkedDevicesCard extends StatelessWidget {
     } else {
       strIcon = Assets.icAndroid;
     }
+
     return Card(
         elevation: 0,
         margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
         child: ListTile(
           visualDensity: const VisualDensity(vertical: 1),
           contentPadding: const EdgeInsets.symmetric(horizontal: 8),
-          title: Text(
-            device.deviceHardware ?? "",
-            style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                  fontWeight: FontWeight.w500,
-                  color: Theme.of(context).colorScheme.shadow,
+          title: Row(
+            children: [
+              Text(
+                device.deviceHardware ?? "",
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                      fontWeight: FontWeight.w500,
+                      color: Theme.of(context).colorScheme.shadow,
+                    ),
+              ),
+              const Spacer(),
+              if (isActive)
+                Container(
+                  alignment: Alignment.center,
+                  width: 84,
+                  height: 24,
+                  decoration: BoxDecoration(
+                    border: Border.all(
+                      color: Theme.of(context).colorScheme.surface,
+                      width: 1,
+                    ),
+                    color: Colors.green[400]!,
+                    borderRadius: BorderRadius.circular(100),
+                  ),
+                  child: Text(
+                    "This device",
+                    style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                          fontWeight: FontWeight.w500,
+                          color: Theme.of(context).colorScheme.surface,
+                        ),
+                  ),
                 ),
+            ],
           ),
           subtitle: Text(
             "Last active on ${IntlUtil.convertDateToStingLastAccessTime(device.lastAccessTime) ?? ""}",
@@ -59,7 +88,7 @@ class LinkedDevicesCard extends StatelessWidget {
             ),
           ),
           onTap: () {
-            _showLogoutDialog(context, device);
+            if (!isActive) _showLogoutDialog(context, device);
           },
         ));
   }

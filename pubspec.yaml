@@ -70,7 +70,7 @@ dependencies:
   ## region UI packages
   lottie: ^3.1.1
   webview_flutter: ^4.9.0
-  easy_web_view: ^2.1.0
+  flutter_widget_from_html: ^0.15.2
   sticky_headers: ^0.3.0
   flutter_svg: ^2.0.10+1
   flutter_adaptive_scaffold: ^0.2.6
@@ -78,6 +78,11 @@ dependencies:
   table_calendar: ^3.1.1
   html_unescape: ^2.0.0
   ## endregion
+
+  image_picker: ^1.1.2
+  permission_handler: ^11.3.1
+  image_cropper: ^8.0.2
+  mask_text_input_formatter: ^2.9.0
 
 dev_dependencies:
   flutter_test:
