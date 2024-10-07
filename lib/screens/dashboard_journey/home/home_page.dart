@@ -227,7 +227,6 @@ class _HomeView extends StatelessWidget {
         else
           Card(
             margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
-            elevation: 0,
             clipBehavior: Clip.hardEdge,
             child: InkWell(
               onTap: () {

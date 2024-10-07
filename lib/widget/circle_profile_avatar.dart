@@ -22,7 +22,6 @@ class CircleProfileAvatar extends StatelessWidget {
     return InkWell(
       onTap: onTap,
       child: Card(
-        elevation: 0,
         shape: RoundedRectangleBorder(
           side: BorderSide(color: Colors.grey[200]!, width: size / 24),
           borderRadius: BorderRadius.circular(size / 2),

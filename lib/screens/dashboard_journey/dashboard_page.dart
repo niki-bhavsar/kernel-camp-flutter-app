@@ -7,7 +7,7 @@ import 'package:kernel_camp/firebase/messaging.dart';
 import 'package:kernel_camp/screens/albums_journey/albums_list/albums_page.dart';
 import 'package:kernel_camp/screens/dashboard_journey/home/home_page.dart';
 import 'package:kernel_camp/screens/employee_journey/employee_page.dart';
-import 'package:kernel_camp/screens/setting_journey/setting_page.dart';
+import 'package:kernel_camp/screens/setting_journey/setting/setting_page.dart';
 import 'package:kernel_camp/theme/assets.dart';
 
 class DashboardPage extends StatefulWidget {

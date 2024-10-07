@@ -28,7 +28,6 @@ class ProfileImage extends StatelessWidget {
           child: Card(
             margin: const EdgeInsets.all(8.0),
             clipBehavior: Clip.hardEdge,
-            elevation: 0,
             child: AspectRatio(
               aspectRatio: 1,
               child: Stack(

@@ -11,7 +11,6 @@ class TimeTrackerCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Card(
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-      elevation: 0,
       child: ListTile(
         tileColor: Theme.of(context).colorScheme.onInverseSurface,
         shape: RoundedRectangleBorder(

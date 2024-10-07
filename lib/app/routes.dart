@@ -7,12 +7,13 @@ import 'package:kernel_camp/screens/dashboard_journey/dashboard_page.dart';
 import 'package:kernel_camp/screens/employee_journey/employee_search/employee_search_page.dart';
 import 'package:kernel_camp/screens/holiday_journey/holiday_page.dart';
 import 'package:kernel_camp/screens/notification_journey/notification_page.dart';
-import 'package:kernel_camp/screens/privacy_policy/privacy_policy_page.dart';
 import 'package:kernel_camp/screens/profile_journey/linked_devices/linked_devices_page.dart';
 import 'package:kernel_camp/screens/profile_journey/manage_personal_preference/manage_personal_preference_page.dart';
 import 'package:kernel_camp/screens/profile_journey/manage_profile/manage_profile_page.dart';
 import 'package:kernel_camp/screens/profile_journey/manage_user_skills/manage_user_skills_page.dart';
 import 'package:kernel_camp/screens/profile_journey/profile_edit/profile_edit_page.dart';
+import 'package:kernel_camp/screens/setting_journey/company_policy/company_policy_page.dart';
+import 'package:kernel_camp/screens/setting_journey/privacy_policy/privacy_policy_page.dart';
 import 'package:kernel_camp/screens/splash_journey/splash_page.dart';
 import 'package:kernel_camp/screens/timetracker_journey/timetracker/timetracker_page.dart';
 
@@ -26,7 +27,7 @@ enum AppRoute {
   login(route: "login"),
   dashboard(route: "dashboard"),
   profile(route: "profile"),
-  editProfile(route: "profileEdit"),
+  editProfile(route: "profile-edit"),
   holiday(route: "holiday"),
   timeTracker(route: "time_tracker"),
   timeOffTracker(route: "time_off_tracker"),
@@ -39,7 +40,8 @@ enum AppRoute {
   linkedDevices(route: "linked_devices"),
   managePersonalPreference(route: "manage_personal_preference"),
   searchEmployee(route: "searchEmployee"),
-  privacyPolicy(route: "privacy-policy");
+  privacyPolicy(route: "privacy-policy"),
+  companyPolicy(route: "company-policy");
 
   final String route;
 
@@ -146,6 +148,11 @@ class AppRouter {
       name: AppRoute.notification.route,
       path: AppRoute.notification.route,
       builder: (context, state) => NotificationPage(),
+    ),
+    GoRoute(
+      name: AppRoute.companyPolicy.route,
+      path: AppRoute.companyPolicy.route,
+      builder: (context, state) => const CompanyPolicyPage(),
     ),
   ];
 }

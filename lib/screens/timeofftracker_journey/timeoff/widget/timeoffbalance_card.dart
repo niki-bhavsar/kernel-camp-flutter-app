@@ -28,7 +28,6 @@ class _TimeOffBalanceCardState extends State<TimeOffBalanceCard> {
   Widget build(BuildContext context) {
     return Card(
       color: widget.cardColor,
-      elevation: 0,
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
         child: Row(

@@ -17,6 +17,7 @@ class AppTheme {
       color: lightColorScheme.onSurface,
     ),
     cardTheme: CardTheme(
+      elevation: 0,
       color: lightColorScheme.onInverseSurface,
     ),
     floatingActionButtonTheme: FloatingActionButtonThemeData(
@@ -35,6 +36,7 @@ class AppTheme {
     visualDensity: VisualDensity.standard,
     iconTheme: IconThemeData(color: darkColorScheme.onSurface),
     cardTheme: CardTheme(
+      elevation: 0,
       color: darkColorScheme.onInverseSurface,
     ),
     floatingActionButtonTheme: FloatingActionButtonThemeData(

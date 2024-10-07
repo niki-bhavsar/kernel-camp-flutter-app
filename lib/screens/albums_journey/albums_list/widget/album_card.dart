@@ -26,7 +26,6 @@ class AlbumCard extends StatelessWidget {
         children: [
           Flexible(
             child: Card(
-              elevation: 0,
               color: Theme.of(context).colorScheme.onInverseSurface,
               clipBehavior: Clip.hardEdge,
               margin: EdgeInsets.zero,

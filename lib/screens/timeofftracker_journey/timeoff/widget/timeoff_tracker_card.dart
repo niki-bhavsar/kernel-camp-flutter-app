@@ -11,7 +11,6 @@ class TimeOffTrackerCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
-      elevation: 0,
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       child: ListTile(
         visualDensity: const VisualDensity(vertical: 3),
@@ -75,7 +74,6 @@ class TimeOffTrackerCard extends StatelessWidget {
         ),
         leading: Card(
           color: Theme.of(context).colorScheme.surface,
-          elevation: 0,
           clipBehavior: Clip.hardEdge,
           child: SizedBox(
             width: 64,

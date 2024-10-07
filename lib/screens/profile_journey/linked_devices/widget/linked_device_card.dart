@@ -27,7 +27,6 @@ class LinkedDevicesCard extends StatelessWidget {
     }
 
     return Card(
-        elevation: 0,
         margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
         child: ListTile(
           visualDensity: const VisualDensity(vertical: 1),

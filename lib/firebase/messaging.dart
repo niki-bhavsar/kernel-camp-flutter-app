@@ -59,23 +59,11 @@ class Messaging {
     );
 
     switch (data['action']) {
-      case birthdayNotificationSelf:
-        handler.showGeneralAlert();
-        return;
       case birthdayNotificationOther:
         handler.showOthersBirthdayAlert();
         return;
-      case workAnniversaryNotificationSelf:
-        handler.showGeneralAlert();
-        return;
       case workAnniversaryNotificationOthers:
         handler.showOthersWorkAnniversaryAlert();
-        return;
-      case leaveNotification:
-        handler.showGeneralAlert();
-        return;
-      case holidayNotification:
-        handler.showGeneralAlert();
         return;
       case appUpdateNotification:
         handler.showAppUpdateAlert();

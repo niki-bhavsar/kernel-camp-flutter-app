@@ -43,6 +43,7 @@ base class ContactRepositoryImpl implements ContactRepository {
       sessionPref.setUserName(contact.fullName());
       sessionPref.setUserDepartment(contact.department ?? "");
       sessionPref.setUserAge(IntlUtil.getAge(contact.birthDate) ?? 0);
+      sessionPref.setUserImage(contact.image ?? "");
     }
     return response;
   }

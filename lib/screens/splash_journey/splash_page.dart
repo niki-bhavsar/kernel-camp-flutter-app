@@ -17,7 +17,10 @@ class SplashPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       body: BlocProvider(
-        create: (_) => SplashBloc(GetIt.instance.get<SessionPref>())..add(SplashSetupEvent()),
+        create: (_) => SplashBloc(GetIt.instance.get<SessionPref>())
+          ..add(
+            SplashSetupEvent(),
+          ),
         child: BlocListener<SplashBloc, SplashState>(
           listener: (context, state) {
             if (state is SplashFetchedState) {

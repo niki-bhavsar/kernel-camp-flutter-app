@@ -33,7 +33,6 @@ class _HomeOverviewCardState extends State<HomeOverviewCard> {
       child: Card(
         color: widget.cardColor,
         margin: EdgeInsets.zero,
-        elevation: 0,
         child: Padding(
           padding: const EdgeInsets.all(16),
           child: SingleChildScrollView(

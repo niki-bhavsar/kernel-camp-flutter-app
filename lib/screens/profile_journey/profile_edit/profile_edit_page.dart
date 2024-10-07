@@ -89,7 +89,6 @@ class _ProfileEditFormState extends State<_ProfileEditForm> {
           ),
           const SizedBox(height: 16),
           Card(
-            elevation: 0,
             child: Padding(
               padding: const EdgeInsets.all(16.0),
               child: Column(
@@ -165,7 +164,6 @@ class _ProfileEditFormState extends State<_ProfileEditForm> {
           ),
           const SizedBox(height: 16),
           Card(
-            elevation: 0,
             child: Padding(
               padding: const EdgeInsets.all(16.0),
               child: Column(
@@ -229,18 +227,18 @@ class _ProfileEditFormState extends State<_ProfileEditForm> {
 
   static String? phoneValidator(String? arg) {
     if (arg == null || arg.isEmpty) {
-      return 'common_profileForm_phoneInput_emptyError'.tr();
+      return 'profileJourney_profileEditForm_phoneInput_emptyError'.tr();
     }
 
-    if (arg.length != 10) {
-      return 'common_profileForm_phoneInput_invalidError'.tr();
+    if (arg.length != 12) {
+      return 'profileJourney_profileEditForm_phoneInput_invalidError'.tr();
     }
     return null;
   }
 
   static String? firstNameValidator(String? arg) {
     if (arg == null || arg.isEmpty) {
-      return 'common_profileForm_fNameInput_emptyError'.tr();
+      return 'profileJourney_profileEditForm_fNameInput_emptyError'.tr();
     } else {
       return null;
     }
@@ -248,7 +246,7 @@ class _ProfileEditFormState extends State<_ProfileEditForm> {
 
   static String? lastNameValidator(String? arg) {
     if (arg == null || arg.isEmpty) {
-      return 'common_profileForm_lNameInput_emptyError'.tr();
+      return 'profileJourney_profileEditForm_lNameInput_emptyError'.tr();
     } else {
       return null;
     }

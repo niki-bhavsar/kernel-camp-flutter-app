@@ -107,9 +107,9 @@ class ImagePickerOptionDialog {
 
   static Future<ImageSource?> showImagePicker(BuildContext context) async {
     return ImagePickerOptionDialog(
-      option1Title: 'Capture Now',
+      option1Title: 'Capture',
       option1Icon: Icons.camera_alt_outlined,
-      option2Title: 'Pick from Phone',
+      option2Title: 'Gallery',
       option2Icon: Icons.photo_outlined,
     ).show(context);
   }
