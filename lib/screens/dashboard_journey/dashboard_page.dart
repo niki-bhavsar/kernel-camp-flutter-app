@@ -26,23 +26,28 @@ class _DashboardPageState extends State<DashboardPage> {
 
     messaging.setup();
 
-    // if (Platform.isIOS || Platform.isAndroid) {
+    setupInteractedMessage();
+  }
+
+  Future<void> setupInteractedMessage() async {
     FirebaseMessaging.onMessage.listen((RemoteMessage message) {
       final ctx = context;
       if (ctx.mounted) messaging.onMessage(ctx, message);
     });
+
+    // Get any messages which caused the application to open from a terminated state.
+    final initialMessage = await FirebaseMessaging.instance.getInitialMessage();
+
+    final tmpContext = context;
+    if (initialMessage != null && tmpContext.mounted) {
+      messaging.onMessage(tmpContext, initialMessage);
+    }
 
     // Handle messages when the app is opened from a terminated state
     FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {
       final ctx = context;
       if (ctx.mounted) messaging.onMessage(ctx, message);
     });
-
-    FirebaseMessaging.instance.getInitialMessage().then((RemoteMessage? message) {
-      final ctx = context;
-      if (ctx.mounted) messaging.onMessage(ctx, message);
-    });
-    //  }
   }
 
   @override
