@@ -8,11 +8,10 @@ import 'package:kernel_camp/data/repository/contact_repository.dart';
 import 'package:kernel_camp/firebase/messaging/messaging_handler.dart';
 import 'package:kernel_camp/screens/profile_journey/user_profile/profile_bloc.dart';
 import 'package:kernel_camp/screens/profile_journey/user_profile/widget/profile_card.dart';
+import 'package:kernel_camp/screens/profile_journey/user_profile/widget/profile_state_view.dart';
 import 'package:kernel_camp/theme/assets.dart';
 import 'package:kernel_camp/util/intl_util.dart';
-import 'package:kernel_camp/widget/progress.dart';
 import 'package:kernel_camp/widget/scaffold_body.dart';
-import 'package:kernel_camp/widget/state_view.dart';
 import 'package:lottie/lottie.dart';
 import 'package:share_plus/share_plus.dart';
 
@@ -91,11 +90,13 @@ class _ProfileScaffold extends StatelessWidget {
               body: Builder(
                 builder: (con) {
                   if (state is ProfileResultState) {
+                    var bloc = context.read<ProfileBloc>();
                     return Stack(
                       children: [
                         ProfileView(
                           contact: state.contact,
                           expertise: state.expertise,
+                          showBirthDate: bloc.showBirthDate,
                         ),
                         if (_isBirthdayToday(state.contact))
                           IgnorePointer(child: Lottie.asset(Assets.animBalloons)),
@@ -103,20 +104,9 @@ class _ProfileScaffold extends StatelessWidget {
                           IgnorePointer(child: Lottie.asset(Assets.animCelebration)),
                       ],
                     );
-                  } else if (state is ProfileErrorState) {
-                    return StateView(
-                      title: 'stateView_message'.tr(),
-                      message: state.error,
-                      action: 'tryAgain_button_title'.tr(),
-                      onAction: () {
-                        context.read<ProfileBloc>().add(ProfileFetchEvent(contactId: profileId));
-                      },
-                    );
+                  } else {
+                    return ProfileStateView(state: state, profileId: profileId);
                   }
-                  return ProgressView(
-                    isLoading: state is ProfileLoadingState,
-                    child: const SizedBox(),
-                  );
                 },
               ),
             ),

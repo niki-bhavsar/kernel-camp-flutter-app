@@ -4,18 +4,18 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get_it/get_it.dart';
 import 'package:kernel_camp/app/app_constant.dart';
-import 'package:kernel_camp/app/env.dart';
 import 'package:kernel_camp/app/routes.dart';
 import 'package:kernel_camp/data/repository/setting_repository.dart';
-import 'package:kernel_camp/screens/setting_journey/bloc/setting_event.dart';
-import 'package:kernel_camp/screens/setting_journey/bloc/setting_state.dart';
-import 'package:kernel_camp/screens/setting_journey/setting_bloc.dart';
 import 'package:kernel_camp/theme/assets.dart';
 import 'package:kernel_camp/util/url_launcher_util.dart';
+import 'package:kernel_camp/widget/app_dialog.dart';
 import 'package:kernel_camp/widget/progress.dart';
 import 'package:kernel_camp/widget/scaffold_body.dart';
 
+import 'bloc/setting_event.dart';
+import 'bloc/setting_state.dart';
 import 'model/setting_menu.dart';
+import 'setting_bloc.dart';
 
 class SettingPage extends StatelessWidget {
   const SettingPage({super.key});
@@ -46,7 +46,7 @@ class SettingPage extends StatelessWidget {
       title: 'settingsJourney_settingsScreen_menuCompanyPolicy'.tr(),
       icon: Assets.icHardDrive,
       onTap: (context) {
-        UrlLauncherUtil.openUrl(Environment.companyPolicyUrl);
+        context.navigateAndPush(AppRoute.companyPolicy);
       },
     ),
     SettingMenu(
@@ -60,7 +60,15 @@ class SettingPage extends StatelessWidget {
       title: 'settingsJourney_settingsScreen_menuLogout'.tr(),
       icon: Assets.icLogout,
       onTap: (context) {
-        _showLogoutDialog(context);
+        AppDialog(
+          title: 'settingsJourney_logoutDialog_title'.tr(),
+          message: 'settingsJourney_logoutDialog_message'.tr(),
+          positiveText: 'action_ok'.tr(),
+          negativeText: 'action_cancel'.tr(),
+          onPositiveClick: () {
+            context.read<SettingBloc>().add(LogoutClickEvent());
+          },
+        ).show(context);
       },
     )
   ];
@@ -109,45 +117,6 @@ class SettingPage extends StatelessWidget {
   }
 }
 
-Future<void> _showLogoutDialog(BuildContext rootContext) {
-  return showDialog<void>(
-    context: rootContext,
-    builder: (BuildContext context) {
-      return AlertDialog(
-        title: Text(
-          'settingsJourney_logoutDialog_title'.tr(),
-          style: Theme.of(context).textTheme.titleMedium,
-        ),
-        content: Text(
-          'settingsJourney_logoutDialog_message'.tr(),
-          style: Theme.of(context).textTheme.bodyMedium,
-        ),
-        actions: <Widget>[
-          TextButton(
-            style: TextButton.styleFrom(
-              textStyle: Theme.of(context).textTheme.labelLarge,
-            ),
-            child: Text('dialog_button_labelCancel'.tr().toUpperCase()),
-            onPressed: () {
-              Navigator.of(context).pop();
-            },
-          ),
-          TextButton(
-            style: TextButton.styleFrom(
-              textStyle: Theme.of(context).textTheme.labelLarge,
-            ),
-            child: Text('dialog_button_labelOK'.tr().toUpperCase()),
-            onPressed: () {
-              Navigator.of(context).pop();
-              rootContext.read<SettingBloc>().add(LogoutClickEvent());
-            },
-          ),
-        ],
-      );
-    },
-  );
-}
-
 class SettingMenuCard extends StatelessWidget {
   final SettingMenu settingMenu;
 
@@ -155,6 +124,7 @@ class SettingMenuCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final icon = settingMenu.icon;
     return ListTile(
       tileColor: Theme.of(context).colorScheme.onInverseSurface,
       shape: RoundedRectangleBorder(
@@ -169,21 +139,23 @@ class SettingMenuCard extends StatelessWidget {
         style: Theme.of(context).textTheme.titleMedium,
       ),
       trailing: const Icon(Icons.navigate_next_rounded),
-      leading: CircleAvatar(
-        backgroundColor: Theme.of(context).colorScheme.primaryContainer,
-        child: Padding(
-          padding: const EdgeInsets.all(8.0),
-          child: SvgPicture.asset(
-            settingMenu.icon,
-            width: 24,
-            height: 24,
-            colorFilter: ColorFilter.mode(
-              Theme.of(context).colorScheme.onSurface,
-              BlendMode.srcIn,
+      leading: icon == null
+          ? null
+          : CircleAvatar(
+              backgroundColor: Theme.of(context).colorScheme.primaryContainer,
+              child: Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: SvgPicture.asset(
+                  icon,
+                  width: 24,
+                  height: 24,
+                  colorFilter: ColorFilter.mode(
+                    Theme.of(context).colorScheme.onSurface,
+                    BlendMode.srcIn,
+                  ),
+                ),
+              ),
             ),
-          ),
-        ),
-      ),
       onTap: () {
         settingMenu.onTap(context);
       },

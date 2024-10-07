@@ -8,6 +8,12 @@ class ScaffoldBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    String backgroundImage = "";
+    if (isDarkMode(context)) {
+      backgroundImage = Assets.imgBackgroundDark;
+    } else {
+      backgroundImage = Assets.imgBackground;
+    }
     return Scaffold(
       body: Stack(
         children: [
@@ -15,7 +21,7 @@ class ScaffoldBody extends StatelessWidget {
             width: double.infinity,
             height: double.infinity,
             child: Image.asset(
-              Assets.imgBackground,
+              backgroundImage,
               fit: BoxFit.cover,
             ),
           ),
@@ -24,4 +30,6 @@ class ScaffoldBody extends StatelessWidget {
       ),
     );
   }
+
+  bool isDarkMode(BuildContext context) => Theme.of(context).brightness == Brightness.dark;
 }

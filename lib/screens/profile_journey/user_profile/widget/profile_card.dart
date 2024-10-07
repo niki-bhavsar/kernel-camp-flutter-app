@@ -15,12 +15,10 @@ import 'profile_image.dart';
 class ProfileView extends StatelessWidget {
   final Contact contact;
   final List<Expertise> expertise;
+  final bool showBirthDate;
 
-  const ProfileView({
-    super.key,
-    required this.contact,
-    required this.expertise,
-  });
+  const ProfileView(
+      {super.key, required this.contact, required this.expertise, required this.showBirthDate});
 
   @override
   Widget build(BuildContext context) {
@@ -38,6 +36,7 @@ class ProfileView extends StatelessWidget {
           ),
         _ProfileCompanyInfo(
           contact: contact,
+          showBirthDate: showBirthDate,
         ),
         if (expertise.isNotEmpty)
           _ProfileExpertise(
@@ -100,8 +99,6 @@ class _ProfileHeader extends StatelessWidget {
       ),
     );
   }
-
-
 }
 
 class _ProfileContactInfo extends StatelessWidget {
@@ -193,8 +190,8 @@ class _ProfileEmergencyContactInfo extends StatelessWidget {
 
 class _ProfileCompanyInfo extends StatelessWidget {
   final Contact contact;
-
-  const _ProfileCompanyInfo({required this.contact});
+  final bool showBirthDate;
+  const _ProfileCompanyInfo({required this.contact, required this.showBirthDate});
 
   @override
   Widget build(BuildContext context) {
@@ -212,7 +209,9 @@ class _ProfileCompanyInfo extends StatelessWidget {
             if (contact.birthDate != null)
               _ProfileListTile(
                 title: 'profileJourney_profileScreen_sinceOnEarth'.tr(),
-                subtitle: IntlUtil.formatBirthDate(contact.birthDate) ?? "",
+                subtitle: showBirthDate == true
+                    ? IntlUtil.formatBirthDateWithYear(contact.birthDate) ?? ""
+                    : IntlUtil.formatBirthDate(contact.birthDate) ?? "",
                 icon: Assets.icCake,
               ),
             if (contact.hireDate != null)

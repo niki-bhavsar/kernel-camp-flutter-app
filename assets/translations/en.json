@@ -1,7 +1,15 @@
 {
   "app_name":"Kernel Camp",
-  "dialog_button_labelCancel":"Cancel",
-  "dialog_button_labelOK":"Okay",
+  "action_open_settings" : "Open settings",
+  "action_ok":"Okay",
+  "action_cancel":"Cancel",
+
+  "imagePicker_cameraPermissionDenied_title" : "Camera access needed",
+  "imagePicker_captureImagePermissionDenied_message" : "To capture profile photo, allow access to your camera",
+  "imagePicker_photoPermissionDenied_title" : "Photos access needed",
+  "imagePicker_pickImagePermissionDenied_message" : "To select profile photo, allow access to your photo album",
+  "imagePicker_imageFormat_notSupportedError" : "Please select jpg or png image.",
+
   "common_networkError_title":"No internet connection",
   "stateView_message":"Something went wrong!",
   "tryAgain_button_title":"Try Again",
@@ -9,6 +17,7 @@
   "filter_submit_button_title":"Submit",
   "delete_button_title":"Delete",
   "action_try_again": "Try Again",
+  "noData_message":"No data Found",
   "authJourney_loginScreen_title":"Login to your account",
   "authJourney_loginScreen_button_labelLogin":"Login",
   "authJourney_loginScreen_loginForm_hintEmail":"Email",
@@ -67,6 +76,18 @@
   "profileJourney_profileScreen_novice":"Novice",
   "profileJourney_profileScreen_learning":"Learning",
   "profileJourney_profileScreen_copyText":"Copied to your clipboard!",
+  "profileJourney_profileEditForm_fNameInput_hint":"First Name",
+  "profileJourney_profileEditForm_lNameInput_hint":"Last Name",
+  "profileJourney_profileEditForm_phoneInput_hint":"Phone Number",
+  "profileJourney_profileEditForm_addressInput_hint":"Address",
+  "profileJourney_profileEditForm_nameInput_hint":"Name",
+  "profileJourney_profileEditForm_relationInput_hint":"Relation",
+  "profileJourney_profileEditForm_phoneInput_emptyError":"Please enter phone number",
+  "profileJourney_profileEditForm_phoneInput_invalidError":"Please enter valid phone number",
+  "profileJourney_profileEditForm_fNameInput_emptyError":"Please enter first name",
+  "profileJourney_profileEditForm_lNameInput_emptyError":"Please enter last name",
+
+  "profileJourney_profileEditForm_title":"Edit Profile",
   "timeOffJourney_addTimeOffScreen_title":"Apply Time Off",
   "timeOffJourney_addTimeOffScreen_leaveType":"Leave Type",
   "timeOffJourney_addTimeOffScreen_fullDay":"Full Day",
@@ -124,6 +145,7 @@
   "profileJourney_manageProfileScreen_info":"Personal Information",
   "profileJourney_manageProfileScreen_skills":"Manage Skills",
   "profileJourney_manageProfileScreen_preferences":"Personal Preferences",
+  "profileJourney_manageProfileScreen_linkedDevice":"Linked Devices",
   "profileJourney_manageSkills_saveButton_title":"Save",
   "profileJourney_manageProfileScreen_skills_successMessage":"Expertises/Specialities saved successfully",
   "profileJourney_manageProfileScreen_changePassword":"Change Password",
@@ -135,6 +157,9 @@
   "profileJourney_changePasswordScreen_confirmPassword_validation":"Please enter confirm password",
   "profileJourney_changePasswordScreen_password_match":"Password does not match",
   "profileJourney_changePasswordScreen_success_message":"Password updated successfully.",
+  "profileJourney_managePreferenceScreen_secreteMessage":"Your secret is with me.",
+  "profileJourney_managePreferenceScreen_displayYear":"Display my birth year",
+
   "albumsJourney_albumsScreen_title":"Albums",
   "albumsJourney_albumsScreen_noData":"No albums Found",
   "albumsJourney_addAlbums_title":"Add Albums",
@@ -167,7 +192,10 @@
   "notificationJourney_deleteAllNotificationdialog_title":"Remove Notifications",
   "notificationJourney_deleteNotificationDialog_message":"Are you sure you want to delete all notification?",
   "notificationJourney_notification_nofound":"No notifications Found.",
-  "dialog_button_labelYes":"Yes"
-
-
+  "dialog_button_labelYes":"Yes",
+  "dialog_button_labelOK":"Okay",
+  "dialog_button_labelCancel":"Cancel",
+  "profileJourney_linkedDeviceScreen_noData":"No linked devices Found",
+  "profileJourney_linkedDeviceScreen_removeDevice_title": "Remove Device",
+  "profileJourney_linkedDeviceScreen_removeDevice_message":"Are you sure you want to remove active session from"
 }

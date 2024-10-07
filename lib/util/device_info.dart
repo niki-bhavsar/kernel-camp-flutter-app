@@ -5,7 +5,6 @@ import 'package:firebase_app_installations/firebase_app_installations.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:get_it/get_it.dart';
 import 'package:kernel_camp/data/preference/session_pref.dart';
-import 'package:logging/logging.dart';
 
 class DeviceInfo {
   static Future<String> getId() async {
@@ -58,19 +57,5 @@ class DeviceInfo {
       return "${iosInfo.systemVersion}+${iosInfo.systemVersion}";
     }
     return "";
-  }
-
-  static Future printDeviceInfo() async {
-    DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
-    if (kIsWeb) {
-      WebBrowserInfo webBrowserInfo = await deviceInfo.webBrowserInfo;
-      Logger.root.fine(webBrowserInfo.data);
-    } else if (Platform.isAndroid) {
-      AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
-      Logger.root.fine(androidInfo.data);
-    } else if (Platform.isIOS) {
-      IosDeviceInfo iosInfo = await deviceInfo.iosInfo;
-      Logger.root.fine(iosInfo.data);
-    }
   }
 }

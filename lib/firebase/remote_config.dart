@@ -47,4 +47,6 @@ class RemoteConfig {
   String? getPrivilegeAlbumAccess() => _firebaseRemoteConfig.getString('manage_album_access');
 
   String? getCompanyPoliciesUrl() => _firebaseRemoteConfig.getString('company_policy');
+
+  String? getCompanyPolicies() => _firebaseRemoteConfig.getString('company_policies');
 }

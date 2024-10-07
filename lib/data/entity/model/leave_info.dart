@@ -81,46 +81,18 @@ class LeaveInfo {
         lwp: convertToString(json["lwp"]),
         usedCasualLeave: convertToString(json["used_casual_leaves"]),
         casualLeave: parseValue(json["casual_leave"]),
-        //json["casual_leave"] == null ? null : double.parse(json["casual_leave"]),
         sickLeave: parseValue(json["sick_leave"]),
-        //json["sick_leave"] == null ? null : double.parse(json["sick_leave"]),
         usedSickLeave: parseValue(json["used_sick_leaves"]),
-        // json["used_sick_leaves"] == null ? null : (json["used_sick_leaves"] as num).toDouble(),
         pendingSickLeaves: parseValue(json["pending_sick_leaves"]),
-        //json["pending_sick_leaves"] == null
-        //? null
-        //: (json["pending_sick_leaves"] as num).toDouble(),
         pendingPaidLeaves: parseValue(json["pending_paid_leaves"]),
-        //json["pending_paid_leaves"] == null
-        // ? null
-        // : (json["pending_paid_leaves"] as num).toDouble(),
-
         pendingCasualLeave: parseValue(json["pending_casual_leaves"]),
-        //json["pending_casual_leaves"] == null
-        // ? null : double.parse(json["pending_casual_leaves"]),
         totalLeaves: parseValue(json["total_leaves"]),
-        //json["total_leaves"] == null ? null : (json["total_leaves"] as num).toDouble(),
         totalUsed: parseValue(json["total_used"]),
-        //json["total_used"] == null ? null : (json["total_used"] as num).toDouble(),
         totalPending: parseValue(json["total_pending"]),
-        // json["total_pending"] == null ? null : (json["total_pending"] as num).toDouble(),
         availableSickLeaves: parseValue(json["available_sick_leaves"]),
-        //json["available_sick_leaves"] == null
-        // ? null
-        // : (json["available_sick_leaves"] as num).toDouble(),
         availablePaidLeaves: parseValue(json["available_paid_leaves"]),
-        //json["available_paid_leaves"] == null
-        // ? null
-        // : (json["available_paid_leaves"] as num).toDouble(),
         availableCasualLeave: parseValue(json["available_casual_leaves"]),
-        //json["available_casual_leaves"] == null
-        // ? null
-        // : (json["available_casual_leaves"] as num).toDouble(),
         availableBalance: parseValue(json["available_balance"]),
-        //json["available_balance"] == null
-        // ? null
-        // : (json["available_balance"] as num).toDouble(),
         totalAvailable: parseValue(json["total_available"]),
-        //  json["total_available"] == null ? null : (json["total_available"] as num).toDouble(),
       );
 }

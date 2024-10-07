@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../data/entity/model/calendar_event.dart';
+import '../../../data/entity/model/calendar_event.dart';
 
 class CalendarListPage extends StatelessWidget {
   final ValueNotifier<List<CalendarEvent>> selectedEvents;

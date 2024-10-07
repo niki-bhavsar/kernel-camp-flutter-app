@@ -8,6 +8,7 @@ class SessionPrefImpl implements SessionPref {
   static const String _authToken = 'session.auth_token';
 
   static const String _userId = 'session.user_id';
+  static const String _userAge = 'session.user_age';
   static const String _userName = 'session.user_name';
   static const String _userImage = 'session.user_image';
   static const String _userDepartment = 'session.user_department';
@@ -35,6 +36,7 @@ class SessionPrefImpl implements SessionPref {
     prefs.remove(_userName);
     prefs.remove(_userImage);
     prefs.remove(_userDepartment);
+    prefs.remove(_userAge);
   }
 
   @override
@@ -55,6 +57,16 @@ class SessionPrefImpl implements SessionPref {
   @override
   String getUserId() {
     return prefs.getString(_userId) ?? "";
+  }
+
+  @override
+  setUserAge(int age) {
+    prefs.setInt(_userAge, age);
+  }
+
+  @override
+  int getUserAge() {
+    return prefs.getInt(_userAge) ?? 0;
   }
 
   @override

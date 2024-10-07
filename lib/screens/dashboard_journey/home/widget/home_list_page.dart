@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:kernel_camp/app/routes.dart';
-import 'package:kernel_camp/screens/calendar_journey/calendar_list_page.dart';
+import 'package:kernel_camp/screens/calendar_journey/widget/calendar_list_page.dart';
 
 import '../../../../data/entity/model/calendar_event.dart';
 

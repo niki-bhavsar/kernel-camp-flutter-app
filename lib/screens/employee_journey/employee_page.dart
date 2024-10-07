@@ -9,11 +9,11 @@ import 'package:kernel_camp/data/repository/contact_repository.dart';
 import 'package:kernel_camp/screens/employee_journey/bloc/employee_event.dart';
 import 'package:kernel_camp/screens/employee_journey/bloc/employee_state.dart';
 import 'package:kernel_camp/screens/employee_journey/employee_bloc.dart';
+import 'package:kernel_camp/screens/employee_journey/widget/employee_state_view.dart';
 import 'package:kernel_camp/theme/assets.dart';
-import 'package:kernel_camp/widget/circle_profile_avatar.dart';
-import 'package:kernel_camp/widget/progress.dart';
 import 'package:kernel_camp/widget/scaffold_body.dart';
-import 'package:kernel_camp/widget/state_view.dart';
+
+import 'employee_search/widget/emplyee_card.dart';
 
 class EmployeePage extends StatelessWidget {
   const EmployeePage({super.key});
@@ -38,7 +38,7 @@ class _EmployeeScaffold extends StatelessWidget {
       child: Scaffold(
         backgroundColor: Colors.transparent,
         appBar: AppBar(
-          title: const Text('Employees'),
+          title: Text('dashboardJourney_tabEmployee_title'.tr()),
           centerTitle: false,
           forceMaterialTransparency: true,
           automaticallyImplyLeading: false,
@@ -66,20 +66,13 @@ class _EmployeeScaffold extends StatelessWidget {
             }
           },
           builder: (context, state) {
-            if (state is EmployeeResultState) {
+            if (state is EmployeeResultState && state.contacts.isNotEmpty) {
               return _EmployeeList(
                 contacts: state.contacts,
               );
-            } else if (state is EmployeeErrorState) {
-              return StateView(
-                title: 'stateView_message'.tr(),
-                message: state.error,
-              );
+            } else {
+              return EmployeeStateView(state: state);
             }
-            return ProgressView(
-              isLoading: state is EmployeeLoadingState,
-              child: const SizedBox(),
-            );
           },
         ),
       ),
@@ -98,45 +91,11 @@ class _EmployeeList extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 12),
       itemCount: contacts.length,
       itemBuilder: (BuildContext context, int index) {
-        return _EmployeeCard(contact: contacts[index]);
+        return EmployeeCard(contact: contacts[index]);
       },
       separatorBuilder: (context, index) {
         return const SizedBox(height: 8);
       },
-    );
-  }
-}
-
-class _EmployeeCard extends StatelessWidget {
-  final Contact contact;
-
-  const _EmployeeCard({required this.contact});
-
-  @override
-  Widget build(BuildContext context) {
-    return Card(
-      elevation: 0,
-      child: ListTile(
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-        ),
-        contentPadding: const EdgeInsets.symmetric(horizontal: 12),
-        title: Text(
-          contact.fullName(),
-          style: Theme.of(context).textTheme.titleSmall,
-        ),
-        subtitle: Text(
-          "${contact.userRole ?? ""}\t|\t${contact.department ?? ""}",
-          style: Theme.of(context).textTheme.bodySmall,
-        ),
-        leading: CircleProfileAvatar(
-          size: 48,
-          imageUrl: contact.image,
-        ),
-        onTap: () {
-          context.navigateAndPush2(AppRoute.profile, contact.id.toString());
-        },
-      ),
     );
   }
 }

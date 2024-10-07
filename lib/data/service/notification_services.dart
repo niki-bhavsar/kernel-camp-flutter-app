@@ -6,12 +6,12 @@ import '../preference/session_pref.dart';
 import 'base_service.dart';
 
 class NotificationServices extends BaseService {
-  final FirebaseFirestore _firestore = FirebaseFirestore.instance;
+  final FirebaseFirestore _fireStore = FirebaseFirestore.instance;
 
   Future<List<Notification>> getNotifications() async {
     final sessionPref = GetIt.instance.get<SessionPref>();
     String userId = sessionPref.getUserId();
-    final querySnapshot = await _firestore
+    final querySnapshot = await _fireStore
         .collection('notifications')
         .where('user_id', isEqualTo: userId)
         .orderBy("created_at", descending: true)
@@ -28,7 +28,7 @@ class NotificationServices extends BaseService {
     String userId = sessionPref.getUserId();
 
     QuerySnapshot querySnapshot =
-        await _firestore.collection('notifications').where('user_id', isEqualTo: userId).get();
+        await _fireStore.collection('notifications').where('user_id', isEqualTo: userId).get();
 
     for (QueryDocumentSnapshot doc in querySnapshot.docs) {
       await doc.reference.delete();

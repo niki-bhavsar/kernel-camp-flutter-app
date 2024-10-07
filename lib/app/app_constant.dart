@@ -9,4 +9,10 @@ class AppConstant {
 
   static const int fullDayHours = 8;
   static const int halfDayHours = 4;
+
+  static const supportedImageFormats = [
+    "jpg",
+    "jpeg",
+    "png",
+  ];
 }

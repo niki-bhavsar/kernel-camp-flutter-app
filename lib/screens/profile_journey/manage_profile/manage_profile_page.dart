@@ -1,8 +1,8 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:kernel_camp/app/routes.dart';
-import 'package:kernel_camp/screens/setting_journey/model/setting_menu.dart';
-import 'package:kernel_camp/screens/setting_journey/setting_page.dart';
+import 'package:kernel_camp/screens/setting_journey/setting/model/setting_menu.dart';
+import 'package:kernel_camp/screens/setting_journey/setting/setting_page.dart';
 import 'package:kernel_camp/theme/assets.dart';
 import 'package:kernel_camp/widget/scaffold_body.dart';
 
@@ -10,13 +10,13 @@ class ManageProfilePage extends StatelessWidget {
   const ManageProfilePage({super.key});
 
   static final List<SettingMenu> _menus = <SettingMenu>[
-    // SettingMenu(
-    //   title: 'profileJourney_manageProfileScreen_preferences'.tr(),
-    //   icon: Assets.icPreference,
-    //   onTap: (context) {
-    //     context.navigateAndPush(AppRoute.managePersonalPreference);
-    //   },
-    // ),
+    SettingMenu(
+      title: 'profileJourney_profileEditForm_title'.tr(),
+      icon: Assets.icPerson,
+      onTap: (context) {
+        context.navigateAndPush(AppRoute.editProfile);
+      },
+    ),
     SettingMenu(
       title: 'profileJourney_manageProfileScreen_skills'.tr(),
       icon: Assets.icMilitaryTech,
@@ -29,6 +29,20 @@ class ManageProfilePage extends StatelessWidget {
       icon: Assets.icPassword,
       onTap: (context) {
         context.navigateAndPush(AppRoute.changePassword);
+      },
+    ),
+    SettingMenu(
+      title: 'profileJourney_manageProfileScreen_linkedDevice'.tr(),
+      icon: Assets.icLinkedDevice,
+      onTap: (context) {
+        context.navigateAndPush(AppRoute.linkedDevices);
+      },
+    ),
+    SettingMenu(
+      title: 'profileJourney_manageProfileScreen_preferences'.tr(),
+      icon: Assets.icPreference,
+      onTap: (context) {
+        context.navigateAndPush(AppRoute.managePersonalPreference);
       },
     ),
   ];

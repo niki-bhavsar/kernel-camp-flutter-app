@@ -11,6 +11,10 @@ abstract interface class SessionPref {
 
   String getUserId();
 
+  setUserAge(int age);
+
+  int getUserAge();
+
   setUserName(String name);
 
   String getUserName();
