@@ -64,8 +64,8 @@ android {
 
         production {
             applicationId "com.kernelequity.camp"
-            versionCode 5
-            versionName "1.1.1"
+            versionCode 6
+            versionName "1.2.0"
 
             manifestPlaceholders = [appName: "Kernel Camp"]
         }
