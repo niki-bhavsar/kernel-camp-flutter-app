@@ -20,6 +20,10 @@ flutter build appbundle --release --flavor production
 ```
 
 ```sh
+flutter run --release --flavor production
+```
+
+```sh
 flutter build web --dart-define-from-file=.env/prod.json
 ```
 ```sh
