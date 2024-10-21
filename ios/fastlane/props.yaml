@@ -6,3 +6,4 @@ configurations:
     provisioning_profile_appstore: Kernel Camp - App Store
     provisioning_profile_firebase: Kernel Camp - Firebase
     ipa_path: Runner.ipa
+    app_store_link: https://testflight.apple.com/join/SdBFscu7

@@ -2,7 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:kernel_camp/app/env.dart';
 import 'package:kernel_camp/screens/setting_journey/setting/model/setting_menu.dart';
-import 'package:kernel_camp/screens/setting_journey/setting/setting_page.dart';
+import 'package:kernel_camp/screens/setting_journey/setting/widget/setting_menu_card.dart';
 import 'package:kernel_camp/util/url_launcher_util.dart';
 import 'package:kernel_camp/widget/scaffold_body.dart';
 
@@ -25,7 +25,7 @@ class CompanyPolicyPage extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 16),
           itemCount: keys.length,
           itemBuilder: (BuildContext context, int index) {
-            var key = keys.elementAt(index);
+            String key = keys.elementAt(index);
             return SettingMenuCard(
               settingMenu: SettingMenu(
                 title: key,

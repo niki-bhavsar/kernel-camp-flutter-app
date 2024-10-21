@@ -10,6 +10,7 @@ class AppTheme {
     fontFamily: AppTypography.defaultFont,
     textTheme: AppTypography.textTheme,
     filledButtonTheme: _filledButtonTheme,
+    outlinedButtonTheme: _outlinedButtonTheme,
     inputDecorationTheme: _inputDecorationTheme,
     listTileTheme: _listTileThemeData,
     visualDensity: VisualDensity.standard,
@@ -31,6 +32,7 @@ class AppTheme {
     fontFamily: AppTypography.defaultFont,
     textTheme: AppTypography.textTheme,
     filledButtonTheme: _filledButtonTheme,
+    outlinedButtonTheme: _outlinedButtonTheme,
     inputDecorationTheme: _inputDecorationTheme,
     listTileTheme: _listTileThemeData,
     visualDensity: VisualDensity.standard,
@@ -51,6 +53,24 @@ class AppTheme {
   );
 
   static final FilledButtonThemeData _filledButtonTheme = FilledButtonThemeData(
+    style: ButtonStyle(
+      shape: WidgetStateProperty.all<RoundedRectangleBorder>(
+        const RoundedRectangleBorder(borderRadius: _defaultBorderRadius),
+      ),
+      padding: WidgetStateProperty.all<EdgeInsetsGeometry>(
+        const EdgeInsets.all(20), //28
+      ),
+      textStyle: WidgetStateProperty.all<TextStyle>(
+        const TextStyle(
+          fontWeight: FontWeight.w600,
+          fontSize: 14,
+          letterSpacing: 1.5,
+        ),
+      ),
+    ),
+  );
+
+  static final OutlinedButtonThemeData _outlinedButtonTheme = OutlinedButtonThemeData(
     style: ButtonStyle(
       shape: WidgetStateProperty.all<RoundedRectangleBorder>(
         const RoundedRectangleBorder(borderRadius: _defaultBorderRadius),

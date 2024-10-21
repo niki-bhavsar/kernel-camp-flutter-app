@@ -21,17 +21,14 @@ class AppIconButton extends StatelessWidget {
       visualDensity: VisualDensity.compact,
       icon: Container(
         decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          border: Border.all(
-            color: color ?? Theme.of(context).primaryColor,
-            width: 1,
-          ),
+          borderRadius: BorderRadius.circular(16),
+          color: Theme.of(context).colorScheme.primary.withAlpha(50),
         ),
         margin: const EdgeInsets.symmetric(horizontal: 4),
-        padding: const EdgeInsets.all(8),
+        padding: const EdgeInsets.all(12),
         child: Icon(
           icon,
-          size: 24,
+          size: 20,
           color: color ?? Theme.of(context).primaryColor,
           semanticLabel: semanticLabel,
         ),

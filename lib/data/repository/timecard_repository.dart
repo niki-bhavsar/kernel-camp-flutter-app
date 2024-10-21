@@ -11,6 +11,7 @@ abstract interface class TimeCardRepository {
     String startDate,
     String endDate,
     String projectId,
+    String userId,
   );
 
   Future<CallResult<ProjectListEntity>> getProjects();
@@ -39,8 +40,9 @@ base class TimeCardRepositoryImpl implements TimeCardRepository {
     String startDate,
     String endDate,
     String projectId,
+    String userId,
   ) {
-    return timeCardService.getTimeCardData(startDate, endDate, projectId);
+    return timeCardService.getTimeCardData(startDate, endDate, projectId, userId);
   }
 
   @override
