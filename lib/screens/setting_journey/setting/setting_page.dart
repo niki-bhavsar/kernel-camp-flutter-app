@@ -1,7 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get_it/get_it.dart';
 import 'package:kernel_camp/app/app_constant.dart';
 import 'package:kernel_camp/app/routes.dart';
@@ -16,6 +15,7 @@ import 'bloc/setting_event.dart';
 import 'bloc/setting_state.dart';
 import 'model/setting_menu.dart';
 import 'setting_bloc.dart';
+import 'widget/setting_menu_card.dart';
 
 class SettingPage extends StatelessWidget {
   const SettingPage({super.key});
@@ -36,13 +36,6 @@ class SettingPage extends StatelessWidget {
       },
     ),
     SettingMenu(
-      title: 'settingsJourney_settingsScreen_menuAboutKernel'.tr(),
-      icon: Assets.icInfo,
-      onTap: (context) {
-        UrlLauncherUtil.openUrl(AppConstant.aboutKernelCampUrl);
-      },
-    ),
-    SettingMenu(
       title: 'settingsJourney_settingsScreen_menuCompanyPolicy'.tr(),
       icon: Assets.icHardDrive,
       onTap: (context) {
@@ -50,10 +43,17 @@ class SettingPage extends StatelessWidget {
       },
     ),
     SettingMenu(
+      title: 'settingsJourney_settingsScreen_menuAboutKernel'.tr(),
+      icon: Assets.icInfo,
+      onTap: (context) {
+        UrlLauncherUtil.openUrl(AppConstant.aboutKernelCampUrl);
+      },
+    ),
+    SettingMenu(
       title: 'settingsJourney_settingsScreen_menuPrivacyPolicy'.tr(),
       icon: Assets.icEncrypted,
       onTap: (context) {
-        context.navigateAndPush(AppRoute.privacyPolicy);
+        UrlLauncherUtil.openUrl(AppConstant.privacyPolicyUrl);
       },
     ),
     SettingMenu(
@@ -113,52 +113,6 @@ class SettingPage extends StatelessWidget {
           ),
         ),
       ),
-    );
-  }
-}
-
-class SettingMenuCard extends StatelessWidget {
-  final SettingMenu settingMenu;
-
-  const SettingMenuCard({super.key, required this.settingMenu});
-
-  @override
-  Widget build(BuildContext context) {
-    final icon = settingMenu.icon;
-    return ListTile(
-      tileColor: Theme.of(context).colorScheme.onInverseSurface,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
-      ),
-      contentPadding: const EdgeInsets.symmetric(
-        horizontal: 16,
-        vertical: 8,
-      ),
-      title: Text(
-        settingMenu.title,
-        style: Theme.of(context).textTheme.titleMedium,
-      ),
-      trailing: const Icon(Icons.navigate_next_rounded),
-      leading: icon == null
-          ? null
-          : CircleAvatar(
-              backgroundColor: Theme.of(context).colorScheme.primaryContainer,
-              child: Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: SvgPicture.asset(
-                  icon,
-                  width: 24,
-                  height: 24,
-                  colorFilter: ColorFilter.mode(
-                    Theme.of(context).colorScheme.onSurface,
-                    BlendMode.srcIn,
-                  ),
-                ),
-              ),
-            ),
-      onTap: () {
-        settingMenu.onTap(context);
-      },
     );
   }
 }

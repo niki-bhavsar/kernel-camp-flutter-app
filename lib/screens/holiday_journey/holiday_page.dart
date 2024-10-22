@@ -9,6 +9,7 @@ import 'package:kernel_camp/data/repository/setting_repository.dart';
 import 'package:kernel_camp/screens/holiday_journey/widget/holiday_card.dart';
 import 'package:kernel_camp/screens/holiday_journey/widget/holiday_state_view.dart';
 import 'package:kernel_camp/theme/assets.dart';
+import 'package:kernel_camp/widget/app_icon_button.dart';
 import 'package:kernel_camp/widget/scaffold_body.dart';
 import 'bloc/holiday_event.dart';
 import 'bloc/holiday_state.dart';
@@ -47,7 +48,7 @@ class _HolidayScaffold extends StatelessWidget {
         title: Text('holidayJourney_holidayScreen_title'.tr()),
         centerTitle: false,
         actions: [
-          IconButton(
+          AppIconButton(
             onPressed: () async {
               final result = await _modalBottomSheetMenu(context);
               if (result != null) {
@@ -59,13 +60,9 @@ class _HolidayScaffold extends StatelessWidget {
                 context.read<HolidayBloc>().add(HolidayFetchEvent(filters: filter));
               }
             },
-            icon: SvgPicture.asset(
-              Assets.icFilter,
-              width: 24,
-              height: 24,
-              colorFilter: ColorFilter.mode(Theme.of(context).colorScheme.primary, BlendMode.srcIn),
-            ),
+            icon: Icons.tune_rounded,
           ),
+          SizedBox(width: 16),
         ],
       ),
       body: BlocConsumer<HolidayBloc, HolidayState>(

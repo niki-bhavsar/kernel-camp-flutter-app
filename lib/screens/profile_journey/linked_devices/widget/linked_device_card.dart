@@ -2,6 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:kernel_camp/widget/app_dialog.dart';
 
 import '../../../../data/entity/model/device.dart';
 import '../../../../theme/assets.dart';
@@ -93,47 +94,15 @@ class LinkedDevicesCard extends StatelessWidget {
   }
 
   Future<void> _showLogoutDialog(BuildContext rootContext, Device device) {
-    return showDialog<void>(
-      context: rootContext,
-      builder: (BuildContext context) {
-        return AlertDialog(
-          title: Text(
-            'profileJourney_linkedDeviceScreen_removeDevice_title'.tr(),
-            style: Theme.of(context).textTheme.titleMedium,
-          ),
-          content: Text(
-            '${'profileJourney_linkedDeviceScreen_removeDevice_message'.tr()} "${device.deviceHardware}"?',
-            style: Theme.of(context).textTheme.bodyMedium,
-          ),
-          actions: <Widget>[
-            TextButton(
-              style: TextButton.styleFrom(
-                textStyle:
-                    Theme.of(context).textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w600),
-              ),
-              child: Text('dialog_button_labelCancel'.tr().toUpperCase()),
-              onPressed: () {
-                Navigator.of(context).pop();
-              },
-            ),
-            TextButton(
-              style: TextButton.styleFrom(
-                textStyle:
-                    Theme.of(context).textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w600),
-              ),
-              child: Text('settingsJourney_logoutDialog_title'.tr().toUpperCase()),
-              onPressed: () {
-                Navigator.of(context).pop();
-                if (device.id != null) {
-                  rootContext
-                      .read<LinkedDevicesBloc>()
-                      .add(LinkedDevicesLogoutEvent(device.id ?? ""));
-                }
-              },
-            ),
-          ],
-        );
+    return AppDialog(
+      title: 'profileJourney_linkedDeviceScreen_removeDevice_title'.tr(),
+      message:
+          '${'profileJourney_linkedDeviceScreen_removeDevice_message'.tr()} "${device.deviceHardware}"?',
+      positiveText: 'settingsJourney_logoutDialog_title'.tr().toUpperCase(),
+      negativeText: 'dialog_button_labelCancel'.tr().toUpperCase(),
+      onPositiveClick: () {
+        rootContext.read<LinkedDevicesBloc>().add(LinkedDevicesLogoutEvent(device.id ?? ""));
       },
-    );
+    ).show(rootContext);
   }
 }

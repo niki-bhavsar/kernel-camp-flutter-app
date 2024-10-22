@@ -15,10 +15,17 @@ platform :ios do
      firebase_app_deploy
   end
 
-  desc "Build & deploy to PlayStore"
+  desc "Build & deploy to AppStore"
   lane :appstore_deploy do
      build_appstore_app
      appstore_app_deploy
+  end
+
+  desc "Build & deploy to AppStore and notify on Google Chat"
+  lane :appstore_deploy_and_notify do
+     build_appstore_app
+     appstore_app_deploy
+     notify_google_chat
   end
 
 end

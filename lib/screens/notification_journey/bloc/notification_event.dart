@@ -1,7 +1,5 @@
 sealed class NotificationEvent {}
 
-class FetchNotificationList extends NotificationEvent {
-  FetchNotificationList();
-}
+class FetchNotificationEvent extends NotificationEvent {}
 
-class DeleteNotificationList extends NotificationEvent {}
+class DeleteNotificationEvent extends NotificationEvent {}

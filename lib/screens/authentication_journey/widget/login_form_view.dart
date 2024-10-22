@@ -1,9 +1,11 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:kernel_camp/screens/authentication_journey/bloc/login_event.dart';
 import 'package:kernel_camp/screens/authentication_journey/bloc/login_state.dart';
 import 'package:kernel_camp/util/text_util.dart';
 import 'package:kernel_camp/widget/space.dart';
+
 import '../login_bloc.dart';
 
 class LoginFormView extends StatefulWidget {
@@ -62,7 +64,9 @@ class _LoginFormViewState extends State<LoginFormView> {
               ),
               labelText: 'authJourney_loginScreen_loginForm_hintPassword'.tr(),
             ),
-            onSaved: (String? value) {},
+            onFieldSubmitted: (value) {
+              context.read<LoginBloc>().add(LoginClickEvent());
+            },
             style: Theme.of(context).textTheme.titleMedium,
             obscureText: _obscureText,
             controller: loginBloc.passwordTextController,

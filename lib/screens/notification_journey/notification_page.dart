@@ -20,7 +20,7 @@ class NotificationPage extends StatelessWidget {
     return BlocProvider(
       create: (_) => NotificationBloc(
         notificationRepository: GetIt.instance.get<NotificationRepository>(),
-      )..add(FetchNotificationList()),
+      )..add(FetchNotificationEvent()),
       child: _NotificationScaffold(_filter),
     );
   }

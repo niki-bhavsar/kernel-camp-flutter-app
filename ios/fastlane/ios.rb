@@ -1,3 +1,5 @@
+require_relative 'notify_google_chat.rb'
+
 @configuration = nil
 @params = {}
 
@@ -94,5 +96,18 @@ def appstore_app_deploy()
       changelog: release_note,
       skip_submission: true,
       skip_waiting_for_build_processing: true,
+      submit_beta_review: false,
     )
+end
+
+def notify_google_chat
+    # --- Main execution ---
+    google_chat_webhook = read_param("google_chat_webhook")
+    title = "Kernel Camp"
+    version = sh("cd .. && xcodebuild -target Runner -scheme 'KernelCamp[PRD]' -showBuildSettings | grep -i 'MARKETING_VERSION' | sed 's/[ ]*MARKETING_VERSION = //'")
+    version_name = "v#{version.split("\n").last } is released on AppStore"
+    image_url = "https://drive.google.com/uc?export=download&id=1SVQ5roGi9VXc5CafTerRi4GK8M97KM8x"
+    release_note = "<b>Release Note:</b><br>#{sh('git log -1 --format=%B')}"
+    download_link = @configuration['app_store_link']
+    notify_release(google_chat_webhook, title, version_name, image_url, release_note, download_link)
 end

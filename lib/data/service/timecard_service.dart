@@ -13,12 +13,11 @@ class TimeCardService extends BaseService {
     String startDate,
     String endDate,
     String projectId,
+    String userId,
   ) {
     final uri = toApiUri("api/dev/getTimeCardData");
-    final sessionPref = GetIt.instance.get<SessionPref>();
-
     final Map<String, String> params = {
-      "user_id": sessionPref.getUserId(),
+      "user_id": userId,
       "start_date": startDate,
       "end_date": endDate,
       "project_id": projectId,

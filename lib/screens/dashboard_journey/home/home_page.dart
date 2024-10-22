@@ -10,6 +10,7 @@ import 'package:kernel_camp/screens/dashboard_journey/home/bloc/home_event.dart'
 import 'package:kernel_camp/screens/dashboard_journey/home/widget/home_list_page.dart';
 import 'package:kernel_camp/screens/dashboard_journey/home/widget/home_overview_card.dart';
 import 'package:kernel_camp/screens/dashboard_journey/home/widget/home_state_view.dart';
+import 'package:kernel_camp/widget/app_icon_button.dart';
 import 'package:kernel_camp/widget/scaffold_body.dart';
 
 import '../../../data/preference/session_pref.dart';
@@ -46,16 +47,13 @@ class _HomeScaffold extends StatelessWidget {
         forceMaterialTransparency: true,
         automaticallyImplyLeading: false,
         actions: [
-          IconButton(
+          AppIconButton(
             onPressed: () {
               context.navigateAndPush(AppRoute.notification);
             },
-            icon: SvgPicture.asset(
-              Assets.icNotificationActive,
-              width: 24,
-              height: 24,
-            ),
+            icon: Icons.notifications_active_outlined,
           ),
+          SizedBox(width: 16),
         ],
       ),
       body: BlocConsumer<HomeBloc, HomeState>(

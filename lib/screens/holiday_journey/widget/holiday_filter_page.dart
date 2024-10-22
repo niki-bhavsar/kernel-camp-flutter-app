@@ -150,14 +150,15 @@ class _HolidayFilterPageState extends State<HolidayFilterPage> {
           ).toList(),
         ),
       ),
+      SizedBox(height: 16),
       Padding(
-        // alignment: Alignment.topLeft,
-        padding: const EdgeInsets.only(left: 20, right: 20),
+        padding: const EdgeInsets.symmetric(horizontal: 24.0),
         child: Divider(
           color: Theme.of(context).colorScheme.outline, //appCustomLightGray,
           thickness: 1,
         ),
       ),
+      SizedBox(height: 16),
       Container(
         padding: const EdgeInsets.symmetric(horizontal: 16),
         child: Row(
@@ -177,7 +178,7 @@ class _HolidayFilterPageState extends State<HolidayFilterPage> {
                           fontWeight: FontWeight.w500,
                           color: Theme.of(context).colorScheme.primary))),
             ),
-            const SizedBox(width: 10),
+            const SizedBox(width: 16),
             Expanded(
               flex: 1,
               child: OutlinedButton(

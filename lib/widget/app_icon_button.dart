@@ -16,23 +16,22 @@ class AppIconButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Color? newColor = color;
+    newColor ??= Theme.of(context).colorScheme.primary;
     return IconButton(
       padding: EdgeInsets.zero,
       visualDensity: VisualDensity.compact,
       icon: Container(
         decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          border: Border.all(
-            color: color ?? Theme.of(context).primaryColor,
-            width: 1,
-          ),
+          borderRadius: BorderRadius.circular(16),
+          color: newColor.withAlpha(50),
         ),
         margin: const EdgeInsets.symmetric(horizontal: 4),
-        padding: const EdgeInsets.all(8),
+        padding: const EdgeInsets.all(12),
         child: Icon(
           icon,
-          size: 24,
-          color: color ?? Theme.of(context).primaryColor,
+          size: 20,
+          color: newColor,
           semanticLabel: semanticLabel,
         ),
       ),

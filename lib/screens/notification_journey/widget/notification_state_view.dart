@@ -1,6 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+
 import '../../../../widget/progress.dart';
 import '../../../../widget/state_view.dart';
 import '../bloc/notification_event.dart';
@@ -26,17 +27,18 @@ class NotificationStateView extends StatelessWidget {
         message: st.error,
         action: 'tryAgain_button_title'.tr(),
         onAction: () {
-          context.read<NotificationBloc>().add(FetchNotificationList());
+          context.read<NotificationBloc>().add(FetchNotificationEvent());
         },
       );
     }
 
     return StateView(
-        title: 'notificationJourney_notification_title'.tr(),
-        message: 'notificationJourney_notification_nofound'.tr(),
-        action: 'action_try_again'.tr(),
-        onAction: () {
-          context.read<NotificationBloc>().add(FetchNotificationList());
-        });
+      title: 'notificationJourney_notification_title'.tr(),
+      message: 'notificationJourney_notification_nofound'.tr(),
+      action: 'action_try_again'.tr(),
+      onAction: () {
+        context.read<NotificationBloc>().add(FetchNotificationEvent());
+      },
+    );
   }
 }

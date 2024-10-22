@@ -1,7 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:get_it/get_it.dart';
 import 'package:kernel_camp/app/routes.dart';
 import 'package:kernel_camp/data/entity/model/manager.dart';
@@ -10,8 +9,9 @@ import 'package:kernel_camp/screens/timeofftracker_journey/timeoff/timeofftracke
 import 'package:kernel_camp/screens/timeofftracker_journey/timeoff/widget/timeoff_leave_balance_view.dart';
 import 'package:kernel_camp/screens/timeofftracker_journey/timeoff/widget/timeofftracker_filter_page.dart';
 import 'package:kernel_camp/screens/timeofftracker_journey/timeoff/widget/timeofftracker_state_view.dart';
-import 'package:kernel_camp/theme/assets.dart';
+import 'package:kernel_camp/widget/app_icon_button.dart';
 import 'package:kernel_camp/widget/scaffold_body.dart';
+
 import '../addtimeoff/addtimeoff_page.dart';
 import 'bloc/timeofftracker_event.dart';
 import 'bloc/timeofftracker_state.dart';
@@ -49,7 +49,7 @@ class _TimeOffTrackerScaffold extends StatelessWidget {
         centerTitle: false,
         forceMaterialTransparency: true,
         actions: [
-          IconButton(
+          AppIconButton(
             onPressed: () async {
               final result = await _modalBottomSheetMenu(context);
               if (result != null) {
@@ -60,13 +60,9 @@ class _TimeOffTrackerScaffold extends StatelessWidget {
                 context.read<TimeOffTrackerBloc>().add(TimeOffTrackerFilterEvent(filter: filter));
               }
             },
-            icon: SvgPicture.asset(
-              Assets.icFilter,
-              width: 24,
-              height: 24,
-              colorFilter: ColorFilter.mode(Theme.of(context).colorScheme.primary, BlendMode.srcIn),
-            ),
+            icon: Icons.tune,
           ),
+          SizedBox(width: 16),
         ],
       ),
       body: BlocConsumer<TimeOffTrackerBloc, TimeOffTrackerState>(

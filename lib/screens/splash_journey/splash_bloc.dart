@@ -5,20 +5,14 @@ import 'package:kernel_camp/app/routes.dart';
 import 'package:kernel_camp/data/preference/session_pref.dart';
 import 'package:kernel_camp/data/repository/contact_repository.dart';
 
-import 'bloc/splash_event.dart';
-import 'bloc/splash_state.dart';
+import 'state/splash_state.dart';
 
-class SplashBloc extends Bloc<SplashEvent, SplashState> {
+class SplashBloc extends Cubit<SplashState> {
   final SessionPref sessionPref;
 
-  SplashBloc(this.sessionPref) : super(SplashInitialState()) {
-    on<SplashSetupEvent>(_handleSplashSetupEvent);
-  }
+  SplashBloc(this.sessionPref) : super(SplashInitialState());
 
-  void _handleSplashSetupEvent(
-    SplashSetupEvent event,
-    Emitter<SplashState> emit,
-  ) async {
+  setup() async {
     // Post launch setup
     await App().postLaunchSetup();
 
