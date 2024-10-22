@@ -120,7 +120,7 @@ class AddAlbumsPage extends StatelessWidget {
   Future<void> _showDeleteAlbumDialog(BuildContext rootContext, String albumId) {
     return AppDialog(
       title: 'albumsJourney_deleteDialog_title'.tr(),
-      message:'albumsJourney_deleteDialog_message'.tr(),
+      message: 'albumsJourney_deleteDialog_message'.tr(),
       positiveText: 'dialog_button_labelOK'.tr().toUpperCase(),
       negativeText: 'dialog_button_labelCancel'.tr().toUpperCase(),
       onPositiveClick: () {
