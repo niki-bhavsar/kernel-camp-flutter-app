@@ -7,7 +7,7 @@ import 'package:kernel_camp/data/preference/session_pref.dart';
 
 import 'splash_bloc.dart';
 import 'state/splash_state.dart';
-import 'widget/app_logo.dart';
+import 'widget/splash_app_logo.dart';
 
 class SplashPage extends StatelessWidget {
   const SplashPage({super.key});

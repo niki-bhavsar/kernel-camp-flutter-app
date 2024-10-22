@@ -15,31 +15,28 @@ import 'package:kernel_camp/screens/profile_journey/manage_user_skills/manage_us
 import 'package:kernel_camp/screens/profile_journey/profile_edit/profile_edit_page.dart';
 import 'package:kernel_camp/screens/profile_journey/user_profile/profile_page.dart';
 import 'package:kernel_camp/screens/setting_journey/company_policy/company_policy_page.dart';
-import 'package:kernel_camp/screens/setting_journey/privacy_policy/privacy_policy_page.dart';
 import 'package:kernel_camp/screens/splash_journey/splash_page.dart';
 import 'package:kernel_camp/screens/timeofftracker_journey/timeoff/timeofftracker_page.dart';
 import 'package:kernel_camp/screens/time_tracker_journey/list/time_tracker_page.dart';
 
 enum AppRoute {
   initialRoute(route: "/"),
-  splash(route: "splash"),
-  login(route: "login"),
-  dashboard(route: "dashboard"),
+  login(route: "/login"),
+  dashboard(route: "/dashboard"),
   profile(route: "profile"),
   editProfile(route: "profile-edit"),
   holiday(route: "holiday"),
-  timeTracker(route: "time_tracker"),
-  timeOffTracker(route: "time_off_tracker"),
-  calendarView(route: "calendar_view"),
-  notification(route: "notification_list"),
-  manageProfile(route: "manage_profile"),
-  changePassword(route: "change_password"),
+  timeTracker(route: "timecard"),
+  timeOffTracker(route: "timeoff"),
+  calendarView(route: "calendar"),
+  notification(route: "notification"),
+  manageProfile(route: "manage-profile"),
+  changePassword(route: "change-password"),
   albums(route: "albums"),
-  manageUserSkills(route: "manage_user_skills"),
-  linkedDevices(route: "linked_devices"),
-  managePersonalPreference(route: "manage_personal_preference"),
-  searchEmployee(route: "searchEmployee"),
-  privacyPolicy(route: "privacy-policy"),
+  manageUserSkills(route: "skills"),
+  linkedDevices(route: "linked-devices"),
+  managePersonalPreference(route: "personal-preference"),
+  searchEmployee(route: "search-employee"),
   companyPolicy(route: "company-policy");
 
   final String route;
@@ -56,21 +53,22 @@ class AppRouter {
       GoRoute(
         path: AppRoute.initialRoute.route,
         builder: (context, state) => const SplashPage(),
+      ),
+      GoRoute(
+        name: "Login",
+        path: AppRoute.login.route,
+        builder: (context, state) => const LoginPage(),
+      ),
+      GoRoute(
+        name: "Dashboard",
+        path: AppRoute.dashboard.route,
+        builder: (context, state) => const DashboardPage(),
         routes: _routes,
       ),
     ],
   );
 
   static final _routes = <RouteBase>[
-    GoRoute(
-      name: "Login",
-      path: AppRoute.login.route,
-      builder: (context, state) => const LoginPage(),
-    ),
-    GoRoute(
-      path: AppRoute.dashboard.route,
-      builder: (context, state) => const DashboardPage(),
-    ),
     GoRoute(
       name: AppRoute.profile.route,
       path: "${AppRoute.profile.route}/:profileId",
@@ -139,11 +137,6 @@ class AppRouter {
       builder: (context, state) => const EmployeeSearchPage(),
     ),
     GoRoute(
-      name: AppRoute.privacyPolicy.route,
-      path: AppRoute.privacyPolicy.route,
-      builder: (context, state) => const PrivacyPolicyPage(),
-    ),
-    GoRoute(
       name: AppRoute.notification.route,
       path: AppRoute.notification.route,
       builder: (context, state) => NotificationPage(),
@@ -175,6 +168,6 @@ extension AppRoutesExtension on BuildContext {
   }
 
   navigateAndReplace(AppRoute route) {
-    replace("/${route.route}");
+    GoRouter.of(this).replace(route.route);
   }
 }

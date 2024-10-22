@@ -10,12 +10,12 @@ class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
   final NotificationRepository notificationRepository;
 
   NotificationBloc({required this.notificationRepository}) : super(NotificationInitialState()) {
-    on<FetchNotificationList>(_handleNotificationListEvent);
-    on<DeleteNotificationList>(_handleDeleteNotificationEvent);
+    on<FetchNotificationEvent>(_handleNotificationListEvent);
+    on<DeleteNotificationEvent>(_handleDeleteNotificationEvent);
   }
 
   _handleNotificationListEvent(
-    FetchNotificationList event,
+    FetchNotificationEvent event,
     Emitter<NotificationState> emit,
   ) async {
     emit(NotificationLoadingState());
@@ -30,7 +30,7 @@ class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
   }
 
   void _handleDeleteNotificationEvent(
-    DeleteNotificationList event,
+    DeleteNotificationEvent event,
     Emitter<NotificationState> emit,
   ) async {
     emit(NotificationLoadingState());

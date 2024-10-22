@@ -53,7 +53,7 @@ class SettingPage extends StatelessWidget {
       title: 'settingsJourney_settingsScreen_menuPrivacyPolicy'.tr(),
       icon: Assets.icEncrypted,
       onTap: (context) {
-        context.navigateAndPush(AppRoute.privacyPolicy);
+        UrlLauncherUtil.openUrl(AppConstant.privacyPolicyUrl);
       },
     ),
     SettingMenu(

@@ -18,7 +18,6 @@ class CompanyPolicyPage extends StatelessWidget {
         backgroundColor: Colors.transparent,
         appBar: AppBar(
           title: Text('settingsJourney_settingsScreen_menuCompanyPolicy'.tr()),
-          centerTitle: false,
           forceMaterialTransparency: true,
         ),
         body: ListView.separated(

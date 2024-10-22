@@ -24,6 +24,9 @@ class AppTheme {
     floatingActionButtonTheme: FloatingActionButtonThemeData(
       backgroundColor: lightColorScheme.primary,
     ),
+    appBarTheme: AppBarTheme(
+      centerTitle: false,
+    ),
   );
 
   static ThemeData darkTheme = ThemeData(
@@ -44,6 +47,9 @@ class AppTheme {
     floatingActionButtonTheme: FloatingActionButtonThemeData(
       backgroundColor: darkColorScheme.primary,
     ),
+    appBarTheme: AppBarTheme(
+      centerTitle: false,
+    ),
   );
 
   static final ListTileThemeData _listTileThemeData = ListTileThemeData(
@@ -58,7 +64,7 @@ class AppTheme {
         const RoundedRectangleBorder(borderRadius: _defaultBorderRadius),
       ),
       padding: WidgetStateProperty.all<EdgeInsetsGeometry>(
-        const EdgeInsets.all(20), //28
+        const EdgeInsets.all(16), //28
       ),
       textStyle: WidgetStateProperty.all<TextStyle>(
         const TextStyle(
@@ -76,7 +82,7 @@ class AppTheme {
         const RoundedRectangleBorder(borderRadius: _defaultBorderRadius),
       ),
       padding: WidgetStateProperty.all<EdgeInsetsGeometry>(
-        const EdgeInsets.all(20), //28
+        const EdgeInsets.all(16), //28
       ),
       textStyle: WidgetStateProperty.all<TextStyle>(
         const TextStyle(

@@ -49,14 +49,26 @@ class AppDialog {
               actions: <Widget>[
                 if (negativeText != null)
                   TextButton(
-                    child: Text(negativeText ?? ""),
+                    child: Text(
+                      negativeText ?? "",
+                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                            fontWeight: FontWeight.w500,
+                            color: Theme.of(context).colorScheme.primary,
+                          ),
+                    ),
                     onPressed: () {
                       Navigator.of(context).pop();
                       onNegativeClick?.call();
                     },
                   ),
                 TextButton(
-                  child: Text(positiveText),
+                  child: Text(
+                    positiveText,
+                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          fontWeight: FontWeight.w500,
+                          color: Theme.of(context).colorScheme.primary,
+                        ),
+                  ),
                   onPressed: () {
                     Navigator.of(context).pop();
                     onPositiveClick?.call();

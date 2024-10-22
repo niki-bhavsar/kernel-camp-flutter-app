@@ -1,19 +1,21 @@
 import 'dart:async';
+
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:get_it/get_it.dart';
 import 'package:kernel_camp/app/routes.dart';
 import 'package:kernel_camp/data/entity/model/album.dart';
 import 'package:kernel_camp/data/repository/album_repository.dart';
 import 'package:kernel_camp/extension/buid_context_extension.dart';
-import 'package:kernel_camp/theme/assets.dart';
 import 'package:kernel_camp/util/intl_util.dart';
 import 'package:kernel_camp/util/keyboard_util.dart';
 import 'package:kernel_camp/util/url_launcher_util.dart';
+import 'package:kernel_camp/widget/app_dialog.dart';
+import 'package:kernel_camp/widget/app_icon_button.dart';
 import 'package:kernel_camp/widget/progress.dart';
 import 'package:kernel_camp/widget/scaffold_body.dart';
+
 import 'add_albums_bloc.dart';
 import 'bloc/add_albums_event.dart';
 import 'bloc/add_albums_state.dart';
@@ -66,31 +68,22 @@ class AddAlbumsPage extends StatelessWidget {
           forceMaterialTransparency: true,
           actions: [
             if (album != null)
-              IconButton(
-                onPressed: () async {
+              AppIconButton(
+                icon: Icons.link,
+                onPressed: () {
                   UrlLauncherUtil.openUrl(album?.link ?? "");
                 },
-                icon: SvgPicture.asset(Assets.icLink,
-                    width: 24,
-                    height: 24,
-                    colorFilter: ColorFilter.mode(
-                      Theme.of(context).colorScheme.primary,
-                      BlendMode.srcIn,
-                    )),
               ),
             if (album != null)
-              IconButton(
+              AppIconButton(
+                icon: Icons.delete_outline_rounded,
                 onPressed: () {
                   KeyboardUtil.hideKeyboard(context);
                   _showDeleteAlbumDialog(context, album?.albumId ?? "");
                 },
-                icon: SvgPicture.asset(
-                  Assets.icDeleteAlbum,
-                  width: 24,
-                  height: 24,
-                  colorFilter: const ColorFilter.mode(Colors.red, BlendMode.srcIn),
-                ),
+                color: Colors.red,
               ),
+            SizedBox(width: 16),
           ]),
       body: BlocConsumer<AddAlbumsBloc, AddAlbumsState>(
         listener: (context, state) {
@@ -125,41 +118,14 @@ class AddAlbumsPage extends StatelessWidget {
   }
 
   Future<void> _showDeleteAlbumDialog(BuildContext rootContext, String albumId) {
-    return showDialog<void>(
-      context: rootContext,
-      builder: (BuildContext context) {
-        return AlertDialog(
-          title: Text(
-            'albumsJourney_deleteDialog_title'.tr(),
-            style: Theme.of(context).textTheme.titleMedium,
-          ),
-          content: Text(
-            'albumsJourney_deleteDialog_message'.tr(),
-            style: Theme.of(context).textTheme.bodyMedium,
-          ),
-          actions: <Widget>[
-            TextButton(
-              style: TextButton.styleFrom(
-                textStyle: Theme.of(context).textTheme.labelLarge,
-              ),
-              child: Text('dialog_button_labelCancel'.tr().toUpperCase()),
-              onPressed: () {
-                Navigator.of(context).pop();
-              },
-            ),
-            TextButton(
-              style: TextButton.styleFrom(
-                textStyle: Theme.of(context).textTheme.labelLarge,
-              ),
-              child: Text('dialog_button_labelOK'.tr().toUpperCase()),
-              onPressed: () {
-                Navigator.of(context).pop();
-                rootContext.read<AddAlbumsBloc>().add(DeleteAlbumsEntryEvent(albumId: albumId));
-              },
-            ),
-          ],
-        );
+    return AppDialog(
+      title: 'albumsJourney_deleteDialog_title'.tr(),
+      message:'albumsJourney_deleteDialog_message'.tr(),
+      positiveText: 'dialog_button_labelOK'.tr().toUpperCase(),
+      negativeText: 'dialog_button_labelCancel'.tr().toUpperCase(),
+      onPositiveClick: () {
+        rootContext.read<AddAlbumsBloc>().add(DeleteAlbumsEntryEvent(albumId: albumId));
       },
-    );
+    ).show(rootContext);
   }
 }

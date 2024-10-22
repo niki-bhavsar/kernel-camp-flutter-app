@@ -60,6 +60,7 @@ class _DashboardPageState extends State<DashboardPage> {
           _selectedTab = index;
         });
       },
+      internalAnimations: false,
       destinations: <NavigationDestination>[
         NavigationDestination(
           icon: const _NavigationIcon(icon: Assets.icHome),

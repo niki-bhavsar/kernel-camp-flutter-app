@@ -16,6 +16,7 @@ import 'package:kernel_camp/screens/profile_journey/user_profile/widget/profile_
 import 'package:kernel_camp/screens/profile_journey/user_profile/widget/profile_state_view.dart';
 import 'package:kernel_camp/theme/assets.dart';
 import 'package:kernel_camp/util/intl_util.dart';
+import 'package:kernel_camp/widget/app_icon_button.dart';
 import 'package:kernel_camp/widget/scaffold_body.dart';
 import 'package:lottie/lottie.dart';
 import 'package:share_plus/share_plus.dart';
@@ -61,35 +62,30 @@ class _ProfileScaffold extends StatelessWidget {
                 forceMaterialTransparency: true,
                 actions: [
                   if (state is ProfileResultState && _isBirthdayToday(state.contact))
-                    IconButton(
+                    AppIconButton(
+                      icon: Icons.cake_outlined,
                       onPressed: () {
-                        Share.share(MessagingHandler.getMessage(
-                          state.contact,
-                          isBirthday: true,
-                        ));
+                        Share.share(MessagingHandler.getMessage(state.contact, isBirthday: true));
                       },
-                      icon: const Icon(Icons.cake_outlined),
                     ),
                   if (state is ProfileResultState && _isWorkAnniversaryToday(state.contact))
-                    IconButton(
+                    AppIconButton(
+                      icon: Icons.celebration_outlined,
                       onPressed: () {
-                        Share.share(MessagingHandler.getMessage(
-                          state.contact,
-                          isBirthday: false,
-                        ));
+                        Share.share(MessagingHandler.getMessage(state.contact, isBirthday: false));
                       },
-                      icon: const Icon(Icons.celebration_outlined),
                     ),
                   if (state is ProfileResultState)
-                    IconButton(
+                    AppIconButton(
+                      icon: Icons.search,
                       onPressed: () {
                         var contact = state.contact;
                         final info =
                             "${contact.fullName()}\nDesignation: ${contact.designation()}\nMobile: ${contact.phone}\nEmail: ${contact.email}";
                         Share.share(info);
                       },
-                      icon: const Icon(Icons.share_outlined),
                     ),
+                  SizedBox(width: 16),
                 ],
               ),
               body: Builder(
@@ -149,7 +145,7 @@ class _ProfileScaffold extends StatelessWidget {
       'contact_work_email': contact.email,
       'contact_personal_email': contact.gmailId,
       'contact_phone': contact.phone,
-      'contact_job_title': contact.designation(),
+      'contact_job_title': contact.userRole,
       'contact_image_url': contact.image,
       'contact_hire_date': IntlUtil.convertDateToSting(contact.hireDate),
       'contact_birth_date': IntlUtil.convertDateToSting(contact.birthDate),
