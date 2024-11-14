@@ -198,5 +198,9 @@
   "dialog_button_labelCancel":"Cancel",
   "profileJourney_linkedDeviceScreen_noData":"No linked devices Found",
   "profileJourney_linkedDeviceScreen_removeDevice_title": "Remove Device",
-  "profileJourney_linkedDeviceScreen_removeDevice_message":"Are you sure you want to remove active session from"
+  "profileJourney_linkedDeviceScreen_removeDevice_message":"Are you sure you want to remove active session from",
+
+  "timeOffRequestJourney_timeOffRequestScreen_title":"Time Off Request",
+  "timeOffRequestJourney_timeOffRequestScreen_noData":"No time off request data Found",
+  "timeOffRequestJourney_timeOffRequestDetailsScreen_title":"Time Off Details"
 }

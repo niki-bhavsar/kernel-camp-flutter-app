@@ -1,4 +1,5 @@
 import 'package:kernel_camp/data/entity/time_off_list_entity.dart';
+import 'package:kernel_camp/data/entity/time_off_request_list_entity.dart';
 import 'package:kernel_camp/data/entity/time_off_tracker_entity.dart';
 import 'package:kernel_camp/data/preference/session_pref.dart';
 import 'package:kernel_camp/data/service/model/call_result.dart';
@@ -17,6 +18,8 @@ abstract interface class TimeOffRepository {
     String leaveType,
     String documentFile,
   );
+
+  Future<CallResult<TimeOffRequestListEntity>> getTimeOffRequestList();
 }
 
 base class TimeOffRepositoryImpl implements TimeOffRepository {
@@ -51,5 +54,10 @@ base class TimeOffRepositoryImpl implements TimeOffRepository {
       leaveType,
       documentFile,
     );
+  }
+
+  @override
+  Future<CallResult<TimeOffRequestListEntity>> getTimeOffRequestList() async {
+    return await timeOffService.getTimeOffRequestList();
   }
 }

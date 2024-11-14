@@ -207,7 +207,53 @@ class _HomeView extends StatelessWidget {
             ],
           ),
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: 8),
+        if (GetIt.instance.get<SessionPref>().isAdmin())
+          Card(
+            margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+            clipBehavior: Clip.hardEdge,
+            child: InkWell(
+                onTap: () {
+                  context.navigateAndPush(AppRoute.timeOffRequest);
+                },
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: SizedBox(
+                    width: double.infinity,
+                    height: 65,
+                    child: Row(
+                      mainAxisSize: MainAxisSize.max,
+                      children: <Widget>[
+                        SvgPicture.asset(
+                          Assets.icOverview,
+                          height: 30,
+                          width: 30,
+                        ),
+                        SizedBox(
+                          width: 8,
+                        ),
+                        Text(
+                          'dashboardJourney_homeScreen_TimeOffRequest_title'.tr(),
+                          style: Theme.of(context)
+                              .textTheme
+                              .labelMedium
+                              ?.copyWith(fontWeight: FontWeight.w500 //appCustomBlackColor,
+                                  ),
+                        ),
+                        Spacer(),
+                        Text(
+                          dashboardData?.timeOff.toString() ?? "",
+                          style: Theme.of(context)
+                              .textTheme
+                              .titleLarge
+                              ?.copyWith(fontWeight: FontWeight.w600 //appCustomBlackColor,
+                                  ),
+                        )
+                      ],
+                    ),
+                  ),
+                )),
+          ),
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [

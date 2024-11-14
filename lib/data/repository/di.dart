@@ -75,7 +75,6 @@ _registerRepositoryModules(GetIt getIt) {
   getIt.registerLazySingleton<TimeOffRepository>(
     () => TimeOffRepositoryImpl(getIt.get(), getIt.get()),
   );
-
   getIt.registerLazySingleton<NotificationRepository>(
     () => NotificationRepositoryImpl(getIt.get(), getIt.get()),
   );

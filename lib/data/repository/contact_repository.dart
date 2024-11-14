@@ -40,6 +40,7 @@ base class ContactRepositoryImpl implements ContactRepository {
     if (response is Success<ContactEntity>) {
       final contact = response.data.contact;
       sessionPref.setUserId(contact.id ?? "");
+      sessionPref.setUserRole(contact.userRole ?? "");
       sessionPref.setUserName(contact.fullName());
       sessionPref.setUserDepartment(contact.department ?? "");
       sessionPref.setUserRole(contact.userRole ?? "");

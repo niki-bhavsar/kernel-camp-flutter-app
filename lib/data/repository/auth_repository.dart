@@ -26,6 +26,7 @@ base class AuthRepositoryImpl implements AuthRepository {
         sessionPref.setLoggedIn(true);
         sessionPref.setAuthToken(contact.authToken ?? "");
         sessionPref.setUserId(contact.id ?? "");
+        sessionPref.setUserRole(contact.userRole ?? "");
         sessionPref.setUserName(contact.fullName());
         sessionPref.setUserImage(contact.image ?? "");
         sessionPref.setUserRole(contact.userRole ?? "");

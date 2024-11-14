@@ -34,6 +34,7 @@ class SessionPrefImpl implements SessionPref {
   clear() {
     prefs.remove(_isLoggedIn);
     prefs.remove(_userId);
+    prefs.remove(_userRole);
     prefs.remove(_userName);
     prefs.remove(_userImage);
     prefs.remove(_userDepartment);

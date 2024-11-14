@@ -22,7 +22,7 @@ class _HomeListView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListView.builder(
+    return ListView.separated(
       shrinkWrap: true,
       itemCount: eventArray.length,
       physics: NeverScrollableScrollPhysics(),
@@ -33,6 +33,9 @@ class _HomeListView extends StatelessWidget {
             context.navigateAndPush(AppRoute.calendarView);
           },
         );
+      },
+      separatorBuilder: (BuildContext context, int index) {
+        return SizedBox(height: 8);
       },
     );
   }

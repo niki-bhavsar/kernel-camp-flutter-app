@@ -1,4 +1,5 @@
 import 'package:get_it/get_it.dart';
+import 'package:kernel_camp/data/entity/time_off_request_list_entity.dart';
 import 'package:kernel_camp/data/entity/time_off_tracker_entity.dart';
 import 'package:kernel_camp/data/service/model/call_result.dart';
 
@@ -33,7 +34,7 @@ class TimeOffService extends BaseService {
     String leaveType,
     String? documentFile,
   ) {
-    final uri = toApiUri("apiv2/timeoff/addTimeOff");
+    final uri = toApiUri("apiv2/timeoffrequest/addTimeOff");
 
     final sessionPref = GetIt.instance.get<SessionPref>();
     final Map<String, dynamic> params = {
@@ -57,6 +58,23 @@ class TimeOffService extends BaseService {
       params: params,
       files: files,
       jsonParser: timeOffTrackerEntityFromJson,
+    );
+  }
+
+  Future<CallResult<TimeOffRequestListEntity>> getTimeOffRequestList() {
+    final currentYear = DateTime.now().year.toString();
+    final uri = toApiUri(
+      "apiv2/timeoff_tracker/getTimeOffRequests",
+      params: {
+        "start_date": "$currentYear-01-01",
+        "end_date": "$currentYear-12-31",
+        "status": "Approved,Pending,Cancelled,Denied",
+      },
+    );
+
+    return safeGetApiCall<TimeOffRequestListEntity>(
+      uri: uri,
+      jsonParser: timeOffRequestListEntityFromJson,
     );
   }
 }
