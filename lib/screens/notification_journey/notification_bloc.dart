@@ -38,5 +38,3 @@ class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
     emit(NotificationResultState(list: []));
   }
 }
-
-class Dynamic {}

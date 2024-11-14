@@ -8,9 +8,7 @@ import 'base_service.dart';
 class NotificationServices extends BaseService {
   final FirebaseFirestore _fireStore = FirebaseFirestore.instance;
 
-  Future<List<Notification>> getNotifications() async {
-    final sessionPref = GetIt.instance.get<SessionPref>();
-    String userId = sessionPref.getUserId();
+  Future<List<Notification>> getNotifications(String userId) async {
     final querySnapshot = await _fireStore
         .collection('notifications')
         .where('user_id', isEqualTo: userId)

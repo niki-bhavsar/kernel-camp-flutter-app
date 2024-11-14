@@ -12,6 +12,9 @@ class TimeOffTrackerList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    timeOffList?.sort((a, b) {
+      return b.endDate?.compareTo(a.endDate ?? DateTime.now()) ?? 0;
+    });
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: <Widget>[

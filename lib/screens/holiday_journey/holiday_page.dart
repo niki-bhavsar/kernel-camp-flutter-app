@@ -11,6 +11,7 @@ import 'package:kernel_camp/screens/holiday_journey/widget/holiday_state_view.da
 import 'package:kernel_camp/theme/assets.dart';
 import 'package:kernel_camp/widget/app_icon_button.dart';
 import 'package:kernel_camp/widget/scaffold_body.dart';
+
 import 'bloc/holiday_event.dart';
 import 'bloc/holiday_state.dart';
 import 'holiday_bloc.dart';
@@ -111,9 +112,10 @@ class _HolidayList extends StatelessWidget {
       children: <Widget>[
         if (filter.isNotEmpty)
           Container(
-              alignment: Alignment.topLeft,
-              padding: const EdgeInsets.only(left: 20),
-              child: SelectedFilter(filter: filter)),
+            alignment: Alignment.topLeft,
+            padding: const EdgeInsets.only(left: 20),
+            child: SelectedFilter(filter: filter),
+          ),
         Expanded(
           child: ListView.separated(
             padding: const EdgeInsets.symmetric(horizontal: 1),
@@ -152,7 +154,9 @@ class SelectedFilter extends StatelessWidget {
           return InputChip(
             label: Text(value),
             labelStyle: Theme.of(context).textTheme.titleSmall?.copyWith(
-                fontWeight: FontWeight.w400, color: Theme.of(context).colorScheme.primary),
+                  fontWeight: FontWeight.w400,
+                  color: Theme.of(context).colorScheme.primary,
+                ),
             deleteIcon: SvgPicture.asset(
               Assets.icDelete,
               width: 16,

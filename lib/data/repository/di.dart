@@ -1,4 +1,5 @@
 import 'package:get_it/get_it.dart';
+import 'package:kernel_camp/data/repository/article_repository.dart';
 import 'package:kernel_camp/data/repository/contact_repository.dart';
 import 'package:kernel_camp/data/repository/dashboard_repository.dart';
 import 'package:kernel_camp/data/repository/notification_repository.dart';
@@ -6,6 +7,7 @@ import 'package:kernel_camp/data/repository/setting_repository.dart';
 import 'package:kernel_camp/data/repository/timecard_repository.dart';
 import 'package:kernel_camp/data/repository/timeoff_repository.dart';
 import 'package:kernel_camp/data/service/album_service.dart';
+import 'package:kernel_camp/data/service/article_services.dart';
 import 'package:kernel_camp/data/service/auth_service.dart';
 import 'package:kernel_camp/data/service/contact_service.dart';
 import 'package:kernel_camp/data/service/dashboard_service.dart';
@@ -80,5 +82,9 @@ _registerRepositoryModules(GetIt getIt) {
 
   getIt.registerLazySingleton<AlbumRepository>(
     () => AlbumRepositoryImpl(getIt.get()),
+  );
+
+  getIt.registerLazySingleton<ArticleRepository>(
+    () => ArticleRepositoryImpl(ArticleServices(), getIt.get()),
   );
 }

@@ -10,6 +10,7 @@ import 'package:kernel_camp/data/repository/di.dart';
 import 'package:kernel_camp/firebase/app_check.dart';
 import 'package:kernel_camp/firebase/crashlytics.dart';
 import 'package:kernel_camp/firebase/firebase_constant.dart';
+import 'package:kernel_camp/firebase/performance.dart';
 import 'package:kernel_camp/firebase/remote_config.dart';
 import 'package:kernel_camp/localdatabase/hive_localdb_manager.dart';
 import 'package:kernel_camp/theme/theme.dart';
@@ -106,6 +107,7 @@ class App {
     } else {
       await Firebase.initializeApp();
       await Crashlytics.instance.setCrashlyticsCollectionEnabled();
+      await Performance.instance.setPerformanceCollectionEnabled();
       await AppCheck.instance.activate();
     }
 

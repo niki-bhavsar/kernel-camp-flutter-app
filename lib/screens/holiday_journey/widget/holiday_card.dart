@@ -21,14 +21,14 @@ class HolidayCard extends StatelessWidget {
       dateColor = appCustomPinkColor;
     }
     return Card(
-      color: Theme.of(context).colorScheme.surface,
+      color: Theme.of(context).colorScheme.onInverseSurface,
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       child: ListTile(
         visualDensity: const VisualDensity(vertical: 3),
         // to expand
         title: Text(
           holiday.title ?? "",
-          style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w400),
+          style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w500),
         ),
         subtitle: Text(
           IntlUtil.getWeekDay(holiday.holidayDate) ?? "", //"Monday",

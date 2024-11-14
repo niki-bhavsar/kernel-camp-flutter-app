@@ -9,7 +9,11 @@ class EmployeeLocalData {
     employeeHiveBox.put(LocalDbConstant.localdatabaseEmployeeKey, contacts);
   }
 
-  static List<Contact> getEmployeeData() {
+  static List<Contact> getVadodaraEmployee() {
+    return getAllEmployee().where((emp) => emp.officeLocation == "2").toList();
+  }
+
+  static List<Contact> getAllEmployee() {
     final employeeHiveBox = LocalDbBoxes.getEmployeeBox();
     bool hasContacts = employeeHiveBox.containsKey(LocalDbConstant.localdatabaseEmployeeKey);
     if (hasContacts) {
@@ -20,7 +24,7 @@ class EmployeeLocalData {
   }
 
   static Map<String?, Contact> getEmployeeMap() {
-    return getEmployeeData().associateBy((contact) => contact.id);
+    return getAllEmployee().associateBy((contact) => contact.id);
   }
 
   static Contact? getEmployeeDetail(String userId) {

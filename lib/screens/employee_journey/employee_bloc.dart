@@ -27,7 +27,7 @@ class EmployeeBloc extends Bloc<EmployeeEvent, EmployeeState> {
         error: result.cause,
         isAuthError: result.isAuthError(),
       );
-      final localData = EmployeeLocalData.getEmployeeData();
+      final localData = EmployeeLocalData.getAllEmployee();
       if (localData.isNotEmpty) {
         contacts = localData;
         emit(EmployeeResultState(contacts: contacts, filteredContact: contacts));

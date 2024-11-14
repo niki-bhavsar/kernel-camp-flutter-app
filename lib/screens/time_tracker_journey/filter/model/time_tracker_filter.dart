@@ -15,9 +15,7 @@ class TimeTrackerFilter {
     this.endDate,
     this.project,
     this.contact,
-  }) {
-    reset();
-  }
+  });
 
   reset() {
     DateTime now = DateTime.now();
@@ -28,6 +26,8 @@ class TimeTrackerFilter {
   }
 
   bool shouldEnableContactFilter() {
+    final pref = GetIt.instance.get<SessionPref>();
+    final contact = EmployeeLocalData.getEmployeeDetail(pref.getUserId());
     return contact?.userRole == "Staff Engineer" || contact?.userRole == "Admin";
   }
 

@@ -43,10 +43,10 @@ class SettingPage extends StatelessWidget {
       },
     ),
     SettingMenu(
-      title: 'settingsJourney_settingsScreen_menuAboutKernel'.tr(),
-      icon: Assets.icInfo,
+      title: 'settingsJourney_settingsScreen_menuKernelBookmarks'.tr(),
+      icon: Assets.icBookmark,
       onTap: (context) {
-        UrlLauncherUtil.openUrl(AppConstant.aboutKernelCampUrl);
+        context.navigateAndPush(AppRoute.kernelBookmark);
       },
     ),
     SettingMenu(

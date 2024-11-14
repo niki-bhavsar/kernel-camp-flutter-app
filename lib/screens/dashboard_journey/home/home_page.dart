@@ -6,6 +6,7 @@ import 'package:get_it/get_it.dart';
 import 'package:kernel_camp/app/routes.dart';
 import 'package:kernel_camp/data/entity/model/dashboard.dart';
 import 'package:kernel_camp/data/repository/dashboard_repository.dart';
+import 'package:kernel_camp/screens/article_journey/trending_articles/trending_article_list.dart';
 import 'package:kernel_camp/screens/dashboard_journey/home/bloc/home_event.dart';
 import 'package:kernel_camp/screens/dashboard_journey/home/widget/home_list_page.dart';
 import 'package:kernel_camp/screens/dashboard_journey/home/widget/home_overview_card.dart';
@@ -91,10 +92,7 @@ class _HomeView extends StatelessWidget {
     String userImage = sessionPref.getUserImage();
     String userName = sessionPref.getUserName();
 
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      mainAxisAlignment: MainAxisAlignment.center,
-      crossAxisAlignment: CrossAxisAlignment.start,
+    return ListView(
       children: <Widget>[
         GestureDetector(
           onTap: () {
@@ -210,15 +208,35 @@ class _HomeView extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 16),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 8),
-          child: Text(
-            'dashboardJourney_homeScreen_TodayEvent_title'.tr(),
-            style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                fontWeight: FontWeight.w600,
-                color: Theme.of(context).colorScheme.shadow //appCustomBlackColor,
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+              child: Text(
+                'dashboardJourney_homeScreen_TodayEvent_title'.tr(),
+                style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w600,
+                    color: Theme.of(context).colorScheme.shadow //appCustomBlackColor,
+                    ),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+              child: TextButton(
+                onPressed: () {
+                  context.navigateAndPush(AppRoute.calendarView);
+                },
+                child: Text(
+                  "View All",
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        fontWeight: FontWeight.w500,
+                        color: Theme.of(context).colorScheme.primary,
+                      ),
                 ),
-          ),
+              ),
+            ),
+          ],
         ),
         if (bloc.eventsList.isNotEmpty)
           HomeListPage(eventArray: bloc.eventsList)
@@ -244,7 +262,9 @@ class _HomeView extends StatelessWidget {
                 ),
               ),
             ),
-          )
+          ),
+        const SizedBox(height: 8),
+        TrendingArticleList()
       ],
     );
   }

@@ -77,7 +77,7 @@ class _ProfileScaffold extends StatelessWidget {
                     ),
                   if (state is ProfileResultState)
                     AppIconButton(
-                      icon: Icons.search,
+                      icon: Icons.share_outlined,
                       onPressed: () {
                         var contact = state.contact;
                         final info =
@@ -125,7 +125,7 @@ class _ProfileScaffold extends StatelessWidget {
         _saveContact(context, state.contact);
       },
       child: Icon(
-        Icons.add,
+        Icons.save_outlined,
         color: Theme.of(context).colorScheme.surface,
       ),
     );

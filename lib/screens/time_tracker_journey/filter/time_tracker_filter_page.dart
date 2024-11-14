@@ -6,7 +6,6 @@ import 'package:get_it/get_it.dart';
 import 'package:kernel_camp/app/routes.dart';
 import 'package:kernel_camp/data/entity/model/contact.dart';
 import 'package:kernel_camp/data/entity/model/project.dart';
-import 'package:kernel_camp/data/preference/session_pref.dart';
 import 'package:kernel_camp/data/repository/timecard_repository.dart';
 import 'package:kernel_camp/screens/employee_journey/employee_local_data.dart';
 import 'package:kernel_camp/util/intl_util.dart';
@@ -97,8 +96,7 @@ class _TimeTrackerFilterPageViewState extends State<TimeTrackerFilterPageView> {
   void didChangeDependencies() {
     super.didChangeDependencies();
     _filter = widget.filter.copy();
-    final sessionPref = GetIt.instance.get<SessionPref>();
-    nameController.text = sessionPref.getUserName();
+    nameController.text = _filter.contact?.fullName() ?? "";
     startDatePickerController.text = IntlUtil.convertDateToSting(_filter.startDate) ?? "";
     endDatePickerController.text = IntlUtil.convertDateToSting(_filter.endDate) ?? "";
   }
@@ -145,7 +143,7 @@ class _TimeTrackerFilterPageViewState extends State<TimeTrackerFilterPageView> {
                   ),
                 ),
               ),
-              items: EmployeeLocalData.getEmployeeData(),
+              items: EmployeeLocalData.getVadodaraEmployee(),
               itemAsString: (Contact contact) => TextUtil.unescape(contact.fullName()),
               dropdownDecoratorProps: DropDownDecoratorProps(
                 baseStyle: const TextStyle(

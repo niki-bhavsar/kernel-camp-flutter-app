@@ -23,6 +23,7 @@ class TimeTrackerBloc extends Bloc<TimeTrackerEvent, TimeTrackerState> {
   AutovalidateMode autoValidateMode = AutovalidateMode.disabled;
 
   TimeTrackerBloc({required this.timeCardRepository}) : super(TimeTrackerInitialState()) {
+    filter.reset();
     on<TimeTrackerFetchProjectEvent>(_handleFetchProjectsEvent);
     on<TimeTrackerFetchEvent>(_handleFetchTimeTrackerCardEvent);
   }

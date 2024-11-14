@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:kernel_camp/screens/albums_journey/list/album_page.dart';
+import 'package:kernel_camp/screens/article_journey/article_page.dart';
 import 'package:kernel_camp/screens/authentication_journey/login_page.dart';
 import 'package:kernel_camp/screens/calendar_journey/calendar_page.dart';
 import 'package:kernel_camp/screens/dashboard_journey/dashboard_page.dart';
@@ -15,6 +16,7 @@ import 'package:kernel_camp/screens/profile_journey/manage_user_skills/manage_us
 import 'package:kernel_camp/screens/profile_journey/profile_edit/profile_edit_page.dart';
 import 'package:kernel_camp/screens/profile_journey/user_profile/profile_page.dart';
 import 'package:kernel_camp/screens/setting_journey/company_policy/company_policy_page.dart';
+import 'package:kernel_camp/screens/setting_journey/kernel_bookmark/kernel_bookmark_page.dart';
 import 'package:kernel_camp/screens/splash_journey/splash_page.dart';
 import 'package:kernel_camp/screens/timeofftracker_journey/timeoff/timeofftracker_page.dart';
 import 'package:kernel_camp/screens/time_tracker_journey/list/time_tracker_page.dart';
@@ -37,7 +39,9 @@ enum AppRoute {
   linkedDevices(route: "linked-devices"),
   managePersonalPreference(route: "personal-preference"),
   searchEmployee(route: "search-employee"),
-  companyPolicy(route: "company-policy");
+  kernelBookmark(route: "kernel-bookmark"),
+  companyPolicy(route: "company-policy"),
+  articles(route: "articles");
 
   final String route;
 
@@ -145,6 +149,16 @@ class AppRouter {
       name: AppRoute.companyPolicy.route,
       path: AppRoute.companyPolicy.route,
       builder: (context, state) => const CompanyPolicyPage(),
+    ),
+    GoRoute(
+      name: AppRoute.kernelBookmark.route,
+      path: AppRoute.kernelBookmark.route,
+      builder: (context, state) => const KernelBookmarkPage(),
+    ),
+    GoRoute(
+      name: AppRoute.articles.route,
+      path: AppRoute.articles.route,
+      builder: (context, state) => const ArticlePage(),
     ),
   ];
 }

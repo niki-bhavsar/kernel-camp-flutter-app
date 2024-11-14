@@ -22,18 +22,18 @@ class _HomeListView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Expanded(
-      child: ListView.builder(
-        itemCount: eventArray.length,
-        itemBuilder: (BuildContext context, int index) {
-          return CalendarCard(
-            event: eventArray[index],
-            onPressed: () {
-              context.navigateAndPush(AppRoute.calendarView);
-            },
-          );
-        },
-      ),
+    return ListView.builder(
+      shrinkWrap: true,
+      itemCount: eventArray.length,
+      physics: NeverScrollableScrollPhysics(),
+      itemBuilder: (BuildContext context, int index) {
+        return CalendarCard(
+          event: eventArray[index],
+          onPressed: () {
+            context.navigateAndPush(AppRoute.calendarView);
+          },
+        );
+      },
     );
   }
 }

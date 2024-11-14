@@ -3,10 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:kernel_camp/app/routes.dart';
 import 'package:kernel_camp/data/entity/model/notification.dart' as model;
-import '../../../firebase/messaging.dart';
-import '../../../theme/assets.dart';
-import '../../../util/url_launcher_util.dart';
-import '../../../widget/circle_profile_avatar.dart';
+import 'package:kernel_camp/firebase/messaging.dart';
+import 'package:kernel_camp/theme/assets.dart';
+import 'package:kernel_camp/util/url_launcher_util.dart';
+import 'package:kernel_camp/widget/circle_profile_avatar.dart';
 
 class NotificationCard extends StatelessWidget {
   final model.Notification notification;
@@ -94,15 +94,13 @@ class NotificationCard extends StatelessWidget {
           notification.icon,
           Assets.icGeneral,
         );
+      case Messaging.missingTimeCardNotification:
+        return _svgNotificationIcon(asset: Assets.icMissingHours);
       case Messaging.holidayNotification:
       case Messaging.albumAnniversaryNotification:
       case Messaging.newAlbumNotification:
       default:
-        return Container(
-          width: 48, // adjust the width as needed
-          alignment: Alignment.center,
-          child: SvgPicture.asset(Assets.icGeneral),
-        );
+        return _svgNotificationIcon();
     }
   }
 
@@ -122,23 +120,34 @@ class NotificationCard extends StatelessWidget {
       case Messaging.appUpdateNotification:
         UrlLauncherUtil.openStoreUrl();
         return;
+      case Messaging.missingTimeCardNotification:
+        context.navigateAndPush(AppRoute.timeTracker);
+        return;
       default:
         return;
     }
   }
 
-  Widget _circleProfileAvatar(String? iconUrl, String assets) {
+  Widget _svgNotificationIcon({String? asset}) {
+    return Container(
+      width: 48, // adjust the width as needed
+      alignment: Alignment.center,
+      child: SvgPicture.asset(asset ?? Assets.icGeneral),
+    );
+  }
+
+  Widget _circleProfileAvatar(String? iconUrl, String asset) {
     return Stack(
       children: [
         SvgPicture.asset(
-          assets,
+          asset,
           width: 48,
           height: 48,
         ),
         CircleProfileAvatar(
           size: 38.5,
           imageUrl: iconUrl,
-          placeholderAsset: assets,
+          placeholderAsset: asset,
         ),
       ],
     );

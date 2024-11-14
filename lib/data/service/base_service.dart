@@ -7,6 +7,7 @@ import 'package:kernel_camp/app/env.dart';
 import 'package:kernel_camp/data/entity/model/base_entity.dart';
 import 'package:kernel_camp/data/exception/http_exception.dart';
 import 'package:kernel_camp/data/preference/session_pref.dart';
+import 'package:kernel_camp/data/service/client/firebase_interceptor.dart';
 import 'package:kernel_camp/util/app_utils.dart';
 import 'package:logging/logging.dart';
 
@@ -25,6 +26,7 @@ class BaseService {
     );
     dio = Dio(options);
     dio?.interceptors.add(AuthInterceptor());
+    dio?.interceptors.add(FirebaseInterceptor());
   }
 
   Uri toApiUri(
