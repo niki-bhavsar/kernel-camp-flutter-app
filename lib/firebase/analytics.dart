@@ -1,5 +1,7 @@
 import 'package:firebase_analytics/firebase_analytics.dart';
+import 'package:flutter/foundation.dart';
 import 'package:kernel_camp/data/entity/model/contact.dart';
+import 'package:logging/logging.dart';
 
 class Analytics {
   final _firebaseAnalytics = FirebaseAnalytics.instance;
@@ -9,6 +11,18 @@ class Analytics {
   Analytics._();
 
   static Analytics get instance => _instance ??= Analytics._();
+
+  setAnalyticsCollectionEnabled() async {
+    await _firebaseAnalytics.setAnalyticsCollectionEnabled(kDebugMode);
+    if (kDebugMode) {
+      await _firebaseAnalytics.setAnalyticsCollectionEnabled(true);
+    } else {
+      await _firebaseAnalytics.setAnalyticsCollectionEnabled(true);
+    }
+
+    final sessionId = await _firebaseAnalytics.getSessionId();
+    Logger.root.info("sessionId: $sessionId");
+  }
 
   setUserProperty(Contact contact) async {
     await _firebaseAnalytics.setUserProperty(
@@ -23,5 +37,107 @@ class Analytics {
       name: 'designation',
       value: contact.userRole,
     );
+  }
+
+  logScreenView(String name, String route) async {
+    await _firebaseAnalytics.logScreenView(
+      screenName: name,
+      screenClass: route,
+    );
+    Logger.root.info("Logged screen view: $name");
+  }
+
+  logEvent(String name) async {
+    await _firebaseAnalytics.logEvent(
+      name: name,
+    );
+    Logger.root.info("Logged event: $name");
+  }
+}
+
+enum AnalyticsScreen {
+  // Authentication
+  login("Login", "LoginScreen"),
+
+  // Dashboard & Notifications
+  dashboard("Dashboard", "DashboardScreen"),
+  notification("Notifications", "NotificationScreen"),
+  calendar("Calendar", "CalendarScreen"),
+  settings("Settings", "SettingScreen"),
+
+  // TimeCard Management
+  timeCard("TimeCard", "TimeCardScreen"),
+  timeCardFilter("TimeCard Filter", "TimeCardFilterScreen"),
+  addTimeCard("Add TimeCard", "TimeCardAddScreen"),
+
+  // TimeOff Management
+  timeOff("TimeOff", "TimeOffScreen"),
+  timeOffFilter("TimeOff Filter", "TimeOffFilterScreen"),
+  addTimeOff("Add TimeOff", "TimeOffAddScreen"),
+  timeOffRequest("TimeOff Request", "TimeOffRequestScreen"),
+
+  // Articles
+  articles("Articles", "ArticleScreen"),
+  addArticle("Add Article", "ArticleAddScreen"),
+
+  // Employee Management
+  employee("Employee", "EmployeeScreen"),
+  employeeSearch("Search", "EmployeeSearchScreen"),
+  employeeProfile("Profile", "EmployeeProfileScreen"),
+  employeeProfileImage("Profile Image", "EmployeeProfileImageScreen"),
+
+  // Albums
+  album("Albums", "AlbumScreen"),
+  albumManage("Album Manage", "AlbumManageScreen"),
+
+  // Profile Management
+  manageProfile("Manage Profile", "ManageProfileScreen"),
+  editProfile("Edit Profile", "ProfileEditScreen"),
+  manageSkills("Manage Skills", "ManageSkillScreen"),
+  changePassword("Change Password", "ChangePasswordScreen"),
+  linkedDevices("Linked Devices", "LinkedDeviceScreen"),
+  personalPreference("Personal Preference", "ProfilePreferenceScreen"),
+
+  // Holidays
+  holidays("Holidays", "HolidayScreen"),
+  holidayFilter("Holiday Filter", "HolidayFilterScreen"),
+
+  // Policies
+  companyPolicies("Company Policies", "CompanyPolicyScreen"),
+  kernelBookmarks("Kernel Bookmarks", "kernelBookmarkScreen");
+
+  final String name;
+  final String screen;
+
+  const AnalyticsScreen(this.name, this.screen);
+
+  /// Generates a dynamic route for sub-pages like "company-policies/{page-name}"
+  String subPage(String subPageName) => "$screen/$subPageName";
+
+  /// Logs a screen view
+  Future<void> logScreenView() async {
+    await FirebaseAnalytics.instance.logScreenView(
+      screenName: name,
+      screenClass: screen,
+    );
+  }
+}
+
+enum AnalyticsEvent {
+  login("login"),
+  logout("logout"),
+  contactShare("contact_share"),
+  contactSave("contact_save"),
+  contactCall("contact_call"),
+  contactSendWishes("contact_send_wishes"),
+  articleApprove("article_approve"),
+  articleReject("article_reject");
+
+  final String name;
+
+  const AnalyticsEvent(this.name);
+
+  Future<void> logEvent() async {
+    await Analytics.instance.logEvent(name);
   }
 }

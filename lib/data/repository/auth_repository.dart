@@ -12,7 +12,10 @@ base class AuthRepositoryImpl implements AuthRepository {
   final AuthService authService;
   final SessionPref sessionPref;
 
-  AuthRepositoryImpl(this.authService, this.sessionPref);
+  AuthRepositoryImpl({
+    required this.authService,
+    required this.sessionPref,
+  });
 
   @override
   Future<CallResult<LoginEntity>> login({

@@ -1,27 +1,27 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:kernel_camp/screens/albums_journey/list/album_page.dart';
-import 'package:kernel_camp/screens/article_journey/article_page.dart';
-import 'package:kernel_camp/screens/authentication_journey/login_page.dart';
-import 'package:kernel_camp/screens/calendar_journey/calendar_page.dart';
-import 'package:kernel_camp/screens/dashboard_journey/dashboard_page.dart';
-import 'package:kernel_camp/screens/employee_journey/employee_search/employee_search_page.dart';
-import 'package:kernel_camp/screens/holiday_journey/holiday_page.dart';
-import 'package:kernel_camp/screens/notification_journey/notification_page.dart';
-import 'package:kernel_camp/screens/profile_journey/change_password/change_password_page.dart';
-import 'package:kernel_camp/screens/profile_journey/linked_devices/linked_devices_page.dart';
-import 'package:kernel_camp/screens/profile_journey/manage_personal_preference/manage_personal_preference_page.dart';
-import 'package:kernel_camp/screens/profile_journey/manage_profile/manage_profile_page.dart';
-import 'package:kernel_camp/screens/profile_journey/manage_user_skills/manage_user_skills_page.dart';
-import 'package:kernel_camp/screens/profile_journey/profile_edit/profile_edit_page.dart';
-import 'package:kernel_camp/screens/profile_journey/user_profile/profile_page.dart';
-import 'package:kernel_camp/screens/setting_journey/company_policy/company_policy_page.dart';
-import 'package:kernel_camp/screens/setting_journey/kernel_bookmark/kernel_bookmark_page.dart';
-import 'package:kernel_camp/screens/splash_journey/splash_page.dart';
-import 'package:kernel_camp/screens/timeoffrequest_journey/timeoff_details/timeoff_details_page.dart';
-import 'package:kernel_camp/screens/timeoffrequest_journey/timeoff_request/timeoffrequest_page.dart';
-import 'package:kernel_camp/screens/timeofftracker_journey/timeoff/timeofftracker_page.dart';
-import 'package:kernel_camp/screens/time_tracker_journey/list/time_tracker_page.dart';
+import 'package:kernel_camp/screens/album/list/album_screen.dart';
+import 'package:kernel_camp/screens/article/list/article_screen.dart';
+import 'package:kernel_camp/screens/calendar/calendar_screen.dart';
+import 'package:kernel_camp/screens/company_policy/company_policy_page.dart';
+import 'package:kernel_camp/screens/employee/search/employee_search_page.dart';
+import 'package:kernel_camp/screens/holiday/holiday_page.dart';
+import 'package:kernel_camp/screens/home_menu/home_menu_screen.dart';
+import 'package:kernel_camp/screens/kernel_bookmark/kernel_bookmark_page.dart';
+import 'package:kernel_camp/screens/login/login_screen.dart';
+import 'package:kernel_camp/screens/notification/notification_page.dart';
+import 'package:kernel_camp/screens/profile/change_password/change_password_page.dart';
+import 'package:kernel_camp/screens/profile/linked_devices/linked_devices_page.dart';
+import 'package:kernel_camp/screens/profile/manage_profile/manage_profile_page.dart';
+import 'package:kernel_camp/screens/profile/manage_skills/manage_user_skills_page.dart';
+import 'package:kernel_camp/screens/profile/personal_preference/manage_personal_preference_page.dart';
+import 'package:kernel_camp/screens/profile/profile_edit/profile_edit_page.dart';
+import 'package:kernel_camp/screens/profile/user_profile/profile_page.dart';
+import 'package:kernel_camp/screens/splash/splash_screen.dart';
+import 'package:kernel_camp/screens/time_off_request/details/timeoff_details_page.dart';
+import 'package:kernel_camp/screens/time_off_request/list/timeoffrequest_page.dart';
+import 'package:kernel_camp/screens/time_off_tracker/list/timeofftracker_page.dart';
+import 'package:kernel_camp/screens/time_tracker/list/time_tracker_page.dart';
 
 enum AppRoute {
   initialRoute(route: "/"),
@@ -30,11 +30,11 @@ enum AppRoute {
   profile(route: "profile"),
   editProfile(route: "profile-edit"),
   holiday(route: "holiday"),
-  timeTracker(route: "timecard"),
-  timeOffTracker(route: "timeofftracker"),
-  timeOffRequest(route: "timeoffrequest"),
-  timeOffDetails(route: "timeoffdetails"),
-  calendarView(route: "calendar"),
+  timeTracker(route: "time-card"),
+  timeOffTracker(route: "time-off"),
+  timeOffRequest(route: "time-off/request"),
+  timeOffDetails(route: "time-off/details"),
+  calendar(route: "calendar"),
   notification(route: "notification"),
   manageProfile(route: "manage-profile"),
   changePassword(route: "change-password"),
@@ -60,17 +60,17 @@ class AppRouter {
     routes: <RouteBase>[
       GoRoute(
         path: AppRoute.initialRoute.route,
-        builder: (context, state) => const SplashPage(),
+        builder: (context, state) => const SplashScreen(),
       ),
       GoRoute(
         name: "Login",
         path: AppRoute.login.route,
-        builder: (context, state) => const LoginPage(),
+        builder: (context, state) => const LoginScreen(),
       ),
       GoRoute(
         name: "Dashboard",
         path: AppRoute.dashboard.route,
-        builder: (context, state) => const DashboardPage(),
+        builder: (context, state) => const HomeMenuScreen(),
         routes: _routes,
       ),
     ],
@@ -115,9 +115,9 @@ class AppRouter {
       builder: (context, state) => TimeOffDetailsPage(),
     ),
     GoRoute(
-      name: AppRoute.calendarView.route,
-      path: AppRoute.calendarView.route,
-      builder: (context, state) => const CalendarPage(),
+      name: AppRoute.calendar.route,
+      path: AppRoute.calendar.route,
+      builder: (context, state) => const CalendarScreen(),
     ),
     GoRoute(
       name: AppRoute.manageProfile.route,
@@ -132,7 +132,7 @@ class AppRouter {
     GoRoute(
       name: AppRoute.albums.route,
       path: AppRoute.albums.route,
-      builder: (context, state) => const AlbumPage(),
+      builder: (context, state) => const AlbumScreen(),
     ),
     GoRoute(
       name: AppRoute.manageUserSkills.route,
@@ -157,7 +157,7 @@ class AppRouter {
     GoRoute(
       name: AppRoute.notification.route,
       path: AppRoute.notification.route,
-      builder: (context, state) => NotificationPage(),
+      builder: (context, state) => NotificationScreen(),
     ),
     GoRoute(
       name: AppRoute.companyPolicy.route,
@@ -172,7 +172,7 @@ class AppRouter {
     GoRoute(
       name: AppRoute.articles.route,
       path: AppRoute.articles.route,
-      builder: (context, state) => const ArticlePage(),
+      builder: (context, state) => const ArticleScreen(),
     ),
   ];
 }

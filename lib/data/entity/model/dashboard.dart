@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:kernel_camp/data/entity/model/leave_info.dart';
 
 Dashboard dashboardFromJson(String str) => Dashboard.fromJson(json.decode(str));

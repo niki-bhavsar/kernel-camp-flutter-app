@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'model/expertise.dart';
 
 ExpertiseListEntity expertiseListEntityFromJson(String str) =>

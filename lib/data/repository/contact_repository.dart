@@ -1,38 +1,58 @@
-import 'package:kernel_camp/data/entity/profile_update_entity.dart';
+import 'package:kernel_camp/data/entity/model/contact.dart';
 import 'package:kernel_camp/data/preference/session_pref.dart';
+import 'package:kernel_camp/data/service/contact_hive.dart';
 import 'package:kernel_camp/data/service/contact_service.dart';
+import 'package:kernel_camp/extension/collections_extension.dart';
 
 import '../../util/intl_util.dart';
 import '../entity/contact_entity.dart';
 import '../entity/contact_list_entity.dart';
-import '../entity/expertise_entity.dart';
-import '../entity/expertise_list_entity.dart';
 import '../service/model/call_result.dart';
 
 abstract interface class ContactRepository {
+  Contact getContact();
+
+  List<Contact> getCacheContacts();
+
+  Map<String?, Contact> getCacheContactsMap();
+
+  List<Contact> getCacheVadodaraOfficeContacts();
+
   Future<CallResult<ContactEntity>> getProfile();
 
-  Future<CallResult<ContactListEntity>> getContacts();
+  Future<CallResult<List<Contact>>> getContacts();
 
-  Future<CallResult<ContactEntity>> getContact(String contactId);
-
-  Future<CallResult<ExpertiseListEntity>> getExpertise(String contactId);
-
-  Future<CallResult<ExpertiseEntity>> saveExpertise(List<Map<String, String>> expertiseList);
-
-  Future<Map<String, dynamic>> getUserPreference(String userId);
-
-  Future<CallResult<ProfileUpdateEntity>> updateProfile(Map<String, dynamic> param);
-
-  Future<CallResult<ProfileUpdateEntity>> updateProfileImage(String imagePath);
+  Future<CallResult<Contact>> getContactById(String contactId);
 }
 
 base class ContactRepositoryImpl implements ContactRepository {
   final ContactService contactService;
-
   final SessionPref sessionPref;
 
-  ContactRepositoryImpl(this.contactService, this.sessionPref);
+  ContactRepositoryImpl({
+    required this.contactService,
+    required this.sessionPref,
+  });
+
+  @override
+  List<Contact> getCacheContacts() {
+    return ContactHive.instance.getAll();
+  }
+
+  @override
+  Map<String?, Contact> getCacheContactsMap() {
+    return getCacheContacts().associateBy((contact) => contact.id);
+  }
+
+  @override
+  List<Contact> getCacheVadodaraOfficeContacts() {
+    return getCacheContacts().where((emp) => emp.officeLocation == "2").toList();
+  }
+
+  @override
+  Contact getContact() {
+    return getCacheContacts().where((emp) => emp.id == sessionPref.getUserId()).first;
+  }
 
   @override
   Future<CallResult<ContactEntity>> getProfile() async {
@@ -51,46 +71,48 @@ base class ContactRepositoryImpl implements ContactRepository {
   }
 
   @override
-  Future<CallResult<ContactListEntity>> getContacts() {
-    return contactService.getContacts();
+  Future<CallResult<List<Contact>>> getContacts() async {
+    CallResult<ContactListEntity> response = await contactService.getContacts();
+
+    if (response is Success<ContactListEntity>) {
+      final contactList = response.data.contactList;
+      final filteredList = contactList.where((e) => e.userRole != "Contractor").toList();
+      ContactHive.instance.save(filteredList);
+      return Success(filteredList);
+    } else if (response is Failure<ContactListEntity>) {
+      List<Contact> cacheList = ContactHive.instance.getAll();
+      if (cacheList.isNotEmpty) {
+        return Success(cacheList);
+      }
+      return Failure(
+        response.cause,
+        code: response.code,
+        error: response.error,
+        entity: response.entity,
+      );
+    }
+    return Success([]);
   }
 
   @override
-  Future<CallResult<ContactEntity>> getContact(String contactId) {
-    return contactService.getContact(contactId);
-  }
-
-  @override
-  Future<CallResult<ExpertiseListEntity>> getExpertise(String contactId) {
-    return contactService.getExpertise(contactId);
-  }
-
-  @override
-  Future<CallResult<ExpertiseEntity>> saveExpertise(List<Map<String, String>> expertiseList) {
-    return contactService.saveExpertise(expertiseList);
-  }
-
-  @override
-  Future<Map<String, dynamic>> getUserPreference(String userId) {
-    return contactService.getUserPreference(userId);
-  }
-
-  @override
-  Future<CallResult<ProfileUpdateEntity>> updateProfile(
-    Map<String, dynamic> param,
-  ) async {
-    return contactService.updateProfile(param);
-  }
-
-  @override
-  Future<CallResult<ProfileUpdateEntity>> updateProfileImage(
-    String imagePath,
-  ) async {
-    final response = await contactService.updateProfileImage(imagePath);
-
-    return response;
-    // if (response is Success<ProfileUpdateEntity>) {
-    //   //userCubit.state?.profileImageUrl = response.data.contact.image;
-    // }
+  Future<CallResult<Contact>> getContactById(String contactId) async {
+    CallResult<ContactEntity> response = await contactService.getContact(contactId);
+    if (response is Success<ContactEntity>) {
+      final contact = response.data.contact;
+      ContactHive.instance.update(contact);
+      return Success(contact);
+    } else if (response is Failure<ContactEntity>) {
+      Contact? contact = ContactHive.instance.find(contactId);
+      if (contact != null) {
+        return Success(contact);
+      }
+      return Failure(
+        response.cause,
+        code: response.code,
+        error: response.error,
+        entity: response.entity,
+      );
+    }
+    return Failure("");
   }
 }

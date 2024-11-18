@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:kernel_camp/util/intl_util.dart';
 
 TimeCard timeCardFromJson(String str) => TimeCard.fromJson(json.decode(str));

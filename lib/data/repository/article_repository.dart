@@ -16,10 +16,10 @@ base class ArticleRepositoryImpl implements ArticleRepository {
   final ArticleServices articleServices;
   final SessionPref sessionPref;
 
-  ArticleRepositoryImpl(
-    this.articleServices,
-    this.sessionPref,
-  );
+  ArticleRepositoryImpl({
+    required this.sessionPref,
+    required this.articleServices,
+  });
 
   @override
   Future<List<Article>> getAll() async {

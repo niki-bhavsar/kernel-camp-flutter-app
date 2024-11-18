@@ -4,15 +4,16 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get_it/get_it.dart';
+import 'package:hive_flutter/hive_flutter.dart';
 import 'package:kernel_camp/app/routes.dart';
-import 'package:kernel_camp/data/preference/di.dart';
-import 'package:kernel_camp/data/repository/di.dart';
+import 'package:kernel_camp/data/service/contact_hive.dart';
+import 'package:kernel_camp/di/di_modules.dart';
+import 'package:kernel_camp/firebase/analytics.dart';
 import 'package:kernel_camp/firebase/app_check.dart';
 import 'package:kernel_camp/firebase/crashlytics.dart';
 import 'package:kernel_camp/firebase/firebase_constant.dart';
 import 'package:kernel_camp/firebase/performance.dart';
 import 'package:kernel_camp/firebase/remote_config.dart';
-import 'package:kernel_camp/localdatabase/hive_localdb_manager.dart';
 import 'package:kernel_camp/theme/theme.dart';
 import 'package:logging/logging.dart';
 
@@ -61,13 +62,13 @@ class App {
 
     await EasyLocalization.ensureInitialized();
 
-    HiveLocaldbManager().configuration();
+    await _setupHive();
 
     _setOrientations();
 
     _setupLogging();
 
-    _registerGetItModules();
+    await registerGetItModules();
 
     _setupFirebase();
   }
@@ -95,11 +96,6 @@ class App {
     });
   }
 
-  _registerGetItModules() async {
-    await registerSharedPrefModules(getIt);
-    registerDataModules(getIt);
-  }
-
   /// Setup Firebase and Crashlytics
   _setupFirebase() async {
     if (kIsWeb) {
@@ -107,10 +103,16 @@ class App {
     } else {
       await Firebase.initializeApp();
       await Crashlytics.instance.setCrashlyticsCollectionEnabled();
-      await Performance.instance.setPerformanceCollectionEnabled();
-      await AppCheck.instance.activate();
     }
 
+    await Performance.instance.setPerformanceCollectionEnabled();
+    await Analytics.instance.setAnalyticsCollectionEnabled();
+    await AppCheck.instance.activate();
     await RemoteConfig.instance.fetchAndStoreRemoteConfigValues();
+  }
+
+  _setupHive() async {
+    await Hive.initFlutter();
+    ContactHive.instance.open();
   }
 }

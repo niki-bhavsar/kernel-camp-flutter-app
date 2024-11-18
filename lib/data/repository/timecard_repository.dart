@@ -2,7 +2,6 @@ import 'package:kernel_camp/data/entity/project_list_entity.dart';
 import 'package:kernel_camp/data/entity/task_list_entity.dart';
 import 'package:kernel_camp/data/entity/time_card_list_entity.dart';
 import 'package:kernel_camp/data/entity/time_tracker_entity.dart';
-import 'package:kernel_camp/data/preference/session_pref.dart';
 import 'package:kernel_camp/data/service/model/call_result.dart';
 import 'package:kernel_camp/data/service/timecard_service.dart';
 
@@ -31,9 +30,10 @@ abstract interface class TimeCardRepository {
 
 base class TimeCardRepositoryImpl implements TimeCardRepository {
   final TimeCardService timeCardService;
-  final SessionPref sessionPref;
 
-  TimeCardRepositoryImpl(this.timeCardService, this.sessionPref);
+  TimeCardRepositoryImpl({
+    required this.timeCardService,
+  });
 
   @override
   Future<CallResult<TimeCardListEntity>> getTimeCardData(

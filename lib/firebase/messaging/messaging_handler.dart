@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
-import 'package:kernel_camp/data/entity/contact_entity.dart';
 import 'package:kernel_camp/data/entity/model/contact.dart';
 import 'package:kernel_camp/data/preference/session_pref.dart';
 import 'package:kernel_camp/data/repository/contact_repository.dart';
@@ -134,10 +133,10 @@ class MessagingHandler {
   }
 
   _sendWishes(String userId, {bool isBirthday = true}) async {
-    final result = await GetIt.instance.get<ContactRepository>().getContact(userId);
-    if (result is Success<ContactEntity>) {
+    final result = await GetIt.instance.get<ContactRepository>().getContactById(userId);
+    if (result is Success<Contact>) {
       var message = MessagingHandler.getMessage(
-        result.data.contact,
+        result.data,
         isBirthday: isBirthday,
       );
       Share.share(message);
