@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:kernel_camp/app/routes.dart';
 import 'package:kernel_camp/data/entity/model/article.dart';
 import 'package:kernel_camp/data/repository/article_repository.dart';
+import 'package:kernel_camp/screens/home/widget/dashboard_subtitle.dart';
 
 import '../article_cubit.dart';
 import '../state/article_state.dart';
@@ -41,35 +42,11 @@ class _ArticlePageScaffoldState extends State<ArticlePageScaffold> {
             return Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 8),
-                      child: Text(
-                        'External Articles',
-                        style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                            fontWeight: FontWeight.w600,
-                            color: Theme.of(context).colorScheme.shadow //appCustomBlackColor,
-                            ),
-                      ),
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 8),
-                      child: TextButton(
-                        onPressed: () {
-                          context.navigateAndPush(AppRoute.articles);
-                        },
-                        child: Text(
-                          "View All",
-                          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                                fontWeight: FontWeight.w500,
-                                color: Theme.of(context).colorScheme.primary,
-                              ),
-                        ),
-                      ),
-                    ),
-                  ],
+                DashboardSubtitle(
+                  title: 'External Articles',
+                  onViewAllClick: () {
+                    context.navigateAndPush(AppRoute.articles);
+                  },
                 ),
                 Expanded(
                   child: ListView.builder(

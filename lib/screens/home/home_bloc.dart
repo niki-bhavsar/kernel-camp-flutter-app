@@ -5,7 +5,6 @@ import 'package:kernel_camp/data/repository/dashboard_repository.dart';
 
 import '../../data/entity/calendar_holiday_list_entity.dart';
 import '../../data/entity/model/calendar_event.dart';
-import '../../data/entity/model/contact.dart';
 import '../../data/entity/model/dashboard.dart';
 import '../../data/service/model/call_result.dart';
 import '../../util/intl_util.dart';
@@ -17,7 +16,6 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
   final ContactRepository contactRepository;
   Dashboard? dashboardData;
   List<CalendarEvent> eventsList = [];
-  List<Contact> contacts = [];
 
   HomeBloc({
     required this.dashboardRepository,
@@ -52,7 +50,6 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
         }
       }
       eventsList = eventsListNew;
-      _fetchContacts();
       emit(HomeResultState(isEventData: true));
     }
   }
@@ -64,7 +61,6 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     emit(HomeLoadingState());
 
     final result = await dashboardRepository.getDashboardData();
-
     if (result is Failure<DashboardEntity>) {
       final error = HomeErrorState(
         error: result.cause,
@@ -74,13 +70,6 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     } else if (result is Success<DashboardEntity>) {
       dashboardData = result.data.dashboardData!;
       emit(HomeResultState(isEventData: false));
-    }
-  }
-
-  Future _fetchContacts() async {
-    final result = await contactRepository.getContacts();
-    if (result is Success<List<Contact>>) {
-      contacts = result.data;
     }
   }
 }
