@@ -111,36 +111,12 @@ class _HomeView extends StatelessWidget {
             children: <Widget>[
               Expanded(
                 flex: 1,
-                child: HomeOverviewCard(
-                  cardColor: isDarkMode(context)
-                      ? Theme.of(context).colorScheme.onInverseSurface
-                      : Theme.of(context).colorScheme.errorContainer,
-                  countColor: Theme.of(context).colorScheme.error,
-                  cardCount: getTimeCardText(dashboardData?.timeTrackerInfo),
-                  cardImage: Assets.icTimeCard,
-                  cardText: 'dashboardJourney_homeScreen_TimeCard_title'.tr(),
-                  onTap: () {
-                    context.navigateAndPush(AppRoute.timeTracker);
-                  },
-                ),
+                child: timeTrackerCard(context, dashboardData?.timeTrackerInfo),
               ),
               const SizedBox(width: 16),
               Expanded(
                 flex: 1,
-                child: HomeOverviewCard(
-                  cardColor: isDarkMode(context)
-                      ? Theme.of(context).colorScheme.onInverseSurface
-                      : Color(0xFF4477CE).withOpacity(0.2),
-                  countColor:
-                      isDarkMode(context) ? Color(0xFF5AB2FF).withOpacity(1) : Color(0xFF4477CE),
-                  cardCount:
-                      "${dashboardData?.leaveInfo?.totalAvailable.toString() ?? ""}/${dashboardData?.leaveInfo?.totalLeaves.toString() ?? ""}",
-                  cardImage: Assets.icTimeOff,
-                  cardText: 'dashboardJourney_homeScreen_TimeOff_title'.tr(),
-                  onTap: () {
-                    context.navigateAndPush(AppRoute.timeOffTracker);
-                  },
-                ),
+                child: timeOffCard(context, leaveInfo),
               )
             ],
           ),
@@ -160,6 +136,46 @@ class _HomeView extends StatelessWidget {
         const SizedBox(height: 8),
         TrendingArticleList()
       ],
+    );
+  }
+
+  Widget timeOffCard(BuildContext context, LeaveInfo? leaveInfo) {
+    final lightColor = Color(0xFF4477CE);
+    final darkColor = Color(0xFF5AB2FF);
+    return HomeOverviewCard(
+      cardColor: isDarkMode(context)
+          ? Theme.of(context).colorScheme.onInverseSurface
+          : lightColor.withOpacity(0.2),
+      countColor: isDarkMode(context) ? darkColor.withOpacity(0.75) : lightColor,
+      cardCount: getTimeOffText(leaveInfo),
+      cardImage: Assets.icTimeOff,
+      cardText: 'dashboardJourney_homeScreen_TimeOff_title'.tr(),
+      onTap: () {
+        context.navigateAndPush(AppRoute.timeOffTracker);
+      },
+    );
+  }
+
+  Widget timeTrackerCard(BuildContext context, TimeTrackerInfo? timeTrackerInfo) {
+    Color lightColor = Color(0xFF4CAF50);
+    Color darkColor = Color(0xFF388E3C);
+    final missingHours = timeTrackerInfo?.missingHours ?? 0;
+    if (missingHours > 2) {
+      lightColor = Color(0xFFEF5350);
+      darkColor = Theme.of(context).colorScheme.error;
+    }
+
+    return HomeOverviewCard(
+      cardColor: isDarkMode(context)
+          ? Theme.of(context).colorScheme.onInverseSurface
+          : lightColor.withOpacity(0.2),
+      countColor: isDarkMode(context) ? darkColor : lightColor,
+      cardCount: getTimeCardText(timeTrackerInfo),
+      cardImage: Assets.icTimeCard,
+      cardText: 'dashboardJourney_homeScreen_TimeCard_title'.tr(),
+      onTap: () {
+        context.navigateAndPush(AppRoute.timeTracker);
+      },
     );
   }
 

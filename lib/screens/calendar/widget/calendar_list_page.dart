@@ -21,7 +21,7 @@ class CalendarListPage extends StatelessWidget {
           return CalendarCard(event: events[index]);
         },
         separatorBuilder: (context, index) {
-          return const SizedBox(height: 0);
+          return const SizedBox(height: 8);
         },
       ),
     );

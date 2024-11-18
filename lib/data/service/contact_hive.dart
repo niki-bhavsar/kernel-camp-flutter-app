@@ -16,7 +16,7 @@ class ContactHive {
   Box getBox() => Hive.box(boxName);
 
   List<Contact> getAll() {
-    final result = getBox().values.map((element) => Contact.fromJson(element)).toList();
+    final result = getBox().values.map((element) => Contact.fromHiveJson(element)).toList();
     return result;
   }
 

@@ -99,6 +99,36 @@ class Contact {
         hasTimeoffRequestAccess: json["has_timeoff_request_access"],
       );
 
+  factory Contact.fromHiveJson(Map<dynamic, dynamic> json) => Contact(
+        id: json["id"],
+        tskUserId: json["tsk_user_id"],
+        roleId: json["role_id"],
+        type: json["type"],
+        hireDate: IntlUtil.parseWorkAnniversary(json["hire_date"]),
+        birthDate: IntlUtil.parseBirthDate(json["birth_date"]),
+        employeeType: json["employee_type"],
+        gmailId: json["gmailId"],
+        whatsappNumber: json["whatsapp_number"],
+        speciality: json["speciality"],
+        officeLocation: json["office_location"],
+        address: json["address"],
+        phone: json["phone"],
+        empOtherInterest: json["empOtherInterest"],
+        employeeId: json["employee_id"],
+        emergencyName: json["emergency_name"],
+        emergencyRelation: json["emergency_relation"],
+        emergencyPhone: json["emergency_phone"],
+        officeName: json["officeName"],
+        firstName: json["first_name"],
+        lastName: json["last_name"],
+        email: json["email"],
+        userRole: json["user_role"],
+        department: json["department"],
+        image: json["Image"],
+        authToken: json["auth_token"],
+        hasTimeoffRequestAccess: json["has_timeoff_request_access"],
+      );
+
   Map<String, dynamic> toJson() => {
         "id": id,
         "tsk_user_id": tskUserId,

@@ -71,5 +71,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
       dashboardData = result.data.dashboardData!;
       emit(HomeResultState(isEventData: false));
     }
+
+    await contactRepository.getContacts();
   }
 }

@@ -4,10 +4,9 @@ class ManageUserSkillsInitialState extends ManageUserSkillsState {}
 
 class ManageUserSkillsLoadingState extends ManageUserSkillsState {}
 
-class ManageUserSkillsResultState extends ManageUserSkillsState {
-  final bool isSaveData;
-  ManageUserSkillsResultState({required this.isSaveData});
-}
+class ManageUserSkillsResultState extends ManageUserSkillsState {}
+
+class ManageUserSkillsSavedState extends ManageUserSkillsState {}
 
 class ManageUserSkillsErrorState extends ManageUserSkillsState {
   final String error;

@@ -22,7 +22,7 @@ class CalendarCard extends StatelessWidget {
           borderRadius: BorderRadius.circular(12),
         ),
         minLeadingWidth: 6,
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16),
+        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 2),
         leading: Container(
           height: 6,
           width: 6,

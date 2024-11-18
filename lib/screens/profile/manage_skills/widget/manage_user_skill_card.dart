@@ -1,8 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-
-import '../../../../data/entity/model/expertise.dart';
-import '../manage_user_skills_bloc.dart';
+import 'package:kernel_camp/data/entity/model/expertise.dart';
 
 class ManageUserSkillsCard extends StatefulWidget {
   final Expertise expertise;
@@ -14,16 +11,9 @@ class ManageUserSkillsCard extends StatefulWidget {
 }
 
 class _ManageUserSkillsCardState extends State<ManageUserSkillsCard> {
-  bool isChanged = false;
-  int selectedIndex = 0;
-
   @override
   Widget build(BuildContext context) {
-    var bloc = context.read<ManageUserSkillsBloc>();
-    if (isChanged == false) {
-      selectedIndex = widget.expertise.expertiseLevel;
-    }
-    var skill = _skillsText(selectedIndex);
+    var skill = _skillsText(widget.expertise.expertiseLevel);
     return Container(
       color: Theme.of(context).colorScheme.surface,
       margin: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
@@ -38,7 +28,7 @@ class _ManageUserSkillsCardState extends State<ManageUserSkillsCard> {
               width: 141,
               height: 40,
               decoration: BoxDecoration(
-                color: _skillsBackgroundColor(selectedIndex),
+                color: _skillsBackgroundColor(widget.expertise.expertiseLevel),
                 borderRadius: BorderRadius.circular(100),
               ),
               child: Row(
@@ -60,16 +50,10 @@ class _ManageUserSkillsCardState extends State<ManageUserSkillsCard> {
               ),
             ),
             onSelected: (value) {
-              selectedIndex = value;
-              _setSelectedValue(value);
-              widget.expertise.expertiseLevel = value;
-              for (Expertise skill in bloc.selectedSkills) {
-                if (skill.expertiseId == widget.expertise.expertiseId) {
-                  bloc.selectedSkills.remove(skill);
-                  break;
-                }
-              }
-              bloc.selectedSkills.add(widget.expertise);
+              setState(() {
+                widget.expertise.isChanged = true;
+                widget.expertise.expertiseLevel = value;
+              });
             },
             itemBuilder: (BuildContext context) {
               return <PopupMenuEntry<int>>[
@@ -94,14 +78,6 @@ class _ManageUserSkillsCardState extends State<ManageUserSkillsCard> {
         onTap: () {},
       ),
     );
-  }
-
-  _setSelectedValue(int value) {
-    isChanged = true;
-    selectedIndex = value;
-    setState(() {
-      _skillsText(value);
-    });
   }
 }
 

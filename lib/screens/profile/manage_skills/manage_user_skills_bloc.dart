@@ -1,11 +1,11 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
 import 'package:kernel_camp/data/entity/model/expertise.dart';
+import 'package:kernel_camp/data/preference/session_pref.dart';
 import 'package:kernel_camp/data/repository/profile_repository.dart';
 
 import '../../../data/entity/expertise_entity.dart';
 import '../../../data/entity/expertise_list_entity.dart';
-import '../../../data/preference/session_pref.dart';
 import '../../../data/service/model/call_result.dart';
 import 'bloc/manage_user_skills_event.dart';
 import 'bloc/manage_user_skills_state.dart';
@@ -13,7 +13,6 @@ import 'bloc/manage_user_skills_state.dart';
 class ManageUserSkillsBloc extends Bloc<ManageUserSkillsEvent, ManageUserSkillsState> {
   final ProfileRepository profileRepository;
 
-  List<Expertise> selectedSkills = [];
   List<Expertise> expertises = [];
 
   ManageUserSkillsBloc({required this.profileRepository}) : super(ManageUserSkillsInitialState()) {
@@ -28,7 +27,6 @@ class ManageUserSkillsBloc extends Bloc<ManageUserSkillsEvent, ManageUserSkillsS
     emit(ManageUserSkillsLoadingState());
 
     final sessionPref = GetIt.instance.get<SessionPref>();
-
     final result = await profileRepository.getExpertise(sessionPref.getUserId());
 
     if (result is Failure<ExpertiseListEntity>) {
@@ -41,7 +39,7 @@ class ManageUserSkillsBloc extends Bloc<ManageUserSkillsEvent, ManageUserSkillsS
       expertises.clear();
       expertises.addAll(result.data.expertise.toList());
       expertises.sort((e1, e2) => Comparable.compare(e2.expertiseLevel, e1.expertiseLevel));
-      emit(ManageUserSkillsResultState(isSaveData: false));
+      emit(ManageUserSkillsResultState());
     }
   }
 
@@ -52,7 +50,8 @@ class ManageUserSkillsBloc extends Bloc<ManageUserSkillsEvent, ManageUserSkillsS
     emit(ManageUserSkillsLoadingState());
 
     List<Map<String, String>> expertiseList = [{}];
-    for (Expertise skill in selectedSkills) {
+    for (Expertise skill in expertises) {
+      if (!skill.isChanged && skill.expertiseLevel == 0) continue;
       Map<String, String> dict = {};
       dict["expertise_id"] = skill.expertiseId.toString();
       dict["expertise_level"] = skill.expertiseLevel.toString();
@@ -60,7 +59,6 @@ class ManageUserSkillsBloc extends Bloc<ManageUserSkillsEvent, ManageUserSkillsS
     }
 
     final result = await profileRepository.saveExpertise(expertiseList);
-
     if (result is Failure<ExpertiseEntity>) {
       final error = ManageUserSkillsErrorState(
         error: result.cause,
@@ -68,7 +66,7 @@ class ManageUserSkillsBloc extends Bloc<ManageUserSkillsEvent, ManageUserSkillsS
       );
       emit(error);
     } else if (result is Success<ExpertiseEntity>) {
-      emit(ManageUserSkillsResultState(isSaveData: true));
+      emit(ManageUserSkillsSavedState());
     }
   }
 }

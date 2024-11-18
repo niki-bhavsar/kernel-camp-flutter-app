@@ -6,6 +6,7 @@ import 'package:kernel_camp/data/entity/model/expertise.dart';
 import 'package:kernel_camp/data/repository/profile_repository.dart';
 import 'package:kernel_camp/extension/build_context_extension.dart';
 import 'package:kernel_camp/firebase/analytics.dart';
+import 'package:kernel_camp/widget/progress.dart';
 import 'package:kernel_camp/widget/scaffold_body.dart';
 
 import 'bloc/manage_user_skills_event.dart';
@@ -43,40 +44,25 @@ class _ManageUserSkillsScaffold extends StatelessWidget {
         forceMaterialTransparency: true,
         title: Text('profileJourney_manageProfileScreen_skills'.tr()),
         centerTitle: false,
-        actions: [
-          TextButton(
-            onPressed: () {
-              var bloc = context.read<ManageUserSkillsBloc>();
-              if (bloc.selectedSkills.isNotEmpty) {
-                context.read<ManageUserSkillsBloc>().add(ManageUserSkillsSaveEvent());
-              }
-            },
-            child: Text('profileJourney_manageSkills_saveButton_title'.tr()),
-          ),
-        ],
       ),
       body: BlocConsumer<ManageUserSkillsBloc, ManageUserSkillsState>(
         listener: (context, state) {
           if (state is ManageUserSkillsErrorState && state.isAuthError) {
             context.navigateAndReplace(AppRoute.login);
           }
-          if (state is ManageUserSkillsResultState && state.isSaveData) {
+          if (state is ManageUserSkillsSavedState) {
+            context.showSnackBar('profileJourney_manageProfileScreen_skills_successMessage'.tr());
             context.read<ManageUserSkillsBloc>().add(ManageUserSkillsFetchEvent());
           }
         },
         builder: (context, state) {
-          var bloc = context.read<ManageUserSkillsBloc>();
-          for (var skill in bloc.expertises) {
-            if (skill.expertiseLevel > 0) {
-              bloc.selectedSkills.add(skill);
-            }
-          }
-          if (state is ManageUserSkillsResultState && state.isSaveData) {
-            context.showSnackBar('profileJourney_manageProfileScreen_skills_successMessage'.tr());
-          }
-          if (state is ManageUserSkillsResultState && bloc.expertises.isNotEmpty) {
-            return _ManageUserSkillsList(
-              expertises: bloc.expertises,
+          final bloc = context.read<ManageUserSkillsBloc>();
+          if (bloc.expertises.isNotEmpty) {
+            return ProgressView(
+              isLoading: state is ManageUserSkillsLoadingState,
+              child: _ManageUserSkillsList(
+                expertises: bloc.expertises,
+              ),
             );
           } else {
             return ManageUserSkillsStateView(state: state);
@@ -87,16 +73,11 @@ class _ManageUserSkillsScaffold extends StatelessWidget {
   }
 }
 
-class _ManageUserSkillsList extends StatefulWidget {
+class _ManageUserSkillsList extends StatelessWidget {
   final List<Expertise> expertises;
 
   const _ManageUserSkillsList({required this.expertises});
 
-  @override
-  State<_ManageUserSkillsList> createState() => _ManageUserSkillsListState();
-}
-
-class _ManageUserSkillsListState extends State<_ManageUserSkillsList> {
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -105,17 +86,27 @@ class _ManageUserSkillsListState extends State<_ManageUserSkillsList> {
         Expanded(
           child: ListView.separated(
             padding: const EdgeInsets.symmetric(horizontal: 1),
-            itemCount: widget.expertises.length,
+            itemCount: expertises.length,
             itemBuilder: (BuildContext context, int index) {
               return ManageUserSkillsCard(
-                expertise: widget.expertises[index],
+                expertise: expertises[index],
               );
             },
             separatorBuilder: (context, index) {
               return const SizedBox(height: 1);
             },
           ),
-        )
+        ),
+        Container(
+          width: double.infinity,
+          padding: const EdgeInsets.all(16),
+          child: FilledButton(
+            onPressed: () {
+              context.read<ManageUserSkillsBloc>().add(ManageUserSkillsSaveEvent());
+            },
+            child: Text('profileJourney_manageSkills_saveButton_title'.tr().toUpperCase()),
+          ),
+        ),
       ],
     );
   }
