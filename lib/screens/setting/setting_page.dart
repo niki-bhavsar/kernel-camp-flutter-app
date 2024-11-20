@@ -1,12 +1,10 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:kernel_camp/app/app_constant.dart';
 import 'package:kernel_camp/app/routes.dart';
 import 'package:kernel_camp/data/repository/profile_repository.dart';
 import 'package:kernel_camp/firebase/analytics.dart';
 import 'package:kernel_camp/theme/assets.dart';
-import 'package:kernel_camp/util/url_launcher_util.dart';
 import 'package:kernel_camp/widget/app_dialog.dart';
 import 'package:kernel_camp/widget/progress.dart';
 import 'package:kernel_camp/widget/scaffold_body.dart';
@@ -36,13 +34,6 @@ class SettingPage extends StatelessWidget {
       },
     ),
     SettingMenu(
-      title: 'settingsJourney_settingsScreen_menuCompanyPolicy'.tr(),
-      icon: Assets.icHardDrive,
-      onTap: (context) {
-        context.navigateAndPush(AppRoute.companyPolicy);
-      },
-    ),
-    SettingMenu(
       title: 'settingsJourney_settingsScreen_menuKernelBookmarks'.tr(),
       icon: Assets.icBookmark,
       onTap: (context) {
@@ -50,10 +41,10 @@ class SettingPage extends StatelessWidget {
       },
     ),
     SettingMenu(
-      title: 'settingsJourney_settingsScreen_menuPrivacyPolicy'.tr(),
-      icon: Assets.icEncrypted,
+      title: 'settingsJourney_settingsScreen_menuCompanyPolicy'.tr(),
+      icon: Assets.icHardDrive,
       onTap: (context) {
-        UrlLauncherUtil.openUrl(AppConstant.privacyPolicyUrl);
+        context.navigateAndPush(AppRoute.companyPolicy);
       },
     ),
     SettingMenu(
