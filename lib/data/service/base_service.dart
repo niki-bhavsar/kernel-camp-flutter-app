@@ -27,6 +27,15 @@ class BaseService {
     dio = Dio(options);
     dio?.interceptors.add(AuthInterceptor());
     dio?.interceptors.add(FirebaseInterceptor());
+    /*(dio?.httpClientAdapter as IOHttpClientAdapter).createHttpClient = () {
+      final client = HttpClient();
+      String proxy = Platform.isAndroid ? '192.168.29.86:9090' : 'localhost:9090';
+      client.findProxy = (url) {
+        return 'PROXY $proxy';
+      };
+      client.badCertificateCallback = (X509Certificate cert, String host, int port) => true;
+      return client;
+    };*/
   }
 
   Uri toApiUri(

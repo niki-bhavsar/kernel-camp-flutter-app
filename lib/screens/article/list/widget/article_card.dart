@@ -1,4 +1,5 @@
 import 'package:any_link_preview/any_link_preview.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
@@ -7,6 +8,7 @@ import 'package:kernel_camp/data/preference/session_pref.dart';
 import 'package:kernel_camp/firebase/analytics.dart';
 import 'package:kernel_camp/util/intl_util.dart';
 import 'package:kernel_camp/util/url_launcher_util.dart';
+import 'package:kernel_camp/widget/app_dialog.dart';
 
 import '../article_cubit.dart';
 import 'article_image_preview.dart';
@@ -32,6 +34,22 @@ class ArticleCard extends StatelessWidget {
           child: InkWell(
             onTap: () {
               UrlLauncherUtil.openUrl(article.link);
+            },
+            onLongPress: () {
+              final isAdmin = GetIt.instance.get<SessionPref>().isAdmin();
+              if (isAdmin) {
+                AppDialog(
+                  title: 'Delete Article?',
+                  message: 'Are you sure you want to delete this article?',
+                  positiveText: 'action_ok'.tr(),
+                  negativeText: 'action_cancel'.tr(),
+                  onPositiveClick: () {
+                    AnalyticsEvent.articleDelete.logEvent();
+                    article.isApproved = false;
+                    context.read<ArticleCubit>().update(article);
+                  },
+                ).show(context);
+              }
             },
             child: Column(
               mainAxisSize: MainAxisSize.min,

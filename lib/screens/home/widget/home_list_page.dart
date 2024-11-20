@@ -13,15 +13,15 @@ class HomeListPage extends StatelessWidget {
   Widget build(BuildContext context) {
     if (events.isEmpty) {
       return Card(
-        margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+        margin: const EdgeInsets.symmetric(horizontal: 8),
         clipBehavior: Clip.hardEdge,
         child: InkWell(
           onTap: () {
             context.navigateAndPush(AppRoute.calendar);
           },
-          child: SizedBox(
+          child: Container(
             width: double.infinity,
-            height: 120,
+            padding: const EdgeInsets.symmetric(vertical: 24),
             child: Center(
               child: Text(
                 'dashboardJourney_homeScreen_TodayEvent_noData'.tr(),

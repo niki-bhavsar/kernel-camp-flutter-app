@@ -8,9 +8,9 @@ import 'package:kernel_camp/firebase/analytics.dart';
 import 'package:kernel_camp/widget/app_icon_button.dart';
 import 'package:kernel_camp/widget/scaffold_body.dart';
 
-import '../add/addtimecard_page.dart';
 import '../filter/model/time_tracker_filter.dart';
 import '../filter/time_tracker_filter_page.dart';
+import '../manage/manage_timecard_page.dart';
 import 'bloc/time_tracker_event.dart';
 import 'bloc/time_tracker_state.dart';
 import 'time_tracker_bloc.dart';
@@ -79,7 +79,7 @@ class _TimeTrackerScaffold extends StatelessWidget {
           await Navigator.push(
             context,
             MaterialPageRoute(
-              builder: (context) => const AddTimeCardPage(timeCard: null),
+              builder: (context) => const ManageTimeCardPage(),
             ),
           );
           if (context.mounted) {

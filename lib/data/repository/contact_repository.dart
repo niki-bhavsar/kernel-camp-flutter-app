@@ -12,6 +12,8 @@ import '../service/model/call_result.dart';
 abstract interface class ContactRepository {
   Contact getContact();
 
+  Contact getCacheContact(String contactId);
+
   List<Contact> getCacheContacts();
 
   Map<String?, Contact> getCacheContactsMap();
@@ -52,6 +54,11 @@ base class ContactRepositoryImpl implements ContactRepository {
   @override
   Contact getContact() {
     return getCacheContacts().where((emp) => emp.id == sessionPref.getUserId()).first;
+  }
+
+  @override
+  Contact getCacheContact(String contactId) {
+    return getCacheContacts().where((emp) => emp.id == contactId).first;
   }
 
   @override

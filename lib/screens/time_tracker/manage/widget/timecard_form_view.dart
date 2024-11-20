@@ -9,22 +9,27 @@ import '../../../../data/entity/model/time_card.dart';
 import '../../../../util/intl_util.dart';
 import '../../../../util/keyboard_util.dart';
 import '../../../../util/text_util.dart';
-import '../addtimecard_bloc.dart';
-import '../bloc/addtimecard_event.dart';
+import '../bloc/manage_timecard_event.dart';
+import '../manage_timecard_bloc.dart';
 
-class AddTimeCardView extends StatefulWidget {
+class TimeCardFormView extends StatefulWidget {
   final TimeCard? timeCard;
+  final bool readOnly;
 
-  const AddTimeCardView({required this.timeCard, super.key});
+  const TimeCardFormView({
+    required this.timeCard,
+    required this.readOnly,
+    super.key,
+  });
 
   @override
-  State<AddTimeCardView> createState() => _AddTimeCardViewState();
+  State<TimeCardFormView> createState() => _TimeCardFormViewState();
 }
 
-class _AddTimeCardViewState extends State<AddTimeCardView> {
+class _TimeCardFormViewState extends State<TimeCardFormView> {
   @override
   Widget build(BuildContext context) {
-    var bloc = context.read<AddTimeCardBloc>();
+    var bloc = context.read<ManageTimeCardBloc>();
     return Form(
       key: bloc.formKey,
       child: Column(
@@ -44,6 +49,7 @@ class _AddTimeCardViewState extends State<AddTimeCardView> {
                   style: Theme.of(context).textTheme.titleMedium,
                   textInputAction: TextInputAction.done,
                   readOnly: true,
+                  enabled: !widget.readOnly,
                 ),
                 const SizedBox(
                   height: 20,
@@ -65,6 +71,7 @@ class _AddTimeCardViewState extends State<AddTimeCardView> {
                         onTap: () {
                           openDatePicker(context);
                         },
+                        enabled: !widget.readOnly,
                       ),
                     ),
                     const SizedBox(width: 10),
@@ -80,33 +87,37 @@ class _AddTimeCardViewState extends State<AddTimeCardView> {
                         },
                         style: Theme.of(context).textTheme.titleMedium,
                         textInputAction: TextInputAction.done,
-                        keyboardType:
-                            const TextInputType.numberWithOptions(decimal: true, signed: false),
+                        keyboardType: const TextInputType.numberWithOptions(
+                          decimal: true,
+                          signed: false,
+                        ),
                         autovalidateMode: bloc.autoValidateMode,
                         validator: _hoursValidator,
+                        enabled: !widget.readOnly,
                       ),
                     )
                   ],
                 ),
-                // ),
                 const SizedBox(
                   height: 20,
                 ),
                 DropdownSearch<Project>(
+                  enabled: !widget.readOnly,
                   popupProps: PopupProps.dialog(
-                      showSearchBox: true,
-                      showSelectedItems: false,
-                      searchFieldProps: TextFieldProps(
-                        decoration: InputDecoration(
-                            hintText: 'timeTrackerJourney_addTimeCard_searchProjects'.tr(),
-                            prefixIcon: const Icon(Icons.search)),
-                        padding: const EdgeInsets.fromLTRB(16.0, 30.0, 16.0, 0.0),
-                        style: const TextStyle(
-                          fontSize: 16,
-                          letterSpacing: 0,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      )),
+                    showSearchBox: true,
+                    showSelectedItems: false,
+                    searchFieldProps: TextFieldProps(
+                      decoration: InputDecoration(
+                          hintText: 'timeTrackerJourney_addTimeCard_searchProjects'.tr(),
+                          prefixIcon: const Icon(Icons.search)),
+                      padding: const EdgeInsets.fromLTRB(16.0, 30.0, 16.0, 0.0),
+                      style: const TextStyle(
+                        fontSize: 16,
+                        letterSpacing: 0,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
                   items: bloc.projects,
                   validator: (value) {
                     if (value == null) {
@@ -134,7 +145,7 @@ class _AddTimeCardViewState extends State<AddTimeCardView> {
                     bloc.selectedProject = project;
 
                     context
-                        .read<AddTimeCardBloc>()
+                        .read<ManageTimeCardBloc>()
                         .add(FetchTaskEvent(projectId: project!.projectId ?? ""));
                   },
                   selectedItem: bloc.selectedProject,
@@ -143,6 +154,7 @@ class _AddTimeCardViewState extends State<AddTimeCardView> {
                   height: 20,
                 ),
                 DropdownSearch<Task>(
+                  enabled: !widget.readOnly,
                   autoValidateMode: bloc.autoValidateMode,
                   validator: (value) {
                     if (value == null) {
@@ -151,20 +163,21 @@ class _AddTimeCardViewState extends State<AddTimeCardView> {
                     return null;
                   },
                   popupProps: PopupProps.dialog(
-                      showSearchBox: true,
-                      showSelectedItems: false,
-                      searchFieldProps: TextFieldProps(
-                        decoration: InputDecoration(
-                          hintText: 'timeTrackerJourney_addTimeCard_searchTask'.tr(),
-                          prefixIcon: const Icon(Icons.search),
-                        ),
-                        padding: const EdgeInsets.fromLTRB(16.0, 30.0, 16.0, 0.0),
-                        style: const TextStyle(
-                          fontSize: 16,
-                          letterSpacing: 0,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      )),
+                    showSearchBox: true,
+                    showSelectedItems: false,
+                    searchFieldProps: TextFieldProps(
+                      decoration: InputDecoration(
+                        hintText: 'timeTrackerJourney_addTimeCard_searchTask'.tr(),
+                        prefixIcon: const Icon(Icons.search),
+                      ),
+                      padding: const EdgeInsets.fromLTRB(16.0, 30.0, 16.0, 0.0),
+                      style: const TextStyle(
+                        fontSize: 16,
+                        letterSpacing: 0,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
                   itemAsString: (Task task) => TextUtil.unescape(task.taskTitle ?? ""),
                   items: bloc.tasks,
                   dropdownDecoratorProps: DropDownDecoratorProps(
@@ -185,20 +198,17 @@ class _AddTimeCardViewState extends State<AddTimeCardView> {
                   },
                   selectedItem: bloc.selectedTask,
                 ),
-
                 const SizedBox(
                   height: 20,
                 ),
                 TextFormField(
+                  enabled: !widget.readOnly,
                   controller: bloc.descController,
                   decoration: InputDecoration(
                     labelText: 'timeTrackerJourney_addTimeCard_description'.tr(),
                   ),
-                  // onChanged: (String? value) {
-                  //   bloc.descController.text = value ?? "";
-                  // },
-                  maxLines: 5,
-                  minLines: 3,
+                  maxLines: 7,
+                  minLines: 2,
                   style: Theme.of(context).textTheme.titleMedium,
                   textInputAction: TextInputAction.done,
                   autovalidateMode: bloc.autoValidateMode,
@@ -210,34 +220,28 @@ class _AddTimeCardViewState extends State<AddTimeCardView> {
               ],
             ),
           ),
-          Container(
-            width: double.infinity,
-            padding: const EdgeInsets.all(16),
-            child: FilledButton(
-              onPressed: () {
-                KeyboardUtil.hideKeyboard(context);
-                if (widget.timeCard != null) {
-                  context.read<AddTimeCardBloc>().add(AddTimeCardEntryEvent(
-                      projectId: bloc.selectedProject?.projectId ?? "",
-                      taskId: bloc.selectedTask?.taskId ?? "",
-                      taskTitle: bloc.selectedTask?.taskTitle ?? "",
-                      taskDesc: bloc.descController.text,
-                      taskDate: bloc.datePickerController.text,
-                      taskHours: bloc.hoursController.text,
-                      timeTrackerId: widget.timeCard?.trackerTaskId ?? ""));
-                } else {
-                  context.read<AddTimeCardBloc>().add(AddTimeCardEntryEvent(
-                      projectId: bloc.selectedProject?.projectId ?? "",
-                      taskId: bloc.selectedTask?.taskId ?? "",
-                      taskTitle: bloc.selectedTask?.taskTitle ?? "",
-                      taskDesc: bloc.descController.text,
-                      taskDate: bloc.datePickerController.text,
-                      taskHours: bloc.hoursController.text));
-                }
-              },
-              child: Text('filter_submit_button_title'.tr().toUpperCase()),
+          if (!widget.readOnly)
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(16),
+              child: FilledButton(
+                onPressed: () {
+                  KeyboardUtil.hideKeyboard(context);
+                  context.read<ManageTimeCardBloc>().add(
+                        AddOrUpdateTimeCardEntryEvent(
+                          projectId: bloc.selectedProject?.projectId ?? "",
+                          taskId: bloc.selectedTask?.taskId ?? "",
+                          taskTitle: bloc.selectedTask?.taskTitle ?? "",
+                          taskDesc: bloc.descController.text,
+                          taskDate: bloc.datePickerController.text,
+                          taskHours: bloc.hoursController.text,
+                          timeTrackerId: widget.timeCard?.taskId,
+                        ),
+                      );
+                },
+                child: Text('filter_submit_button_title'.tr().toUpperCase()),
+              ),
             ),
-          ),
           const SizedBox(
             height: 24,
           ),
@@ -247,7 +251,7 @@ class _AddTimeCardViewState extends State<AddTimeCardView> {
   }
 
   void openDatePicker(BuildContext context) {
-    var bloc = context.read<AddTimeCardBloc>();
+    var bloc = context.read<ManageTimeCardBloc>();
     showDatePicker(
       context: context,
       firstDate: DateTime(1950),

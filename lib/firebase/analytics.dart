@@ -15,7 +15,7 @@ class Analytics {
   setAnalyticsCollectionEnabled() async {
     await _firebaseAnalytics.setAnalyticsCollectionEnabled(kDebugMode);
     if (kDebugMode) {
-      await _firebaseAnalytics.setAnalyticsCollectionEnabled(true);
+      await _firebaseAnalytics.setAnalyticsCollectionEnabled(false);
     } else {
       await _firebaseAnalytics.setAnalyticsCollectionEnabled(true);
     }
@@ -131,7 +131,8 @@ enum AnalyticsEvent {
   contactCall("contact_call"),
   contactSendWishes("contact_send_wishes"),
   articleApprove("article_approve"),
-  articleReject("article_reject");
+  articleReject("article_reject"),
+  articleDelete("article_delete");
 
   final String name;
 

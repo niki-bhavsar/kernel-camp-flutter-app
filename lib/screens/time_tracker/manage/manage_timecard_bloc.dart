@@ -1,18 +1,26 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:kernel_camp/data/entity/model/base_entity.dart';
 import 'package:kernel_camp/data/entity/model/project.dart';
 import 'package:kernel_camp/data/entity/model/task.dart';
+import 'package:kernel_camp/data/entity/model/time_card.dart';
 import 'package:kernel_camp/data/entity/task_list_entity.dart';
 import 'package:kernel_camp/data/entity/time_tracker_entity.dart';
+import 'package:kernel_camp/data/preference/session_pref.dart';
+import 'package:kernel_camp/data/repository/contact_repository.dart';
 import 'package:kernel_camp/data/repository/timecard_repository.dart';
+import 'package:kernel_camp/util/intl_util.dart';
+import 'package:kernel_camp/util/text_util.dart';
 
 import '../../../data/entity/project_list_entity.dart';
 import '../../../data/service/model/call_result.dart';
-import 'bloc/addtimecard_event.dart';
-import 'bloc/addtimecard_state.dart';
+import 'bloc/manage_timecard_event.dart';
+import 'bloc/manage_timecard_state.dart';
 
-class AddTimeCardBloc extends Bloc<AddTimeCardEvent, AddTimeCardState> {
+class ManageTimeCardBloc extends Bloc<ManageTimeCardEvent, ManageTimeCardState> {
   final TimeCardRepository timeCardRepository;
+  final ContactRepository contactRepository;
+  final SessionPref sessionPref;
   List<Project> projects = [];
   Project? selectedProject;
   Task? selectedTask;
@@ -28,22 +36,39 @@ class AddTimeCardBloc extends Bloc<AddTimeCardEvent, AddTimeCardState> {
 
   AutovalidateMode autoValidateMode = AutovalidateMode.disabled;
 
-  AddTimeCardBloc({required this.timeCardRepository}) : super(AddTimeCardInitialState()) {
+  ManageTimeCardBloc({
+    required this.timeCardRepository,
+    required this.contactRepository,
+    required this.sessionPref,
+    TimeCard? timeCard,
+  }) : super(ManageTimeCardInitialState()) {
     on<FetchProjectsEvent>(_handleFetchProjectsEvent);
     on<FetchTaskEvent>(_handleFetchTaskEvent);
-    on<AddTimeCardEntryEvent>(_handleAddTimeCardEntryEvent);
+    on<AddOrUpdateTimeCardEntryEvent>(_handleAddTimeCardEntryEvent);
+    on<DeleteTimeCardEntryEvent>(_handleDeleteEvent);
+
+    if (timeCard != null) {
+      nameController.text = contactRepository.getCacheContact(timeCard.tskUserId ?? "").fullName();
+      descController.text = TextUtil.unescape(timeCard.taskDescription ?? "");
+      hoursController.text = timeCard.taskHours.toString();
+      datePickerController.text = IntlUtil.convertDateToSting(timeCard.taskDate) ?? "";
+      taskId = timeCard.trackerTaskId;
+      projectId = timeCard.projectId;
+    } else {
+      nameController.text = sessionPref.getUserName();
+    }
   }
 
   _handleFetchProjectsEvent(
     FetchProjectsEvent event,
-    Emitter<AddTimeCardState> emit,
+    Emitter<ManageTimeCardState> emit,
   ) async {
-    emit(AddTimeCardLoadingState());
+    emit(ManageTimeCardLoadingState());
 
     final result = await timeCardRepository.getProjects();
 
     if (result is Failure<ProjectListEntity>) {
-      final error = AddTimeCardErrorState(
+      final error = ManageTimeCardErrorState(
         error: result.cause,
         isAuthError: result.isAuthError(),
       );
@@ -57,15 +82,15 @@ class AddTimeCardBloc extends Bloc<AddTimeCardEvent, AddTimeCardState> {
         projectId = null;
       }
 
-      emit(AddTimeCardFetchProjectState());
+      emit(ManageTimeCardFetchProjectState());
     }
   }
 
   _handleFetchTaskEvent(
     FetchTaskEvent event,
-    Emitter<AddTimeCardState> emit,
+    Emitter<ManageTimeCardState> emit,
   ) async {
-    emit(AddTimeCardLoadingState());
+    emit(ManageTimeCardLoadingState());
     final result = await timeCardRepository.getProjectTask(event.projectId);
     if (result is Success<TaskListEntity>) {
       tasks.clear();
@@ -80,17 +105,17 @@ class AddTimeCardBloc extends Bloc<AddTimeCardEvent, AddTimeCardState> {
         taskId = null;
       }
 
-      emit(AddTimeCardResultState(isAddTimeCardEntry: false));
+      emit(ManageTimeCardFetchTaskState());
     }
   }
 
   _handleAddTimeCardEntryEvent(
-    AddTimeCardEntryEvent event,
-    Emitter<AddTimeCardState> emit,
+    AddOrUpdateTimeCardEntryEvent event,
+    Emitter<ManageTimeCardState> emit,
   ) async {
     final isValidForm = formKey.currentState?.validate() ?? false;
     if (isValidForm) {
-      emit(AddTimeCardLoadingState());
+      emit(ManageTimeCardLoadingState());
 
       final result = await timeCardRepository.manageTimeTrackerEntry(
         event.timeTrackerId ?? "",
@@ -109,9 +134,35 @@ class AddTimeCardBloc extends Bloc<AddTimeCardEvent, AddTimeCardState> {
         descController.clear();
         autoValidateMode = AutovalidateMode.disabled;
 
-        emit(AddTimeCardResultState(isAddTimeCardEntry: true));
+        emit(ManageTimeCardResultState(
+          isAdded: event.timeTrackerId == null,
+          isUpdated: event.timeTrackerId != null,
+        ));
       } else if (result is Failure<TimeTrackerEntity>) {
-        final error = AddTimeCardErrorState(
+        final error = ManageTimeCardErrorState(
+          error: result.cause,
+          isAuthError: result.isAuthError(),
+        );
+        emit(error);
+      }
+    } else {
+      autoValidateMode = AutovalidateMode.always;
+    }
+  }
+
+  _handleDeleteEvent(
+    DeleteTimeCardEntryEvent event,
+    Emitter<ManageTimeCardState> emit,
+  ) async {
+    final isValidForm = formKey.currentState?.validate() ?? false;
+    if (isValidForm) {
+      emit(ManageTimeCardLoadingState());
+
+      final result = await timeCardRepository.deleteTimeCard(event.timeTrackerId);
+      if (result is Success<BaseEntity>) {
+        emit(ManageTimeCardResultState(isDeleted: true));
+      } else if (result is Failure<BaseEntity>) {
+        final error = ManageTimeCardErrorState(
           error: result.cause,
           isAuthError: result.isAuthError(),
         );
