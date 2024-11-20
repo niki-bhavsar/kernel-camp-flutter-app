@@ -123,8 +123,13 @@ class SessionPrefImpl implements SessionPref {
   }
 
   @override
-  bool isAdmin() {
+  bool isManager() {
     final role = getUserRole();
     return role == "Admin" || role == "Staff Engineer";
+  }
+
+  @override
+  bool isAdmin() {
+    return getUserRole() == "Admin";
   }
 }

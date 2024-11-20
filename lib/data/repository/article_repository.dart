@@ -24,7 +24,7 @@ base class ArticleRepositoryImpl implements ArticleRepository {
   @override
   Future<List<Article>> getAll() async {
     List<Article> articles = [];
-    if (sessionPref.isAdmin()) {
+    if (sessionPref.isManager()) {
       articles.addAll(await articleServices.getAllPendingReview());
     } else {
       articles.addAll(await articleServices.getMyPendingReview(sessionPref.getUserId()));
@@ -35,7 +35,7 @@ base class ArticleRepositoryImpl implements ArticleRepository {
 
   @override
   Future save(String link) async {
-    final approved = sessionPref.isAdmin();
+    final approved = sessionPref.isManager();
     articleServices.save(link, sessionPref.getUserId(), sessionPref.getUserName(), approved);
   }
 

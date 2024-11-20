@@ -35,6 +35,8 @@ abstract interface class SessionPref {
 
   String getDeviceId();
 
+  bool isManager();
+
   bool isAdmin();
 
   clear();

@@ -36,7 +36,7 @@ class ArticleCard extends StatelessWidget {
               UrlLauncherUtil.openUrl(article.link);
             },
             onLongPress: () {
-              final isAdmin = GetIt.instance.get<SessionPref>().isAdmin();
+              final isAdmin = GetIt.instance.get<SessionPref>().isManager();
               if (isAdmin) {
                 AppDialog(
                   title: 'Delete Article?',
@@ -119,7 +119,7 @@ class _ReviewButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isAdmin = GetIt.instance.get<SessionPref>().isAdmin();
+    final isAdmin = GetIt.instance.get<SessionPref>().isManager();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.end,
       children: [

@@ -122,7 +122,7 @@ class _HomeView extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 8),
-        if (GetIt.instance.get<SessionPref>().isAdmin())
+        if (GetIt.instance.get<SessionPref>().isManager())
           DashboardTimeOffRequestCard(
             requestCount: dashboardData?.timeOffRequestCount ?? 0,
           ),
@@ -160,7 +160,8 @@ class _HomeView extends StatelessWidget {
     Color lightColor = Color(0xFF4CAF50);
     Color darkColor = Color(0xFF388E3C);
     final missingHours = timeTrackerInfo?.missingHours ?? 0;
-    if (missingHours > 2) {
+    final isAdmin = context.read<SessionPref>().isAdmin();
+    if (!isAdmin && missingHours > 2) {
       lightColor = Color(0xFFEF5350);
       darkColor = Theme.of(context).colorScheme.error;
     }
@@ -170,7 +171,7 @@ class _HomeView extends StatelessWidget {
           ? Theme.of(context).colorScheme.onInverseSurface
           : lightColor.withOpacity(0.2),
       countColor: isDarkMode(context) ? darkColor : lightColor,
-      cardCount: getTimeCardText(timeTrackerInfo),
+      cardCount: getTimeCardText(timeTrackerInfo, isAdmin),
       cardImage: Assets.icTimeCard,
       cardText: 'dashboardJourney_homeScreen_TimeCard_title'.tr(),
       onTap: () {
@@ -179,7 +180,10 @@ class _HomeView extends StatelessWidget {
     );
   }
 
-  String getTimeCardText(TimeTrackerInfo? info) {
+  String getTimeCardText(TimeTrackerInfo? info, bool isAdmin) {
+    if (isAdmin) {
+      return info?.submittedHours.toString() ?? "";
+    }
     return "${info?.submittedHours.toString() ?? ""}/${info?.totalHours.toString() ?? ""}";
   }
 
