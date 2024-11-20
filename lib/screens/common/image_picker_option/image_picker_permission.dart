@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:kernel_camp/app/app_constant.dart';
-import 'package:kernel_camp/extension/buid_context_extension.dart';
+import 'package:kernel_camp/extension/build_context_extension.dart';
 import 'package:kernel_camp/theme/colors.dart';
 import 'package:kernel_camp/widget/app_dialog.dart';
 import 'package:permission_handler/permission_handler.dart';

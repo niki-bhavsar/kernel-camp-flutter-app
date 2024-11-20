@@ -127,7 +127,7 @@ class IntlUtil {
   /// Work Anniversary format = 2023-10-2023
   static String? formatWorkAnniversary(DateTime? datetime) {
     if (datetime == null) return null;
-    DateFormat format = DateFormat("dd MMMM, yyyy");
+    DateFormat format = DateFormat("dd MMMM yyyy");
     return format.format(datetime);
   }
 }
@@ -146,5 +146,29 @@ extension DateHelpers on DateTime {
   bool get isSameDayOfYear {
     final now = DateTime.now();
     return now.day == day && now.month == month;
+  }
+
+  String get relativeTime {
+    DateTime now = DateTime.now();
+    Duration difference = now.difference(this);
+    if (difference.inSeconds < 0) {
+      return 'Now';
+    } else if (difference.inSeconds < 60) {
+      return '${difference.inSeconds} seconds ago';
+    } else if (difference.inMinutes < 60) {
+      return '${difference.inMinutes} minutes ago';
+    } else if (difference.inHours < 24) {
+      int hours = difference.inHours;
+      return '$hours hour${hours > 1 ? 's' : ''} ago';
+    } else if (difference.inDays < 30) {
+      int days = difference.inDays;
+      return '$days day${days > 1 ? 's' : ''} ago';
+    } else if (difference.inDays < 365) {
+      int months = (difference.inDays / 30).floor();
+      return '$months month${months > 1 ? 's' : ''} ago';
+    } else {
+      int years = (difference.inDays / 365).floor();
+      return '$years year${years > 1 ? 's' : ''} ago';
+    }
   }
 }

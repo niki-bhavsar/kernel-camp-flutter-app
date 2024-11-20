@@ -1,8 +1,8 @@
+import 'package:kernel_camp/data/entity/model/base_entity.dart';
 import 'package:kernel_camp/data/entity/project_list_entity.dart';
 import 'package:kernel_camp/data/entity/task_list_entity.dart';
 import 'package:kernel_camp/data/entity/time_card_list_entity.dart';
 import 'package:kernel_camp/data/entity/time_tracker_entity.dart';
-import 'package:kernel_camp/data/preference/session_pref.dart';
 import 'package:kernel_camp/data/service/model/call_result.dart';
 import 'package:kernel_camp/data/service/timecard_service.dart';
 
@@ -27,13 +27,16 @@ abstract interface class TimeCardRepository {
     String taskDate,
     String taskHours,
   );
+
+  Future<CallResult<BaseEntity>> deleteTimeCard(String taskTrackerId);
 }
 
 base class TimeCardRepositoryImpl implements TimeCardRepository {
   final TimeCardService timeCardService;
-  final SessionPref sessionPref;
 
-  TimeCardRepositoryImpl(this.timeCardService, this.sessionPref);
+  TimeCardRepositoryImpl({
+    required this.timeCardService,
+  });
 
   @override
   Future<CallResult<TimeCardListEntity>> getTimeCardData(
@@ -74,5 +77,10 @@ base class TimeCardRepositoryImpl implements TimeCardRepository {
       taskDate,
       taskHours,
     );
+  }
+
+  @override
+  Future<CallResult<BaseEntity>> deleteTimeCard(String taskTrackerId) {
+    return timeCardService.deleteTimeCard(taskTrackerId);
   }
 }

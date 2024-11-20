@@ -23,13 +23,15 @@ abstract interface class AlbumRepository {
 }
 
 base class AlbumRepositoryImpl implements AlbumRepository {
-  final AlbumServices albumsServices;
+  final AlbumServices albumServices;
 
-  AlbumRepositoryImpl(this.albumsServices);
+  AlbumRepositoryImpl({
+    required this.albumServices,
+  });
 
   @override
   Future<CallResult<AlbumsListEntity>> getAlbums() {
-    return albumsServices.getAlbums();
+    return albumServices.getAlbums();
   }
 
   @override
@@ -44,7 +46,7 @@ base class AlbumRepositoryImpl implements AlbumRepository {
     String link, {
     String? albumId,
   }) {
-    return albumsServices.addOrUpdateAlbum(
+    return albumServices.addOrUpdateAlbum(
       albumId: albumId,
       title,
       startDate,
@@ -59,6 +61,6 @@ base class AlbumRepositoryImpl implements AlbumRepository {
 
   @override
   Future<CallResult<BaseEntity>> deleteAlbum(String albumId) {
-    return albumsServices.deleteAlbum(albumId);
+    return albumServices.deleteAlbum(albumId);
   }
 }

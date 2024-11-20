@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:kernel_camp/util/intl_util.dart';
 
 Album albumFromJson(String str) => Album.fromJson(json.decode(str));

@@ -7,6 +7,7 @@ import 'package:kernel_camp/app/env.dart';
 import 'package:kernel_camp/data/entity/model/base_entity.dart';
 import 'package:kernel_camp/data/exception/http_exception.dart';
 import 'package:kernel_camp/data/preference/session_pref.dart';
+import 'package:kernel_camp/data/service/client/firebase_interceptor.dart';
 import 'package:kernel_camp/util/app_utils.dart';
 import 'package:logging/logging.dart';
 
@@ -25,6 +26,16 @@ class BaseService {
     );
     dio = Dio(options);
     dio?.interceptors.add(AuthInterceptor());
+    dio?.interceptors.add(FirebaseInterceptor());
+    /*(dio?.httpClientAdapter as IOHttpClientAdapter).createHttpClient = () {
+      final client = HttpClient();
+      String proxy = Platform.isAndroid ? '192.168.29.86:9090' : 'localhost:9090';
+      client.findProxy = (url) {
+        return 'PROXY $proxy';
+      };
+      client.badCertificateCallback = (X509Certificate cert, String host, int port) => true;
+      return client;
+    };*/
   }
 
   Uri toApiUri(

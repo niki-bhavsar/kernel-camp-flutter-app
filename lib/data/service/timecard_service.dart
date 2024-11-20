@@ -1,4 +1,5 @@
 import 'package:get_it/get_it.dart';
+import 'package:kernel_camp/data/entity/model/base_entity.dart';
 import 'package:kernel_camp/data/entity/time_tracker_entity.dart';
 
 import '../entity/project_list_entity.dart';
@@ -69,5 +70,13 @@ class TimeCardService extends BaseService {
     };
 
     return safePostApiCall(uri: uri, params: params, jsonParser: timeTrackerEntityFromJson);
+  }
+
+  Future<CallResult<BaseEntity>> deleteTimeCard(String taskTrackerId) {
+    final uri = toApiUri("api/dev/deleteTimeTrackerEntry");
+    Map<String, dynamic> params = {
+      "task_id": taskTrackerId,
+    };
+    return safePostApiCall(uri: uri, params: params, jsonParser: baseEntityFromJson);
   }
 }

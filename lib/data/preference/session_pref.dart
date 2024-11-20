@@ -27,9 +27,17 @@ abstract interface class SessionPref {
 
   String getUserDepartment();
 
+  setUserRole(String role);
+
+  String getUserRole();
+
   setDeviceId(String id);
 
   String getDeviceId();
+
+  bool isManager();
+
+  bool isAdmin();
 
   clear();
 }

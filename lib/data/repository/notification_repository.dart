@@ -12,15 +12,18 @@ base class NotificationRepositoryImpl implements NotificationRepository {
   final NotificationServices notificationServices;
   final SessionPref sessionPref;
 
-  NotificationRepositoryImpl(this.notificationServices, this.sessionPref);
+  NotificationRepositoryImpl({
+    required this.sessionPref,
+    required this.notificationServices,
+  });
 
   @override
   Future<List<Notification>> getNotifications() {
-    return notificationServices.getNotifications();
+    return notificationServices.getNotifications(sessionPref.getUserId());
   }
 
   @override
   Future deleteNotificationList() {
-    return notificationServices.deleteUserNotifications();
+    return notificationServices.deleteUserNotifications(sessionPref.getUserId());
   }
 }

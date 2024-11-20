@@ -12,7 +12,10 @@ base class AuthRepositoryImpl implements AuthRepository {
   final AuthService authService;
   final SessionPref sessionPref;
 
-  AuthRepositoryImpl(this.authService, this.sessionPref);
+  AuthRepositoryImpl({
+    required this.authService,
+    required this.sessionPref,
+  });
 
   @override
   Future<CallResult<LoginEntity>> login({
@@ -26,8 +29,10 @@ base class AuthRepositoryImpl implements AuthRepository {
         sessionPref.setLoggedIn(true);
         sessionPref.setAuthToken(contact.authToken ?? "");
         sessionPref.setUserId(contact.id ?? "");
+        sessionPref.setUserRole(contact.userRole ?? "");
         sessionPref.setUserName(contact.fullName());
         sessionPref.setUserImage(contact.image ?? "");
+        sessionPref.setUserRole(contact.userRole ?? "");
         sessionPref.setUserDepartment(contact.department ?? "");
         sessionPref.setUserAge(IntlUtil.getAge(contact.birthDate) ?? 0);
       }

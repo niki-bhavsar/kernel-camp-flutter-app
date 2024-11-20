@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import '../../../util/intl_util.dart';
 
 CalendarEvent calendarHolidayFromJson(String str) => CalendarEvent.fromJson(json.decode(str));

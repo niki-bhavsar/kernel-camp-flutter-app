@@ -19,6 +19,7 @@ class Messaging {
   static const albumAnniversaryNotification = 'ALBUM_ANNIVERSARY_NOTIFICATION';
   static const newAlbumNotification = 'NEW_ALBUM_NOTIFICATION';
   static const appUpdateNotification = 'APP_UPDATE_NOTIFICATION';
+  static const missingTimeCardNotification = 'MISSING_TIME_CARD_NOTIFICATION';
 
   setup() async {
     // FirebaseMessaging.onMessage.listen(_handleMessage);

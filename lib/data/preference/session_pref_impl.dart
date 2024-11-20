@@ -12,6 +12,7 @@ class SessionPrefImpl implements SessionPref {
   static const String _userName = 'session.user_name';
   static const String _userImage = 'session.user_image';
   static const String _userDepartment = 'session.user_department';
+  static const String _userRole = 'session.user_role';
 
   static const String _deviceId = 'app.device_id';
 
@@ -33,9 +34,11 @@ class SessionPrefImpl implements SessionPref {
   clear() {
     prefs.remove(_isLoggedIn);
     prefs.remove(_userId);
+    prefs.remove(_userRole);
     prefs.remove(_userName);
     prefs.remove(_userImage);
     prefs.remove(_userDepartment);
+    prefs.remove(_userRole);
     prefs.remove(_userAge);
   }
 
@@ -100,6 +103,16 @@ class SessionPrefImpl implements SessionPref {
   }
 
   @override
+  setUserRole(String role) {
+    prefs.setString(_userRole, role);
+  }
+
+  @override
+  String getUserRole() {
+    return prefs.getString(_userRole) ?? "";
+  }
+
+  @override
   String getDeviceId() {
     return prefs.getString(_deviceId) ?? const Uuid().v4();
   }
@@ -107,5 +120,16 @@ class SessionPrefImpl implements SessionPref {
   @override
   setDeviceId(String id) {
     prefs.setString(_deviceId, id);
+  }
+
+  @override
+  bool isManager() {
+    final role = getUserRole();
+    return role == "Admin" || role == "Staff Engineer";
+  }
+
+  @override
+  bool isAdmin() {
+    return getUserRole() == "Admin";
   }
 }

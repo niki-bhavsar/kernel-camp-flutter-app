@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:kernel_camp/util/intl_util.dart';
 
 TimeCard timeCardFromJson(String str) => TimeCard.fromJson(json.decode(str));
@@ -25,27 +26,28 @@ class TimeCard {
   final String? trackerTaskId;
   final String? tskUserId;
 
-  TimeCard(
-      {this.billableHours,
-      this.billComment,
-      this.clientId,
-      this.clientName,
-      this.employeeId,
-      this.empName,
-      this.empId,
-      this.prjName,
-      this.prjStatus,
-      this.projectId,
-      this.taskDate,
-      this.taskDescription,
-      this.taskHours = 0.0,
-      this.taskIssue,
-      this.taskStatus,
-      this.taskTitle,
-      this.taskId,
-      this.taskNo,
-      this.trackerTaskId,
-      this.tskUserId});
+  TimeCard({
+    this.billableHours,
+    this.billComment,
+    this.clientId,
+    this.clientName,
+    this.employeeId,
+    this.empName,
+    this.empId,
+    this.prjName,
+    this.prjStatus,
+    this.projectId,
+    this.taskDate,
+    this.taskDescription,
+    this.taskHours = 0.0,
+    this.taskIssue,
+    this.taskStatus,
+    this.taskTitle,
+    this.taskId,
+    this.taskNo,
+    this.trackerTaskId,
+    this.tskUserId,
+  });
 
   factory TimeCard.fromJson(Map<String, dynamic> json) => TimeCard(
         billableHours: json["billableHours"],
@@ -69,4 +71,9 @@ class TimeCard {
         trackerTaskId: json["trackertask_id"],
         tskUserId: json["tsk_user_id"],
       );
+
+  @override
+  String toString() {
+    return 'TimeCard{billableHours: $billableHours, billComment: $billComment, clientId: $clientId, clientName: $clientName, employeeId: $employeeId, empName: $empName, empId: $empId, prjName: $prjName, prjStatus: $prjStatus, projectId: $projectId, taskDate: $taskDate, taskDescription: $taskDescription, taskHours: $taskHours, taskIssue: $taskIssue, taskStatus: $taskStatus, taskTitle: $taskTitle, taskId: $taskId, taskNo: $taskNo, trackerTaskId: $trackerTaskId, tskUserId: $tskUserId}';
+  }
 }

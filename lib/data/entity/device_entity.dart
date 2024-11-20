@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:kernel_camp/data/entity/model/device.dart';
 
 DeviceEntity holidayEntityFromJson(String str) => DeviceEntity.fromJson(json.decode(str));
