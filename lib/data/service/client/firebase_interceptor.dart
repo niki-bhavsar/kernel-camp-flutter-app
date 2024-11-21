@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:firebase_performance/firebase_performance.dart';
+import 'package:flutter/foundation.dart';
 
 class FirebaseInterceptor extends Interceptor {
   HttpMetric? metric;
@@ -26,6 +27,8 @@ class FirebaseInterceptor extends Interceptor {
   }
 
   _startHttpMetric(RequestOptions options) async {
+    if (kIsWeb) return;
+
     var method = HttpMethod.Get;
     if (options.method == "POST") {
       method = HttpMethod.Post;
@@ -48,6 +51,8 @@ class FirebaseInterceptor extends Interceptor {
     int statusCode = 0,
     int? responsePayloadSize,
   }) {
+    if (kIsWeb) return;
+
     metric?.httpResponseCode = statusCode;
     if (responsePayloadSize != null) metric?.responsePayloadSize = responsePayloadSize;
     metric?.stop();
