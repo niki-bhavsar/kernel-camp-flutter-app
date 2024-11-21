@@ -1,6 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:kernel_camp/extension/platform_extension.dart';
 
 class ImagePickerOptionDialog {
   final String option1Title;
@@ -106,6 +107,9 @@ class ImagePickerOptionDialog {
   }
 
   static Future<ImageSource?> showImagePicker(BuildContext context) async {
+    if (context.isWeb || context.isDesktop) {
+      return ImageSource.gallery;
+    }
     return ImagePickerOptionDialog(
       option1Title: 'Capture',
       option1Icon: Icons.camera_alt_outlined,

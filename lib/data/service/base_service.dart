@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
 import 'package:get_it/get_it.dart';
 import 'package:kernel_camp/app/env.dart';
 import 'package:kernel_camp/data/entity/model/base_entity.dart';
@@ -26,7 +27,10 @@ class BaseService {
     );
     dio = Dio(options);
     dio?.interceptors.add(AuthInterceptor());
-    dio?.interceptors.add(FirebaseInterceptor());
+    if (!kIsWeb && !Platform.isMacOS) {
+      dio?.interceptors.add(FirebaseInterceptor());
+    }
+
     /*(dio?.httpClientAdapter as IOHttpClientAdapter).createHttpClient = () {
       final client = HttpClient();
       String proxy = Platform.isAndroid ? '192.168.29.86:9090' : 'localhost:9090';

@@ -11,6 +11,7 @@ import 'package:kernel_camp/data/preference/session_pref.dart';
 import 'package:kernel_camp/data/repository/contact_repository.dart';
 import 'package:kernel_camp/data/repository/profile_repository.dart';
 import 'package:kernel_camp/extension/build_context_extension.dart';
+import 'package:kernel_camp/extension/platform_extension.dart';
 import 'package:kernel_camp/firebase/analytics.dart';
 import 'package:kernel_camp/firebase/messaging/messaging_handler.dart';
 import 'package:kernel_camp/theme/assets.dart';
@@ -135,7 +136,8 @@ class _ProfileScaffold extends StatelessWidget {
   }
 
   FloatingActionButton? _saveContactAction(BuildContext context, ProfileState state) {
-    if (kIsWeb || state is! ProfileResultState) return null;
+    if (context.isWeb || context.isDesktop || state is! ProfileResultState) return null;
+    if (state.contact.tskUserId == context.read<SessionPref>().getUserId()) return null;
     return FloatingActionButton(
       onPressed: () {
         // Log event

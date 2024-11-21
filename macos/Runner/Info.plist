@@ -4,6 +4,8 @@
 <dict>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<key>CFBundleDisplayName</key>
+	<string>Kernel Camp</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIconFile</key>
@@ -28,5 +30,15 @@
 	<string>MainMenu</string>
 	<key>NSPrincipalClass</key>
 	<string>NSApplication</string>
+	<key>NSCameraUsageDescription</key>
+    <string>Allow access to camera for profile picture.</string>
+    <key>NSMicrophoneUsageDescription</key>
+    <string>Allow access to your micro phone in order to recognise speech.</string>
+    <key>NSPhotoLibraryUsageDescription</key>
+    <string>Allow access to photo for profile picture.</string>
+    <key>NSSpeechRecognitionUsageDescription</key>
+    <string>Allow access to your micro phone in order to recognise speech.</string>
+    <key>NSContactsUsageDescription</key>
+    <string>Allow access to save employee contact </string>
 </dict>
 </plist>

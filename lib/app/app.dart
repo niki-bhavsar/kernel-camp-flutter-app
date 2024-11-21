@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
@@ -101,11 +102,17 @@ class App {
     if (kIsWeb) {
       await Firebase.initializeApp(options: FirebaseConstant.getFirebaseWebOptions());
     } else {
+      // for android, ios & macos
       await Firebase.initializeApp();
       await Crashlytics.instance.setCrashlyticsCollectionEnabled();
     }
 
-    await Performance.instance.setPerformanceCollectionEnabled();
+    if (kIsWeb || !Platform.isMacOS) {
+      // for web, android & ios
+      await Performance.instance.setPerformanceCollectionEnabled();
+    }
+
+    // For a
     await Analytics.instance.setAnalyticsCollectionEnabled();
     await AppCheck.instance.activate();
     await RemoteConfig.instance.fetchAndStoreRemoteConfigValues();

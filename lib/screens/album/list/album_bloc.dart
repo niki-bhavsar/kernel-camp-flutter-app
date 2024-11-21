@@ -25,7 +25,7 @@ class AlbumBloc extends Cubit<AlbumState> {
     } else if (result is Success<AlbumsListEntity>) {
       result.data.albumList.sort((a, b) => b.startDate.compareTo(a.startDate));
       final albums = groupBy(result.data.albumList, (album) => album.startDate.year);
-      emit(AlbumResultState(albums: albums));
+      if (!isClosed) emit(AlbumResultState(albums: albums));
     }
   }
 }

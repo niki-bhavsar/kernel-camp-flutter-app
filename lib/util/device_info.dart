@@ -2,13 +2,13 @@ import 'dart:io';
 
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:firebase_app_installations/firebase_app_installations.dart';
-import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:flutter/foundation.dart';
 import 'package:get_it/get_it.dart';
 import 'package:kernel_camp/data/preference/session_pref.dart';
 
 class DeviceInfo {
   static Future<String> getId() async {
-    if (kIsWeb) {
+    if (kIsWeb || defaultTargetPlatform == TargetPlatform.macOS) {
       return GetIt.instance.get<SessionPref>().getDeviceId();
     }
     return FirebaseInstallations.instance.getId();
@@ -28,6 +28,10 @@ class DeviceInfo {
       WebBrowserInfo webBrowserInfo = await deviceInfo.webBrowserInfo;
       // MacIntel|BrowserName.chrome
       return "${webBrowserInfo.platform}|${webBrowserInfo.browserName}";
+    } else if (Platform.isMacOS) {
+      MacOsDeviceInfo macosInfo = await deviceInfo.macOsInfo;
+      //Mac14,10|Darwin
+      return "${macosInfo.model}|${macosInfo.hostName}";
     } else if (Platform.isAndroid) {
       AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
       //Nokia|Nokia 7.1
@@ -47,6 +51,11 @@ class DeviceInfo {
       WebBrowserInfo webBrowserInfo = await deviceInfo.webBrowserInfo;
       // MacIntel|BrowserName.chrome
       return webBrowserInfo.appVersion ?? "";
+    } else if (Platform.isMacOS) {
+      MacOsDeviceInfo info = await deviceInfo.macOsInfo;
+      //14.7.1|14.7.1
+      final version = "${info.majorVersion}.${info.minorVersion}.${info.patchVersion}";
+      return "$version|$version";
     } else if (Platform.isAndroid) {
       AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
       //9+28

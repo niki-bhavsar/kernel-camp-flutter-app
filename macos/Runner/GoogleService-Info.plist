@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>API_KEY</key>
+	<string>AIzaSyCiRzNsQ52fYi7R283j8DU0dlWtePcgzVA</string>
+	<key>GCM_SENDER_ID</key>
+	<string>636486050786</string>
+	<key>PLIST_VERSION</key>
+	<string>1</string>
+	<key>BUNDLE_ID</key>
+	<string>com.kernelequity.camp</string>
+	<key>PROJECT_ID</key>
+	<string>kernel-camp</string>
+	<key>STORAGE_BUCKET</key>
+	<string>kernel-camp.appspot.com</string>
+	<key>IS_ADS_ENABLED</key>
+	<false/>
+	<key>IS_ANALYTICS_ENABLED</key>
+	<false/>
+	<key>IS_APPINVITE_ENABLED</key>
+	<true/>
+	<key>IS_GCM_ENABLED</key>
+	<true/>
+	<key>IS_SIGNIN_ENABLED</key>
+	<true/>
+	<key>GOOGLE_APP_ID</key>
+	<string>1:636486050786:ios:5bf84c2d951c7246b04fbb</string>
+</dict>
+</plist>
