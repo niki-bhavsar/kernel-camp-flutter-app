@@ -2,7 +2,6 @@ import 'package:dio/dio.dart';
 import 'package:firebase_performance/firebase_performance.dart';
 
 class FirebaseInterceptor extends Interceptor {
-  FirebasePerformance performance = FirebasePerformance.instance;
   HttpMetric? metric;
 
   @override
@@ -34,7 +33,7 @@ class FirebaseInterceptor extends Interceptor {
       method = HttpMethod.Put;
     }
 
-    metric = performance.newHttpMetric(options.uri.toString(), method);
+    metric = FirebasePerformance.instance.newHttpMetric(options.uri.toString(), method);
 
     String decodedUrl = Uri.decodeComponent(options.uri.toString());
     Uri uri = Uri.parse(decodedUrl);

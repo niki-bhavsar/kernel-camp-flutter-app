@@ -19,9 +19,6 @@ class Analytics {
     } else {
       await _firebaseAnalytics.setAnalyticsCollectionEnabled(true);
     }
-
-    final sessionId = await _firebaseAnalytics.getSessionId();
-    Logger.root.info("sessionId: $sessionId");
   }
 
   setUserProperty(Contact contact) async {

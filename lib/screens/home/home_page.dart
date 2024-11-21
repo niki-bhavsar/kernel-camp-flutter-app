@@ -182,13 +182,13 @@ class _HomeView extends StatelessWidget {
 
   String getTimeCardText(TimeTrackerInfo? info, bool isAdmin) {
     if (isAdmin) {
-      return info?.submittedHours.toString() ?? "";
+      return info?.submittedHours.toString() ?? "0";
     }
-    return "${info?.submittedHours.toString() ?? ""}/${info?.totalHours.toString() ?? ""}";
+    return "${info?.submittedHours.toString() ?? "0"}/${info?.totalHours.toString() ?? "0"}";
   }
 
   String getTimeOffText(LeaveInfo? info) {
-    return "${info?.totalAvailable.toString() ?? ""}/${info?.totalLeaves.toString() ?? ""}";
+    return "${info?.totalAvailable.toString() ?? "0"}/${info?.totalLeaves.toString() ?? "0"}";
   }
 
   bool isDarkMode(BuildContext context) => Theme.of(context).brightness == Brightness.dark;

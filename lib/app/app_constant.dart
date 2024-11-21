@@ -1,7 +1,4 @@
 class AppConstant {
-  static const String aboutKernelCampUrl = "https://www.kernelequity.com/";
-  static const String privacyPolicyUrl = "https://camp.kernelequity.com/privacy-policy";
-
   static const String webLink = "https://camp.kernelequity.com/";
   static const String appStoreLink = "https://testflight.apple.com/join/SdBFscu7";
   static const String playStoreLink =
