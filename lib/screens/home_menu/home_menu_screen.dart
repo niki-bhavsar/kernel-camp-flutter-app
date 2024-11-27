@@ -2,6 +2,8 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_adaptive_scaffold/flutter_adaptive_scaffold.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:kernel_camp/data/preference/session_pref.dart';
 import 'package:kernel_camp/firebase/messaging.dart';
 import 'package:kernel_camp/screens/album/list/album_screen.dart';
 import 'package:kernel_camp/screens/employee/list/employee_page.dart';
@@ -9,6 +11,7 @@ import 'package:kernel_camp/screens/setting/setting_page.dart';
 import 'package:kernel_camp/widget/svg_icons.dart';
 
 import '../home/home_page.dart';
+import '../reports/insights/insights_page.dart';
 
 class HomeMenuScreen extends StatefulWidget {
   const HomeMenuScreen({super.key});
@@ -72,6 +75,12 @@ class _HomeMenuScreenState extends State<HomeMenuScreen> {
           selectedIcon: const _NavigationIcon(icon: SvgIcons.personFilled),
           label: 'dashboardJourney_tabEmployee_title'.tr(),
         ),
+        if (context.read<SessionPref>().isAdmin())
+          NavigationDestination(
+            icon: const _NavigationIcon(icon: SvgIcons.monitoring),
+            selectedIcon: const _NavigationIcon(icon: SvgIcons.monitoring),
+            label: 'dashboardJourney_tabReports_title'.tr(),
+          ),
         NavigationDestination(
           icon: const _NavigationIcon(icon: SvgIcons.albums),
           selectedIcon: const _NavigationIcon(icon: SvgIcons.albumsFilled),
@@ -89,11 +98,15 @@ class _HomeMenuScreenState extends State<HomeMenuScreen> {
   }
 
   Widget _selectedPage() {
+    bool admin = context.read<SessionPref>().isAdmin();
+
     if (_selectedTab == 1) {
       return const EmployeePage();
-    } else if (_selectedTab == 2) {
+    } else if (admin && _selectedTab == 2) {
+      return const InsightsPage();
+    } else if ((admin && _selectedTab == 3) || _selectedTab == 2) {
       return const AlbumScreen();
-    } else if (_selectedTab == 3) {
+    } else if ((admin && _selectedTab == 4) || _selectedTab == 3) {
       return const SettingPage();
     } else {
       return const HomePage();

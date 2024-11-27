@@ -4,10 +4,13 @@ import 'package:kernel_camp/data/preference/session_pref_impl.dart';
 import 'package:kernel_camp/data/repository/contact_repository.dart';
 import 'package:kernel_camp/data/repository/dashboard_repository.dart';
 import 'package:kernel_camp/data/repository/profile_repository.dart';
+import 'package:kernel_camp/data/repository/report_repository.dart';
 import 'package:kernel_camp/data/service/contact_service.dart';
 import 'package:kernel_camp/data/service/dashboard_service.dart';
 import 'package:kernel_camp/data/service/profile_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import '../data/service/report_service.dart';
 
 Future registerGetItModules() async {
   final SharedPreferences prefs = await SharedPreferences.getInstance();
@@ -36,6 +39,12 @@ Future registerGetItModules() async {
   getIt.registerLazySingleton<DashboardRepository>(
     () => DashboardRepositoryImpl(
       dashboardService: DashboardService(),
+    ),
+  );
+  getIt.registerLazySingleton<ReportRepository>(
+    () => ReportRepositoryImpl(
+      reportService: ReportService(),
+      sessionPref: getIt.get(),
     ),
   );
 }

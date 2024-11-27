@@ -9,6 +9,7 @@ import 'package:kernel_camp/data/repository/contact_repository.dart';
 import 'package:kernel_camp/data/repository/dashboard_repository.dart';
 import 'package:kernel_camp/data/repository/notification_repository.dart';
 import 'package:kernel_camp/data/repository/profile_repository.dart';
+import 'package:kernel_camp/data/repository/report_repository.dart';
 import 'package:kernel_camp/data/repository/timecard_repository.dart';
 import 'package:kernel_camp/data/repository/timeoff_repository.dart';
 import 'package:kernel_camp/data/service/album_service.dart';
@@ -20,6 +21,8 @@ import 'package:kernel_camp/data/service/notification_services.dart';
 import 'package:kernel_camp/data/service/profile_service.dart';
 import 'package:kernel_camp/data/service/timecard_service.dart';
 import 'package:kernel_camp/data/service/timeoff_service.dart';
+
+import '../data/service/report_service.dart';
 
 class AppBlocProvider extends StatelessWidget {
   final Widget child;
@@ -87,6 +90,9 @@ class AppBlocProvider extends StatelessWidget {
             sessionPref: context.read<SessionPref>(),
           ),
         ),
+        RepositoryProvider<ReportRepository>(
+            create: (context) => ReportRepositoryImpl(
+                reportService: ReportService(), sessionPref: context.read<SessionPref>())),
       ],
       child: child,
     );

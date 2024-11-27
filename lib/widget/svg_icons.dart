@@ -12,6 +12,7 @@ enum SvgIcons {
   personFilled("ic_person_filled"),
   settings("ic_settings"),
   settingsFilled("ic_settings_filled"),
+  monitoring("ic_monitoring"),
   bookmark("ic_bookmark");
 
   final String slug;

@@ -60,6 +60,7 @@
   "holidayJourney_holiday_filter_year":"By Year",
   "dashboardJourney_tabHome_title":"Home",
   "dashboardJourney_tabEmployee_title":"Employee",
+  "dashboardJourney_tabReports_title":"Insights",
   "dashboardJourney_tabSettings_title":"Settings",
   "dashboardJourney_tabAlbums_title":"Albums",
   "dashboardJourney_homeScreen_title":"Dashboard",
@@ -195,7 +196,7 @@
   "albumsJourney_addAlbums_linkValidation":"Please enter album link URL",
   "albumsJourney_addAlbums_linkValidation_errorInvalidUrl": "Please enter valid link URL",
   "albumsJourney_addAlbums_coverImageValidation":"Please enter cover image URL",
-  "albumsJourney_addAlbums_coverImageValidation_errorInvalidUrl": "Please enter valid cover image URLL",
+  "albumsJourney_addAlbums_coverImageValidation_errorInvalidUrl": "Please enter valid cover image URL",
   "albumsJourney_addAlbums_venueNameValidation":"Please enter venue name",
   "albumsJourney_addAlbums_venueLocationValidation":"Please enter venue location",
   "albumsJourney_addAlbums_descriptionValidation":"Please enter album description",
@@ -211,5 +212,14 @@
 
   "timeOffRequestJourney_timeOffRequestScreen_title":"Time Off Request",
   "timeOffRequestJourney_timeOffRequestScreen_noData":"No time off request data Found",
-  "timeOffRequestJourney_timeOffRequestDetailsScreen_title":"Time Off Details"
+  "timeOffRequestJourney_timeOffRequestDetailsScreen_title":"Time Off Details",
+
+  "reportJourney_developerReport_title":"Developer Report",
+  "reportJourney_developerReport_noData":"No developer report Found",
+  "reportJourney_deepDiveReport_title":"DeepDive Report",
+  "reportJourney_deepDiveReport_noData":"No deep dive report Found",
+  "reportJourney_deepDiveReport_startDateValidation":"Please select start date",
+  "reportJourney_deepDiveReport_endDateValidation":"Please select end date",
+  "reportJourney_deepDiveReport_dateValidation":"End date cannot be before the start date."
+
 }

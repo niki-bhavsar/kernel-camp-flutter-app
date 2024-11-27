@@ -101,7 +101,11 @@ enum AnalyticsScreen {
 
   // Policies
   companyPolicies("Company Policies", "CompanyPolicyScreen"),
-  kernelBookmarks("Kernel Bookmarks", "kernelBookmarkScreen");
+  kernelBookmarks("Kernel Bookmarks", "kernelBookmarkScreen"),
+
+  //Time TrackerReport
+  developerTrackerReports("Developer Reports", "DeveloperReportScreen"),
+  deepDiveReportScreen("DeepDive Reports", "DeepDiveReportScreen");
 
   final String name;
   final String screen;

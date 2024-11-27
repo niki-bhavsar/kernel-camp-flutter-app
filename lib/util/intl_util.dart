@@ -130,6 +130,12 @@ class IntlUtil {
     DateFormat format = DateFormat("dd MMMM yyyy");
     return format.format(datetime);
   }
+
+  static String? formatTimeReport(DateTime? datetime) {
+    if (datetime == null) return null;
+    DateFormat format = DateFormat("yyyy-MM-dd");
+    return format.format(datetime);
+  }
 }
 
 extension DateHelpers on DateTime {

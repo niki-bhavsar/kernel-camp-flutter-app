@@ -320,7 +320,6 @@ class _TimeTrackerFilterPageViewState extends State<TimeTrackerFilterPageView> {
     if (startDate.compareTo(endDate) > 0) {
       return 'timeOffJourney_addTimeOffScreen_dateValidation'.tr();
     }
-
     return null;
   }
 }
