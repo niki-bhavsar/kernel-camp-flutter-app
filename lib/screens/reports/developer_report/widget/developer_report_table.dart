@@ -67,10 +67,10 @@ class _DeveloperReportTableviewState extends State<DeveloperReportTableview> {
     ];
   }
 
-  List<DataRow> _createRows(List<DeveloperReport> timeTrackerReports) {
+  List<DataRow> _createRows(List<DeveloperReport> developerReport) {
     List<DataRow> rows;
 
-    rows =  timeTrackerReports
+    rows =  developerReport
         .map<DataRow>((e) => DataRow(cells: [
       DataCell(Text(e.empName ?? "")),
       DataCell(Center(child: Text(e.submittedHours ?? "0"))),
@@ -83,45 +83,45 @@ class _DeveloperReportTableviewState extends State<DeveloperReportTableview> {
     DataRow lastRow =  DataRow(
       cells: [
         DataCell(Text("Total")),
-        DataCell(Center(child: Text(getTotalSubmittedHours(timeTrackerReports) ?? "0"))),
-        DataCell(Center(child: Text(getTotalMissingHours(timeTrackerReports) ?? "0"))),
-        DataCell(Center(child: Text(getTotalExtraHours(timeTrackerReports) ?? "0"))),
-        DataCell(Center(child: Text(getTotalHours(timeTrackerReports) ?? ""))),
+        DataCell(Center(child: Text(getTotalSubmittedHours(developerReport) ?? "0"))),
+        DataCell(Center(child: Text(getTotalMissingHours(developerReport) ?? "0"))),
+        DataCell(Center(child: Text(getTotalExtraHours(developerReport) ?? "0"))),
+        DataCell(Center(child: Text(getTotalHours(developerReport) ?? ""))),
       ],
     );
-    rows.insert(timeTrackerReports.length , lastRow);
+    rows.insert(developerReport.length , lastRow);
 
     return rows;
   }
 
 
 
-  String? getTotalSubmittedHours(List<DeveloperReport> timeTrackerReports){
+  String? getTotalSubmittedHours(List<DeveloperReport> developerReport){
     double total = 0;
-    for (var report in timeTrackerReports) {
+    for (var report in developerReport) {
       total += double.parse(report.submittedHours ?? "0.0");
     }
     return total.toString();
   }
 
-  String? getTotalMissingHours(List<DeveloperReport> timeTrackerReports){
+  String? getTotalMissingHours(List<DeveloperReport> developerReport){
     double total = 0;
-    for (var report in timeTrackerReports) {
+    for (var report in developerReport) {
       total += double.parse(report.missingHours ?? "0.0");
     }
     return total.toString();
   }
-  String? getTotalExtraHours(List<DeveloperReport> timeTrackerReports){
+  String? getTotalExtraHours(List<DeveloperReport> developerReport){
     double total = 0;
-    for (var report in timeTrackerReports) {
+    for (var report in developerReport) {
       total += double.parse(report.extraHours ?? "0.0");
     }
     return total.toString();
   }
 
-  String? getTotalHours(List<DeveloperReport> timeTrackerReports){
+  String? getTotalHours(List<DeveloperReport> developerReport){
     double total = 0;
-    for (var report in timeTrackerReports) {
+    for (var report in developerReport) {
       total += double.parse(report.totalHours.toString());
     }
     return total.toString();

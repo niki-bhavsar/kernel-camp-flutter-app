@@ -15,10 +15,10 @@ class DeveloperReportBloc extends Bloc<DeveloperReportEvent, DeveloperReportStat
   DateTime endDate = DateTime.now();
 
   DeveloperReportBloc({required this.reportRepository}) : super(DeveloperReportInitialState()) {
-    on<DeveloperReportFetchEvent>(_handleFetchTimeTrackerReportEvent);
+    on<DeveloperReportFetchEvent>(_handleFetchDeveloperReportEvent);
   }
 
-  _handleFetchTimeTrackerReportEvent(
+  _handleFetchDeveloperReportEvent(
     DeveloperReportFetchEvent event,
     Emitter<DeveloperReportState> emit,
   ) async {

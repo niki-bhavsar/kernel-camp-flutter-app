@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:kernel_camp/screens/reports/project_report/project_report_screen.dart';
 import 'package:kernel_camp/widget/scaffold_body.dart';
 import 'package:kernel_camp/widget/space.dart';
 
@@ -53,7 +54,12 @@ class InsightsPage extends StatelessWidget {
               ),
               const VerticalSpace(),
               FilledButton(
-                onPressed: () {},
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => const ProjectReportScreen()),
+                  );
+                },
                 child: Text(
                   'Project Reports',
                 ),

@@ -105,7 +105,8 @@ enum AnalyticsScreen {
 
   //Time TrackerReport
   developerTrackerReports("Developer Reports", "DeveloperReportScreen"),
-  deepDiveReportScreen("DeepDive Reports", "DeepDiveReportScreen");
+  deepDiveReportScreen("DeepDive Reports", "DeepDiveReportScreen"),
+  projectReportScreen("Project Reports", "ProjectReportScreen");
 
   final String name;
   final String screen;

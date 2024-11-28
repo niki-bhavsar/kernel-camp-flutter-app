@@ -220,6 +220,7 @@
   "reportJourney_deepDiveReport_noData":"No deep dive report Found",
   "reportJourney_deepDiveReport_startDateValidation":"Please select start date",
   "reportJourney_deepDiveReport_endDateValidation":"Please select end date",
-  "reportJourney_deepDiveReport_dateValidation":"End date cannot be before the start date."
-
+  "reportJourney_deepDiveReport_dateValidation":"End date cannot be before the start date.",
+  "reportJourney_projectReport_title":"Project Report",
+  "reportJourney_projectReport_noData":"No project report Found"
 }

@@ -5,6 +5,7 @@ import 'package:kernel_camp/data/service/report_service.dart';
 
 import '../entity/active_project_timesheet_list_entity.dart';
 import '../entity/developer_report_list_entity.dart';
+import '../entity/project_timesheet_entity.dart';
 
 abstract interface class ReportRepository {
   Future<CallResult<DeveloperReportListEntity>> getTimeTrackerByDeveloperHours(
@@ -14,6 +15,11 @@ abstract interface class ReportRepository {
   Future<CallResult<ActiveProjectTimesheetListEntity>> getTimeSheetByActiveProjects(
       String startDate,
       String endDate,
+      );
+  Future<CallResult<ProjectTimesheetEntity>> getTimeSheetByProjectHours(
+      String startDate,
+      String endDate,
+      String projectId
       );
 }
 
@@ -37,5 +43,14 @@ base class ReportRepositoryImpl implements ReportRepository {
       String endDate,
       ) {
     return reportService.getTimeSheetByActiveProjects(startDate, endDate);
+  }
+
+  @override
+  Future<CallResult<ProjectTimesheetEntity>> getTimeSheetByProjectHours(
+      String startDate,
+      String endDate,
+      String projectId
+      ) {
+    return reportService.getTimeSheetByProjectHours(startDate, endDate, projectId);
   }
 }
