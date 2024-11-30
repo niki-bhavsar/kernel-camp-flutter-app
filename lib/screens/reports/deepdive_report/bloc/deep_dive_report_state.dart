@@ -1,4 +1,3 @@
-
 import '../../../../data/entity/model/active_project_timesheet.dart';
 
 sealed class DeepDiveReportState {}

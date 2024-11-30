@@ -14,7 +14,6 @@ import 'package:kernel_camp/screens/home/widget/dashboard_user_card.dart';
 import 'package:kernel_camp/theme/assets.dart';
 import 'package:kernel_camp/widget/app_icon_button.dart';
 import 'package:kernel_camp/widget/scaffold_body.dart';
-
 import 'bloc/home_event.dart';
 import 'bloc/home_state.dart';
 import 'home_bloc.dart';
@@ -57,8 +56,11 @@ class _HomeScaffold extends StatelessWidget {
         automaticallyImplyLeading: false,
         actions: [
           AppIconButton(
-            onPressed: () {
-              context.navigateAndPush(AppRoute.notification);
+            onPressed: () async {
+              await context.navigateAndPush(AppRoute.notification);
+              if (context.mounted) {
+                context.read<HomeBloc>().add(HomeFetchDashboardDataEvent());
+              }
             },
             icon: Icons.notifications_active_outlined,
           ),
@@ -79,7 +81,7 @@ class _HomeScaffold extends StatelessWidget {
             } else {
               return Padding(
                 padding: const EdgeInsets.all(8),
-                child: _HomeView(),
+                child: HomeView(),
               );
             }
           } else {
@@ -91,52 +93,63 @@ class _HomeScaffold extends StatelessWidget {
   }
 }
 
-class _HomeView extends StatelessWidget {
+class HomeView extends StatefulWidget {
+  const HomeView({super.key});
+  @override
+  State<HomeView> createState() => _HomeViewState();
+}
+
+class _HomeViewState extends State<HomeView> {
   @override
   Widget build(BuildContext context) {
     final bloc = context.read<HomeBloc>();
     Dashboard? dashboardData = bloc.dashboardData;
     final leaveInfo = dashboardData?.leaveInfo;
-    return ListView(
-      children: <Widget>[
-        DashboardUserCard(),
-        const SizedBox(height: 16),
-        DashboardSubtitle(
-          title: 'dashboardJourney_homeScreen_Overview_title'.tr(),
-        ),
-        const SizedBox(height: 8),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 8),
-          child: Row(
-            children: <Widget>[
-              Expanded(
-                flex: 1,
-                child: timeTrackerCard(context, dashboardData?.timeTrackerInfo),
+    return RefreshIndicator(
+        onRefresh: _handleRefresh,
+        child: ListView(
+          children: <Widget>[
+            DashboardUserCard(),
+            const SizedBox(height: 16),
+            DashboardSubtitle(
+              title: 'dashboardJourney_homeScreen_Overview_title'.tr(),
+            ),
+            const SizedBox(height: 8),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+              child: Row(
+                children: <Widget>[
+                  Expanded(
+                    flex: 1,
+                    child: timeTrackerCard(context, dashboardData?.timeTrackerInfo),
+                  ),
+                  const SizedBox(width: 16),
+                  Expanded(
+                    flex: 1,
+                    child: timeOffCard(context, leaveInfo),
+                  )
+                ],
               ),
-              const SizedBox(width: 16),
-              Expanded(
-                flex: 1,
-                child: timeOffCard(context, leaveInfo),
-              )
-            ],
-          ),
-        ),
-        const SizedBox(height: 8),
-        if (GetIt.instance.get<SessionPref>().isManager())
-          DashboardTimeOffRequestCard(
-            requestCount: dashboardData?.timeOffRequestCount ?? 0,
-          ),
-        DashboardSubtitle(
-          title: 'dashboardJourney_homeScreen_TodayEvent_title'.tr(),
-          onViewAllClick: () {
-            context.navigateAndPush(AppRoute.calendar);
-          },
-        ),
-        HomeListPage(events: bloc.eventsList),
-        const SizedBox(height: 8),
-        TrendingArticleList()
-      ],
-    );
+            ),
+            const SizedBox(height: 8),
+            if (GetIt.instance.get<SessionPref>().isManager())
+              DashboardTimeOffRequestCard(
+                requestCount: dashboardData?.timeOffRequestCount ?? 0,
+              ),
+            DashboardSubtitle(
+              title: 'dashboardJourney_homeScreen_TodayEvent_title'.tr(),
+              onViewAllClick: () async {
+                await context.navigateAndPush(AppRoute.calendar);
+                if (context.mounted) {
+                  context.read<HomeBloc>().add(HomeFetchDashboardDataEvent());
+                }
+              },
+            ),
+            HomeListPage(events: bloc.eventsList),
+            const SizedBox(height: 8),
+            TrendingArticleList()
+          ],
+        ));
   }
 
   Widget timeOffCard(BuildContext context, LeaveInfo? leaveInfo) {
@@ -150,8 +163,11 @@ class _HomeView extends StatelessWidget {
       cardCount: getTimeOffText(leaveInfo),
       cardImage: Assets.icTimeOff,
       cardText: 'dashboardJourney_homeScreen_TimeOff_title'.tr(),
-      onTap: () {
-        context.navigateAndPush(AppRoute.timeOffTracker);
+      onTap: () async {
+        await context.navigateAndPush(AppRoute.timeOffTracker);
+        if (context.mounted) {
+          context.read<HomeBloc>().add(HomeFetchDashboardDataEvent());
+        }
       },
     );
   }
@@ -174,10 +190,17 @@ class _HomeView extends StatelessWidget {
       cardCount: getTimeCardText(timeTrackerInfo, isAdmin),
       cardImage: Assets.icTimeCard,
       cardText: 'dashboardJourney_homeScreen_TimeCard_title'.tr(),
-      onTap: () {
-        context.navigateAndPush(AppRoute.timeTracker);
+      onTap: () async {
+        await context.navigateAndPush(AppRoute.timeTracker);
+        if (context.mounted) {
+          context.read<HomeBloc>().add(HomeFetchDashboardDataEvent());
+        }
       },
     );
+  }
+
+  Future<void> _handleRefresh() async {
+    context.read<HomeBloc>().add(HomeFetchDashboardDataEvent());
   }
 
   String getTimeCardText(TimeTrackerInfo? info, bool isAdmin) {

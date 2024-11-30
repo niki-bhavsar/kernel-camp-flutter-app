@@ -25,6 +25,6 @@ class ProjectTimesheetEntity {
         message: json["message"],
         status: json["status"],
         method: json["method"],
-    projectTimeSheet: ProjectTimeSheet.fromJson(json["values"]),
+        projectTimeSheet: ProjectTimeSheet.fromJson(json["values"]),
       );
 }

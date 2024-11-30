@@ -4,20 +4,23 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:kernel_camp/widget/progress.dart';
 import 'package:kernel_camp/widget/state_view.dart';
 
+import '../../../util/intl_util.dart';
 import '../calendar_bloc.dart';
 import '../state/calendar_state.dart';
 
 class CalendarStateView extends StatelessWidget {
   final CalendarState state;
+  final DateTime selectedDay;
 
-  const CalendarStateView({
-    super.key,
-    required this.state,
-  });
+  const CalendarStateView({super.key, required this.state, required this.selectedDay});
 
   @override
   Widget build(BuildContext context) {
     var st = state;
+    var isToday = false;
+    if (IntlUtil.calendarToSting(selectedDay) == IntlUtil.calendarToSting(DateTime.now())) {
+      isToday = true;
+    }
     if (st is CalendarLoadingState) {
       return const ProgressView(
         isLoading: true,
@@ -36,7 +39,9 @@ class CalendarStateView extends StatelessWidget {
 
     return StateView(
       title: 'calendarScreen_emptyError_title'.tr(),
-      message: 'calendarScreen_emptyError_message'.tr(),
+      message: isToday
+          ? 'calendarScreen_emptyError_message'.tr()
+          : 'No events found for ${IntlUtil.calendarToSting(selectedDay)}',
     );
   }
 }

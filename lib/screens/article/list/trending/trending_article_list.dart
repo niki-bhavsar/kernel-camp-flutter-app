@@ -5,6 +5,8 @@ import 'package:kernel_camp/data/entity/model/article.dart';
 import 'package:kernel_camp/data/repository/article_repository.dart';
 import 'package:kernel_camp/screens/home/widget/dashboard_subtitle.dart';
 
+import '../../../home/bloc/home_event.dart';
+import '../../../home/home_bloc.dart';
 import '../article_cubit.dart';
 import '../state/article_state.dart';
 import '../widget/link_preview.dart';
@@ -44,8 +46,11 @@ class _ArticlePageScaffoldState extends State<ArticlePageScaffold> {
               children: [
                 DashboardSubtitle(
                   title: 'External Articles',
-                  onViewAllClick: () {
-                    context.navigateAndPush(AppRoute.articles);
+                  onViewAllClick: () async {
+                    await context.navigateAndPush(AppRoute.articles);
+                    if (context.mounted) {
+                      context.read<HomeBloc>().add(HomeFetchDashboardDataEvent());
+                    }
                   },
                 ),
                 Expanded(

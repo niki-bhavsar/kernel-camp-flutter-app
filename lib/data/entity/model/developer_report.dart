@@ -1,8 +1,7 @@
 import 'dart:convert';
 import 'package:kernel_camp/util/intl_util.dart';
 
-DeveloperReport developerReportFromJson(String str) =>
-    DeveloperReport.fromJson(json.decode(str));
+DeveloperReport developerReportFromJson(String str) => DeveloperReport.fromJson(json.decode(str));
 
 class DeveloperReport {
   final String? empId;
@@ -15,13 +14,13 @@ class DeveloperReport {
   final int? totalHours;
   final String? extraHours;
 
-  DeveloperReport({
-    this.empId,
+  DeveloperReport(
+      {this.empId,
       this.empName,
       required this.endDate,
       required this.startDate,
       this.empRole,
-        this.missingHours,
+      this.missingHours,
       this.submittedHours,
       this.totalHours,
       this.extraHours});

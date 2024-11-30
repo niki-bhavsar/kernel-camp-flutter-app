@@ -23,15 +23,14 @@ class DeveloperReportBloc extends Bloc<DeveloperReportEvent, DeveloperReportStat
     Emitter<DeveloperReportState> emit,
   ) async {
     emit(DeveloperReportLoadingState());
-
-    startDatePickerController.text =  IntlUtil.formatTimeReport(event.startDate) ?? "";
-    endDatePickerController.text =  IntlUtil.formatTimeReport(event.endDate) ?? "";
-
+    startDate = event.startDate;
+    endDate = event.endDate;
+    startDatePickerController.text = IntlUtil.formatTimeReport(event.startDate) ?? "";
+    endDatePickerController.text = IntlUtil.formatTimeReport(event.endDate) ?? "";
 
     final result = await reportRepository.getTimeTrackerByDeveloperHours(
         IntlUtil.formatTimeReport(event.startDate) ?? "",
-        IntlUtil.formatTimeReport(event.endDate) ?? ""
-    );
+        IntlUtil.formatTimeReport(event.endDate) ?? "");
 
     if (result is Failure<DeveloperReportListEntity>) {
       final error = DeveloperReportErrorState(

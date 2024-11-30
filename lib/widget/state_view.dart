@@ -34,6 +34,7 @@ class StateView extends StatelessWidget {
       newTitle = 'stateView_message'.tr();
       iconName = Assets.icFailure;
     }
+    iconName = Assets.icNetwork;
     return Container(
       alignment: Alignment.center,
       padding: const EdgeInsets.all(24.0),
@@ -45,8 +46,8 @@ class StateView extends StatelessWidget {
           SvgPicture.asset(
             iconName,
             // message!.contains("It seems you're not online") ? Assets.icNetwork : Assets.icFailure,
-            width: 114,
-            height: 114,
+            width: 124,
+            height: 124,
             // fit: BoxFit.fitWidth,
           ),
 

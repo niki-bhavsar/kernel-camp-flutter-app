@@ -23,6 +23,12 @@ class IntlUtil {
     return format.format(pickedDate);
   }
 
+  static String? calendarToSting(DateTime? pickedDate) {
+    if (pickedDate == null) return null;
+    DateFormat format = DateFormat("MMM, dd yyyy");
+    return format.format(pickedDate);
+  }
+
   // September 26, 2024, 10:24 AM
   static String? convertDateToStingLastAccessTime(DateTime? pickedDate) {
     if (pickedDate == null) return null;

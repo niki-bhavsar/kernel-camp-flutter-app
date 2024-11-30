@@ -1,8 +1,6 @@
-
 import 'package:flutter/material.dart';
 
 import '../../../../data/entity/model/active_project_report.dart';
-
 
 class ProjectReportTableview extends StatefulWidget {
   final List<ActiveProjectReport> projectTimeSheetReport;
@@ -14,13 +12,9 @@ class ProjectReportTableview extends StatefulWidget {
 }
 
 class _ProjectReportTableviewState extends State<ProjectReportTableview> {
-
-
   @override
-
   Widget build(BuildContext context) {
     return DataTable(
-
       columns: _createColumns(),
       rows: _createRows(widget.projectTimeSheetReport),
       decoration: BoxDecoration(
@@ -47,17 +41,22 @@ class _ProjectReportTableviewState extends State<ProjectReportTableview> {
   List<DataRow> _createRows(List<ActiveProjectReport> projectTimeSheetReport) {
     List<DataRow> rows;
 
-    rows =  projectTimeSheetReport
-        .map<DataRow>((e) => DataRow(cells: [
-      DataCell(Text(e.empName ?? "")),
-      DataCell(Center(child: Text((double.parse(e.billableHours ?? "0.0") + double.parse(e.nonBillableHours ?? "0.0")).toString()))),
-      DataCell(Center(child: Text(e.billableHours ?? "0"))),
-      DataCell(Center(child: Text(e.nonBillableHours ?? "0"))),
-      DataCell(Center(child: Text('-'))),
-    ]),
-    ).toList();
+    rows = projectTimeSheetReport
+        .map<DataRow>(
+          (e) => DataRow(cells: [
+            DataCell(Text(e.empName ?? "")),
+            DataCell(Center(
+                child: Text((double.parse(e.billableHours ?? "0.0") +
+                        double.parse(e.nonBillableHours ?? "0.0"))
+                    .toString()))),
+            DataCell(Center(child: Text(e.billableHours ?? "0"))),
+            DataCell(Center(child: Text(e.nonBillableHours ?? "0"))),
+            DataCell(Center(child: Text('-'))),
+          ]),
+        )
+        .toList();
 
-    DataRow lastRow =  DataRow(
+    DataRow lastRow = DataRow(
       cells: [
         DataCell(Text("Total")),
         DataCell(Center(child: Text(getTotalHours(projectTimeSheetReport) ?? "0"))),
@@ -66,22 +65,21 @@ class _ProjectReportTableviewState extends State<ProjectReportTableview> {
         DataCell(Center(child: Text('-'))),
       ],
     );
-    rows.insert(projectTimeSheetReport.length , lastRow);
+    rows.insert(projectTimeSheetReport.length, lastRow);
 
     return rows;
   }
 
-
-
-  String? getTotalHours(List<ActiveProjectReport> projectTimeSheetReport){
+  String? getTotalHours(List<ActiveProjectReport> projectTimeSheetReport) {
     double total = 0;
     for (var report in projectTimeSheetReport) {
-      total += double.parse(report.billableHours ?? "0.0") + double.parse(report.nonBillableHours ?? "0.0");
+      total += double.parse(report.billableHours ?? "0.0") +
+          double.parse(report.nonBillableHours ?? "0.0");
     }
     return total.toString();
   }
 
-  String? getTotalBillableHours(List<ActiveProjectReport> projectTimeSheetReport){
+  String? getTotalBillableHours(List<ActiveProjectReport> projectTimeSheetReport) {
     double total = 0;
     for (var report in projectTimeSheetReport) {
       total += double.parse(report.billableHours ?? "0.0");
@@ -89,12 +87,11 @@ class _ProjectReportTableviewState extends State<ProjectReportTableview> {
     return total.toString();
   }
 
-  String? getTotalNonBillableHours(List<ActiveProjectReport> projectTimeSheetReport){
+  String? getTotalNonBillableHours(List<ActiveProjectReport> projectTimeSheetReport) {
     double total = 0;
     for (var report in projectTimeSheetReport) {
       total += double.parse(report.nonBillableHours ?? "0.0");
     }
     return total.toString();
   }
-
 }

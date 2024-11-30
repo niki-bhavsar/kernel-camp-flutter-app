@@ -12,11 +12,7 @@ class HolidayStateView extends StatelessWidget {
   final HolidayState state;
   final Map<String, String> filter;
 
-  const HolidayStateView({
-    super.key,
-    required this.state,
-    required this.filter
-  });
+  const HolidayStateView({super.key, required this.state, required this.filter});
 
   @override
   Widget build(BuildContext context) {

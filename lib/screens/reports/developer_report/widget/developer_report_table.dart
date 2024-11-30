@@ -1,7 +1,5 @@
-
 import 'package:flutter/material.dart';
 import '../../../../data/entity/model/developer_report.dart';
-
 
 class DeveloperReportTableview extends StatefulWidget {
   final List<DeveloperReport> developerReports;
@@ -13,9 +11,8 @@ class DeveloperReportTableview extends StatefulWidget {
 }
 
 class _DeveloperReportTableviewState extends State<DeveloperReportTableview> {
- late bool _sort;
+  late bool _sort;
   @override
-
   void initState() {
     _sort = false;
     super.initState();
@@ -32,7 +29,6 @@ class _DeveloperReportTableviewState extends State<DeveloperReportTableview> {
   }
 
   @override
-
   Widget build(BuildContext context) {
     return DataTable(
       sortAscending: _sort,
@@ -52,13 +48,14 @@ class _DeveloperReportTableviewState extends State<DeveloperReportTableview> {
 
   List<DataColumn> _createColumns() {
     return [
-      DataColumn(label: Text('Developer Name'),
-          onSort: (columnIndex, ascending) {
-            setState(() {
-              _sort = !_sort;
-            });
-            onSortColum(columnIndex, ascending);
-          },
+      DataColumn(
+        label: Text('Developer Name'),
+        onSort: (columnIndex, ascending) {
+          setState(() {
+            _sort = !_sort;
+          });
+          onSortColum(columnIndex, ascending);
+        },
       ),
       DataColumn(label: Text('Logged Hours')),
       DataColumn(label: Text('Missing Hours')),
@@ -70,17 +67,19 @@ class _DeveloperReportTableviewState extends State<DeveloperReportTableview> {
   List<DataRow> _createRows(List<DeveloperReport> developerReport) {
     List<DataRow> rows;
 
-    rows =  developerReport
-        .map<DataRow>((e) => DataRow(cells: [
-      DataCell(Text(e.empName ?? "")),
-      DataCell(Center(child: Text(e.submittedHours ?? "0"))),
-      DataCell(Center(child: Text(e.missingHours == "0" ? "" : e.missingHours?? "0"))),
-      DataCell(Center(child: Text(e.extraHours == "0" ? "" : e.extraHours?? "0"))),
-      DataCell(Center(child: Text(e.totalHours.toString()))),
-    ]),
-    ).toList();
+    rows = developerReport
+        .map<DataRow>(
+          (e) => DataRow(cells: [
+            DataCell(Text(e.empName ?? "")),
+            DataCell(Center(child: Text(e.submittedHours ?? "0"))),
+            DataCell(Center(child: Text(e.missingHours == "0" ? "" : e.missingHours ?? "0"))),
+            DataCell(Center(child: Text(e.extraHours == "0" ? "" : e.extraHours ?? "0"))),
+            DataCell(Center(child: Text(e.totalHours.toString()))),
+          ]),
+        )
+        .toList();
 
-    DataRow lastRow =  DataRow(
+    DataRow lastRow = DataRow(
       cells: [
         DataCell(Text("Total")),
         DataCell(Center(child: Text(getTotalSubmittedHours(developerReport) ?? "0"))),
@@ -89,14 +88,12 @@ class _DeveloperReportTableviewState extends State<DeveloperReportTableview> {
         DataCell(Center(child: Text(getTotalHours(developerReport) ?? ""))),
       ],
     );
-    rows.insert(developerReport.length , lastRow);
+    rows.insert(developerReport.length, lastRow);
 
     return rows;
   }
 
-
-
-  String? getTotalSubmittedHours(List<DeveloperReport> developerReport){
+  String? getTotalSubmittedHours(List<DeveloperReport> developerReport) {
     double total = 0;
     for (var report in developerReport) {
       total += double.parse(report.submittedHours ?? "0.0");
@@ -104,14 +101,15 @@ class _DeveloperReportTableviewState extends State<DeveloperReportTableview> {
     return total.toString();
   }
 
-  String? getTotalMissingHours(List<DeveloperReport> developerReport){
+  String? getTotalMissingHours(List<DeveloperReport> developerReport) {
     double total = 0;
     for (var report in developerReport) {
       total += double.parse(report.missingHours ?? "0.0");
     }
     return total.toString();
   }
-  String? getTotalExtraHours(List<DeveloperReport> developerReport){
+
+  String? getTotalExtraHours(List<DeveloperReport> developerReport) {
     double total = 0;
     for (var report in developerReport) {
       total += double.parse(report.extraHours ?? "0.0");
@@ -119,7 +117,7 @@ class _DeveloperReportTableviewState extends State<DeveloperReportTableview> {
     return total.toString();
   }
 
-  String? getTotalHours(List<DeveloperReport> developerReport){
+  String? getTotalHours(List<DeveloperReport> developerReport) {
     double total = 0;
     for (var report in developerReport) {
       total += double.parse(report.totalHours.toString());

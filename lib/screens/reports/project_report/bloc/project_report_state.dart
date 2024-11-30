@@ -1,4 +1,3 @@
-
 import 'package:kernel_camp/data/entity/model/project_timesheet.dart';
 
 sealed class ProjectReportState {}

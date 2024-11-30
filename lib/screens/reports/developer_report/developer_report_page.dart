@@ -25,9 +25,9 @@ class DeveloperReportPage extends StatelessWidget {
       create: (_) => DeveloperReportBloc(
         reportRepository: GetIt.instance.get<ReportRepository>(),
       )..add(DeveloperReportFetchEvent(
-        startDate: DateTime(DateTime.now().year, DateTime.now().month, 1),
-        endDate: DateTime.now().subtract(const Duration(days: 1)),
-      )),
+          startDate: DateTime(DateTime.now().year, DateTime.now().month, 1),
+          endDate: DateTime.now().subtract(const Duration(days: 1)),
+        )),
       child: const ScaffoldBody(
         child: _DeveloperReportScaffold(),
       ),
@@ -56,9 +56,7 @@ class _DeveloperReportScaffold extends StatelessWidget {
           if (state is DeveloperReportResultState && state.developerReports.isNotEmpty) {
             return DeveloperReportView(state.developerReports);
           } else {
-            return DeveloperReportStateView(
-                state: state
-            );
+            return DeveloperReportStateView(state: state);
           }
         },
       ),

@@ -19,18 +19,18 @@ class DeepDiveReportBloc extends Bloc<DeepDiveReportEvent, DeepDiveReportState> 
   }
 
   _handleFetchTimeTrackerReportCardEvent(
-      DeepDiveReportFetchEvent event,
+    DeepDiveReportFetchEvent event,
     Emitter<DeepDiveReportState> emit,
   ) async {
     emit(DeepDiveReportLoadingState());
-
-    startDatePickerController.text =  IntlUtil.formatTimeReport(event.startDate) ?? "";
-    endDatePickerController.text =  IntlUtil.formatTimeReport(event.endDate) ?? "";
+    startDate = event.startDate;
+    endDate = event.endDate;
+    startDatePickerController.text = IntlUtil.formatTimeReport(event.startDate) ?? "";
+    endDatePickerController.text = IntlUtil.formatTimeReport(event.endDate) ?? "";
 
     final result = await reportRepository.getTimeSheetByActiveProjects(
         IntlUtil.formatTimeReport(event.startDate) ?? "",
-        IntlUtil.formatTimeReport(event.endDate) ?? ""
-    );
+        IntlUtil.formatTimeReport(event.endDate) ?? "");
 
     if (result is Failure<ActiveProjectTimesheetListEntity>) {
       final error = DeepDiveReportErrorState(

@@ -25,10 +25,9 @@ class DeepDiveReportScreen extends StatelessWidget {
       create: (_) => DeepDiveReportBloc(
         reportRepository: GetIt.instance.get<ReportRepository>(),
       )..add(DeepDiveReportFetchEvent(
-        startDate: DateTime(DateTime.now().year, DateTime.now().month, 1),
-        endDate: DateTime.now().subtract(const Duration(days: 1)),
-      )
-      ),
+          startDate: DateTime(DateTime.now().year, DateTime.now().month, 1),
+          endDate: DateTime.now().subtract(const Duration(days: 1)),
+        )),
       child: const ScaffoldBody(
         child: _DeepDiveReportScaffold(),
       ),
@@ -43,44 +42,30 @@ class _DeepDiveReportScaffold extends StatefulWidget {
 }
 
 class _DeepDiveReportScaffoldState extends State<_DeepDiveReportScaffold> {
-
   @override
   Widget build(BuildContext context) {
     return ScaffoldBody(
         child: Scaffold(
-          resizeToAvoidBottomInset: true,
-          backgroundColor: Colors.transparent,
-          appBar: AppBar(
-            forceMaterialTransparency: true,
-            title: Text('reportJourney_deepDiveReport_title'.tr()),
-          ),
-          body: BlocConsumer<DeepDiveReportBloc, DeepDiveReportState>(
-            listener: (context, state) {
-              if (state is DeepDiveReportErrorState && state.isAuthError) {
-                context.navigateAndReplace(AppRoute.login);
-              }
-            },
-            builder: (context, state) {
-              if (state is DeepDiveReportResultState &&
-                  state.activeProjectTimeSheets.isNotEmpty) {
-                return DeepDiveReportView(state.activeProjectTimeSheets);
-              } else {
-                return DeepDiveReportStateView(state: state);
-              }
-            },
-          ),
-        )
-    );
+      resizeToAvoidBottomInset: true,
+      backgroundColor: Colors.transparent,
+      appBar: AppBar(
+        forceMaterialTransparency: true,
+        title: Text('reportJourney_deepDiveReport_title'.tr()),
+      ),
+      body: BlocConsumer<DeepDiveReportBloc, DeepDiveReportState>(
+        listener: (context, state) {
+          if (state is DeepDiveReportErrorState && state.isAuthError) {
+            context.navigateAndReplace(AppRoute.login);
+          }
+        },
+        builder: (context, state) {
+          if (state is DeepDiveReportResultState && state.activeProjectTimeSheets.isNotEmpty) {
+            return DeepDiveReportView(state.activeProjectTimeSheets);
+          } else {
+            return DeepDiveReportStateView(state: state);
+          }
+        },
+      ),
+    ));
   }
 }
-
-
-
-
-
-
-
-
-
-
-

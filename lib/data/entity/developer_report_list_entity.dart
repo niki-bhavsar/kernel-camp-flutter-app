@@ -27,7 +27,6 @@ class DeveloperReportListEntity {
         method: json["method"],
         developerReportList: json["values"] == null
             ? []
-            : List<DeveloperReport>.from(
-                json["values"].map((x) => DeveloperReport.fromJson(x))),
+            : List<DeveloperReport>.from(json["values"].map((x) => DeveloperReport.fromJson(x))),
       );
 }

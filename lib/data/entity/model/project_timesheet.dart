@@ -8,17 +8,12 @@ class ProjectTimeSheet {
   final String project;
   final List<ActiveProjectReport> reports;
 
-  ProjectTimeSheet({
-        required this.project,
-    required this.reports
-    });
+  ProjectTimeSheet({required this.project, required this.reports});
 
   factory ProjectTimeSheet.fromJson(Map<String, dynamic> json) => ProjectTimeSheet(
-    project: json["project"],
+      project: json["project"],
       reports: json["reports"] == null
           ? []
-          : List<ActiveProjectReport>.from(json["reports"].map((x) => ActiveProjectReport.fromJson(x)))
-
-      );
-
+          : List<ActiveProjectReport>.from(
+              json["reports"].map((x) => ActiveProjectReport.fromJson(x))));
 }

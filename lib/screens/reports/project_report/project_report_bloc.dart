@@ -19,20 +19,19 @@ class ProjectReportBloc extends Bloc<ProjectReportEvent, ProjectReportState> {
   }
 
   _handleFetchProjectReportEvent(
-      ProjectReportFetchEvent event,
+    ProjectReportFetchEvent event,
     Emitter<ProjectReportState> emit,
   ) async {
     emit(ProjectReportLoadingState());
-
-    startDatePickerController.text =  IntlUtil.formatTimeReport(event.startDate) ?? "";
-    endDatePickerController.text =  IntlUtil.formatTimeReport(event.endDate) ?? "";
-
+    startDate = event.startDate;
+    endDate = event.endDate;
+    startDatePickerController.text = IntlUtil.formatTimeReport(event.startDate) ?? "";
+    endDatePickerController.text = IntlUtil.formatTimeReport(event.endDate) ?? "";
 
     final result = await reportRepository.getTimeSheetByProjectHours(
         IntlUtil.formatTimeReport(event.startDate) ?? "",
         IntlUtil.formatTimeReport(event.endDate) ?? "",
-        event.projectId
-    );
+        event.projectId);
 
     if (result is Failure<ProjectTimesheetEntity>) {
       final error = ProjectReportErrorState(

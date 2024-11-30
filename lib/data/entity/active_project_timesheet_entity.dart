@@ -21,10 +21,11 @@ class ActiveProjectTimesheetEntity {
   factory ActiveProjectTimesheetEntity.fromRawJson(String str) =>
       ActiveProjectTimesheetEntity.fromJson(json.decode(str));
 
-  factory ActiveProjectTimesheetEntity.fromJson(Map<String, dynamic> json) => ActiveProjectTimesheetEntity(
+  factory ActiveProjectTimesheetEntity.fromJson(Map<String, dynamic> json) =>
+      ActiveProjectTimesheetEntity(
         message: json["message"],
         status: json["status"],
         method: json["method"],
-    activeProjectTimeSheet: ActiveProjectTimeSheet.fromJson(json["values"]),
+        activeProjectTimeSheet: ActiveProjectTimeSheet.fromJson(json["values"]),
       );
 }

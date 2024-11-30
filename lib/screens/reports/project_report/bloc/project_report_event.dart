@@ -5,9 +5,6 @@ class ProjectReportFetchEvent extends ProjectReportEvent {
   final DateTime endDate;
   final String projectId;
 
-  ProjectReportFetchEvent({
-    required this.startDate,
-    required this.endDate,
-    required this.projectId
-  });
+  ProjectReportFetchEvent(
+      {required this.startDate, required this.endDate, required this.projectId});
 }

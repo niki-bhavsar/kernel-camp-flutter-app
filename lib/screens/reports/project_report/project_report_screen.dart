@@ -25,10 +25,9 @@ class ProjectReportScreen extends StatelessWidget {
       create: (_) => ProjectReportBloc(
         reportRepository: GetIt.instance.get<ReportRepository>(),
       )..add(ProjectReportFetchEvent(
-        startDate: DateTime(DateTime.now().year, DateTime.now().month, 1),
-        endDate: DateTime.now().subtract(const Duration(days: 1)),
-        projectId: "95"
-      )),
+          startDate: DateTime(DateTime.now().year, DateTime.now().month, 1),
+          endDate: DateTime.now().subtract(const Duration(days: 1)),
+          projectId: "95")),
       child: const ScaffoldBody(
         child: _ProjectReportScaffold(),
       ),
@@ -57,9 +56,7 @@ class _ProjectReportScaffold extends StatelessWidget {
           if (state is ProjectReportResultState && state.projectTimeSheet.reports.isNotEmpty) {
             return ProjectReportView(state.projectTimeSheet);
           } else {
-            return ProjectReportStateView(
-                state: state
-            );
+            return ProjectReportStateView(state: state);
           }
         },
       ),

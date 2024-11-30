@@ -19,7 +19,6 @@ class ProjectReportView extends StatefulWidget {
 }
 
 class _DeveloperReportViewState extends State<ProjectReportView> {
-
   @override
   Widget build(BuildContext context) {
     var bloc = context.read<ProjectReportBloc>();
@@ -36,17 +35,13 @@ class _DeveloperReportViewState extends State<ProjectReportView> {
               children: <Widget>[
                 Expanded(
                   flex: 1,
-                  child:
-                  TextFormField(
+                  child: TextFormField(
                     controller: bloc.startDatePickerController,
                     decoration: InputDecoration(
                       labelText: 'timeTrackerJourney_Filter_startDate'.tr(),
                     ),
                     onSaved: (String? value) {},
-                    style: Theme
-                        .of(context)
-                        .textTheme
-                        .titleMedium,
+                    style: Theme.of(context).textTheme.titleMedium,
                     textInputAction: TextInputAction.next,
                     onTap: () {
                       openDatePicker(context, true);
@@ -56,48 +51,35 @@ class _DeveloperReportViewState extends State<ProjectReportView> {
                 const SizedBox(width: 10),
                 Expanded(
                   flex: 1,
-                  child:
-                  TextFormField(
+                  child: TextFormField(
                     controller: bloc.endDatePickerController,
                     decoration: InputDecoration(
                       labelText: 'timeTrackerJourney_Filter_endDate'.tr(),
                     ),
                     onSaved: (String? value) {},
-                    style: Theme
-                        .of(context)
-                        .textTheme
-                        .titleMedium,
+                    style: Theme.of(context).textTheme.titleMedium,
                     textInputAction: TextInputAction.next,
                     onTap: () {
                       openDatePicker(context, false);
                     },
                   ),
                 ),
-
-                if (kIsWeb || Platform.isMacOS)
-                Spacer(),
-                if (kIsWeb || Platform.isMacOS)
-                Spacer(),
-                if (kIsWeb || Platform.isMacOS)
-                Spacer(),
+                if (kIsWeb || Platform.isMacOS) Spacer(),
+                if (kIsWeb || Platform.isMacOS) Spacer(),
+                if (kIsWeb || Platform.isMacOS) Spacer(),
               ],
             ),
             const SizedBox(height: 16),
-            Flexible(child:
-            SingleChildScrollView(
-                scrollDirection: Axis.vertical,
+            Flexible(
                 child: SingleChildScrollView(
-                    scrollDirection: Axis.horizontal,
-                    child: FittedBox(fit: BoxFit.fill,
-                        child: ProjectReportTableview(
-                            widget.projectTimeSheet.reports)
-                    )
-                )
-            )
-            )
+                    scrollDirection: Axis.vertical,
+                    child: SingleChildScrollView(
+                        scrollDirection: Axis.horizontal,
+                        child: FittedBox(
+                            fit: BoxFit.fill,
+                            child: ProjectReportTableview(widget.projectTimeSheet.reports)))))
           ],
-        )
-    );
+        ));
   }
 
   void openDatePicker(BuildContext context, bool isStartDate) {
@@ -114,50 +96,42 @@ class _DeveloperReportViewState extends State<ProjectReportView> {
 
       if (isStartDate) {
         bloc.startDate = pickedDate;
-        bloc.startDatePickerController.text =
-            IntlUtil.formatTimeReport(pickedDate) ?? "";
+        bloc.startDatePickerController.text = IntlUtil.formatTimeReport(pickedDate) ?? "";
         if (bloc.endDatePickerController.text.isNotEmpty) {
           if (bloc.startDate.compareTo(bloc.endDate) > 0) {
             if (context.mounted) {
-              showAlertDialog(
-                  context, 'reportJourney_deepDiveReport_dateValidation'.tr());
+              showAlertDialog(context, 'reportJourney_deepDiveReport_dateValidation'.tr());
               return;
             }
           }
           bloc.add(ProjectReportFetchEvent(
               startDate: pickedDate,
-              endDate: IntlUtil.parseWorkAnniversary(
-                  bloc.endDatePickerController.text) ?? DateTime.now(),
-            projectId: "95"
-          ));
+              endDate: IntlUtil.parseWorkAnniversary(bloc.endDatePickerController.text) ??
+                  DateTime.now(),
+              projectId: "95"));
         } else {
           if (context.mounted) {
-            showAlertDialog(
-                context, 'reportJourney_deepDiveReport_endDateValidation'.tr());
+            showAlertDialog(context, 'reportJourney_deepDiveReport_endDateValidation'.tr());
           }
         }
       } else {
         bloc.endDate = pickedDate;
-        bloc.endDatePickerController.text =
-            IntlUtil.formatTimeReport(pickedDate) ?? "";
+        bloc.endDatePickerController.text = IntlUtil.formatTimeReport(pickedDate) ?? "";
         if (bloc.startDatePickerController.text.isNotEmpty) {
           if (bloc.startDate.compareTo(bloc.endDate) > 0) {
             if (context.mounted) {
-              showAlertDialog(
-                  context, 'reportJourney_deepDiveReport_dateValidation'.tr());
+              showAlertDialog(context, 'reportJourney_deepDiveReport_dateValidation'.tr());
               return;
             }
           }
           bloc.add(ProjectReportFetchEvent(
-              startDate: IntlUtil.parseWorkAnniversary(
-                  bloc.startDatePickerController.text) ?? DateTime.now(),
+              startDate: IntlUtil.parseWorkAnniversary(bloc.startDatePickerController.text) ??
+                  DateTime.now(),
               endDate: pickedDate,
-            projectId: "95"
-          ));
+              projectId: "95"));
         } else {
           if (context.mounted) {
-            showAlertDialog(context,
-                'reportJourney_deepDiveReport_startDateValidation'.tr());
+            showAlertDialog(context, 'reportJourney_deepDiveReport_startDateValidation'.tr());
           }
         }
       }

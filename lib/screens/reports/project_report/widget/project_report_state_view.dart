@@ -31,9 +31,8 @@ class ProjectReportStateView extends StatelessWidget {
         onAction: () {
           context.read<ProjectReportBloc>().add(ProjectReportFetchEvent(
               startDate: DateTime(DateTime.now().year, DateTime.now().month, 1),
-            endDate:  DateTime.now().subtract(const Duration(days: 1)),
-            projectId: "95"
-          ));
+              endDate: DateTime.now().subtract(const Duration(days: 1)),
+              projectId: "95"));
         },
       );
     }
@@ -46,8 +45,7 @@ class ProjectReportStateView extends StatelessWidget {
         context.read<ProjectReportBloc>().add(ProjectReportFetchEvent(
             startDate: DateTime(DateTime.now().year, DateTime.now().month, 1),
             endDate: DateTime.now().subtract(const Duration(days: 1)),
-          projectId: "95"
-        ));
+            projectId: "95"));
       },
     );
   }

@@ -31,8 +31,7 @@ class DeveloperReportStateView extends StatelessWidget {
         onAction: () {
           context.read<DeveloperReportBloc>().add(DeveloperReportFetchEvent(
               startDate: DateTime(DateTime.now().year, DateTime.now().month, 1),
-            endDate:  DateTime.now().subtract(const Duration(days: 1))
-          ));
+              endDate: DateTime.now().subtract(const Duration(days: 1))));
         },
       );
     }
@@ -42,7 +41,8 @@ class DeveloperReportStateView extends StatelessWidget {
       message: 'reportJourney_developerReport_noData'.tr(),
       action: 'action_try_again'.tr(),
       onAction: () {
-        context.read<DeveloperReportBloc>().add(DeveloperReportFetchEvent( startDate: DateTime(DateTime.now().year, DateTime.now().month, 1),
+        context.read<DeveloperReportBloc>().add(DeveloperReportFetchEvent(
+            startDate: DateTime(DateTime.now().year, DateTime.now().month, 1),
             endDate: DateTime.now().subtract(const Duration(days: 1))));
       },
     );

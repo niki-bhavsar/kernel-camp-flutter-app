@@ -31,9 +31,7 @@ class DeepDiveReportStateView extends StatelessWidget {
         onAction: () {
           context.read<DeepDiveReportBloc>().add(DeepDiveReportFetchEvent(
               startDate: DateTime(DateTime.now().year, DateTime.now().month, 1),
-              endDate: DateTime.now().subtract(const Duration(days: 1))
-          )
-          );
+              endDate: DateTime.now().subtract(const Duration(days: 1))));
         },
       );
     }

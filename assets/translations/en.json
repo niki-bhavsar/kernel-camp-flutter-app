@@ -37,7 +37,7 @@
 
   "calendarScreen_title":"Calendar",
   "calendarScreen_emptyError_title" : "No calendar events found",
-  "calendarScreen_emptyError_message" : "Calendar events not available for the selected day!",
+  "calendarScreen_emptyError_message" : "No events for today",
 
   "settingsJourney_settingsScreen_title":"Settings",
   "settingsJourney_settingsScreen_menuManageProfile":"Manage Profile",

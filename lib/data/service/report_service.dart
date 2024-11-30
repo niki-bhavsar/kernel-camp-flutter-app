@@ -24,7 +24,7 @@ class ReportService extends BaseService {
   Future<CallResult<ProjectTimesheetEntity>> getTimeSheetByProjectHours(
       String startDate, String endDate, String projectId) {
     final uri = toApiUri("apiv2/time_tracker/getTimeSheetByProjectHours",
-        params: {"start_date": startDate, "end_date": endDate, "project_id":projectId});
+        params: {"start_date": startDate, "end_date": endDate, "project_id": projectId});
 
     return safeGetApiCall(uri: uri, jsonParser: projectTimesheetEntityFromJson);
   }

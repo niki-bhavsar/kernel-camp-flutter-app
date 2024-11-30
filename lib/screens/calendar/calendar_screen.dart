@@ -51,9 +51,9 @@ class _CalendarPageScaffold extends StatelessWidget {
         },
         builder: (context, state) {
           if (state is CalendarResultState) {
-            return _CalendarView(state.events);
+            return _CalendarView(state.events, state);
           } else {
-            return CalendarStateView(state: state);
+            return CalendarStateView(state: state, selectedDay: DateTime.now());
           }
         },
       ),
@@ -63,8 +63,9 @@ class _CalendarPageScaffold extends StatelessWidget {
 
 class _CalendarView extends StatefulWidget {
   final List<CalendarEvent> events;
+  final CalendarState state;
 
-  const _CalendarView(this.events);
+  const _CalendarView(this.events, this.state);
 
   @override
   State<_CalendarView> createState() => _CalendarViewState();
@@ -184,7 +185,12 @@ class _CalendarViewState extends State<_CalendarView> {
             },
           ),
           const SizedBox(height: 10.0),
-          CalendarListPage(events: _selectedEvents),
+          if (_selectedEvents.isNotEmpty) CalendarListPage(events: _selectedEvents),
+          if (_selectedEvents.isEmpty)
+            CalendarStateView(
+              state: widget.state,
+              selectedDay: _focusedDay,
+            )
         ],
       ),
     );
