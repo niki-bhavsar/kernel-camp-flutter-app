@@ -124,6 +124,7 @@ enum AnalyticsScreen {
 enum AnalyticsEvent {
   login("login"),
   logout("logout"),
+  dashboard("dashboard"),
   contactShare("contact_share"),
   contactSave("contact_save"),
   contactCall("contact_call"),

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_adaptive_scaffold/flutter_adaptive_scaffold.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:kernel_camp/data/preference/session_pref.dart';
+import 'package:kernel_camp/firebase/analytics.dart';
 import 'package:kernel_camp/firebase/messaging.dart';
 import 'package:kernel_camp/screens/album/list/album_screen.dart';
 import 'package:kernel_camp/screens/employee/list/employee_page.dart';
@@ -26,6 +27,11 @@ class _HomeMenuScreenState extends State<HomeMenuScreen> {
   @override
   void initState() {
     super.initState();
+
+    // Log dashboard screen view
+    Future.delayed(Duration(seconds: 2), () {
+      AnalyticsEvent.dashboard.logEvent();
+    });
 
     messaging.setup();
 
