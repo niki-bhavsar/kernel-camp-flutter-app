@@ -23,7 +23,7 @@ class TimeOffRequestBloc extends Bloc<TimeOffRequestEvent, TimeOffRequestState> 
 
     if (result is Failure<TimeOffRequestListEntity>) {
       final error = TimeOffRequestErrorState(
-        error: result.cause,
+        error: result.message,
         isAuthError: result.isAuthError(),
       );
       emit(error);

@@ -60,7 +60,7 @@ class _TimeTrackerScaffold extends StatelessWidget {
       ),
       body: BlocConsumer<TimeTrackerBloc, TimeTrackerState>(
         listener: (context, state) {
-          if (state is TimeTrackerErrorState && state.isAuthError) {
+          if (state is TimeTrackerErrorState && state.error?.isAuthError() == true) {
             context.navigateAndReplace(AppRoute.login);
           }
         },

@@ -97,7 +97,7 @@ class _TimeCardFormScaffold extends StatelessWidget {
               context.showSnackBar('timeTrackerJourney_deleteTimeCard_successMessage'.tr());
             }
             _navigateBack(context);
-          } else if (state is ManageTimeCardErrorState && state.isAuthError) {
+          } else if (state is ManageTimeCardErrorState && state.error?.isAuthError() == true) {
             context.navigateAndReplace(AppRoute.login);
           } else if (state is ManageTimeCardFetchProjectState) {
             if (timeCard?.projectId != null) {

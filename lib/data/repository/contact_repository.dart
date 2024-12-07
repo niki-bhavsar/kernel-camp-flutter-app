@@ -92,7 +92,7 @@ base class ContactRepositoryImpl implements ContactRepository {
         return Success(cacheList);
       }
       return Failure(
-        response.cause,
+        response.message,
         code: response.code,
         error: response.error,
         entity: response.entity,
@@ -114,7 +114,7 @@ base class ContactRepositoryImpl implements ContactRepository {
         return Success(contact);
       }
       return Failure(
-        response.cause,
+        response.message,
         code: response.code,
         error: response.error,
         entity: response.entity,

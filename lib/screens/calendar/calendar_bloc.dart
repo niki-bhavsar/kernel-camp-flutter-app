@@ -18,8 +18,8 @@ class CalendarBloc extends Cubit<CalendarState> {
     final result = await dashboardRepository.getCalendarEvents("", "");
     if (result is Failure<CalendarEventListEntity>) {
       final error = CalendarErrorState(
-        error: result.cause,
-        isAuthError: result.isAuthError(),
+        message: result.message,
+        error: result.error,
       );
       emit(error);
     } else if (result is Success<CalendarEventListEntity>) {

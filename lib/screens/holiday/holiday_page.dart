@@ -72,7 +72,7 @@ class _HolidayScaffold extends StatelessWidget {
       ),
       body: BlocConsumer<HolidayBloc, HolidayState>(
         listener: (context, state) {
-          if (state is HolidayErrorState && state.isAuthError) {
+          if (state is HolidayErrorState && state.error?.isAuthError() == true) {
             context.navigateAndReplace(AppRoute.login);
           }
         },
@@ -152,9 +152,10 @@ class SelectedFilter extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Wrap(
-        alignment: WrapAlignment.start,
-        spacing: 10,
-        children: filter.entries.map((item) {
+      alignment: WrapAlignment.start,
+      spacing: 10,
+      children: filter.entries.map(
+        (item) {
           String value = item.value;
           if (item.key == "officeId") {
             value = getLocationName(item.value);
@@ -175,6 +176,8 @@ class SelectedFilter extends StatelessWidget {
               context.read<HolidayBloc>().add(HolidayFetchEvent(filters: filter));
             },
           );
-        }).toList());
+        },
+      ).toList(),
+    );
   }
 }

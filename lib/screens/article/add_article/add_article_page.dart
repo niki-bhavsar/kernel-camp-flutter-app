@@ -4,7 +4,7 @@ import 'package:kernel_camp/data/repository/article_repository.dart';
 import 'package:kernel_camp/firebase/analytics.dart';
 import 'package:kernel_camp/util/url_launcher_util.dart';
 
-import '../list/article_cubit.dart';
+import '../list/article_bloc.dart';
 
 class AddArticlePage extends StatelessWidget {
   const AddArticlePage({super.key});
@@ -18,7 +18,7 @@ class AddArticlePage extends StatelessWidget {
       context: ctx,
       builder: (BuildContext context) {
         return BlocProvider(
-          create: (_) => ArticleCubit(
+          create: (_) => ArticleBloc(
             articleRepository: context.read<ArticleRepository>(),
           ),
           child: AddArticlePage(),
@@ -88,7 +88,7 @@ class AddArticlePage extends StatelessWidget {
           ),
           onPressed: () {
             if (formKey.currentState?.validate() == true) {
-              context.read<ArticleCubit>().saveArticles(textController.text);
+              context.read<ArticleBloc>().saveArticles(textController.text);
               Navigator.of(context).pop(true);
             }
           },

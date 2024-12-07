@@ -1,3 +1,5 @@
+import 'package:kernel_camp/data/service/model/call_result.dart';
+
 sealed class HomeState {}
 
 class HomeInitialState extends HomeState {}
@@ -13,11 +15,11 @@ class HomeResultState extends HomeState {
 }
 
 class HomeErrorState extends HomeState {
-  final String error;
-  final bool isAuthError;
+  final String message;
+  final ErrorCause? error;
 
   HomeErrorState({
+    required this.message,
     required this.error,
-    required this.isAuthError,
   });
 }

@@ -1,4 +1,5 @@
 import 'package:kernel_camp/data/entity/model/holiday.dart';
+import 'package:kernel_camp/data/service/model/call_result.dart';
 
 sealed class HolidayState {}
 
@@ -15,11 +16,11 @@ class HolidayResultState extends HolidayState {
 }
 
 class HolidayErrorState extends HolidayState {
-  final String error;
-  final bool isAuthError;
+  final String message;
+  final ErrorCause? error;
 
   HolidayErrorState({
+    required this.message,
     required this.error,
-    required this.isAuthError,
   });
 }

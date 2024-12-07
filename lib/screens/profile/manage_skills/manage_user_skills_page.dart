@@ -47,7 +47,7 @@ class _ManageUserSkillsScaffold extends StatelessWidget {
       ),
       body: BlocConsumer<ManageUserSkillsBloc, ManageUserSkillsState>(
         listener: (context, state) {
-          if (state is ManageUserSkillsErrorState && state.isAuthError) {
+          if (state is ManageUserSkillsErrorState && state.error?.isAuthError() == true) {
             context.navigateAndReplace(AppRoute.login);
           }
           if (state is ManageUserSkillsSavedState) {

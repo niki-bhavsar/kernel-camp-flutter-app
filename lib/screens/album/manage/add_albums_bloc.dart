@@ -62,7 +62,7 @@ class AddAlbumsBloc extends Bloc<AddAlbumsEvent, AddAlbumsState> {
         emit(AddAlbumsResultState(isDeleteAlbum: false));
       } else if (result is Failure<BaseEntity>) {
         final error = AddAlbumsErrorState(
-          error: result.cause,
+          error: result.message,
           isAuthError: result.isAuthError(),
         );
         emit(error);
@@ -106,7 +106,7 @@ class AddAlbumsBloc extends Bloc<AddAlbumsEvent, AddAlbumsState> {
         emit(AddAlbumsResultState(isDeleteAlbum: false));
       } else if (result is Failure<BaseEntity>) {
         final error = AddAlbumsErrorState(
-          error: result.cause,
+          error: result.message,
           isAuthError: result.isAuthError(),
         );
         emit(error);
@@ -127,7 +127,7 @@ class AddAlbumsBloc extends Bloc<AddAlbumsEvent, AddAlbumsState> {
       emit(AddAlbumsResultState(isDeleteAlbum: true));
     } else if (result is Failure<BaseEntity>) {
       final error = AddAlbumsErrorState(
-        error: result.cause,
+        error: result.message,
         isAuthError: result.isAuthError(),
       );
       emit(error);

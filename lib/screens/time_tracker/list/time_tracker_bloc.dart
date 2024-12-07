@@ -44,8 +44,8 @@ class TimeTrackerBloc extends Bloc<TimeTrackerEvent, TimeTrackerState> {
 
     if (result is Failure<ProjectListEntity>) {
       final error = TimeTrackerErrorState(
-        error: result.cause,
-        isAuthError: result.isAuthError(),
+        message: result.message,
+        error: result.error,
       );
       emit(error);
     } else if (result is Success<ProjectListEntity>) {
@@ -70,8 +70,8 @@ class TimeTrackerBloc extends Bloc<TimeTrackerEvent, TimeTrackerState> {
 
     if (result is Failure<TimeCardListEntity>) {
       final error = TimeTrackerErrorState(
-        error: result.cause,
-        isAuthError: result.isAuthError(),
+        message: result.message,
+        error: result.error,
       );
       emit(error);
     } else if (result is Success<TimeCardListEntity>) {

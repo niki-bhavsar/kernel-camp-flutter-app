@@ -1,4 +1,5 @@
 import 'package:kernel_camp/data/entity/model/album.dart';
+import 'package:kernel_camp/data/service/model/call_result.dart';
 
 sealed class AlbumState {}
 
@@ -15,11 +16,11 @@ class AlbumResultState extends AlbumState {
 }
 
 class AlbumErrorState extends AlbumState {
-  final String error;
-  final bool isAuthError;
+  final String message;
+  final ErrorCause? error;
 
   AlbumErrorState({
+    required this.message,
     required this.error,
-    required this.isAuthError,
   });
 }

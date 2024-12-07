@@ -15,11 +15,10 @@ class AlbumBloc extends Cubit<AlbumState> {
     emit(AlbumLoadingState());
 
     final result = await albumsRepository.getAlbums();
-
     if (result is Failure<AlbumsListEntity>) {
       final error = AlbumErrorState(
-        error: result.cause,
-        isAuthError: result.isAuthError(),
+        message: result.message,
+        error: result.error,
       );
       emit(error);
     } else if (result is Success<AlbumsListEntity>) {

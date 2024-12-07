@@ -56,7 +56,7 @@ class AddTimeOffBloc extends Bloc<AddTimeOffEvent, AddTimeOffState> {
         }
       } else if (result is Failure<TimeOffTrackerEntity>) {
         final error = AddTimeOffErrorState(
-          error: result.cause,
+          error: result.message,
           isAuthError: result.isAuthError(),
         );
         emit(error);

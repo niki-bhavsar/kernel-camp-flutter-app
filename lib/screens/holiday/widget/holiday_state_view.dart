@@ -1,6 +1,8 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:kernel_camp/theme/assets.dart';
+import 'package:kernel_camp/widget/error_state_view.dart';
 
 import '../../../../widget/progress.dart';
 import '../../../../widget/state_view.dart';
@@ -23,22 +25,23 @@ class HolidayStateView extends StatelessWidget {
         child: SizedBox(),
       );
     } else if (st is HolidayErrorState) {
-      return StateView(
-        title: 'stateView_message'.tr(),
-        message: st.error,
-        action: 'tryAgain_button_title'.tr(),
-        onAction: () {
+      return ErrorStateView(
+        error: st.error,
+        message: st.message,
+        onTryAgain: () {
           context.read<HolidayBloc>().add(HolidayFetchEvent(filters: filter));
         },
       );
     }
 
     return StateView(
-        title: 'holidayJourney_holidayScreen_title'.tr(),
-        message: 'holidayJourney_holidayScreen_noData'.tr(),
-        action: 'action_try_again'.tr(),
-        onAction: () {
-          context.read<HolidayBloc>().add(HolidayFetchEvent(filters: filter));
-        });
+      icon: Assets.icNoData,
+      title: 'holidayJourney_holidayScreen_title'.tr(),
+      message: 'holidayJourney_holidayScreen_noData'.tr(),
+      action: 'action_try_again'.tr(),
+      onAction: () {
+        context.read<HolidayBloc>().add(HolidayFetchEvent(filters: filter));
+      },
+    );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:kernel_camp/data/entity/time_off_list_entity.dart';
+import 'package:kernel_camp/data/service/model/call_result.dart';
 
 sealed class TimeOffTrackerState {}
 
@@ -15,11 +16,11 @@ class TimeOffTrackerResultState extends TimeOffTrackerState {
 }
 
 class TimeOffTrackerErrorState extends TimeOffTrackerState {
-  final String error;
-  final bool isAuthError;
+  final String message;
+  final ErrorCause? error;
 
   TimeOffTrackerErrorState({
+    required this.message,
     required this.error,
-    required this.isAuthError,
   });
 }

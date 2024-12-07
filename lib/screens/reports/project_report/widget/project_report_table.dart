@@ -18,12 +18,11 @@ class _ProjectReportTableviewState extends State<ProjectReportTableview> {
       columns: _createColumns(),
       rows: _createRows(widget.projectTimeSheetReport),
       decoration: BoxDecoration(
-        color: Colors.grey.shade100,
-        border: Border.all(color: Colors.grey),
+        border: Border.all(color: Theme.of(context).colorScheme.outline),
         borderRadius: BorderRadius.circular(5),
       ),
       headingRowHeight: 60,
-      headingRowColor: WidgetStateProperty.all(Colors.green[100]),
+      headingRowColor: WidgetStateProperty.all(Theme.of(context).colorScheme.primaryContainer),
       columnSpacing: 40,
     );
   }

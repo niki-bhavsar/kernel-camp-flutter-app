@@ -27,8 +27,8 @@ class HolidayBloc extends Bloc<HolidayEvent, HolidayState> {
 
     if (result is Failure<HolidayListEntity>) {
       final error = HolidayErrorState(
-        error: result.cause,
-        isAuthError: result.isAuthError(),
+        message: result.message,
+        error: result.error,
       );
       emit(error);
     } else if (result is Success<HolidayListEntity>) {

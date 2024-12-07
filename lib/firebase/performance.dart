@@ -12,7 +12,7 @@ class Performance {
   static Performance get instance => _instance ??= Performance._();
 
   setPerformanceCollectionEnabled() async {
-    await _firebasePerformance.setPerformanceCollectionEnabled(kDebugMode);
+    await _firebasePerformance.setPerformanceCollectionEnabled(!kDebugMode);
     final isEnabled = await _firebasePerformance.isPerformanceCollectionEnabled();
     Logger.root.info("isPerformanceCollectionEnabled: $isEnabled");
   }

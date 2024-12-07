@@ -69,8 +69,8 @@ class ManageTimeCardBloc extends Bloc<ManageTimeCardEvent, ManageTimeCardState> 
 
     if (result is Failure<ProjectListEntity>) {
       final error = ManageTimeCardErrorState(
-        error: result.cause,
-        isAuthError: result.isAuthError(),
+        message: result.message,
+        error: result.error,
       );
       emit(error);
     } else if (result is Success<ProjectListEntity>) {
@@ -140,8 +140,8 @@ class ManageTimeCardBloc extends Bloc<ManageTimeCardEvent, ManageTimeCardState> 
         ));
       } else if (result is Failure<TimeTrackerEntity>) {
         final error = ManageTimeCardErrorState(
-          error: result.cause,
-          isAuthError: result.isAuthError(),
+          message: result.message,
+          error: result.error,
         );
         emit(error);
       }
@@ -163,8 +163,8 @@ class ManageTimeCardBloc extends Bloc<ManageTimeCardEvent, ManageTimeCardState> 
         emit(ManageTimeCardResultState(isDeleted: true));
       } else if (result is Failure<BaseEntity>) {
         final error = ManageTimeCardErrorState(
-          error: result.cause,
-          isAuthError: result.isAuthError(),
+          message: result.message,
+          error: result.error,
         );
         emit(error);
       }

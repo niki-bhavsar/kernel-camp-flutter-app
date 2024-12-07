@@ -34,11 +34,12 @@ class ProfileStateView extends StatelessWidget {
     }
 
     return StateView(
-        title: 'profileJourney_profileScreen_title'.tr(),
-        message: 'noData_message'.tr(),
-        action: 'action_try_again'.tr(),
-        onAction: () {
-          context.read<ProfileBloc>().add(ProfileFetchEvent(contactId: profileId));
-        });
+      title: 'profileJourney_profileScreen_title'.tr(),
+      message: 'noData_message'.tr(),
+      action: 'action_try_again'.tr(),
+      onAction: () {
+        context.read<ProfileBloc>().add(ProfileFetchEvent(contactId: profileId));
+      },
+    );
   }
 }

@@ -20,9 +20,17 @@ class EmployeeCard extends StatelessWidget {
           contact.fullName(),
           style: Theme.of(context).textTheme.titleSmall,
         ),
-        subtitle: Text(
-          "${contact.userRole ?? ""}\t|\t${contact.department ?? ""}",
-          style: Theme.of(context).textTheme.bodySmall,
+        subtitle: Row(
+          children: [
+            Text(
+              "${contact.userRole ?? ""}\t",
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w500),
+            ),
+            Text(
+              "|\t${contact.department ?? ""}",
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
+          ],
         ),
         leading: CircleProfileAvatar(
           size: 48,

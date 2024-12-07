@@ -10,7 +10,7 @@ import 'package:table_calendar/table_calendar.dart';
 
 import 'calendar_bloc.dart';
 import 'state/calendar_state.dart';
-import 'widget/calendar_list_page.dart';
+import 'widget/calendar_card.dart';
 import 'widget/calendar_state_view.dart';
 
 class CalendarScreen extends StatelessWidget {
@@ -45,7 +45,7 @@ class _CalendarPageScaffold extends StatelessWidget {
       ),
       body: BlocConsumer<CalendarBloc, CalendarState>(
         listener: (context, state) {
-          if (state is CalendarErrorState && state.isAuthError) {
+          if (state is CalendarErrorState && state.error?.isAuthError() == true) {
             context.navigateAndReplace(AppRoute.login);
           }
         },
@@ -184,8 +184,20 @@ class _CalendarViewState extends State<_CalendarView> {
               _focusedDay = focusedDay;
             },
           ),
-          const SizedBox(height: 10.0),
-          if (_selectedEvents.isNotEmpty) CalendarListPage(events: _selectedEvents),
+          const SizedBox(height: 24.0),
+          if (_selectedEvents.isNotEmpty)
+            Expanded(
+              child: ListView.separated(
+                padding: const EdgeInsets.symmetric(horizontal: 1),
+                itemCount: _selectedEvents.length,
+                itemBuilder: (BuildContext context, int index) {
+                  return CalendarCard(event: _selectedEvents[index]);
+                },
+                separatorBuilder: (context, index) {
+                  return const SizedBox(height: 8);
+                },
+              ),
+            ),
           if (_selectedEvents.isEmpty)
             CalendarStateView(
               state: widget.state,

@@ -1,9 +1,8 @@
-import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:kernel_camp/widget/error_state_view.dart';
 
 import '../../../../widget/progress.dart';
-import '../../../../widget/state_view.dart';
 import '../bloc/manage_timecard_event.dart';
 import '../bloc/manage_timecard_state.dart';
 import '../manage_timecard_bloc.dart';
@@ -17,11 +16,10 @@ class ManageTimeCardStateView extends StatelessWidget {
   Widget build(BuildContext context) {
     var st = state;
     if (st is ManageTimeCardErrorState) {
-      return StateView(
-        title: 'stateView_message'.tr(),
-        message: st.error,
-        action: 'tryAgain_button_title'.tr(),
-        onAction: () {
+      return ErrorStateView(
+        error: st.error,
+        message: st.message,
+        onTryAgain: () {
           context.read<ManageTimeCardBloc>().add(FetchProjectsEvent());
         },
       );

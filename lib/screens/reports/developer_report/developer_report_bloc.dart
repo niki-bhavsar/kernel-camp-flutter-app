@@ -34,7 +34,7 @@ class DeveloperReportBloc extends Bloc<DeveloperReportEvent, DeveloperReportStat
 
     if (result is Failure<DeveloperReportListEntity>) {
       final error = DeveloperReportErrorState(
-        error: result.cause,
+        error: result.message,
         isAuthError: result.isAuthError(),
       );
       emit(error);

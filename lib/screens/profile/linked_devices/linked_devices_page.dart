@@ -44,7 +44,7 @@ class _LinkedDevicesScaffold extends StatelessWidget {
       ),
       body: BlocConsumer<LinkedDevicesBloc, LinkedDevicesState>(
         listener: (context, state) {
-          if (state is LinkedDevicesErrorState && state.isAuthError) {
+          if (state is LinkedDevicesErrorState && state.error?.isAuthError() == true) {
             context.navigateAndReplace(AppRoute.login);
           }
         },

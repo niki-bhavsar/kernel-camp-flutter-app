@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:kernel_camp/app/routes.dart';
 import 'package:kernel_camp/data/entity/model/calendar_event.dart';
 import 'package:kernel_camp/screens/calendar/widget/calendar_card.dart';
+import 'package:kernel_camp/screens/calendar/widget/calendar_empty_view.dart';
 
 import '../bloc/home_event.dart';
 import '../home_bloc.dart';
@@ -16,27 +17,11 @@ class HomeListPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (events.isEmpty) {
-      return Card(
-        margin: const EdgeInsets.symmetric(horizontal: 8),
-        clipBehavior: Clip.hardEdge,
-        child: InkWell(
-          onTap: () {
-            context.navigateAndPush(AppRoute.calendar);
-          },
-          child: Container(
-            width: double.infinity,
-            padding: const EdgeInsets.symmetric(vertical: 24),
-            child: Center(
-              child: Text(
-                'dashboardJourney_homeScreen_TodayEvent_noData'.tr(),
-                textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                      fontWeight: FontWeight.w500,
-                    ),
-              ),
-            ),
-          ),
-        ),
+      return CalendarEmptyView(
+        onTap: () {
+          context.navigateAndPush(AppRoute.calendar);
+        },
+        message: 'dashboardJourney_homeScreen_TodayEvent_noData'.tr(),
       );
     }
     return ListView.separated(

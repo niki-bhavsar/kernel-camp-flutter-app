@@ -167,19 +167,19 @@ class BaseService {
     } else if (error is SocketException) {
       return Failure(
         "Failed to connect to server. Please try again later.",
-        error: ErrorCause.socketError,
+        error: ErrorCause.networkError,
       );
     } else if (error is TimeoutException) {
       return Failure(
         "Connection timeout. Please try again.",
-        error: ErrorCause.timeoutError,
+        error: ErrorCause.networkError,
       );
     } else if (error is HttpException) {
       return Failure(
         error.cause,
         code: error.code,
         entity: error.entity,
-        error: ErrorCause.timeoutError,
+        error: ErrorCause.networkError,
       );
     } else if (error is DioException) {
       try {
@@ -189,7 +189,7 @@ class BaseService {
             exception.cause,
             code: exception.code,
             entity: exception.entity,
-            error: ErrorCause.timeoutError,
+            error: ErrorCause.networkError,
           );
         }
         return _genericFailure(error.response);
@@ -212,7 +212,7 @@ class BaseService {
   HttpException? _handleResponse(Response? response) {
     const defaultMsg = "Something went wrong!";
     final statusCode = response?.statusCode ?? 0;
-    if (statusCode == 500) {
+    if (statusCode >= 500 && statusCode < 600) {
       return HttpException(
         cause: defaultMsg,
         code: statusCode,

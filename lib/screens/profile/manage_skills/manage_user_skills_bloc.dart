@@ -31,8 +31,8 @@ class ManageUserSkillsBloc extends Bloc<ManageUserSkillsEvent, ManageUserSkillsS
 
     if (result is Failure<ExpertiseListEntity>) {
       final error = ManageUserSkillsErrorState(
-        error: result.cause,
-        isAuthError: result.isAuthError(),
+        message: result.message,
+        error: result.error,
       );
       emit(error);
     } else if (result is Success<ExpertiseListEntity>) {
@@ -61,8 +61,8 @@ class ManageUserSkillsBloc extends Bloc<ManageUserSkillsEvent, ManageUserSkillsS
     final result = await profileRepository.saveExpertise(expertiseList);
     if (result is Failure<ExpertiseEntity>) {
       final error = ManageUserSkillsErrorState(
-        error: result.cause,
-        isAuthError: result.isAuthError(),
+        message: result.message,
+        error: result.error,
       );
       emit(error);
     } else if (result is Success<ExpertiseEntity>) {

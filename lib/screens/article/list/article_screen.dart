@@ -10,7 +10,7 @@ import 'package:kernel_camp/firebase/analytics.dart';
 import 'package:kernel_camp/widget/scaffold_body.dart';
 
 import '../add_article/add_article_page.dart';
-import 'article_cubit.dart';
+import 'article_bloc.dart';
 import 'state/article_state.dart';
 import 'widget/article_card.dart';
 import 'widget/article_state_view.dart';
@@ -25,7 +25,7 @@ class ArticleScreen extends StatelessWidget {
 
     // UI Widgets
     return BlocProvider(
-      create: (_) => ArticleCubit(
+      create: (_) => ArticleBloc(
         articleRepository: context.read<ArticleRepository>(),
       )..fetchArticles(),
       child: ArticlePageScaffold(),
@@ -56,7 +56,7 @@ class _ArticlePageScaffoldState extends State<ArticlePageScaffold> {
             final result = await AddArticlePage.show(context);
             if (result != null && context.mounted) {
               context.showSnackBar("Article Added!");
-              context.read<ArticleCubit>().fetchArticles();
+              context.read<ArticleBloc>().fetchArticles();
             }
           },
           child: Icon(
@@ -66,7 +66,7 @@ class _ArticlePageScaffoldState extends State<ArticlePageScaffold> {
         ),
         body: Padding(
           padding: EdgeInsets.symmetric(horizontal: 16),
-          child: BlocBuilder<ArticleCubit, ArticleState>(
+          child: BlocBuilder<ArticleBloc, ArticleState>(
             builder: (context, state) {
               if (state is ArticleResultState && state.list.isNotEmpty) {
                 final articles = state.list;

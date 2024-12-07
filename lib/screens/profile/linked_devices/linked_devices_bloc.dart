@@ -31,8 +31,8 @@ class LinkedDevicesBloc extends Bloc<LinkedDevicesEvent, LinkedDevicesState> {
     final result = await profileRepository.getLinkedDevices();
     if (result is Failure<DeviceListEntity>) {
       final error = LinkedDevicesErrorState(
-        error: result.cause,
-        isAuthError: result.isAuthError(),
+        message: result.message,
+        error: result.error,
       );
       emit(error);
     } else if (result is Success<DeviceListEntity>) {

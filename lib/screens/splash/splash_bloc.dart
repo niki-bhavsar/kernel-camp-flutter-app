@@ -28,6 +28,7 @@ class SplashBloc extends Cubit<SplashState> {
       final result = await contactRepository.getProfile();
       if (result is Success<ContactEntity>) {
         Analytics.instance.setUserProperty(result.data.contact);
+        await contactRepository.getContacts();
       }
     }
 

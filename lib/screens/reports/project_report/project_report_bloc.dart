@@ -35,7 +35,7 @@ class ProjectReportBloc extends Bloc<ProjectReportEvent, ProjectReportState> {
 
     if (result is Failure<ProjectTimesheetEntity>) {
       final error = ProjectReportErrorState(
-        error: result.cause,
+        error: result.message,
         isAuthError: result.isAuthError(),
       );
       emit(error);

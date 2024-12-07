@@ -1,19 +1,15 @@
-import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
-import 'package:kernel_camp/app/routes.dart';
-import 'package:kernel_camp/data/entity/model/contact.dart';
 import 'package:kernel_camp/data/repository/contact_repository.dart';
 import 'package:kernel_camp/firebase/analytics.dart';
 import 'package:kernel_camp/screens/employee/list/bloc/employee_event.dart';
 import 'package:kernel_camp/screens/employee/list/bloc/employee_state.dart';
-import 'package:kernel_camp/widget/progress.dart';
-import 'package:kernel_camp/widget/state_view.dart';
+import 'package:kernel_camp/screens/employee/list/widget/employee_list.dart';
+import 'package:kernel_camp/screens/employee/list/widget/employee_state_view.dart';
+import 'package:kernel_camp/widget/scaffold_body.dart';
 
 import '../list/employee_bloc.dart';
-import 'widget/emplyee_card.dart';
-import 'widget/search_textfield.dart';
 
 class EmployeeSearchPage extends StatelessWidget {
   const EmployeeSearchPage({super.key});
@@ -27,8 +23,10 @@ class EmployeeSearchPage extends StatelessWidget {
     return BlocProvider(
       create: (_) => EmployeeBloc(
         contactRepository: GetIt.instance.get<ContactRepository>(),
-      )..add(EmployeeFetchEvent()),
-      child: const _EmployeeSearchView(),
+      )..add(EmployeeFilterEvent()),
+      child: ScaffoldBody(
+        child: const _EmployeeSearchView(),
+      ),
     );
   }
 }
@@ -39,99 +37,71 @@ class _EmployeeSearchView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.transparent,
       appBar: AppBar(
         title: const Text('Search Employee'),
         centerTitle: false,
+        forceMaterialTransparency: true,
       ),
-      body: BlocConsumer<EmployeeBloc, EmployeeState>(
-        listener: (context, state) {
-          if (state is EmployeeErrorState && state.isAuthError) {
-            context.navigateAndReplace(AppRoute.login);
-          }
-        },
+      body: BlocBuilder<EmployeeBloc, EmployeeState>(
         builder: (context, state) {
           if (state is EmployeeResultState) {
-            return Flex(
-              direction: Axis.vertical,
+            return Column(
               children: [
-                const SizedBox(
-                  height: 8.0,
-                ),
-                SearchTextField(onChanged: (text) {
-                  context.read<EmployeeBloc>().add(EmployeeFilterEvent(text));
-                }),
-                const SizedBox(
-                  height: 8.0,
-                ),
-                Flexible(child: EmployeeList(contacts: state.filteredContact))
+                const SizedBox(height: 8.0),
+                _EmployeeSearchField(),
+                const SizedBox(height: 8.0),
+                Expanded(
+                  child: EmployeeList(
+                    contacts: state.filteredContact,
+                  ),
+                )
               ],
             );
-          } else if (state is EmployeeErrorState) {
-            return StateView(
-              title: 'stateView_message'.tr(),
-              message: state.error,
-              action: 'tryAgain_button_title'.tr(),
-              onAction: () {
-                context.read<EmployeeBloc>().add(EmployeeFetchEvent());
-              },
-            );
           }
-          return ProgressView(
-            isLoading: state is EmployeeLoadingState,
-            child: const SizedBox(),
-          );
+          return EmployeeStateView(state: state);
         },
       ),
     );
   }
 }
 
-class EmployeeList extends StatefulWidget {
-  final List<Contact> contacts;
-  const EmployeeList({super.key, required this.contacts});
-
-  @override
-  State<EmployeeList> createState() {
-    return EmployeeListState();
-  }
-}
-
-class EmployeeListState extends State<EmployeeList> {
-  List<Contact> contacts = [];
-
-  @override
-  void initState() {
-    super.initState();
-    contacts = widget.contacts;
-  }
-
-  @override
-  void didUpdateWidget(covariant EmployeeList oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (oldWidget.contacts != widget.contacts) {
-      setState(() {
-        contacts = widget.contacts;
-      });
-    }
-  }
+class _EmployeeSearchField extends StatelessWidget {
+  const _EmployeeSearchField();
 
   @override
   Widget build(BuildContext context) {
-    return contacts.isEmpty
-        ? const Center(
-            child: Text(
-            "No employee found",
-            textAlign: TextAlign.center,
-          ))
-        : ListView.separated(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            itemCount: contacts.length,
-            itemBuilder: (BuildContext context, int index) {
-              return EmployeeCard(contact: contacts[index]);
+    final bloc = context.read<EmployeeBloc>();
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 20),
+      child: TextField(
+        controller: bloc.controller,
+        onChanged: (text) {
+          bloc.add(EmployeeFilterEvent(query: text));
+        },
+        decoration: InputDecoration(
+          prefixIcon: const Padding(
+            padding: EdgeInsets.symmetric(horizontal: 16.0),
+            child: Icon(Icons.search_rounded),
+          ),
+          suffixIcon: IconButton(
+            icon: const Icon(Icons.cancel_outlined),
+            onPressed: () {
+              bloc.controller.clear();
+              bloc.add(EmployeeFilterEvent());
             },
-            separatorBuilder: (context, index) {
-              return const SizedBox(height: 8);
-            },
-          );
+          ),
+          labelText: 'Search Employee',
+          focusedBorder: const OutlineInputBorder(
+            borderSide: BorderSide(color: Colors.grey, width: 2.0),
+            borderRadius: BorderRadius.all(Radius.circular(8.0)),
+          ),
+          border: const OutlineInputBorder(
+            borderSide: BorderSide(color: Colors.grey, width: 2.0),
+            borderRadius: BorderRadius.all(Radius.circular(8.0)),
+          ),
+        ),
+      ),
+    );
   }
 }

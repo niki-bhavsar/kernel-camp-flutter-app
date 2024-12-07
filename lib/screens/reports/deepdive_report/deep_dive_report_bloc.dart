@@ -34,7 +34,7 @@ class DeepDiveReportBloc extends Bloc<DeepDiveReportEvent, DeepDiveReportState> 
 
     if (result is Failure<ActiveProjectTimesheetListEntity>) {
       final error = DeepDiveReportErrorState(
-        error: result.cause,
+        error: result.message,
         isAuthError: result.isAuthError(),
       );
       emit(error);

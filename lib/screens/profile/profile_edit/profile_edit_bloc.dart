@@ -66,7 +66,7 @@ class ProfileEditBloc extends Bloc<ProfileEditEvent, ProfileEditState> {
       emit(ProfileEditInitialState());
     } else if (response is Failure<ContactEntity>) {
       final error = ProfileEditErrorState(
-        error: response.cause,
+        error: response.message,
       );
       emit(error);
     }
@@ -82,7 +82,7 @@ class ProfileEditBloc extends Bloc<ProfileEditEvent, ProfileEditState> {
       emit(ProfileEditSuccessState(message: "Profile image updated!"));
     } else if (response is Failure<BaseEntity>) {
       final error = ProfileEditErrorState(
-        error: response.cause,
+        error: response.message,
       );
       emit(error);
     }
@@ -111,7 +111,7 @@ class ProfileEditBloc extends Bloc<ProfileEditEvent, ProfileEditState> {
       emit(ProfileEditSuccessState(message: "Profile updated!"));
     } else if (response is Failure<BaseEntity>) {
       final error = ProfileEditErrorState(
-        error: response.cause,
+        error: response.message,
       );
       emit(error);
     }

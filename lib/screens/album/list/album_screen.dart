@@ -49,7 +49,7 @@ class _AlbumsScaffold extends StatelessWidget {
         ),
         body: BlocConsumer<AlbumBloc, AlbumState>(
           listener: (context, state) {
-            if (state is AlbumErrorState && state.isAuthError) {
+            if (state is AlbumErrorState && state.error?.isAuthError() == true) {
               context.navigateAndReplace(AppRoute.login);
             }
           },
@@ -124,7 +124,6 @@ class _AlbumsList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Analytics.instance.logScreenView("Albums", "albums");
     var keys = albums.keys.toList();
     return ListView.builder(
       padding: const EdgeInsets.symmetric(horizontal: 16),

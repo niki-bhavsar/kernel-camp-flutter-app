@@ -31,7 +31,7 @@ class LoginBloc extends Cubit<LoginState> {
       );
 
       if (response is Failure<LoginEntity>) {
-        emit(LoginErrorState(error: response.cause));
+        emit(LoginErrorState(error: response.message));
       } else if (response is Success<LoginEntity>) {
         emit(LoginSuccessState());
       }

@@ -40,6 +40,10 @@ class RemoteConfig {
     }
   }
 
+  fetchAndActivate() async {
+    return _firebaseRemoteConfig.fetchAndActivate();
+  }
+
   String? getBaseUrl() => _firebaseRemoteConfig.getString('api_base_url');
 
   String? getAuthCredential() => _firebaseRemoteConfig.getString('auth_credential');

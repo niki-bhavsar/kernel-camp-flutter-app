@@ -7,7 +7,7 @@ import 'package:kernel_camp/screens/home/widget/dashboard_subtitle.dart';
 
 import '../../../home/bloc/home_event.dart';
 import '../../../home/home_bloc.dart';
-import '../article_cubit.dart';
+import '../article_bloc.dart';
 import '../state/article_state.dart';
 import '../widget/link_preview.dart';
 
@@ -17,7 +17,7 @@ class TrendingArticleList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (_) => ArticleCubit(
+      create: (_) => ArticleBloc(
         articleRepository: context.read<ArticleRepository>(),
       )..fetchTrending(),
       child: ArticlePageScaffold(),
@@ -37,7 +37,7 @@ class _ArticlePageScaffoldState extends State<ArticlePageScaffold> {
   Widget build(BuildContext context) {
     return SizedBox(
       height: 264,
-      child: BlocBuilder<ArticleCubit, ArticleState>(
+      child: BlocBuilder<ArticleBloc, ArticleState>(
         builder: (context, state) {
           if (state is ArticleResultState && state.list.isNotEmpty) {
             var articles = state.list;

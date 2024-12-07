@@ -28,8 +28,8 @@ class TimeOffTrackerBloc extends Bloc<TimeOffTrackerEvent, TimeOffTrackerState> 
 
     if (result is Failure<TimeOffListEntity>) {
       final error = TimeOffTrackerErrorState(
-        error: result.cause,
-        isAuthError: result.isAuthError(),
+        message: result.message,
+        error: result.error,
       );
       emit(error);
     } else if (result is Success<TimeOffListEntity>) {
@@ -73,11 +73,12 @@ class TimeOffTrackerBloc extends Bloc<TimeOffTrackerEvent, TimeOffTrackerState> 
       print(newFilteredList);
     }
     TimeOffListEntity newEntity = TimeOffListEntity(
-        message: entity?.message,
-        status: entity?.status,
-        timeOffList: newFilteredList ?? [],
-        leaveInfo: entity?.leaveInfo,
-        managers: entity?.managers);
+      message: entity?.message,
+      status: entity?.status,
+      timeOffList: newFilteredList ?? [],
+      leaveInfo: entity?.leaveInfo,
+      managers: entity?.managers,
+    );
 
     emit(TimeOffTrackerResultState(timeOffList: newEntity));
   }

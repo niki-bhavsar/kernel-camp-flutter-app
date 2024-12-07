@@ -1,77 +1,181 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:kernel_camp/app/routes.dart';
+import 'package:kernel_camp/data/repository/report_repository.dart';
+import 'package:kernel_camp/firebase/analytics.dart';
+import 'package:kernel_camp/screens/reports/insights/insights_bloc.dart';
+import 'package:kernel_camp/screens/reports/insights/state/insights_report.dart';
+import 'package:kernel_camp/screens/reports/insights/state/insights_state.dart';
 import 'package:kernel_camp/screens/reports/project_report/project_report_screen.dart';
-import 'package:kernel_camp/widget/scaffold_body.dart';
-import 'package:kernel_camp/widget/space.dart';
 
 import '../deepdive_report/deep_dive_report_screen.dart';
 import '../developer_report/developer_report_page.dart';
+import 'widget/insight_state_view.dart';
 
 class InsightsPage extends StatelessWidget {
   const InsightsPage({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return ScaffoldBody(
-      child: Scaffold(
-        backgroundColor: Colors.transparent,
-        appBar: AppBar(
-          title: Text('Kernel Insights'),
-          centerTitle: false,
-          forceMaterialTransparency: true,
-          automaticallyImplyLeading: false,
-        ),
-        body: Center(
+    // Log analytics screen view
+    AnalyticsScreen.insights.logScreenView();
+
+    // UI Widgets
+    return BlocProvider(
+      create: (_) => InsightsBloc(
+        reportRepository: context.read<ReportRepository>(),
+      )..fetchReports(),
+      child: _InsightsScaffold(),
+    );
+  }
+}
+
+class _InsightsScaffold extends StatelessWidget {
+  const _InsightsScaffold();
+
+  static const List<MaterialColor> primaries = <MaterialColor>[
+    Colors.red,
+    Colors.pink,
+    Colors.purple,
+    Colors.deepPurple,
+    Colors.indigo,
+    Colors.blue,
+    Colors.cyan,
+    Colors.teal,
+    Colors.green,
+    Colors.lightGreen,
+    Colors.orange,
+    Colors.deepOrange,
+    Colors.brown,
+  ];
+
+  int getCrossAxisCount(BuildContext context) {
+    final deviceWidth = MediaQuery.of(context).size.width;
+    if (deviceWidth < 600) return 2;
+    return (deviceWidth / 280).toInt();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    var list = primaries.toList(growable: true);
+    list.shuffle(Random());
+    return Scaffold(
+      backgroundColor: Colors.transparent,
+      appBar: AppBar(
+        title: Text('Kernel Insights'),
+        centerTitle: false,
+        forceMaterialTransparency: true,
+        automaticallyImplyLeading: false,
+      ),
+      body: BlocConsumer<InsightsBloc, InsightsState>(
+        listener: (context, state) {
+          if (state is InsightsErrorState && state.error?.isAuthError() == true) {
+            context.navigateAndReplace(AppRoute.login);
+          }
+        },
+        builder: (context, state) {
+          if (state is InsightsResultState && state.reports.isNotEmpty) {
+            return GridView.builder(
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                childAspectRatio: 6 / 4,
+                crossAxisCount: getCrossAxisCount(context),
+                crossAxisSpacing: 16,
+                mainAxisSpacing: 16,
+              ),
+              itemCount: state.reports.length,
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              itemBuilder: (context, index) {
+                final color = list[index];
+                var report = state.reports[index];
+                return _ReportCard(
+                  title: report.value,
+                  emoji: report.icon,
+                  subtitle: report.label,
+                  color: color,
+                  onTap: () {
+                    switch (report.type) {
+                      case InsightsReportType.missingHours:
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(builder: (context) => const DeveloperReportPage()),
+                        );
+                        break;
+                      case InsightsReportType.deepDiveHours:
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(builder: (context) => const DeepDiveReportScreen()),
+                        );
+                        break;
+                      case InsightsReportType.projectHours:
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(builder: (context) => const ProjectReportScreen()),
+                        );
+                        break;
+                      default:
+                        break;
+                    }
+                  },
+                );
+              },
+            );
+          } else {
+            return InsightStateView(state: state);
+          }
+        },
+      ),
+    );
+  }
+}
+
+class _ReportCard extends StatelessWidget {
+  final String title;
+  final String subtitle;
+  final String emoji;
+  final VoidCallback? onTap;
+  final Color color;
+
+  const _ReportCard({
+    required this.title,
+    required this.emoji,
+    required this.subtitle,
+    required this.color,
+    this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Card(
+        margin: EdgeInsets.zero,
+        color: color.withOpacity(0.2),
+        child: Container(
+          padding: const EdgeInsets.all(16),
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            mainAxisAlignment: MainAxisAlignment.center,
+            mainAxisSize: MainAxisSize.max,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.end,
             children: [
               Text(
-                'TODO: PlaceHolder for charts',
+                emoji,
+                style: Theme.of(context).textTheme.displayMedium,
               ),
-              const VerticalSpace(),
-              FilledButton(
-                onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(builder: (context) => const DeveloperReportPage()),
-                  );
-                },
-                child: Text(
-                  'Developer Reports',
-                ),
+              // const SizedBox(height: 8),
+              Text(
+                title,
+                style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                      fontWeight: FontWeight.w400,
+                      color: color,
+                    ),
               ),
-              const VerticalSpace(),
-              FilledButton(
-                onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(builder: (context) => const DeepDiveReportScreen()),
-                  );
-                },
-                child: Text(
-                  'DeepDive Reports',
-                ),
+              Text(
+                subtitle,
+                style: Theme.of(context).textTheme.labelMedium,
               ),
-              const VerticalSpace(),
-              FilledButton(
-                onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(builder: (context) => const ProjectReportScreen()),
-                  );
-                },
-                child: Text(
-                  'Project Reports',
-                ),
-              ),
-              const VerticalSpace(),
-              FilledButton(
-                onPressed: () {},
-                child: Text(
-                  'Burned Hour Reports',
-                ),
-              ),
-              const VerticalSpace(),
             ],
           ),
         ),

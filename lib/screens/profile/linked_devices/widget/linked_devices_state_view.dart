@@ -1,6 +1,8 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:kernel_camp/theme/assets.dart';
+import 'package:kernel_camp/widget/error_state_view.dart';
 
 import '../../../../widget/progress.dart';
 import '../../../../widget/state_view.dart';
@@ -22,22 +24,23 @@ class LinkedDevicesStateView extends StatelessWidget {
         child: SizedBox(),
       );
     } else if (st is LinkedDevicesErrorState) {
-      return StateView(
-        title: 'stateView_message'.tr(),
-        message: st.error,
-        action: 'tryAgain_button_title'.tr(),
-        onAction: () {
+      return ErrorStateView(
+        message: st.message,
+        error: st.error,
+        onTryAgain: () {
           context.read<LinkedDevicesBloc>().add(LinkedDevicesFetchEvent());
         },
       );
     }
 
     return StateView(
-        title: 'profileJourney_manageProfileScreen_linkedDevice'.tr(),
-        message: 'profileJourney_linkedDeviceScreen_noData'.tr(),
-        action: 'action_try_again'.tr(),
-        onAction: () {
-          context.read<LinkedDevicesBloc>().add(LinkedDevicesFetchEvent());
-        });
+      icon: Assets.icNoData,
+      title: 'profileJourney_manageProfileScreen_linkedDevice'.tr(),
+      message: 'profileJourney_linkedDeviceScreen_noData'.tr(),
+      action: 'action_try_again'.tr(),
+      onAction: () {
+        context.read<LinkedDevicesBloc>().add(LinkedDevicesFetchEvent());
+      },
+    );
   }
 }

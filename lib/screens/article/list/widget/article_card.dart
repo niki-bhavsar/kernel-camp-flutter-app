@@ -10,7 +10,7 @@ import 'package:kernel_camp/util/intl_util.dart';
 import 'package:kernel_camp/util/url_launcher_util.dart';
 import 'package:kernel_camp/widget/app_dialog.dart';
 
-import '../article_cubit.dart';
+import '../article_bloc.dart';
 import 'article_image_preview.dart';
 
 class ArticleCard extends StatelessWidget {
@@ -46,7 +46,7 @@ class ArticleCard extends StatelessWidget {
                   onPositiveClick: () {
                     AnalyticsEvent.articleDelete.logEvent();
                     article.isApproved = false;
-                    context.read<ArticleCubit>().update(article);
+                    context.read<ArticleBloc>().update(article);
                   },
                 ).show(context);
               }
@@ -161,11 +161,11 @@ class _ReviewButton extends StatelessWidget {
                 if (value == 0) {
                   AnalyticsEvent.articleApprove.logEvent();
                   article.isApproved = true;
-                  context.read<ArticleCubit>().update(article);
+                  context.read<ArticleBloc>().update(article);
                 } else if (value == 1) {
                   AnalyticsEvent.articleReject.logEvent();
                   article.isApproved = false;
-                  context.read<ArticleCubit>().update(article);
+                  context.read<ArticleBloc>().update(article);
                 }
               },
             ),

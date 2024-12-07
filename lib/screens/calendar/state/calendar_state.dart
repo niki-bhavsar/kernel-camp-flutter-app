@@ -1,4 +1,5 @@
 import 'package:kernel_camp/data/entity/model/calendar_event.dart';
+import 'package:kernel_camp/data/service/model/call_result.dart';
 
 sealed class CalendarState {}
 
@@ -15,11 +16,11 @@ class CalendarResultState extends CalendarState {
 }
 
 class CalendarErrorState extends CalendarState {
-  final String error;
-  final bool isAuthError;
+  final String message;
+  final ErrorCause? error;
 
   CalendarErrorState({
+    required this.message,
     required this.error,
-    required this.isAuthError,
   });
 }

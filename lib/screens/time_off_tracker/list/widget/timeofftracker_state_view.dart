@@ -1,6 +1,8 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:kernel_camp/theme/assets.dart';
+import 'package:kernel_camp/widget/error_state_view.dart';
 
 import '../../../../widget/progress.dart';
 import '../../../../widget/state_view.dart';
@@ -22,17 +24,17 @@ class TimeOffTrackerStateView extends StatelessWidget {
         child: SizedBox(),
       );
     } else if (st is TimeOffTrackerErrorState) {
-      return StateView(
-        title: 'stateView_message'.tr(),
-        message: st.error,
-        action: 'tryAgain_button_title'.tr(),
-        onAction: () {
+      return ErrorStateView(
+        error: st.error,
+        message: st.message,
+        onTryAgain: () {
           context.read<TimeOffTrackerBloc>().add(TimeOffTrackerFetchEvent());
         },
       );
     }
 
     return StateView(
+        icon: Assets.icFailure,
         title: 'timeOffJourney_timeOffScreen_title'.tr(),
         message: 'timeOffJourney_timeOffScreen_noData'.tr(),
         action: 'action_try_again'.tr(),

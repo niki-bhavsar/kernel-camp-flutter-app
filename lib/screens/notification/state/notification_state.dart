@@ -13,13 +13,3 @@ class NotificationResultState extends NotificationState {
     required this.list,
   });
 }
-
-class NotificationErrorState extends NotificationState {
-  final String error;
-  final bool isAuthError;
-
-  NotificationErrorState({
-    required this.error,
-    required this.isAuthError,
-  });
-}

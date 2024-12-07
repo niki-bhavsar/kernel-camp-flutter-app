@@ -1,3 +1,5 @@
+import 'package:kernel_camp/data/service/model/call_result.dart';
+
 sealed class ManageTimeCardState {}
 
 class ManageTimeCardInitialState extends ManageTimeCardState {}
@@ -21,11 +23,11 @@ class ManageTimeCardResultState extends ManageTimeCardState {
 }
 
 class ManageTimeCardErrorState extends ManageTimeCardState {
-  final String error;
-  final bool isAuthError;
+  final String message;
+  final ErrorCause? error;
 
   ManageTimeCardErrorState({
+    required this.message,
     required this.error,
-    required this.isAuthError,
   });
 }

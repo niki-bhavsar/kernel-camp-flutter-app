@@ -1,8 +1,5 @@
-import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-
-import '../theme/assets.dart';
 
 class StateView extends StatelessWidget {
   final String? title;
@@ -22,19 +19,6 @@ class StateView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    String? newTitle = "";
-    String? iconName = "";
-    if (message!.contains("It seems you're not online")) {
-      newTitle = 'common_networkError_title'.tr();
-      iconName = Assets.icNetwork;
-    } else if (message!.contains("Found")) {
-      newTitle = title;
-      iconName = Assets.icNoData;
-    } else {
-      newTitle = 'stateView_message'.tr();
-      iconName = Assets.icFailure;
-    }
-    iconName = Assets.icNetwork;
     return Container(
       alignment: Alignment.center,
       padding: const EdgeInsets.all(24.0),
@@ -43,27 +27,20 @@ class StateView extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         mainAxisSize: MainAxisSize.max,
         children: <Widget>[
-          SvgPicture.asset(
-            iconName,
-            // message!.contains("It seems you're not online") ? Assets.icNetwork : Assets.icFailure,
-            width: 124,
-            height: 124,
-            // fit: BoxFit.fitWidth,
-          ),
-
-          // ),
-          // ),
+          if (icon != null)
+            SvgPicture.asset(
+              icon!,
+              width: 124,
+              height: 124,
+            ),
           const SizedBox(height: 16),
-
           if (title != null)
             Text(
-              newTitle!,
+              title!,
               textAlign: TextAlign.center,
               style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
             ),
-
           if (title != null) const SizedBox(height: 8),
-
           if (message != null)
             Text(
               message ?? "",
@@ -72,7 +49,6 @@ class StateView extends StatelessWidget {
                   Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.normal),
             ),
           if (message != null) const SizedBox(height: 16),
-
           if (action != null)
             ElevatedButton(
               style: ButtonStyle(
@@ -86,15 +62,13 @@ class StateView extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 24.0),
                 child: Text(
                   action ?? "",
-                  style: Theme.of(context)
-                      .textTheme
-                      .bodyMedium
-                      ?.copyWith(fontWeight: FontWeight.w600, color: Colors.black),
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        fontWeight: FontWeight.w600,
+                        color: Theme.of(context).colorScheme.surface,
+                      ),
                 ),
               ),
             ),
-
-          // new Icon(icon, size: 96),
         ],
       ),
     );

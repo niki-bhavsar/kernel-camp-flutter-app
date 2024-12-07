@@ -9,10 +9,9 @@ import 'package:kernel_camp/widget/app_dialog.dart';
 import 'package:kernel_camp/widget/progress.dart';
 import 'package:kernel_camp/widget/scaffold_body.dart';
 
-import 'bloc/setting_event.dart';
-import 'bloc/setting_state.dart';
 import 'model/setting_menu.dart';
 import 'setting_bloc.dart';
+import 'state/setting_state.dart';
 import 'widget/setting_menu_card.dart';
 
 class SettingPage extends StatelessWidget {
@@ -60,7 +59,7 @@ class SettingPage extends StatelessWidget {
           positiveText: 'action_ok'.tr(),
           negativeText: 'action_cancel'.tr(),
           onPositiveClick: () {
-            context.read<SettingBloc>().add(LogoutClickEvent());
+            context.read<SettingBloc>().logout();
           },
         ).show(context);
       },

@@ -1,8 +1,9 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:kernel_camp/screens/calendar/widget/calendar_empty_view.dart';
+import 'package:kernel_camp/widget/error_state_view.dart';
 import 'package:kernel_camp/widget/progress.dart';
-import 'package:kernel_camp/widget/state_view.dart';
 
 import '../../../util/intl_util.dart';
 import '../calendar_bloc.dart';
@@ -27,21 +28,19 @@ class CalendarStateView extends StatelessWidget {
         child: SizedBox(),
       );
     } else if (st is CalendarErrorState) {
-      return StateView(
-        title: 'common_unknownError_title'.tr(),
-        message: st.error,
-        action: 'action_try_again'.tr(),
-        onAction: () {
+      return ErrorStateView(
+        error: st.error,
+        message: st.message,
+        onTryAgain: () {
           context.read<CalendarBloc>().fetchCalendarEvent();
         },
       );
     }
 
-    return StateView(
-      title: 'calendarScreen_emptyError_title'.tr(),
+    return CalendarEmptyView(
       message: isToday
           ? 'calendarScreen_emptyError_message'.tr()
-          : 'No events found for ${IntlUtil.calendarToSting(selectedDay)}',
+          : 'No events for ${IntlUtil.calendarToSting(selectedDay)}',
     );
   }
 }

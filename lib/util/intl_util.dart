@@ -25,7 +25,7 @@ class IntlUtil {
 
   static String? calendarToSting(DateTime? pickedDate) {
     if (pickedDate == null) return null;
-    DateFormat format = DateFormat("MMM, dd yyyy");
+    DateFormat format = DateFormat("MMM dd, yyyy");
     return format.format(pickedDate);
   }
 

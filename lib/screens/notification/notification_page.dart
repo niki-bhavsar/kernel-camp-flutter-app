@@ -1,7 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:kernel_camp/app/routes.dart';
 import 'package:kernel_camp/data/repository/contact_repository.dart';
 import 'package:kernel_camp/data/repository/notification_repository.dart';
 import 'package:kernel_camp/firebase/analytics.dart';
@@ -40,12 +39,7 @@ class _NotificationScaffold extends StatelessWidget {
         title: Text('notificationScreen_title'.tr()),
         centerTitle: false,
       ),
-      body: BlocConsumer<NotificationBloc, NotificationState>(
-        listener: (context, state) {
-          if (state is NotificationErrorState && state.isAuthError) {
-            context.navigateAndReplace(AppRoute.login);
-          }
-        },
+      body: BlocBuilder<NotificationBloc, NotificationState>(
         builder: (context, state) {
           if (state is NotificationResultState && state.list.isNotEmpty) {
             return ListView.builder(

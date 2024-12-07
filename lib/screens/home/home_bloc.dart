@@ -34,8 +34,8 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     final result = await dashboardRepository.getTodayCalendarEvents();
     if (result is Failure<CalendarEventListEntity>) {
       final error = HomeErrorState(
-        error: result.cause,
-        isAuthError: result.isAuthError(),
+        message: result.message,
+        error: result.error,
       );
       emit(error);
     } else if (result is Success<CalendarEventListEntity>) {
@@ -63,8 +63,8 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     final result = await dashboardRepository.getDashboardData();
     if (result is Failure<DashboardEntity>) {
       final error = HomeErrorState(
-        error: result.cause,
-        isAuthError: result.isAuthError(),
+        message: result.message,
+        error: result.error,
       );
       emit(error);
     } else if (result is Success<DashboardEntity>) {
@@ -72,6 +72,8 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
       emit(HomeResultState(isEventData: false));
     }
 
-    await contactRepository.getContacts();
+    if (contactRepository.getCacheContacts().isEmpty) {
+      await contactRepository.getContacts();
+    }
   }
 }

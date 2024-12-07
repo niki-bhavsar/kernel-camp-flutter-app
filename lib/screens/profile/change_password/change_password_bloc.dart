@@ -38,7 +38,7 @@ class ChangePasswordBloc extends Bloc<ChangePasswordEvent, ChangePasswordState> 
         emit(ChangePasswordResultState());
       } else if (result is Failure<ChangePasswordEntity>) {
         final error = ChangePasswordErrorState(
-          error: result.cause,
+          error: result.message,
           isAuthError: result.isAuthError(),
         );
         emit(error);

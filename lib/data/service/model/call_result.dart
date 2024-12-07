@@ -9,13 +9,13 @@ class Success<T> extends CallResult<T> {
 }
 
 class Failure<T> extends CallResult<T> {
-  String cause;
+  String message;
   int code;
   BaseEntity? entity;
   ErrorCause? error;
 
   Failure(
-    this.cause, {
+    this.message, {
     this.code = 0,
     this.entity,
     this.error,
@@ -28,10 +28,10 @@ class NetworkError<T> extends CallResult<T> {}
 
 enum ErrorCause {
   networkError,
-  socketError,
-  timeoutError,
   serverError,
   clientError,
   authError,
-  unknownError,
+  unknownError;
+
+  bool isAuthError() => this == ErrorCause.authError;
 }

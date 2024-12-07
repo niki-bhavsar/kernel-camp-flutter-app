@@ -1,6 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:kernel_camp/theme/assets.dart';
 
 import '../../../../widget/progress.dart';
 import '../../../../widget/state_view.dart';
@@ -23,6 +24,7 @@ class TimeOffRequestStateView extends StatelessWidget {
       );
     } else if (st is TimeOffRequestErrorState) {
       return StateView(
+        icon: Assets.icFailure,
         title: 'stateView_message'.tr(),
         message: st.error,
         action: 'tryAgain_button_title'.tr(),
@@ -33,6 +35,7 @@ class TimeOffRequestStateView extends StatelessWidget {
     }
 
     return StateView(
+        icon: Assets.icFailure,
         title: 'timeOffRequestJourney_timeOffRequestScreen_title'.tr(),
         message: 'timeOffRequestJourney_timeOffRequestScreen_noData'.tr(),
         action: 'action_try_again'.tr(),

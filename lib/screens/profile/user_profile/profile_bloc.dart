@@ -37,7 +37,7 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
 
     final result = await contactRepository.getContactById(event.contactId);
     if (result is Failure<Contact>) {
-      emit(ProfileErrorState(error: result.cause));
+      emit(ProfileErrorState(error: result.message));
     } else if (result is Success<Contact>) {
       _getUserPreference(event.contactId);
       emit(ProfileResultState(

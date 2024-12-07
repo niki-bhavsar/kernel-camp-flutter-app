@@ -11,12 +11,17 @@ abstract interface class ReportRepository {
     String startDate,
     String endDate,
   );
+
   Future<CallResult<ActiveProjectTimesheetListEntity>> getTimeSheetByActiveProjects(
     String startDate,
     String endDate,
   );
+
   Future<CallResult<ProjectTimesheetEntity>> getTimeSheetByProjectHours(
-      String startDate, String endDate, String projectId);
+    String startDate,
+    String endDate,
+    String projectId,
+  );
 }
 
 base class ReportRepositoryImpl implements ReportRepository {

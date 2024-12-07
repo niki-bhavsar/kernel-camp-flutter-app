@@ -37,7 +37,7 @@
 
   "calendarScreen_title":"Calendar",
   "calendarScreen_emptyError_title" : "No calendar events found",
-  "calendarScreen_emptyError_message" : "No events for today",
+  "calendarScreen_emptyError_message" : "No events for Today",
 
   "settingsJourney_settingsScreen_title":"Settings",
   "settingsJourney_settingsScreen_menuManageProfile":"Manage Profile",
@@ -77,6 +77,7 @@
   "profileJourney_profileScreen_contactInfo":"Contact Info",
   "profileJourney_profileScreen_mobile":"Mobile",
   "profileJourney_profileScreen_email":"Email",
+  "profileJourney_profileScreen_address":"Address",
   "profileJourney_profileScreen_emergencyInfo":"Emergence Info",
   "profileJourney_profileScreen_name":"Name",
   "profileJourney_profileScreen_relation":"Relation",
@@ -214,7 +215,7 @@
   "timeOffRequestJourney_timeOffRequestScreen_noData":"No time off request data Found",
   "timeOffRequestJourney_timeOffRequestDetailsScreen_title":"Time Off Details",
 
-  "reportJourney_developerReport_title":"Developer Report",
+  "reportJourney_developerReport_title":"Missing Hours Report",
   "reportJourney_developerReport_noData":"No developer report Found",
   "reportJourney_deepDiveReport_title":"DeepDive Report",
   "reportJourney_deepDiveReport_noData":"No deep dive report Found",

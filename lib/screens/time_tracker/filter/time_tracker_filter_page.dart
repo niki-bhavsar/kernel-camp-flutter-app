@@ -8,6 +8,7 @@ import 'package:kernel_camp/data/entity/model/project.dart';
 import 'package:kernel_camp/data/repository/contact_repository.dart';
 import 'package:kernel_camp/data/repository/timecard_repository.dart';
 import 'package:kernel_camp/firebase/analytics.dart';
+import 'package:kernel_camp/theme/assets.dart';
 import 'package:kernel_camp/util/intl_util.dart';
 import 'package:kernel_camp/util/text_util.dart';
 import 'package:kernel_camp/widget/progress.dart';
@@ -52,7 +53,7 @@ class TimeTrackerFilterPage extends StatelessWidget {
       )..add(TimeTrackerFetchProjectEvent()),
       child: BlocConsumer<TimeTrackerBloc, TimeTrackerState>(
         listener: (context, state) {
-          if (state is TimeTrackerErrorState && state.isAuthError) {
+          if (state is TimeTrackerErrorState && state.error?.isAuthError() == true) {
             context.navigateAndReplace(AppRoute.login);
           }
         },
@@ -62,7 +63,8 @@ class TimeTrackerFilterPage extends StatelessWidget {
           } else if (state is TimeTrackerErrorState) {
             return StateView(
               title: 'stateView_message'.tr(),
-              message: state.error,
+              icon: Assets.icFailure,
+              message: state.message,
             );
           }
           return Center(

@@ -1,4 +1,5 @@
 import 'package:kernel_camp/data/entity/model/contact.dart';
+import 'package:kernel_camp/data/service/model/call_result.dart';
 
 sealed class EmployeeState {}
 
@@ -16,11 +17,11 @@ class EmployeeResultState extends EmployeeState {
 }
 
 class EmployeeErrorState extends EmployeeState {
-  final String error;
-  final bool isAuthError;
+  final String message;
+  final ErrorCause? error;
 
   EmployeeErrorState({
+    required this.message,
     required this.error,
-    required this.isAuthError,
   });
 }

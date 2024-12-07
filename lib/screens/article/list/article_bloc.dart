@@ -4,10 +4,10 @@ import 'package:kernel_camp/data/repository/article_repository.dart';
 
 import 'state/article_state.dart';
 
-class ArticleCubit extends Cubit<ArticleState> {
+class ArticleBloc extends Cubit<ArticleState> {
   final ArticleRepository articleRepository;
 
-  ArticleCubit({
+  ArticleBloc({
     required this.articleRepository,
   }) : super(ArticleState());
 

@@ -1,9 +1,11 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:kernel_camp/data/entity/model/contact.dart';
 import 'package:kernel_camp/data/entity/model/expertise.dart';
+import 'package:kernel_camp/data/preference/session_pref.dart';
 import 'package:kernel_camp/extension/build_context_extension.dart';
 import 'package:kernel_camp/firebase/analytics.dart';
 import 'package:kernel_camp/theme/assets.dart';
@@ -18,8 +20,12 @@ class ProfileView extends StatelessWidget {
   final List<Expertise> expertise;
   final bool showBirthDate;
 
-  const ProfileView(
-      {super.key, required this.contact, required this.expertise, required this.showBirthDate});
+  const ProfileView({
+    super.key,
+    required this.contact,
+    required this.expertise,
+    required this.showBirthDate,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -138,11 +144,26 @@ class _ProfileContactInfo extends StatelessWidget {
               onTap: () {
                 _sendEmail(contact.email ?? "");
               },
-            )
+            ),
+            if (shouldDisplayAddress(context))
+              _ProfileListTile(
+                title: 'profileJourney_profileScreen_address'.tr(),
+                subtitle: (contact.address ?? "").replaceAll("\n", " "),
+                icon: Assets.icMap,
+                onTap: () {
+                  _openGoogleMap(contact.address ?? "");
+                },
+              ),
           ],
         ),
       ),
     );
+  }
+
+  bool shouldDisplayAddress(BuildContext context) {
+    final sessionPref = context.read<SessionPref>();
+    return contact.address?.isNotEmpty == true &&
+        (contact.id == sessionPref.getUserId() || sessionPref.isAdmin());
   }
 }
 
@@ -195,6 +216,7 @@ class _ProfileEmergencyContactInfo extends StatelessWidget {
 class _ProfileCompanyInfo extends StatelessWidget {
   final Contact contact;
   final bool showBirthDate;
+
   const _ProfileCompanyInfo({required this.contact, required this.showBirthDate});
 
   @override
@@ -396,7 +418,10 @@ Future<void> _sendEmail(String email) async {
   await launchUrl(launchUri);
 }
 
+Future<void> _openGoogleMap(String address) async {
+  await launchUrl(Uri.parse("https://maps.google.com/?q=$address"));
+}
+
 Future<void> _searchSkills(String skill) async {
-  final Uri launchUri = Uri.parse('https://www.google.com/search?q=$skill');
-  await launchUrl(launchUri);
+  await launchUrl(Uri.parse('https://www.google.com/search?q=$skill'));
 }
