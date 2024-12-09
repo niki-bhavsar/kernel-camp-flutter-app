@@ -1,3 +1,5 @@
+import 'package:kernel_camp/data/service/model/call_result.dart';
+
 import '../../../../data/entity/model/active_project_timesheet.dart';
 
 sealed class DeepDiveReportState {}
@@ -7,17 +9,17 @@ class DeepDiveReportInitialState extends DeepDiveReportState {}
 class DeepDiveReportLoadingState extends DeepDiveReportState {}
 
 class DeepDiveReportResultState extends DeepDiveReportState {
-  final List<ActiveProjectTimeSheet> activeProjectTimeSheets;
+  final List<ActiveProjectTimeSheet> reports;
 
-  DeepDiveReportResultState({required this.activeProjectTimeSheets});
+  DeepDiveReportResultState({required this.reports});
 }
 
 class DeepDiveReportErrorState extends DeepDiveReportState {
-  final String error;
-  final bool isAuthError;
+  final String message;
+  final ErrorCause? error;
 
   DeepDiveReportErrorState({
+    required this.message,
     required this.error,
-    required this.isAuthError,
   });
 }

@@ -1,7 +1,8 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:intl/intl.dart';
+import 'package:flutter_date_range_picker/flutter_date_range_picker.dart';
 import 'package:kernel_camp/data/entity/active_project_timesheet_list_entity.dart';
-import 'package:kernel_camp/data/entity/developer_report_list_entity.dart';
+import 'package:kernel_camp/data/entity/billable_hours_by_developer.dart';
+import 'package:kernel_camp/data/entity/missing_hours_by_developer.dart';
 import 'package:kernel_camp/data/repository/report_repository.dart';
 import 'package:kernel_camp/data/service/model/call_result.dart';
 import 'package:kernel_camp/screens/reports/insights/state/insights_report.dart';
@@ -26,21 +27,27 @@ class InsightsBloc extends Cubit<InsightsState> {
 
     DateTime now = DateTime.now();
     DateTime monthStart = DateTime(now.year, now.month, 1);
-    String startDate = IntlUtil.formatTimeReport(monthStart) ?? "";
-    String endDate = IntlUtil.formatTimeReport(now) ?? "";
-
-    DateTime lastWeekStart = now.subtract(Duration(days: now.weekday + 6));
-    DateTime lastWeekEnd = lastWeekStart.add(Duration(days: 6));
+    DateTime end = now;
+    if (now.hour < 18) {
+      end = now.subtract(const Duration(days: 1));
+    }
 
     final reports = <InsightsReport>[];
-    final missingHoursReport = await _fetchMissingHours(startDate, endDate);
+    final missingHoursReport = await _fetchMissingHours(monthStart, end);
     if (missingHoursReport != null) {
       reports.add(missingHoursReport);
     }
 
+    final billableHoursReport = await _fetchBillableHours(monthStart, now);
+    if (billableHoursReport != null) {
+      reports.add(billableHoursReport);
+    }
+
+    DateTime lastWeekStart = now.subtract(Duration(days: now.weekday + 6));
+    DateTime lastWeekEnd = lastWeekStart.add(Duration(days: 6));
     final deepDiverHours = await _fetchProjectReport(
-      IntlUtil.formatTimeReport(lastWeekStart) ?? "",
-      IntlUtil.formatTimeReport(lastWeekEnd) ?? "",
+      lastWeekStart,
+      lastWeekEnd,
       InsightsReportType.deepDiveHours,
     );
     if (deepDiverHours != null) {
@@ -48,8 +55,8 @@ class InsightsBloc extends Cubit<InsightsState> {
     }
 
     final projectHours = await _fetchProjectReport(
-      startDate,
-      endDate,
+      monthStart,
+      now,
       InsightsReportType.projectHours,
     );
     if (projectHours != null) {
@@ -59,44 +66,71 @@ class InsightsBloc extends Cubit<InsightsState> {
     emit(InsightsResultState(reports: reports));
   }
 
-  Future<InsightsReport?> _fetchMissingHours(String startDate, String endDate) async {
-    final result = await reportRepository.getTimeTrackerByDeveloperHours(startDate, endDate);
-    if (result is Success<DeveloperReportListEntity>) {
-      final reportList = result.data.developerReportList;
-      double missingHoursSum = reportList.fold(
-        0.0,
-        (sum, e) => sum + double.parse(e.submittedHours ?? "0"),
-      );
-      double totalHoursSum = reportList.fold(
-        0.0,
-        (sum, e) => sum + (e.totalHours?.toDouble() ?? 0),
-      );
+  Future<InsightsReport?> _fetchMissingHours(DateTime startDate, DateTime endDate) async {
+    final start = IntlUtil.formatTimeReport(startDate) ?? "";
+    final end = IntlUtil.formatTimeReport(endDate) ?? "";
+    final result = await reportRepository.getMissingHoursByDeveloper(start, end);
+    if (result is Success<MissingHoursByDeveloperEntity>) {
+      final reportList = result.data.values;
+
+      final missingHoursSum =
+          reportList.map((e) => e.missingHours).reduce((a, b) => a + b).toStringAsFixed(2);
+
+      final totalHoursSum =
+          reportList.map((e) => e.totalHours).reduce((a, b) => a + b).toStringAsFixed(2);
 
       return InsightsReport(
         icon: "🕵️",
-        label: "Missing Hours Reports",
+        label: "Missing Hours",
         value: "$missingHoursSum/$totalHoursSum",
         type: InsightsReportType.missingHours,
+        dateRange: DateRange(startDate, endDate),
+      );
+    }
+    return null;
+  }
+
+  Future<InsightsReport?> _fetchBillableHours(DateTime startDate, DateTime endDate) async {
+    final start = IntlUtil.formatTimeReport(startDate) ?? "";
+    final end = IntlUtil.formatTimeReport(endDate) ?? "";
+    final result = await reportRepository.getBillableHoursByDeveloper(start, end);
+    if (result is Success<BillableHoursByDeveloperEntity>) {
+      final reportList = result.data.values;
+
+      final billableHours =
+          reportList.map((e) => e.billableHours).reduce((a, b) => a + b).toStringAsFixed(2);
+
+      return InsightsReport(
+        icon: "🕵️",
+        label: "Billable Hours",
+        value: billableHours,
+        type: InsightsReportType.billableHours,
+        dateRange: DateRange(startDate, endDate),
       );
     }
     return null;
   }
 
   Future<InsightsReport?> _fetchProjectReport(
-      String startDate, String endDate, InsightsReportType type) async {
-    final result = await reportRepository.getTimeSheetByActiveProjects(startDate, endDate);
+    DateTime startDate,
+    DateTime endDate,
+    InsightsReportType type,
+  ) async {
+    final start = IntlUtil.formatTimeReport(startDate) ?? "";
+    final end = IntlUtil.formatTimeReport(endDate) ?? "";
+    final result = await reportRepository.getTimeSheetByActiveProjects(start, end);
     if (result is Success<ActiveProjectTimesheetListEntity>) {
-      final reportList = result.data.activeProjectTimeSheetList;
-      double loggedHoursSum = reportList.fold(
-        0.0,
-        (sum, e) => sum + (double.parse(e.project?.loggedHours ?? "0")),
-      );
-      final f = NumberFormat("###.00");
+      final reportList = result.data.values;
+
+      final loggedHours =
+          reportList.map((e) => e.project.loggedHours).reduce((a, b) => a + b).toStringAsFixed(2);
+
       return InsightsReport(
         icon: "📑",
         label: type == InsightsReportType.projectHours ? "Project Report" : "DeepDive Report",
-        value: f.format(loggedHoursSum),
+        value: loggedHours,
         type: type,
+        dateRange: DateRange(startDate, endDate),
       );
     }
 

@@ -5,13 +5,13 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:kernel_camp/app/routes.dart';
 import 'package:kernel_camp/data/repository/report_repository.dart';
 import 'package:kernel_camp/firebase/analytics.dart';
+import 'package:kernel_camp/screens/reports/developer_billable_hours_report/developer_report_page.dart';
+import 'package:kernel_camp/screens/reports/developer_missing_hours_report/developer_report_page.dart';
 import 'package:kernel_camp/screens/reports/insights/insights_bloc.dart';
 import 'package:kernel_camp/screens/reports/insights/state/insights_report.dart';
 import 'package:kernel_camp/screens/reports/insights/state/insights_state.dart';
-import 'package:kernel_camp/screens/reports/project_report/project_report_screen.dart';
 
 import '../deepdive_report/deep_dive_report_screen.dart';
-import '../developer_report/developer_report_page.dart';
 import 'widget/insight_state_view.dart';
 
 class InsightsPage extends StatelessWidget {
@@ -86,6 +86,7 @@ class _InsightsScaffold extends StatelessWidget {
               ),
               itemCount: state.reports.length,
               shrinkWrap: true,
+              padding: EdgeInsets.symmetric(horizontal: 16),
               physics: const NeverScrollableScrollPhysics(),
               itemBuilder: (context, index) {
                 final color = list[index];
@@ -100,19 +101,36 @@ class _InsightsScaffold extends StatelessWidget {
                       case InsightsReportType.missingHours:
                         Navigator.push(
                           context,
-                          MaterialPageRoute(builder: (context) => const DeveloperReportPage()),
+                          MaterialPageRoute(
+                            builder: (context) =>
+                                MissingHoursByDeveloperReportScreen(dateRange: report.dateRange),
+                          ),
+                        );
+                        break;
+                      case InsightsReportType.billableHours:
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => BillableHoursByDeveloperReportScreen(
+                              dateRange: report.dateRange,
+                            ),
+                          ),
                         );
                         break;
                       case InsightsReportType.deepDiveHours:
                         Navigator.push(
                           context,
-                          MaterialPageRoute(builder: (context) => const DeepDiveReportScreen()),
+                          MaterialPageRoute(
+                            builder: (context) => DeepDiveReportScreen(dateRange: report.dateRange),
+                          ),
                         );
                         break;
                       case InsightsReportType.projectHours:
                         Navigator.push(
                           context,
-                          MaterialPageRoute(builder: (context) => const ProjectReportScreen()),
+                          MaterialPageRoute(
+                            builder: (context) => DeepDiveReportScreen(dateRange: report.dateRange),
+                          ),
                         );
                         break;
                       default:

@@ -1,46 +1,37 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_date_range_picker/flutter_date_range_picker.dart';
 import 'package:kernel_camp/data/service/model/call_result.dart';
 import 'package:kernel_camp/util/intl_util.dart';
+
 import '../../../data/entity/active_project_timesheet_list_entity.dart';
 import '../../../data/repository/report_repository.dart';
-import 'bloc/deep_dive_report_event.dart';
 import 'bloc/deep_dive_report_state.dart';
 
-class DeepDiveReportBloc extends Bloc<DeepDiveReportEvent, DeepDiveReportState> {
+class DeepDiveReportBloc extends Cubit<DeepDiveReportState> {
   final ReportRepository reportRepository;
-  TextEditingController startDatePickerController = TextEditingController();
-  TextEditingController endDatePickerController = TextEditingController();
-  DateTime startDate = DateTime.now();
-  DateTime endDate = DateTime.now();
+  DateRange dateRange;
 
-  DeepDiveReportBloc({required this.reportRepository}) : super(DeepDiveReportInitialState()) {
-    on<DeepDiveReportFetchEvent>(_handleFetchTimeTrackerReportCardEvent);
-  }
+  DeepDiveReportBloc({
+    required this.reportRepository,
+    required this.dateRange,
+  }) : super(DeepDiveReportInitialState());
 
-  _handleFetchTimeTrackerReportCardEvent(
-    DeepDiveReportFetchEvent event,
-    Emitter<DeepDiveReportState> emit,
-  ) async {
+  fetchReport() async {
     emit(DeepDiveReportLoadingState());
-    startDate = event.startDate;
-    endDate = event.endDate;
-    startDatePickerController.text = IntlUtil.formatTimeReport(event.startDate) ?? "";
-    endDatePickerController.text = IntlUtil.formatTimeReport(event.endDate) ?? "";
 
-    final result = await reportRepository.getTimeSheetByActiveProjects(
-        IntlUtil.formatTimeReport(event.startDate) ?? "",
-        IntlUtil.formatTimeReport(event.endDate) ?? "");
-
+    final startDate = IntlUtil.formatTimeReport(dateRange.start) ?? "";
+    final endDate = IntlUtil.formatTimeReport(dateRange.end) ?? "";
+    final result = await reportRepository.getTimeSheetByActiveProjects(startDate, endDate);
     if (result is Failure<ActiveProjectTimesheetListEntity>) {
       final error = DeepDiveReportErrorState(
-        error: result.message,
-        isAuthError: result.isAuthError(),
+        message: result.message,
+        error: result.error,
       );
       emit(error);
     } else if (result is Success<ActiveProjectTimesheetListEntity>) {
-      final reportList = result.data.activeProjectTimeSheetList.toList();
-      emit(DeepDiveReportResultState(activeProjectTimeSheets: reportList));
+      final reportList = result.data.values.toList();
+      reportList.sort((a, b) => b.project.loggedHours.compareTo(a.project.loggedHours));
+      emit(DeepDiveReportResultState(reports: reportList));
     }
   }
 }

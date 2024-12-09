@@ -1,6 +1,9 @@
 # https://dart.dev/guides/language/analysis-options
 include: package:flutter_lints/flutter.yaml
 
+analyzer:
+  exclude: [lib/screens/reports/common/date_range_field.dart]
+
 linter:
   rules:
     constant_identifier_names: true

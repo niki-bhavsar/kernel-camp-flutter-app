@@ -1,4 +1,5 @@
-import 'package:kernel_camp/data/entity/model/developer_report.dart';
+import 'package:kernel_camp/data/entity/missing_hours_by_developer.dart';
+import 'package:kernel_camp/data/service/model/call_result.dart';
 
 sealed class DeveloperReportState {}
 
@@ -7,17 +8,19 @@ class DeveloperReportInitialState extends DeveloperReportState {}
 class DeveloperReportLoadingState extends DeveloperReportState {}
 
 class DeveloperReportResultState extends DeveloperReportState {
-  final List<DeveloperReport> developerReports;
+  final List<MissingHoursByDeveloper> reports;
 
-  DeveloperReportResultState({required this.developerReports});
+  DeveloperReportResultState({
+    required this.reports,
+  });
 }
 
 class DeveloperReportErrorState extends DeveloperReportState {
-  final String error;
-  final bool isAuthError;
+  final String message;
+  final ErrorCause? error;
 
   DeveloperReportErrorState({
+    required this.message,
     required this.error,
-    required this.isAuthError,
   });
 }

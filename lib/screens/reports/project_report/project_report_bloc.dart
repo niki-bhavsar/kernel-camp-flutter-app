@@ -1,47 +1,43 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_date_range_picker/flutter_date_range_picker.dart';
 import 'package:kernel_camp/data/service/model/call_result.dart';
 import 'package:kernel_camp/util/intl_util.dart';
+
 import '../../../data/entity/project_timesheet_entity.dart';
 import '../../../data/repository/report_repository.dart';
-import 'bloc/project_report_event.dart';
 import 'bloc/project_report_state.dart';
 
-class ProjectReportBloc extends Bloc<ProjectReportEvent, ProjectReportState> {
+class ProjectReportBloc extends Cubit<ProjectReportState> {
   final ReportRepository reportRepository;
-  TextEditingController startDatePickerController = TextEditingController();
-  TextEditingController endDatePickerController = TextEditingController();
-  DateTime startDate = DateTime.now();
-  DateTime endDate = DateTime.now();
+  final String projectId;
+  DateRange dateRange;
 
-  ProjectReportBloc({required this.reportRepository}) : super(ProjectReportInitialState()) {
-    on<ProjectReportFetchEvent>(_handleFetchProjectReportEvent);
-  }
+  ProjectReportBloc({
+    required this.reportRepository,
+    required this.projectId,
+    required this.dateRange,
+  }) : super(ProjectReportInitialState());
 
-  _handleFetchProjectReportEvent(
-    ProjectReportFetchEvent event,
-    Emitter<ProjectReportState> emit,
-  ) async {
+  fetchReport() async {
     emit(ProjectReportLoadingState());
-    startDate = event.startDate;
-    endDate = event.endDate;
-    startDatePickerController.text = IntlUtil.formatTimeReport(event.startDate) ?? "";
-    endDatePickerController.text = IntlUtil.formatTimeReport(event.endDate) ?? "";
+    final startDate = IntlUtil.formatTimeReport(dateRange.start) ?? "";
+    final endDate = IntlUtil.formatTimeReport(dateRange.end) ?? "";
 
     final result = await reportRepository.getTimeSheetByProjectHours(
-        IntlUtil.formatTimeReport(event.startDate) ?? "",
-        IntlUtil.formatTimeReport(event.endDate) ?? "",
-        event.projectId);
+      startDate,
+      endDate,
+      projectId,
+    );
 
     if (result is Failure<ProjectTimesheetEntity>) {
       final error = ProjectReportErrorState(
-        error: result.message,
-        isAuthError: result.isAuthError(),
+        message: result.message,
+        error: result.error,
       );
       emit(error);
     } else if (result is Success<ProjectTimesheetEntity>) {
       final report = result.data.projectTimeSheet;
-      emit(ProjectReportResultState(projectTimeSheet: report));
+      emit(ProjectReportResultState(reports: report.reports));
     }
   }
 }

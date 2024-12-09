@@ -1,19 +1,29 @@
-import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_date_range_picker/flutter_date_range_picker.dart';
 import 'package:get_it/get_it.dart';
 import 'package:kernel_camp/app/routes.dart';
-import 'package:kernel_camp/screens/reports/project_report/widget/project_report_view.dart';
+import 'package:kernel_camp/data/entity/model/active_project.dart';
+import 'package:kernel_camp/firebase/analytics.dart';
+import 'package:kernel_camp/screens/reports/common/date_range_picker.dart';
 import 'package:kernel_camp/widget/scaffold_body.dart';
+
 import '../../../data/repository/report_repository.dart';
-import '../../../firebase/analytics.dart';
-import 'bloc/project_report_event.dart';
+
 import 'bloc/project_report_state.dart';
 import 'project_report_bloc.dart';
 import 'widget/project_report_state_view.dart';
+import 'widget/project_report_table.dart';
 
 class ProjectReportScreen extends StatelessWidget {
-  const ProjectReportScreen({super.key});
+  final ActiveProject project;
+  final DateRange dateRange;
+
+  const ProjectReportScreen({
+    super.key,
+    required this.project,
+    required this.dateRange,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -23,42 +33,77 @@ class ProjectReportScreen extends StatelessWidget {
     // UI Widgets
     return BlocProvider(
       create: (_) => ProjectReportBloc(
+        projectId: project.projectId,
+        dateRange: dateRange,
         reportRepository: GetIt.instance.get<ReportRepository>(),
-      )..add(ProjectReportFetchEvent(
-          startDate: DateTime(DateTime.now().year, DateTime.now().month, 1),
-          endDate: DateTime.now().subtract(const Duration(days: 1)),
-          projectId: "95")),
-      child: const ScaffoldBody(
-        child: _ProjectReportScaffold(),
+      )..fetchReport(),
+      child: ScaffoldBody(
+        child: _ProjectReportScaffold(project),
       ),
     );
   }
 }
 
 class _ProjectReportScaffold extends StatelessWidget {
-  const _ProjectReportScaffold();
+  final ActiveProject project;
+
+  const _ProjectReportScaffold(this.project);
 
   @override
   Widget build(BuildContext context) {
+    final bloc = context.read<ProjectReportBloc>();
     return Scaffold(
       backgroundColor: Colors.transparent,
       appBar: AppBar(
         forceMaterialTransparency: true,
-        title: Text('reportJourney_projectReport_title'.tr()),
+        title: Text(project.projectName),
       ),
-      body: BlocConsumer<ProjectReportBloc, ProjectReportState>(
-        listener: (context, state) {
-          if (state is ProjectReportErrorState && state.isAuthError) {
-            context.navigateAndReplace(AppRoute.login);
-          }
-        },
-        builder: (context, state) {
-          if (state is ProjectReportResultState && state.projectTimeSheet.reports.isNotEmpty) {
-            return ProjectReportView(state.projectTimeSheet);
-          } else {
-            return ProjectReportStateView(state: state);
-          }
-        },
+      body: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            BlocBuilder<ProjectReportBloc, ProjectReportState>(
+              builder: (context, state) {
+                return SizedBox(
+                  width: 320,
+                  child: DateRangePicker(
+                    onDateRangeSelected: (DateRange? value) {
+                      if (value != null) {
+                        bloc.dateRange = value;
+                        bloc.fetchReport();
+                      }
+                    },
+                    selectedDateRange: bloc.dateRange,
+                  ),
+                );
+              },
+            ),
+            SizedBox(height: 16),
+            BlocConsumer<ProjectReportBloc, ProjectReportState>(
+              listener: (context, state) {
+                if (state is ProjectReportErrorState && state.error?.isAuthError() == true) {
+                  context.navigateAndReplace(AppRoute.login);
+                }
+              },
+              builder: (context, state) {
+                if (state is ProjectReportResultState && state.reports.isNotEmpty) {
+                  return Flexible(
+                    child: SingleChildScrollView(
+                      scrollDirection: Axis.vertical,
+                      child: SingleChildScrollView(
+                        scrollDirection: Axis.horizontal,
+                        child: ProjectReportTableview(state.reports),
+                      ),
+                    ),
+                  );
+                } else {
+                  return ProjectReportStateView(state: state);
+                }
+              },
+            ),
+          ],
+        ),
       ),
     );
   }
