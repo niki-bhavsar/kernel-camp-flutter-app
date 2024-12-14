@@ -1,19 +1,9 @@
 import 'dart:io';
 
 import 'package:device_info_plus/device_info_plus.dart';
-import 'package:firebase_app_installations/firebase_app_installations.dart';
 import 'package:flutter/foundation.dart';
-import 'package:get_it/get_it.dart';
-import 'package:kernel_camp/data/preference/session_pref.dart';
 
 class DeviceInfo {
-  static Future<String> getId() async {
-    if (kIsWeb || defaultTargetPlatform == TargetPlatform.macOS) {
-      return GetIt.instance.get<SessionPref>().getDeviceId();
-    }
-    return FirebaseInstallations.instance.getId();
-  }
-
   static String getPlatform() {
     if (kIsWeb) {
       return "web";

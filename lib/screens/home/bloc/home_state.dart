@@ -22,4 +22,9 @@ class HomeErrorState extends HomeState {
     required this.message,
     required this.error,
   });
+
+  @override
+  String toString() {
+    return 'HomeErrorState{message: $message, error: $error}';
+  }
 }

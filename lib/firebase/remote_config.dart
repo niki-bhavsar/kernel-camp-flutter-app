@@ -2,7 +2,7 @@ import 'package:firebase_remote_config/firebase_remote_config.dart';
 import 'package:flutter/foundation.dart';
 
 class RemoteConfig {
-  final _firebaseRemoteConfig = FirebaseRemoteConfig.instance;
+  final _remoteConfig = FirebaseRemoteConfig.instance;
 
   static RemoteConfig? _instance;
 
@@ -11,46 +11,48 @@ class RemoteConfig {
   static RemoteConfig get instance => _instance ??= RemoteConfig._();
 
   fetchAndStoreRemoteConfigValues() async {
-    // Set default values
-    await _firebaseRemoteConfig.setDefaults({
-      'api_base_url': 'https://kerneltracker.kernelequity.com/index.php/',
-      'auth_credential': 'a2VybmVsdHJhY2tlcjprZXJuZWx0cmFja2VyQDA4MTY=',
-      'company_policy':
-          'https://docs.google.com/document/d/13rmWelK4E1xNe22sU-K_N-UJA-5yhPcp4jyGDXx3oCY',
-    });
-
-    // Fetch and activate the remote config values
     try {
-      var configSettings = RemoteConfigSettings(
+      final configSettings = RemoteConfigSettings(
         fetchTimeout: const Duration(minutes: 1),
-        minimumFetchInterval: const Duration(hours: 1),
+        minimumFetchInterval: const Duration(minutes: 5, hours: kDebugMode ? 0 : 1),
       );
+      await _remoteConfig.setConfigSettings(configSettings);
+
+      // Set default values
+      await _remoteConfig.setDefaults(getDefaultParameters());
+
+      // Fetch and activate
+      await _remoteConfig.fetchAndActivate();
       if (kDebugMode) {
-        configSettings = RemoteConfigSettings(
-          fetchTimeout: const Duration(minutes: 1),
-          minimumFetchInterval: const Duration(minutes: 5),
-        );
+        print("remote config fetch status: ${_remoteConfig.lastFetchStatus}");
+        print("baseUrl: ${getBaseUrl()}");
       }
-      await _firebaseRemoteConfig.setConfigSettings(configSettings);
-      await _firebaseRemoteConfig.fetchAndActivate();
+    } on Exception catch (e) {
+      if (kDebugMode) {
+        print('Unknown exception: $e');
+      }
     } catch (e) {
       if (kDebugMode) {
-        print("Failed to fetch remote config");
+        print("Failed to fetch remote config: $e");
       }
     }
   }
 
   fetchAndActivate() async {
-    return _firebaseRemoteConfig.fetchAndActivate();
+    return _remoteConfig.fetchAndActivate();
   }
 
-  String? getBaseUrl() => _firebaseRemoteConfig.getString('api_base_url');
+  Map<String, dynamic> getDefaultParameters() => <String, dynamic>{
+        'api_base_url': 'https://kerneltracker.kernelequity.com/index.php/',
+      };
 
-  String? getAuthCredential() => _firebaseRemoteConfig.getString('auth_credential');
+  String? getBaseUrl() => _remoteConfig.getString('api_base_url');
 
-  String? getPrivilegeAlbumAccess() => _firebaseRemoteConfig.getString('manage_album_access');
+  String? getAuthCredential() => _remoteConfig.getString('auth_credential');
 
-  String? getCompanyPolicies() => _firebaseRemoteConfig.getString('company_policies');
+  String? getPrivilegeAlbumAccess() => _remoteConfig.getString('manage_album_access');
 
-  String? getKernelBookmarks() => _firebaseRemoteConfig.getString('kernel_bookmarks');
+  String? getCompanyPolicies() => _remoteConfig.getString('company_policies');
+
+  String? getKernelBookmarks() => _remoteConfig.getString('kernel_bookmarks');
 }

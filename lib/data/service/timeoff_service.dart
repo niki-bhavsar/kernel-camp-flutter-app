@@ -34,7 +34,7 @@ class TimeOffService extends BaseService {
     String leaveType,
     String? documentFile,
   ) {
-    final uri = toApiUri("apiv2/timeoffrequest/addTimeOff");
+    final uri = toApiUri("apiv2/timeoff/addTimeOff");
 
     final sessionPref = GetIt.instance.get<SessionPref>();
     final Map<String, dynamic> params = {

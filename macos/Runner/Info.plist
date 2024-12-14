@@ -40,5 +40,7 @@
     <string>Allow access to your micro phone in order to recognise speech.</string>
     <key>NSContactsUsageDescription</key>
     <string>Allow access to save employee contact </string>
+    <key>LSApplicationCategoryType</key>
+    <string>public.app-category.business</string>
 </dict>
 </plist>

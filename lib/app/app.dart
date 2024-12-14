@@ -1,4 +1,5 @@
 import 'dart:io';
+
 import 'package:easy_localization/easy_localization.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
@@ -17,6 +18,7 @@ import 'package:kernel_camp/firebase/performance.dart';
 import 'package:kernel_camp/firebase/remote_config.dart';
 import 'package:kernel_camp/theme/theme.dart';
 import 'package:logging/logging.dart';
+import 'package:path_provider/path_provider.dart';
 
 class KernelCampApp extends StatelessWidget {
   const KernelCampApp({super.key});
@@ -71,12 +73,10 @@ class App {
 
     await registerGetItModules();
 
-    _setupFirebase();
+    await _setupFirebase();
   }
 
-  postLaunchSetup() async {
-    await Future.delayed(const Duration(seconds: 2));
-  }
+  postLaunchSetup() async {}
 
   // Set portrait mode only
   _setOrientations() {
@@ -98,28 +98,38 @@ class App {
   }
 
   /// Setup Firebase and Crashlytics
+  /// Ref: https://github.com/firebase/flutterfire?tab=readme-ov-file#stable-plugins
   _setupFirebase() async {
     if (kIsWeb) {
+      // for web
       await Firebase.initializeApp(options: FirebaseConstant.getFirebaseWebOptions());
-    } else {
-      // for android, ios & macos
+      await Performance.instance.setPerformanceCollectionEnabled();
+    } else if (Platform.isAndroid || Platform.isIOS) {
+      // for android, ios
       await Firebase.initializeApp();
       await Crashlytics.instance.setCrashlyticsCollectionEnabled();
-    }
-
-    if (kIsWeb || !Platform.isMacOS) {
-      // for web, android & ios
       await Performance.instance.setPerformanceCollectionEnabled();
+      await AppCheck.instance.activate();
+    } else if (Platform.isMacOS) {
+      // for macos
+      await Firebase.initializeApp();
+      await Crashlytics.instance.setCrashlyticsCollectionEnabled();
+      await AppCheck.instance.activate();
     }
 
-    // For a
+    // Common for all platforms
     await Analytics.instance.setAnalyticsCollectionEnabled();
-    await AppCheck.instance.activate();
     await RemoteConfig.instance.fetchAndStoreRemoteConfigValues();
   }
 
+  /// Setup Hive
+  /// Ref: https://github.com/isar/hive/issues/1044
   _setupHive() async {
-    await Hive.initFlutter();
+    if (kIsWeb) {
+      await Hive.initFlutter();
+    } else {
+      await Hive.initFlutter((await getApplicationSupportDirectory()).path);
+    }
     ContactHive.instance.open();
   }
 }

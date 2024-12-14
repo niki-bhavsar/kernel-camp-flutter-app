@@ -22,7 +22,7 @@ class BillableHoursByDeveloperReportScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // Log analytics screen view
-    AnalyticsScreen.developerTrackerReports.logScreenView();
+    AnalyticsScreen.reportBillableHours.logScreenView();
 
     // UI Widgets
     return BlocProvider(
@@ -47,7 +47,7 @@ class _DeveloperReportScaffold extends StatelessWidget {
       backgroundColor: Colors.transparent,
       appBar: AppBar(
         forceMaterialTransparency: true,
-        title: Text('reportJourney_developerReport_title'.tr()),
+        title: Text('Billable Hours Report'.tr()),
       ),
       body: Padding(
         padding: const EdgeInsets.all(16.0),

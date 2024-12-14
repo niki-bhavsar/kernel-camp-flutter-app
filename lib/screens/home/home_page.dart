@@ -157,8 +157,8 @@ class _HomeViewState extends State<HomeView> {
     return HomeOverviewCard(
       cardColor: isDarkMode(context)
           ? Theme.of(context).colorScheme.onInverseSurface
-          : lightColor.withOpacity(0.2),
-      countColor: isDarkMode(context) ? darkColor.withOpacity(0.75) : lightColor,
+          : lightColor.withValues(alpha: 0.2),
+      countColor: isDarkMode(context) ? darkColor.withValues(alpha: 0.75) : lightColor,
       cardCount: getTimeOffText(leaveInfo),
       cardImage: Assets.icTimeOff,
       cardText: 'dashboardJourney_homeScreen_TimeOff_title'.tr(),
@@ -184,7 +184,7 @@ class _HomeViewState extends State<HomeView> {
     return HomeOverviewCard(
       cardColor: isDarkMode(context)
           ? Theme.of(context).colorScheme.onInverseSurface
-          : lightColor.withOpacity(0.2),
+          : lightColor.withValues(alpha: 0.2),
       countColor: isDarkMode(context) ? darkColor : lightColor,
       cardCount: getTimeCardText(timeTrackerInfo, isAdmin),
       cardImage: Assets.icTimeCard,

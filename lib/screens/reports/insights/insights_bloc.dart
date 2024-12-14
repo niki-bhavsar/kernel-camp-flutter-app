@@ -27,10 +27,7 @@ class InsightsBloc extends Cubit<InsightsState> {
 
     DateTime now = DateTime.now();
     DateTime monthStart = DateTime(now.year, now.month, 1);
-    DateTime end = now;
-    if (now.hour < 18) {
-      end = now.subtract(const Duration(days: 1));
-    }
+    DateTime end = now.subtract(const Duration(days: 1));
 
     final reports = <InsightsReport>[];
     final missingHoursReport = await _fetchMissingHours(monthStart, end);
@@ -63,6 +60,14 @@ class InsightsBloc extends Cubit<InsightsState> {
       reports.add(projectHours);
     }
 
+    final burnedHours = await _fetchBurnedHours(
+      monthStart,
+      now,
+    );
+    if (burnedHours != null) {
+      reports.add(burnedHours);
+    }
+
     emit(InsightsResultState(reports: reports));
   }
 
@@ -76,13 +81,10 @@ class InsightsBloc extends Cubit<InsightsState> {
       final missingHoursSum =
           reportList.map((e) => e.missingHours).reduce((a, b) => a + b).toStringAsFixed(2);
 
-      final totalHoursSum =
-          reportList.map((e) => e.totalHours).reduce((a, b) => a + b).toStringAsFixed(2);
-
       return InsightsReport(
-        icon: "🕵️",
+        icon: "⏱️",
         label: "Missing Hours",
-        value: "$missingHoursSum/$totalHoursSum",
+        value: missingHoursSum,
         type: InsightsReportType.missingHours,
         dateRange: DateRange(startDate, endDate),
       );
@@ -101,7 +103,7 @@ class InsightsBloc extends Cubit<InsightsState> {
           reportList.map((e) => e.billableHours).reduce((a, b) => a + b).toStringAsFixed(2);
 
       return InsightsReport(
-        icon: "🕵️",
+        icon: "💰️",
         label: "Billable Hours",
         value: billableHours,
         type: InsightsReportType.billableHours,
@@ -126,10 +128,39 @@ class InsightsBloc extends Cubit<InsightsState> {
           reportList.map((e) => e.project.loggedHours).reduce((a, b) => a + b).toStringAsFixed(2);
 
       return InsightsReport(
-        icon: "📑",
-        label: type == InsightsReportType.projectHours ? "Project Report" : "DeepDive Report",
+        icon: type == InsightsReportType.projectHours ? "📈" : "📑",
+        label: type == InsightsReportType.projectHours ? "Project Hours" : "DeepDive Hours",
         value: loggedHours,
         type: type,
+        dateRange: DateRange(startDate, endDate),
+      );
+    }
+
+    return null;
+  }
+
+  Future<InsightsReport?> _fetchBurnedHours(
+    DateTime startDate,
+    DateTime endDate,
+  ) async {
+    final start = IntlUtil.formatTimeReport(startDate) ?? "";
+    final end = IntlUtil.formatTimeReport(endDate) ?? "";
+    final result = await reportRepository.getTimeSheetByActiveProjects(start, end);
+    if (result is Success<ActiveProjectTimesheetListEntity>) {
+      final reportList = result.data.values;
+
+      final loggedHours = reportList
+          .where((e) => !e.project.projectName.contains("Kernel"))
+          .map((e) =>
+              e.reports.map((e) => (e.billableHours + e.nonBillableHours)).reduce((a, b) => a + b))
+          .reduce((a, b) => a + b)
+          .toStringAsFixed(2);
+
+      return InsightsReport(
+        icon: "🔥",
+        label: "Burned Hours",
+        value: loggedHours,
+        type: InsightsReportType.burnedHours,
         dateRange: DateRange(startDate, endDate),
       );
     }

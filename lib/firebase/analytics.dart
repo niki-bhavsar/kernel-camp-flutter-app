@@ -13,7 +13,9 @@ class Analytics {
   static Analytics get instance => _instance ??= Analytics._();
 
   setAnalyticsCollectionEnabled() async {
-    await _firebaseAnalytics.setAnalyticsCollectionEnabled(!kDebugMode);
+    bool enabled = !kDebugMode;
+    await _firebaseAnalytics.setAnalyticsCollectionEnabled(enabled);
+    Logger.root.info("isAnalyticsCollectionEnabled: $enabled");
   }
 
   setUserProperty(Contact contact) async {
@@ -100,9 +102,11 @@ enum AnalyticsScreen {
 
   // Time Tracker Report
   insights("Insights", "InsightsScreen"),
-  developerTrackerReports("Developer Reports", "DeveloperReportScreen"),
-  deepDiveReportScreen("DeepDive Reports", "DeepDiveReportScreen"),
-  projectReportScreen("Project Reports", "ProjectReportScreen");
+  reportMissingHours("Missing Hours Report", "MissingHoursReportScreen"),
+  reportBillableHours("Billable Hours Report", "BillableHoursReportScreen"),
+  reportDeepDiveHours("DeepDive Report", "DeepDiveReportScreen"),
+  reportProjectHours("Project Report", "ProjectReportScreen"),
+  reportBurnedHours("Burned Hours Report", "BurnedHoursReportScreen");
 
   final String name;
   final String screen;

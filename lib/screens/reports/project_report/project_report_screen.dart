@@ -28,7 +28,7 @@ class ProjectReportScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // Log analytics screen view
-    AnalyticsScreen.projectReportScreen.logScreenView();
+    AnalyticsScreen.reportProjectHours.logScreenView();
 
     // UI Widgets
     return BlocProvider(

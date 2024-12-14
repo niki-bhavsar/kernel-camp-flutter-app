@@ -1,0 +1,112 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_date_range_picker/flutter_date_range_picker.dart';
+import 'package:get_it/get_it.dart';
+import 'package:kernel_camp/app/routes.dart';
+import 'package:kernel_camp/data/repository/report_repository.dart';
+import 'package:kernel_camp/firebase/analytics.dart';
+import 'package:kernel_camp/screens/reports/burned_hours/burned_hours_bloc.dart';
+import 'package:kernel_camp/screens/reports/burned_hours/widget/burned_hours_table.dart';
+import 'package:kernel_camp/screens/reports/common/date_range_picker.dart';
+import 'package:kernel_camp/widget/scaffold_body.dart';
+
+import 'bloc/burned_hours_state.dart';
+import 'widget/burned_hours_state_view.dart';
+
+class BurnedHoursScreen extends StatelessWidget {
+  final DateRange dateRange;
+
+  const BurnedHoursScreen({
+    super.key,
+    required this.dateRange,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    // Log analytics screen view
+    AnalyticsScreen.reportBurnedHours.logScreenView();
+
+    // UI Widgets
+    return BlocProvider(
+      create: (_) => BurnedHoursBloc(
+        dateRange: dateRange,
+        reportRepository: GetIt.instance.get<ReportRepository>(),
+      )..fetchReport(),
+      child: const ScaffoldBody(
+        child: _BurnedHoursScaffold(),
+      ),
+    );
+  }
+}
+
+class _BurnedHoursScaffold extends StatefulWidget {
+  const _BurnedHoursScaffold();
+
+  @override
+  State<_BurnedHoursScaffold> createState() => _BurnedHoursScaffoldState();
+}
+
+class _BurnedHoursScaffoldState extends State<_BurnedHoursScaffold> {
+  @override
+  Widget build(BuildContext context) {
+    final bloc = context.read<BurnedHoursBloc>();
+    return ScaffoldBody(
+      child: Scaffold(
+        resizeToAvoidBottomInset: true,
+        backgroundColor: Colors.transparent,
+        appBar: AppBar(
+          forceMaterialTransparency: true,
+          title: Text('Burned Hours'.tr()),
+        ),
+        body: Padding(
+          padding: const EdgeInsets.all(16.0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              BlocBuilder<BurnedHoursBloc, BurnedHoursState>(
+                builder: (context, state) {
+                  return SizedBox(
+                    width: 320,
+                    child: DateRangePicker(
+                      onDateRangeSelected: (DateRange? value) {
+                        if (value != null) {
+                          bloc.dateRange = value;
+                          bloc.fetchReport();
+                        }
+                      },
+                      selectedDateRange: bloc.dateRange,
+                    ),
+                  );
+                },
+              ),
+              SizedBox(height: 16),
+              BlocConsumer<BurnedHoursBloc, BurnedHoursState>(
+                listener: (context, state) {
+                  if (state is BurnedHoursErrorState && state.error?.isAuthError() == true) {
+                    context.navigateAndReplace(AppRoute.login);
+                  }
+                },
+                builder: (context, state) {
+                  if (state is BurnedHoursResultState && state.reports.isNotEmpty) {
+                    return Flexible(
+                      child: SingleChildScrollView(
+                        scrollDirection: Axis.vertical,
+                        child: SingleChildScrollView(
+                          scrollDirection: Axis.horizontal,
+                          child: BurnedHoursTableview(state.reports),
+                        ),
+                      ),
+                    );
+                  } else {
+                    return BurnedHoursStateView(state: state);
+                  }
+                },
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

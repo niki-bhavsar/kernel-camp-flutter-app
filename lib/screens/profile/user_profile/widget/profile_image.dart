@@ -14,7 +14,7 @@ class ProfileImage extends StatelessWidget {
 
     showDialog(
       context: context,
-      barrierColor: Colors.black.withOpacity(0.5),
+      barrierColor: Colors.black.withValues(alpha: 0.5),
       builder: (BuildContext context) {
         return ProfileImage(imageUrl: imageUrl);
       },
@@ -38,7 +38,7 @@ class ProfileImage extends StatelessWidget {
                   BackdropFilter(
                     filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10), // Blur effect
                     child: Container(
-                      color: Colors.black.withOpacity(0.5), // Darkened background with opacity
+                      color: Colors.black.withValues(alpha: 0.5),
                     ),
                   ),
                   Image.network(

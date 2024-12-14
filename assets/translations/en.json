@@ -31,6 +31,11 @@
   "loginScreen_loginForm_errorEmptyPassword":"Please enter password",
   "loginScreen_loginForm_errorInvalidCredential":"The email or password you entered is incorrect.",
 
+  "downloadScreen_title":"Kernel's Team Collaboration Software",
+  "downloadScreen_subtitle":"Kernel Camp simplifies workforce management with tools for time cards, leave requests, events, policies, reports, and push notifications for birthdays, anniversaries, and more",
+  "downloadScreen_tagline":"Your daily companion for effortless work management!",
+  "downloadScreen_button_labelLogin":"Login",
+
   "notificationScreen_title":"Notifications",
   "notificationScreen_emptyError_title" : "No notifications found",
   "notificationScreen_emptyError_message" : "No notifications are available at the moment. They will appear once an event occurs.",
@@ -217,8 +222,8 @@
 
   "reportJourney_developerReport_title":"Missing Hours Report",
   "reportJourney_developerReport_noData":"No developer report Found",
-  "reportJourney_deepDiveReport_title":"DeepDive Report",
-  "reportJourney_deepDiveReport_noData":"No deep dive report Found",
+  "reportJourney_deepDiveReport_title":"Project Report",
+  "reportJourney_deepDiveReport_noData":"No project report Found",
   "reportJourney_deepDiveReport_startDateValidation":"Please select start date",
   "reportJourney_deepDiveReport_endDateValidation":"Please select end date",
   "reportJourney_deepDiveReport_dateValidation":"End date cannot be before the start date.",

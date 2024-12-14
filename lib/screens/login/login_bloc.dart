@@ -17,6 +17,16 @@ class LoginBloc extends Cubit<LoginState> {
 
   LoginBloc({required this.authRepository}) : super(LoginInitialState());
 
+  checkLogin() async {
+    emit(LoginLoadingState());
+    await Future.delayed(Duration(milliseconds: 500));
+    if (authRepository.isLoggedIn()) {
+      emit(LoginSuccessState());
+    } else {
+      emit(LoginInitialState());
+    }
+  }
+
   login() async {
     final isValidForm = formKey.currentState?.validate() ?? false;
     if (isValidForm) {

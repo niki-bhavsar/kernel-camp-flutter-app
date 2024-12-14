@@ -5,6 +5,8 @@ import 'package:kernel_camp/data/service/model/call_result.dart';
 import 'package:kernel_camp/util/intl_util.dart';
 
 abstract interface class AuthRepository {
+  bool isLoggedIn();
+
   Future<CallResult<LoginEntity>> login({required String email, required String password});
 }
 
@@ -38,5 +40,10 @@ base class AuthRepositoryImpl implements AuthRepository {
       }
     }
     return response;
+  }
+
+  @override
+  bool isLoggedIn() {
+    return sessionPref.isLoggedIn();
   }
 }

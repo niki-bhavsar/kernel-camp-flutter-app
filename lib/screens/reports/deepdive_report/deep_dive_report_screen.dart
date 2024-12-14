@@ -25,7 +25,7 @@ class DeepDiveReportScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // Log analytics screen view
-    AnalyticsScreen.deepDiveReportScreen.logScreenView();
+    AnalyticsScreen.reportDeepDiveHours.logScreenView();
 
     // UI Widgets
     return BlocProvider(

@@ -22,31 +22,42 @@ class LoginScreen extends StatelessWidget {
     // Log analytics screen view
     AnalyticsScreen.login.logScreenView();
 
+    return BlocProvider(
+      create: (_) => LoginBloc(
+        authRepository: context.read<AuthRepository>(),
+      )..checkLogin(),
+      child: BlocListener<LoginBloc, LoginState>(
+        listenWhen: (previous, current) {
+          return current is LoginSuccessState;
+        },
+        listener: (context, state) {
+          // Log event
+          AnalyticsEvent.login.logEvent();
+
+          context.navigateAndReplace(AppRoute.dashboard);
+        },
+        child: _LoginScaffold(),
+      ),
+    );
+  }
+}
+
+class _LoginScaffold extends StatelessWidget {
+  const _LoginScaffold();
+
+  @override
+  Widget build(BuildContext context) {
     // UI Widgets
     return Scaffold(
-      body: Center(
-        child: BlocProvider(
-          create: (_) => LoginBloc(
-            authRepository: context.read<AuthRepository>(),
-          ),
-          child: BlocConsumer<LoginBloc, LoginState>(
-            listenWhen: (previous, current) {
-              return current is LoginSuccessState;
-            },
-            listener: (context, state) {
-              // Log event
-              AnalyticsEvent.login.logEvent();
-
-              context.navigateAndReplace(AppRoute.dashboard);
-            },
-            builder: (context, state) {
-              return ProgressView(
-                isLoading: state is LoginLoadingState,
-                child: const _LoginView(),
-              );
-            },
-          ),
-        ),
+      body: BlocBuilder<LoginBloc, LoginState>(
+        builder: (context, state) {
+          return ProgressView(
+            isLoading: state is LoginLoadingState,
+            child: Center(
+              child: const _LoginView(),
+            ),
+          );
+        },
       ),
     );
   }

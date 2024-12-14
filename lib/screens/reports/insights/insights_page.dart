@@ -5,13 +5,14 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:kernel_camp/app/routes.dart';
 import 'package:kernel_camp/data/repository/report_repository.dart';
 import 'package:kernel_camp/firebase/analytics.dart';
-import 'package:kernel_camp/screens/reports/developer_billable_hours_report/developer_report_page.dart';
-import 'package:kernel_camp/screens/reports/developer_missing_hours_report/developer_report_page.dart';
 import 'package:kernel_camp/screens/reports/insights/insights_bloc.dart';
 import 'package:kernel_camp/screens/reports/insights/state/insights_report.dart';
 import 'package:kernel_camp/screens/reports/insights/state/insights_state.dart';
 
+import '../billable_hours_report/developer_report_page.dart';
+import '../burned_hours/burned_hours_screen.dart';
 import '../deepdive_report/deep_dive_report_screen.dart';
+import '../missing_hours_report/developer_report_page.dart';
 import 'widget/insight_state_view.dart';
 
 class InsightsPage extends StatelessWidget {
@@ -133,7 +134,13 @@ class _InsightsScaffold extends StatelessWidget {
                           ),
                         );
                         break;
-                      default:
+                      case InsightsReportType.burnedHours:
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => BurnedHoursScreen(dateRange: report.dateRange),
+                          ),
+                        );
                         break;
                     }
                   },
@@ -170,7 +177,7 @@ class _ReportCard extends StatelessWidget {
       onTap: onTap,
       child: Card(
         margin: EdgeInsets.zero,
-        color: color.withOpacity(0.2),
+        color: color.withValues(alpha: 0.2),
         child: Container(
           padding: const EdgeInsets.all(16),
           child: Column(

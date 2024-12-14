@@ -22,7 +22,7 @@ class MissingHoursByDeveloperReportScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // Log analytics screen view
-    AnalyticsScreen.developerTrackerReports.logScreenView();
+    AnalyticsScreen.reportMissingHours.logScreenView();
 
     // UI Widgets
     return BlocProvider(

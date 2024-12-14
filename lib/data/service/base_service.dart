@@ -189,7 +189,7 @@ class BaseService {
             exception.cause,
             code: exception.code,
             entity: exception.entity,
-            error: ErrorCause.networkError,
+            error: exception.error,
           );
         }
         return _genericFailure(error.response);

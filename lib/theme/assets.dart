@@ -54,6 +54,8 @@ class Assets {
   static const String icLinkedDevice = '$_baseImagePath/ic_linkedDevices.svg';
   static const String imgBackground = '$_baseImagePath/img_background.png';
   static const String imgBackgroundDark = '$_baseImagePath/img_background_dark.png';
+  static const String icDownloadAppStore = '$_baseImagePath/ic_download_appstore.svg';
+  static const String icDownloadPlayStore = '$_baseImagePath/ic_download_playstore.svg';
 
   static const String _baseLottiePath = 'assets/lottie';
   static const String animBalloons = '$_baseLottiePath/ballons.json';

@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:kernel_camp/data/entity/login_entity.dart';
 import 'package:kernel_camp/data/service/model/call_result.dart';
+import 'package:kernel_camp/firebase/firebase_constant.dart';
 import 'package:kernel_camp/firebase/messaging.dart';
 import 'package:kernel_camp/util/device_info.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -34,7 +35,7 @@ class AuthService extends BaseService {
     }
 
     params["fcm_token"] = await messaging.getToken() ?? "";
-    params["device_id"] = await DeviceInfo.getId();
+    params["device_id"] = await FirebaseConstant.getId();
 
     params["device_hardware"] = await DeviceInfo.getHardwareInfo();
     params["device_software"] = await DeviceInfo.getSoftwareInfo();
