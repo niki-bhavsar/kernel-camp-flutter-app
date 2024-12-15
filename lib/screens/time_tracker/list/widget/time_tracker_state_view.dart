@@ -40,10 +40,6 @@ class TimeTrackerStateView extends StatelessWidget {
       icon: Assets.icNoData,
       title: 'timeTrackerJourney_timeTracker_title'.tr(),
       message: 'timeTrackerJourney_timeTracker_noData'.tr(),
-      action: 'action_try_again'.tr(),
-      onAction: () {
-        context.read<TimeTrackerBloc>().add(TimeTrackerFetchEvent());
-      },
     );
   }
 }

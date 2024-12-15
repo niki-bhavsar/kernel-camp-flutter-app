@@ -102,14 +102,41 @@ class _TimeCardFormViewState extends State<TimeCardFormView> {
                   height: 20,
                 ),
                 DropdownSearch<Project>(
+                  //key: UniqueKey(),
                   enabled: !widget.readOnly,
+                  validator: (value) {
+                    if (value == null) {
+                      return 'timeTrackerJourney_addTimeCard_projectValidation'.tr();
+                    }
+                    return null;
+                  },
+                  autoValidateMode: bloc.autoValidateMode,
+                  compareFn: (item1, item2) => item1.projectId == item2.projectId,
+                  items: (f, cs) => bloc.projects,
+                  itemAsString: (Project project) => TextUtil.unescape(project.projectName ?? ""),
+                  decoratorProps: DropDownDecoratorProps(
+                    decoration: InputDecoration(
+                      labelText: 'timeTrackerJourney_addTimeCard_projectName'.tr(),
+                    ),
+                  ),
+                  dropdownBuilder: (context, selectedItem) {
+                    return Text(
+                      TextUtil.unescape(selectedItem?.projectName ?? ""),
+                      maxLines: 1,
+                      style: TextStyle(
+                        fontWeight: FontWeight.w600,
+                        fontSize: 16,
+                      ),
+                    );
+                  },
                   popupProps: PopupProps.dialog(
                     showSearchBox: true,
                     showSelectedItems: false,
                     searchFieldProps: TextFieldProps(
                       decoration: InputDecoration(
-                          hintText: 'timeTrackerJourney_addTimeCard_searchProjects'.tr(),
-                          prefixIcon: const Icon(Icons.search)),
+                        hintText: 'timeTrackerJourney_addTimeCard_searchProjects'.tr(),
+                        prefixIcon: const Icon(Icons.search),
+                      ),
                       padding: const EdgeInsets.fromLTRB(16.0, 30.0, 16.0, 0.0),
                       style: const TextStyle(
                         fontSize: 16,
@@ -118,35 +145,12 @@ class _TimeCardFormViewState extends State<TimeCardFormView> {
                       ),
                     ),
                   ),
-                  items: bloc.projects,
-                  validator: (value) {
-                    if (value == null) {
-                      return 'timeTrackerJourney_addTimeCard_projectValidation'.tr();
-                    }
-                    return null;
-                  },
-                  autoValidateMode: bloc.autoValidateMode,
-                  itemAsString: (Project project) => TextUtil.unescape(project.projectName ?? ""),
-                  dropdownDecoratorProps: DropDownDecoratorProps(
-                    baseStyle: const TextStyle(
-                      fontSize: 16,
-                      letterSpacing: 0,
-                      fontWeight: FontWeight.w600,
-                    ),
-                    dropdownSearchDecoration: InputDecoration(
-                      labelText: 'timeTrackerJourney_addTimeCard_projectName'.tr(),
-                      labelStyle: TextStyle(
-                        color: Theme.of(context).colorScheme.primary,
-                      ),
-                    ),
-                  ),
                   onChanged: (Project? project) async {
                     bloc.selectedTask = null;
                     bloc.selectedProject = project;
-
                     context
                         .read<ManageTimeCardBloc>()
-                        .add(FetchTaskEvent(projectId: project!.projectId ?? ""));
+                        .add(FetchTaskEvent(projectId: project?.projectId ?? ""));
                   },
                   selectedItem: bloc.selectedProject,
                 ),
@@ -162,9 +166,27 @@ class _TimeCardFormViewState extends State<TimeCardFormView> {
                     }
                     return null;
                   },
+                  compareFn: (item1, item2) => item1.taskId == item2.taskId,
+                  itemAsString: (Task task) => TextUtil.unescape(task.taskTitle ?? ""),
+                  items: (f, cs) => bloc.tasks,
+                  decoratorProps: DropDownDecoratorProps(
+                    decoration: InputDecoration(
+                      labelText: 'timeTrackerJourney_addTimeCard_taskName'.tr(),
+                    ),
+                  ),
+                  dropdownBuilder: (context, selectedItem) {
+                    return Text(
+                      TextUtil.unescape(selectedItem?.taskTitle ?? ""),
+                      maxLines: 1,
+                      style: TextStyle(
+                        fontWeight: FontWeight.w600,
+                        fontSize: 16,
+                      ),
+                    );
+                  },
                   popupProps: PopupProps.dialog(
                     showSearchBox: true,
-                    showSelectedItems: false,
+                    showSelectedItems: true,
                     searchFieldProps: TextFieldProps(
                       decoration: InputDecoration(
                         hintText: 'timeTrackerJourney_addTimeCard_searchTask'.tr(),
@@ -175,21 +197,6 @@ class _TimeCardFormViewState extends State<TimeCardFormView> {
                         fontSize: 16,
                         letterSpacing: 0,
                         fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ),
-                  itemAsString: (Task task) => TextUtil.unescape(task.taskTitle ?? ""),
-                  items: bloc.tasks,
-                  dropdownDecoratorProps: DropDownDecoratorProps(
-                    baseStyle: const TextStyle(
-                      fontSize: 16,
-                      letterSpacing: 0,
-                      fontWeight: FontWeight.w600,
-                    ),
-                    dropdownSearchDecoration: InputDecoration(
-                      labelText: 'timeTrackerJourney_addTimeCard_taskName'.tr(),
-                      labelStyle: TextStyle(
-                        color: Theme.of(context).colorScheme.primary,
                       ),
                     ),
                   ),

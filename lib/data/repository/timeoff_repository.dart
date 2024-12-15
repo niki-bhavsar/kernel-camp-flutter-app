@@ -8,14 +8,15 @@ abstract interface class TimeOffRepository {
   Future<CallResult<TimeOffListEntity>> getTimeOffList();
 
   Future<CallResult<TimeOffTrackerEntity>> addTimeOff(
+    String userId,
     String startDate,
     String endDate,
     int hours,
     bool isFullDay,
-    int selectedTLHOd,
+    String selectedTLHOd,
     String details,
     String leaveType,
-    String documentFile,
+    String? filePath,
   );
 
   Future<CallResult<TimeOffRequestListEntity>> getTimeOffRequestList();
@@ -35,16 +36,18 @@ base class TimeOffRepositoryImpl implements TimeOffRepository {
 
   @override
   Future<CallResult<TimeOffTrackerEntity>> addTimeOff(
+    String userId,
     String startDate,
     String endDate,
     int hours,
     bool isFullDay,
-    int selectedTLHOd,
+    String selectedTLHOd,
     String details,
     String leaveType,
-    String? documentFile,
+    String? filePath,
   ) {
     return timeOffService.addTimeOff(
+      userId,
       startDate,
       endDate,
       hours,
@@ -52,7 +55,7 @@ base class TimeOffRepositoryImpl implements TimeOffRepository {
       selectedTLHOd,
       details,
       leaveType,
-      documentFile,
+      filePath,
     );
   }
 

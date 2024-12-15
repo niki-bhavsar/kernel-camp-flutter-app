@@ -32,6 +32,33 @@ class DateRangePicker extends StatelessWidget {
     BuildContext context,
     dynamic Function(DateRange?) onDateRangeChanged,
   ) {
+    bool isPhone = MediaQuery.of(context).size.width < 600.0;
+
+    Color color = Theme.of(context).colorScheme.primary;
+    return DateRangePickerWidget(
+      doubleMonth: !isPhone,
+      initialDateRange: selectedDateRange,
+      initialDisplayedDate: selectedDateRange?.start,
+      onDateRangeChanged: onDateRangeChanged,
+      theme: CalendarTheme(
+        selectedColor: color,
+        dayNameTextStyle: TextStyle(color: Colors.black45, fontSize: 10),
+        inRangeColor: Color(0xFFD9EDFA),
+        inRangeTextStyle: TextStyle(color: color),
+        selectedTextStyle: TextStyle(color: Colors.white),
+        todayTextStyle: TextStyle(fontWeight: FontWeight.bold),
+        defaultTextStyle: TextStyle(color: Colors.black, fontSize: 12),
+        radius: 10,
+        tileSize: 40,
+        disabledTextStyle: TextStyle(color: Colors.grey),
+        quickDateRangeBackgroundColor: Color(0xFFFFF9F9),
+        selectedQuickDateRangeColor: color,
+      ),
+      quickDateRanges: isPhone ? const [] : getQuickDateRanges(),
+    );
+  }
+
+  List<QuickDateRange> getQuickDateRanges() {
     final now = DateTime.now();
     final firstDayOfThisMonth = DateTime(now.year, now.month, 1);
     final lastDayOfLastMonth = firstDayOfThisMonth.subtract(Duration(days: 1));
@@ -44,76 +71,56 @@ class DateRangePicker extends StatelessWidget {
     final startOfLastWeek = startOfThisWeek.subtract(Duration(days: 7));
     final endOfLastWeek = startOfThisWeek.subtract(Duration(days: 1));
 
-    return DateRangePickerWidget(
-      doubleMonth: true,
-      initialDateRange: selectedDateRange,
-      initialDisplayedDate: selectedDateRange?.start,
-      onDateRangeChanged: onDateRangeChanged,
-      theme: const CalendarTheme(
-        selectedColor: Colors.blue,
-        dayNameTextStyle: TextStyle(color: Colors.black45, fontSize: 10),
-        inRangeColor: Color(0xFFD9EDFA),
-        inRangeTextStyle: TextStyle(color: Colors.blue),
-        selectedTextStyle: TextStyle(color: Colors.white),
-        todayTextStyle: TextStyle(fontWeight: FontWeight.bold),
-        defaultTextStyle: TextStyle(color: Colors.black, fontSize: 12),
-        radius: 10,
-        tileSize: 40,
-        disabledTextStyle: TextStyle(color: Colors.grey),
-        quickDateRangeBackgroundColor: Color(0xFFFFF9F9),
-        selectedQuickDateRangeColor: Colors.blue,
+    return [
+      QuickDateRange(
+        label: 'This Week',
+        dateRange: DateRange(
+          startOfThisWeek,
+          now,
+        ),
       ),
-      quickDateRanges: [
-        QuickDateRange(
-          label: 'This Week',
-          dateRange: DateRange(
-            startOfThisWeek,
-            now,
-          ),
+      QuickDateRange(
+        label: 'Last Week',
+        dateRange: DateRange(
+          startOfLastWeek,
+          endOfLastWeek,
         ),
-        QuickDateRange(
-          label: 'Last Week',
-          dateRange: DateRange(
-            startOfLastWeek,
-            endOfLastWeek,
-          ),
+      ),
+      QuickDateRange(
+        label: 'This Month',
+        dateRange: DateRange(
+          DateTime(now.year, DateTime.now().month, 1),
+          now,
         ),
-        QuickDateRange(
-          label: 'This Month',
-          dateRange: DateRange(
-            DateTime(now.year, DateTime.now().month, 1),
-            now,
-          ),
+      ),
+      QuickDateRange(
+        label: 'Last Month',
+        dateRange: DateRange(
+          firstDayOfLastMonth,
+          lastDayOfLastMonth,
         ),
-        QuickDateRange(
-          label: 'Last Month',
-          dateRange: DateRange(
-            firstDayOfLastMonth,
-            lastDayOfLastMonth,
-          ),
+      ),
+      QuickDateRange(
+        label: 'Last 30 days',
+        dateRange: DateRange(
+          DateTime.now().subtract(const Duration(days: 30)),
+          DateTime.now(),
         ),
-        QuickDateRange(
-          label: 'Last 30 days',
-          dateRange: DateRange(
-            DateTime.now().subtract(const Duration(days: 30)),
-            DateTime.now(),
-          ),
+      ),
+      QuickDateRange(
+        label: 'Last 90 days',
+        dateRange: DateRange(
+          DateTime.now().subtract(const Duration(days: 90)),
+          DateTime.now(),
         ),
-        QuickDateRange(
-          label: 'Last 90 days',
-          dateRange: DateRange(
-            DateTime.now().subtract(const Duration(days: 90)),
-            DateTime.now(),
-          ),
+      ),
+      QuickDateRange(
+        label: 'Last 180 days',
+        dateRange: DateRange(
+          DateTime.now().subtract(const Duration(days: 180)),
+          DateTime.now(),
         ),
-        QuickDateRange(
-          label: 'Last 180 days',
-          dateRange: DateRange(
-            DateTime.now().subtract(const Duration(days: 180)),
-            DateTime.now(),
-          ),
-        ),
-      ],
-    );
+      ),
+    ];
   }
 }

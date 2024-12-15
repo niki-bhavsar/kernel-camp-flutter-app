@@ -134,9 +134,27 @@ class _TimeTrackerFilterPageViewState extends State<TimeTrackerFilterPageView> {
             DropdownSearch<Contact>(
               key: UniqueKey(),
               enabled: _filter.shouldEnableContactFilter(),
+              compareFn: (item1, item2) => item1.id == item2.id,
+              items: (f, cs) => context.read<ContactRepository>().getCacheVadodaraOfficeContacts(),
+              itemAsString: (Contact contact) => TextUtil.unescape(contact.fullName()),
+              decoratorProps: DropDownDecoratorProps(
+                decoration: InputDecoration(
+                  labelText: 'timeTrackerJourney_addTimeCard_contactName'.tr(),
+                ),
+              ),
+              dropdownBuilder: (context, selectedItem) {
+                return Text(
+                  TextUtil.unescape(selectedItem?.fullName() ?? ""),
+                  maxLines: 1,
+                  style: TextStyle(
+                    fontWeight: FontWeight.w600,
+                    fontSize: 16,
+                  ),
+                );
+              },
               popupProps: PopupProps.dialog(
                 showSearchBox: true,
-                showSelectedItems: false,
+                showSelectedItems: true,
                 searchFieldProps: TextFieldProps(
                   decoration: InputDecoration(
                     hintText: 'timeTrackerJourney_addTimeCard_contactName'.tr(),
@@ -147,21 +165,6 @@ class _TimeTrackerFilterPageViewState extends State<TimeTrackerFilterPageView> {
                     fontSize: 16,
                     letterSpacing: 0,
                     fontWeight: FontWeight.w600,
-                  ),
-                ),
-              ),
-              items: context.read<ContactRepository>().getCacheVadodaraOfficeContacts(),
-              itemAsString: (Contact contact) => TextUtil.unescape(contact.fullName()),
-              dropdownDecoratorProps: DropDownDecoratorProps(
-                baseStyle: const TextStyle(
-                  fontSize: 16,
-                  letterSpacing: 0,
-                  fontWeight: FontWeight.w600,
-                ),
-                dropdownSearchDecoration: InputDecoration(
-                  labelText: 'timeTrackerJourney_addTimeCard_contactName'.tr(),
-                  labelStyle: TextStyle(
-                    color: Theme.of(context).colorScheme.primary,
                   ),
                 ),
               ),
@@ -201,9 +204,32 @@ class _TimeTrackerFilterPageViewState extends State<TimeTrackerFilterPageView> {
             const SizedBox(height: 16),
             DropdownSearch<Project>(
               key: UniqueKey(),
+              items: (f, cs) => bloc.projects,
+              selectedItem: _filter.project,
+              itemAsString: (Project project) => TextUtil.unescape(project.projectName ?? ""),
+              compareFn: (item1, item2) => item1.projectId == item2.projectId,
+              onChanged: (Project? project) async {
+                _filter.project = project;
+              },
+              decoratorProps: DropDownDecoratorProps(
+                decoration: InputDecoration(
+                  labelText: 'timeTrackerJourney_addTimeCard_projectName'.tr(),
+                  contentPadding: EdgeInsets.all(16),
+                ),
+              ),
+              dropdownBuilder: (context, selectedItem) {
+                return Text(
+                  TextUtil.unescape(selectedItem?.projectName ?? ""),
+                  maxLines: 1,
+                  style: TextStyle(
+                    fontWeight: FontWeight.w600,
+                    fontSize: 16,
+                  ),
+                );
+              },
               popupProps: PopupProps.dialog(
                 showSearchBox: true,
-                showSelectedItems: false,
+                showSelectedItems: true,
                 searchFieldProps: TextFieldProps(
                   decoration: InputDecoration(
                     hintText: 'timeTrackerJourney_addTimeCard_searchProjects'.tr(),
@@ -217,29 +243,10 @@ class _TimeTrackerFilterPageViewState extends State<TimeTrackerFilterPageView> {
                   ),
                 ),
               ),
-              items: bloc.projects,
-              itemAsString: (Project project) => TextUtil.unescape(project.projectName ?? ""),
-              dropdownDecoratorProps: DropDownDecoratorProps(
-                baseStyle: const TextStyle(
-                  fontSize: 16,
-                  letterSpacing: 0,
-                  fontWeight: FontWeight.w600,
-                ),
-                dropdownSearchDecoration: InputDecoration(
-                  labelText: 'timeTrackerJourney_addTimeCard_projectName'.tr(),
-                  labelStyle: TextStyle(
-                    color: Theme.of(context).colorScheme.primary,
-                  ),
-                ),
-              ),
-              onChanged: (Project? project) async {
-                _filter.project = project;
-              },
-              selectedItem: _filter.project,
             ),
             const SizedBox(height: 16),
             Divider(
-              color: Theme.of(context).colorScheme.outline, //appCustomLightGray,
+              color: Theme.of(context).colorScheme.outline,
               thickness: 1,
             ),
             const SizedBox(height: 16),

@@ -78,8 +78,9 @@ class InsightsBloc extends Cubit<InsightsState> {
     if (result is Success<MissingHoursByDeveloperEntity>) {
       final reportList = result.data.values;
 
-      final missingHoursSum =
-          reportList.map((e) => e.missingHours).reduce((a, b) => a + b).toStringAsFixed(2);
+      final missingHoursSum = reportList.isEmpty
+          ? "0.00"
+          : reportList.map((e) => e.missingHours).reduce((a, b) => a + b).toStringAsFixed(2);
 
       return InsightsReport(
         icon: "⏱️",
@@ -99,8 +100,9 @@ class InsightsBloc extends Cubit<InsightsState> {
     if (result is Success<BillableHoursByDeveloperEntity>) {
       final reportList = result.data.values;
 
-      final billableHours =
-          reportList.map((e) => e.billableHours).reduce((a, b) => a + b).toStringAsFixed(2);
+      final billableHours = reportList.isEmpty
+          ? "0.00"
+          : reportList.map((e) => e.billableHours).reduce((a, b) => a + b).toStringAsFixed(2);
 
       return InsightsReport(
         icon: "💰️",
@@ -124,8 +126,9 @@ class InsightsBloc extends Cubit<InsightsState> {
     if (result is Success<ActiveProjectTimesheetListEntity>) {
       final reportList = result.data.values;
 
-      final loggedHours =
-          reportList.map((e) => e.project.loggedHours).reduce((a, b) => a + b).toStringAsFixed(2);
+      final loggedHours = reportList.isNotEmpty
+          ? reportList.map((e) => e.project.loggedHours).reduce((a, b) => a + b).toStringAsFixed(2)
+          : "0.00";
 
       return InsightsReport(
         icon: type == InsightsReportType.projectHours ? "📈" : "📑",
@@ -147,14 +150,17 @@ class InsightsBloc extends Cubit<InsightsState> {
     final end = IntlUtil.formatTimeReport(endDate) ?? "";
     final result = await reportRepository.getTimeSheetByActiveProjects(start, end);
     if (result is Success<ActiveProjectTimesheetListEntity>) {
-      final reportList = result.data.values;
+      final reportList = result.data.values.where((e) => !e.project.projectName.contains("Kernel"));
 
-      final loggedHours = reportList
-          .where((e) => !e.project.projectName.contains("Kernel"))
-          .map((e) =>
-              e.reports.map((e) => (e.billableHours + e.nonBillableHours)).reduce((a, b) => a + b))
-          .reduce((a, b) => a + b)
-          .toStringAsFixed(2);
+      final loggedHours = reportList.isEmpty
+          ? "0.00"
+          : reportList
+              .where((e) => !e.project.projectName.contains("Kernel"))
+              .map((e) => e.reports
+                  .map((e) => (e.billableHours + e.nonBillableHours))
+                  .reduce((a, b) => a + b))
+              .reduce((a, b) => a + b)
+              .toStringAsFixed(2);
 
       return InsightsReport(
         icon: "🔥",

@@ -81,27 +81,29 @@ class _DeepDiveReportScaffoldState extends State<_DeepDiveReportScaffold> {
                 },
               ),
               SizedBox(height: 16),
-              BlocConsumer<DeepDiveReportBloc, DeepDiveReportState>(
-                listener: (context, state) {
-                  if (state is DeepDiveReportErrorState && state.error?.isAuthError() == true) {
-                    context.navigateAndReplace(AppRoute.login);
-                  }
-                },
-                builder: (context, state) {
-                  if (state is DeepDiveReportResultState && state.reports.isNotEmpty) {
-                    return Flexible(
-                      child: SingleChildScrollView(
-                        scrollDirection: Axis.vertical,
+              Expanded(
+                child: BlocConsumer<DeepDiveReportBloc, DeepDiveReportState>(
+                  listener: (context, state) {
+                    if (state is DeepDiveReportErrorState && state.error?.isAuthError() == true) {
+                      context.navigateAndReplace(AppRoute.login);
+                    }
+                  },
+                  builder: (context, state) {
+                    if (state is DeepDiveReportResultState && state.reports.isNotEmpty) {
+                      return Flexible(
                         child: SingleChildScrollView(
-                          scrollDirection: Axis.horizontal,
-                          child: DeepDiveReportTableview(state.reports),
+                          scrollDirection: Axis.vertical,
+                          child: SingleChildScrollView(
+                            scrollDirection: Axis.horizontal,
+                            child: DeepDiveReportTableview(state.reports),
+                          ),
                         ),
-                      ),
-                    );
-                  } else {
-                    return DeepDiveReportStateView(state: state);
-                  }
-                },
+                      );
+                    } else {
+                      return DeepDiveReportStateView(state: state);
+                    }
+                  },
+                ),
               ),
             ],
           ),

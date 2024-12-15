@@ -10,19 +10,17 @@ class TimeOffRequestList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Expanded(
-      child: ListView.separated(
-        padding: const EdgeInsets.only(bottom: 72),
-        itemCount: timeOffRequestList.length,
-        itemBuilder: (BuildContext context, int index) {
-          return TimeOffRequestCard(
-            timeOffRequest: timeOffRequestList[index],
-          );
-        },
-        separatorBuilder: (context, index) {
-          return const SizedBox(height: 1);
-        },
-      ),
+    return ListView.separated(
+      padding: const EdgeInsets.only(bottom: 72),
+      itemCount: timeOffRequestList.length,
+      itemBuilder: (BuildContext context, int index) {
+        return TimeOffRequestCard(
+          timeOffRequest: timeOffRequestList[index],
+        );
+      },
+      separatorBuilder: (context, index) {
+        return const SizedBox(height: 1);
+      },
     );
   }
 }

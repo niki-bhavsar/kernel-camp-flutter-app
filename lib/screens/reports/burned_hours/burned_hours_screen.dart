@@ -81,27 +81,29 @@ class _BurnedHoursScaffoldState extends State<_BurnedHoursScaffold> {
                 },
               ),
               SizedBox(height: 16),
-              BlocConsumer<BurnedHoursBloc, BurnedHoursState>(
-                listener: (context, state) {
-                  if (state is BurnedHoursErrorState && state.error?.isAuthError() == true) {
-                    context.navigateAndReplace(AppRoute.login);
-                  }
-                },
-                builder: (context, state) {
-                  if (state is BurnedHoursResultState && state.reports.isNotEmpty) {
-                    return Flexible(
-                      child: SingleChildScrollView(
-                        scrollDirection: Axis.vertical,
+              Expanded(
+                child: BlocConsumer<BurnedHoursBloc, BurnedHoursState>(
+                  listener: (context, state) {
+                    if (state is BurnedHoursErrorState && state.error?.isAuthError() == true) {
+                      context.navigateAndReplace(AppRoute.login);
+                    }
+                  },
+                  builder: (context, state) {
+                    if (state is BurnedHoursResultState && state.reports.isNotEmpty) {
+                      return Flexible(
                         child: SingleChildScrollView(
-                          scrollDirection: Axis.horizontal,
-                          child: BurnedHoursTableview(state.reports),
+                          scrollDirection: Axis.vertical,
+                          child: SingleChildScrollView(
+                            scrollDirection: Axis.horizontal,
+                            child: BurnedHoursTableview(state.reports),
+                          ),
                         ),
-                      ),
-                    );
-                  } else {
-                    return BurnedHoursStateView(state: state);
-                  }
-                },
+                      );
+                    } else {
+                      return BurnedHoursStateView(state: state);
+                    }
+                  },
+                ),
               ),
             ],
           ),

@@ -1,10 +1,8 @@
-import 'package:get_it/get_it.dart';
 import 'package:kernel_camp/data/entity/time_off_request_list_entity.dart';
 import 'package:kernel_camp/data/entity/time_off_tracker_entity.dart';
 import 'package:kernel_camp/data/service/model/call_result.dart';
 
 import '../entity/time_off_list_entity.dart';
-import '../preference/session_pref.dart';
 import 'base_service.dart';
 
 class TimeOffService extends BaseService {
@@ -25,32 +23,36 @@ class TimeOffService extends BaseService {
   }
 
   Future<CallResult<TimeOffTrackerEntity>> addTimeOff(
+    String userId,
     String startDate,
     String endDate,
     int hours,
     bool isFullDay,
-    int selectedTLHOd,
+    String selectedTLHOd,
     String details,
     String leaveType,
-    String? documentFile,
+    String? filePath,
   ) {
     final uri = toApiUri("apiv2/timeoff/addTimeOff");
-
-    final sessionPref = GetIt.instance.get<SessionPref>();
     final Map<String, dynamic> params = {
       "start_date": startDate,
       "end_date": endDate,
       "hours": hours,
       "full_day": isFullDay,
-      "tl_hod": selectedTLHOd,
       "details": details,
-      "user_id": int.parse(sessionPref.getUserId()),
+      "user_id": userId,
       "leave_type": leaveType,
     };
 
+    if (selectedTLHOd.isNotEmpty) {
+      params["tl_hod"] = selectedTLHOd;
+    } else {
+      params["fa_entry"] = 1;
+    }
+
     final Map<String, String> files = {};
-    if (documentFile != null && documentFile.isNotEmpty) {
-      files["document_file"] = documentFile;
+    if (filePath != null && filePath.isNotEmpty) {
+      files["document_file"] = filePath;
     }
 
     return safeMultipartApiCall(

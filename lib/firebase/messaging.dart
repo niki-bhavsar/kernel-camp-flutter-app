@@ -20,6 +20,10 @@ class Messaging {
   static const newAlbumNotification = 'NEW_ALBUM_NOTIFICATION';
   static const appUpdateNotification = 'APP_UPDATE_NOTIFICATION';
   static const missingTimeCardNotification = 'MISSING_TIME_CARD_NOTIFICATION';
+  static const timeOffRequestNotification = 'TIME_OFF_REQUEST_NOTIFICATION';
+  static const timeOffApproveNotification = 'TIME_OFF_APPROVE_NOTIFICATION';
+  static const timeOffCancelNotification = 'TIME_OFF_CANCEL_NOTIFICATION';
+  static const timeOffDeclineNotification = 'TIME_OFF_DECLINE_NOTIFICATION';
 
   setup() async {
     // FirebaseMessaging.onMessage.listen(_handleMessage);

@@ -229,7 +229,7 @@ class BaseService {
     } else if (statusCode == 200) {
       final baseEntity = baseEntityFromJson(response?.data);
       if (!baseEntity.isSuccess) {
-        throw HttpException(
+        return HttpException(
           cause: baseEntity.message.replaceAll("\\n", "\n"),
           code: statusCode,
           entity: baseEntity,

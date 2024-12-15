@@ -90,9 +90,17 @@ class ManageTimeCardBloc extends Bloc<ManageTimeCardEvent, ManageTimeCardState> 
     FetchTaskEvent event,
     Emitter<ManageTimeCardState> emit,
   ) async {
+    await Future.delayed(Duration(milliseconds: 500));
+
     emit(ManageTimeCardLoadingState());
     final result = await timeCardRepository.getProjectTask(event.projectId);
-    if (result is Success<TaskListEntity>) {
+    if (result is Failure<TaskListEntity>) {
+      final error = ManageTimeCardErrorState(
+        message: result.message,
+        error: result.error,
+      );
+      emit(error);
+    } else if (result is Success<TaskListEntity>) {
       tasks.clear();
       tasks.addAll(result.data.taskList.toList());
 

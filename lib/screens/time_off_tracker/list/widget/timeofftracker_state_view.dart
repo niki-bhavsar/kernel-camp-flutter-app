@@ -34,12 +34,9 @@ class TimeOffTrackerStateView extends StatelessWidget {
     }
 
     return StateView(
-        icon: Assets.icFailure,
-        title: 'timeOffJourney_timeOffScreen_title'.tr(),
-        message: 'timeOffJourney_timeOffScreen_noData'.tr(),
-        action: 'action_try_again'.tr(),
-        onAction: () {
-          context.read<TimeOffTrackerBloc>().add(TimeOffTrackerFetchEvent());
-        });
+      icon: Assets.icNoData,
+      title: 'timeOffJourney_timeOffScreen_title'.tr(),
+      message: 'timeOffJourney_timeOffScreen_noData'.tr(),
+    );
   }
 }

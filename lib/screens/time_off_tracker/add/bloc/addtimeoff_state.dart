@@ -12,6 +12,6 @@ class AddTimeOffErrorState extends AddTimeOffState {
 
   AddTimeOffErrorState({
     required this.error,
-    required this.isAuthError,
+    this.isAuthError = false,
   });
 }

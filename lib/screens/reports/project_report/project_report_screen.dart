@@ -80,27 +80,29 @@ class _ProjectReportScaffold extends StatelessWidget {
               },
             ),
             SizedBox(height: 16),
-            BlocConsumer<ProjectReportBloc, ProjectReportState>(
-              listener: (context, state) {
-                if (state is ProjectReportErrorState && state.error?.isAuthError() == true) {
-                  context.navigateAndReplace(AppRoute.login);
-                }
-              },
-              builder: (context, state) {
-                if (state is ProjectReportResultState && state.reports.isNotEmpty) {
-                  return Flexible(
-                    child: SingleChildScrollView(
-                      scrollDirection: Axis.vertical,
+            Expanded(
+              child: BlocConsumer<ProjectReportBloc, ProjectReportState>(
+                listener: (context, state) {
+                  if (state is ProjectReportErrorState && state.error?.isAuthError() == true) {
+                    context.navigateAndReplace(AppRoute.login);
+                  }
+                },
+                builder: (context, state) {
+                  if (state is ProjectReportResultState && state.reports.isNotEmpty) {
+                    return Flexible(
                       child: SingleChildScrollView(
-                        scrollDirection: Axis.horizontal,
-                        child: ProjectReportTableview(state.reports),
+                        scrollDirection: Axis.vertical,
+                        child: SingleChildScrollView(
+                          scrollDirection: Axis.horizontal,
+                          child: ProjectReportTableview(state.reports),
+                        ),
                       ),
-                    ),
-                  );
-                } else {
-                  return ProjectReportStateView(state: state);
-                }
-              },
+                    );
+                  } else {
+                    return ProjectReportStateView(state: state);
+                  }
+                },
+              ),
             ),
           ],
         ),

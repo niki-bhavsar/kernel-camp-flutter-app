@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:kernel_camp/app/routes.dart';
 import 'package:kernel_camp/data/repository/report_repository.dart';
 import 'package:kernel_camp/firebase/analytics.dart';
@@ -78,17 +79,12 @@ class _InsightsScaffold extends StatelessWidget {
         },
         builder: (context, state) {
           if (state is InsightsResultState && state.reports.isNotEmpty) {
-            return GridView.builder(
-              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                childAspectRatio: 6 / 4,
-                crossAxisCount: getCrossAxisCount(context),
-                crossAxisSpacing: 16,
-                mainAxisSpacing: 16,
-              ),
+            return AlignedGridView.count(
+              crossAxisCount: getCrossAxisCount(context),
+              mainAxisSpacing: 16.0,
+              crossAxisSpacing: 16.0,
               itemCount: state.reports.length,
-              shrinkWrap: true,
               padding: EdgeInsets.symmetric(horizontal: 16),
-              physics: const NeverScrollableScrollPhysics(),
               itemBuilder: (context, index) {
                 final color = list[index];
                 var report = state.reports[index];

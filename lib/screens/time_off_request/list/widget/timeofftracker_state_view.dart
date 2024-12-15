@@ -35,12 +35,9 @@ class TimeOffRequestStateView extends StatelessWidget {
     }
 
     return StateView(
-        icon: Assets.icFailure,
-        title: 'timeOffRequestJourney_timeOffRequestScreen_title'.tr(),
-        message: 'timeOffRequestJourney_timeOffRequestScreen_noData'.tr(),
-        action: 'action_try_again'.tr(),
-        onAction: () {
-          context.read<TimeOffRequestBloc>().add(TimeOffRequestFetchEvent());
-        });
+      icon: Assets.icNoData,
+      title: 'timeOffRequestJourney_timeOffRequestScreen_title'.tr(),
+      message: 'timeOffRequestJourney_timeOffRequestScreen_noData'.tr(),
+    );
   }
 }

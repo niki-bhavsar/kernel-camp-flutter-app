@@ -50,10 +50,8 @@ class _TimeOffRequestScaffold extends StatelessWidget {
         },
         builder: (context, state) {
           if (state is TimeOffRequestResultState && state.timeOffRequests.isNotEmpty) {
-            return Expanded(
-              child: TimeOffRequestList(
-                timeOffRequestList: state.timeOffRequests,
-              ),
+            return TimeOffRequestList(
+              timeOffRequestList: state.timeOffRequests,
             );
           } else {
             return TimeOffRequestStateView(state: state);
