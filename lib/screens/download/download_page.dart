@@ -1,11 +1,9 @@
-import 'dart:math';
-
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:kernel_camp/app/app_constant.dart';
 import 'package:kernel_camp/app/routes.dart';
 import 'package:kernel_camp/theme/assets.dart';
+import 'package:kernel_camp/theme/typography.dart';
 import 'package:kernel_camp/util/url_launcher_util.dart';
 
 import 'widget/download_card.dart';
@@ -16,8 +14,6 @@ class DownloadPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var size = MediaQuery.of(context).size;
-    var height = min(size.height, size.width);
     return Stack(
       children: [
         Container(
@@ -25,18 +21,12 @@ class DownloadPage extends StatelessWidget {
           height: double.infinity,
           color: Theme.of(context).colorScheme.surface,
         ),
-        Transform.translate(
-          //offset: Offset(0, 0),
-          offset: Offset(-height / 3, -height / 3),
-          child: Container(
-            width: height,
-            height: height,
-            decoration: BoxDecoration(
-              color: Theme.of(context).colorScheme.primaryContainer,
-              borderRadius: BorderRadius.all(
-                Radius.circular(height / 2),
-              ),
-            ),
+        SizedBox(
+          width: double.infinity,
+          height: double.infinity,
+          child: Image.asset(
+            Assets.imgDownloadBackground,
+            fit: BoxFit.cover,
           ),
         ),
         _DownloadScaffold(),
@@ -54,10 +44,9 @@ class _DownloadScaffold extends StatelessWidget {
       backgroundColor: Colors.transparent,
       appBar: AppBar(
         forceMaterialTransparency: true,
-        title: SvgPicture.asset(
-          Assets.appLogoRectangle,
-          width: 48,
-          height: 48,
+        title: Image.asset(
+          Assets.appLogoRectangle2,
+          width: 144,
         ),
         toolbarHeight: 96,
         actions: [
@@ -81,7 +70,20 @@ class _DownloadScaffold extends StatelessWidget {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  SizedBox(height: 48),
+                  FittedBox(
+                    fit: BoxFit.fitWidth,
+                    child: Text(
+                      'app_name'.tr(),
+                      style: Theme.of(context).textTheme.displayLarge?.copyWith(
+                            fontSize: 72,
+                            color: Theme.of(context).colorScheme.primary,
+                            fontFamily: AppTypography.baskerVilleFont,
+                            fontWeight: FontWeight.w600,
+                          ),
+                      maxLines: 2,
+                    ),
+                  ),
+                  SizedBox(height: 24),
                   FittedBox(
                     fit: BoxFit.fitWidth,
                     child: Text(

@@ -10,6 +10,7 @@ import 'package:kernel_camp/widget/scaffold_body.dart';
 
 import '../../../data/repository/report_repository.dart';
 import '../../../firebase/analytics.dart';
+import '../common/responsive_data_column.dart';
 import 'bloc/deep_dive_report_state.dart';
 import 'deep_dive_report_bloc.dart';
 import 'widget/deep_dive_report_table.dart';
@@ -90,14 +91,8 @@ class _DeepDiveReportScaffoldState extends State<_DeepDiveReportScaffold> {
                   },
                   builder: (context, state) {
                     if (state is DeepDiveReportResultState && state.reports.isNotEmpty) {
-                      return Flexible(
-                        child: SingleChildScrollView(
-                          scrollDirection: Axis.vertical,
-                          child: SingleChildScrollView(
-                            scrollDirection: Axis.horizontal,
-                            child: DeepDiveReportTableview(state.reports),
-                          ),
-                        ),
+                      return ResponsiveDataColumn(
+                        child: DeepDiveReportTableview(state.reports),
                       );
                     } else {
                       return DeepDiveReportStateView(state: state);

@@ -2,6 +2,7 @@ class Assets {
   static const String _baseImagePath = 'assets/images';
   static const String appLogoSquare = '$_baseImagePath/ic_app_logo_square.svg';
   static const String appLogoRectangle = '$_baseImagePath/ic_app_logo_rectangle.svg';
+  static const String appLogoRectangle2 = '$_baseImagePath/ic_app_logo_rectangle.png';
   static const String icBeachAccess = '$_baseImagePath/ic_beach_access.svg';
   static const String icBookmark = '$_baseImagePath/ic_bookmark.svg';
   static const String icCake = '$_baseImagePath/ic_cake.svg';
@@ -56,6 +57,7 @@ class Assets {
   static const String imgBackgroundDark = '$_baseImagePath/img_background_dark.png';
   static const String icDownloadAppStore = '$_baseImagePath/ic_download_appstore.svg';
   static const String icDownloadPlayStore = '$_baseImagePath/ic_download_playstore.svg';
+  static const String imgDownloadBackground = '$_baseImagePath/img_download_background.png';
 
   static const String _baseLottiePath = 'assets/lottie';
   static const String animBalloons = '$_baseLottiePath/ballons.json';

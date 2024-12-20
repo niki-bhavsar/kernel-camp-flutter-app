@@ -32,8 +32,8 @@
   "loginScreen_loginForm_errorInvalidCredential":"The email or password you entered is incorrect.",
 
   "downloadScreen_title":"Kernel's Team Collaboration Software",
-  "downloadScreen_subtitle":"Kernel Camp simplifies workforce management with tools for time cards, leave requests, events, policies, reports, and push notifications for birthdays, anniversaries, and more",
-  "downloadScreen_tagline":"Your daily companion for effortless work management!",
+  "downloadScreen_subtitle":"Kernel Camp is a versatile workforce management tool designed for on-the-go use, offering features such as time cards, leave requests, events, policies, reports, push notifications, celebrations, and much more.",
+  "downloadScreen_tagline":"Your daily companion, built for enhanced productivity!",
   "downloadScreen_button_labelLogin":"Login",
 
   "notificationScreen_title":"Notifications",

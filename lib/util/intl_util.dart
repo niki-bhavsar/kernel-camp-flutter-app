@@ -77,8 +77,9 @@ class IntlUtil {
   }
 
   static int? getAge(DateTime? birthDate) {
+    if (birthDate == null) return 0;
     DateTime now = DateTime.now();
-    int age = (now.year - birthDate!.year);
+    int age = (now.year - birthDate.year);
     return age;
   }
 

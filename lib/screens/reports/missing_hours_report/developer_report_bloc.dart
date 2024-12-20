@@ -31,8 +31,11 @@ class DeveloperReportBloc extends Cubit<DeveloperReportState> {
       emit(error);
     } else if (result is Success<MissingHoursByDeveloperEntity>) {
       final reportList = result.data.values.toList();
-      reportList.sort((a, b) => a.empName.compareTo(b.empName));
-      emit(DeveloperReportResultState(reports: reportList));
+      final newList = reportList.where((e) {
+        return e.empRole != "25";
+      }).toList(growable: true);
+      newList.sort((a, b) => a.empName.compareTo(b.empName));
+      emit(DeveloperReportResultState(reports: newList));
     }
   }
 }

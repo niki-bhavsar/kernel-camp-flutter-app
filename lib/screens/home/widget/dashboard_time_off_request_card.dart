@@ -1,8 +1,12 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:kernel_camp/app/routes.dart';
 import 'package:kernel_camp/theme/assets.dart';
+
+import '../bloc/home_event.dart';
+import '../home_bloc.dart';
 
 class DashboardTimeOffRequestCard extends StatelessWidget {
   final int requestCount;
@@ -15,8 +19,11 @@ class DashboardTimeOffRequestCard extends StatelessWidget {
       margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
       clipBehavior: Clip.hardEdge,
       child: InkWell(
-        onTap: () {
-          context.navigateAndPush(AppRoute.timeOffRequest);
+        onTap: () async {
+          await context.navigateAndPush(AppRoute.timeOffRequest);
+          if (context.mounted) {
+            context.read<HomeBloc>().add(HomeFetchDashboardDataEvent());
+          }
         },
         child: Padding(
           padding: const EdgeInsets.all(16),

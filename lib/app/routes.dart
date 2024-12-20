@@ -18,7 +18,6 @@ import 'package:kernel_camp/screens/profile/personal_preference/manage_personal_
 import 'package:kernel_camp/screens/profile/profile_edit/profile_edit_page.dart';
 import 'package:kernel_camp/screens/profile/user_profile/profile_page.dart';
 import 'package:kernel_camp/screens/splash/splash_screen.dart';
-import 'package:kernel_camp/screens/time_off_request/details/timeoff_details_page.dart';
 import 'package:kernel_camp/screens/time_off_request/list/timeoffrequest_page.dart';
 import 'package:kernel_camp/screens/time_off_tracker/list/timeofftracker_page.dart';
 import 'package:kernel_camp/screens/time_tracker/list/time_tracker_page.dart';
@@ -33,7 +32,7 @@ enum AppRoute {
   timeTracker(route: "time-card"),
   timeOffTracker(route: "time-off"),
   timeOffRequest(route: "time-off/request"),
-  timeOffDetails(route: "time-off/details"),
+  timeOffRequestDetails(route: "time-off/request/details"),
   calendar(route: "calendar"),
   notification(route: "notification"),
   manageProfile(route: "manage-profile"),
@@ -109,11 +108,11 @@ class AppRouter {
       path: AppRoute.timeOffRequest.route,
       builder: (context, state) => TimeOffRequestPage(),
     ),
-    GoRoute(
-      name: AppRoute.timeOffDetails.route,
-      path: AppRoute.timeOffDetails.route,
-      builder: (context, state) => TimeOffDetailsPage(),
-    ),
+    /*GoRoute(
+      name: AppRoute.timeOffRequestDetails.route,
+      path: AppRoute.timeOffRequestDetails.route,
+      builder: (context, state) => TimeOffRequestDetailsPage(),
+    ),*/
     GoRoute(
       name: AppRoute.calendar.route,
       path: AppRoute.calendar.route,

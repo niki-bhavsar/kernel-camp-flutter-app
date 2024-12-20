@@ -1,7 +1,7 @@
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
 import 'package:kernel_camp/data/entity/model/workflow.dart';
+import 'package:kernel_camp/extension/collections_extension.dart';
 import 'package:kernel_camp/util/intl_util.dart';
 
 TimeOff timeOffFromJson(String str) => TimeOff.fromJson(json.decode(str));
@@ -12,7 +12,7 @@ class TimeOff {
   final String? documentFile;
   final String? empId;
   final DateTime? endDate;
-  final double? hours;
+  final double hours;
   final int? leaveDay;
   final String? leaveType;
   final String? officeLocation;
@@ -45,43 +45,13 @@ class TimeOff {
     required this.workflow,
   });
 
-  String leaveTypeString() {
-    String leaveFullType = "";
-    if (leaveType == "CL") {
-      leaveFullType = "Casual Leave";
-    } else if (leaveType == "SL") {
-      leaveFullType = "Sick Leave";
-    } else if (leaveType == "PL") {
-      leaveFullType = "Paid Leave";
-    } else if (leaveType == "ML") {
-      leaveFullType = "Maternity";
-    }
-    return leaveFullType;
-  }
-
-  Color statusColor() {
-    Color statusColor;
-    if (status == "Approved") {
-      statusColor = Colors.green[400]!; //appCustomGreenColor;
-    } else if (status == "Rejected") {
-      statusColor = Colors.red[400]!; //appCustomRedColor;
-    } else if (status == "Cancelled") {
-      statusColor = Colors.grey[400]!; //appCustomLightGray;
-    } else if (status == "Pending") {
-      statusColor = Colors.yellow[800]!; //appCustomYellowColor;
-    } else {
-      statusColor = Colors.grey[400]!; //appCustomGrayColor;
-    }
-    return statusColor;
-  }
-
   factory TimeOff.fromJson(Map<String, dynamic> json) => TimeOff(
       cancelRequest: json["cancel_request"],
       details: json["details"],
       documentFile: json["document_file"],
       empId: json["emp_id"],
       endDate: IntlUtil.parseWorkAnniversary(json["end_date"]),
-      hours: json["hours"] == null ? 0.0 : double.parse(json["hours"]),
+      hours: json.parseDouble("hours"),
       leaveDay: json["leave_day"],
       leaveType: json["leave_type"],
       officeLocation: json["office_location"],

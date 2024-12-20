@@ -1,6 +1,8 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:kernel_camp/data/entity/model/time_off.dart';
+import 'package:kernel_camp/theme/assets.dart';
+import 'package:kernel_camp/widget/state_view.dart';
 
 import 'timeoff_tracker_card.dart';
 
@@ -15,6 +17,15 @@ class TimeOffTrackerList extends StatelessWidget {
     timeOffList?.sort((a, b) {
       return b.endDate?.compareTo(a.endDate ?? DateTime.now()) ?? 0;
     });
+
+    if (timeOffList?.isEmpty == true) {
+      return StateView(
+        icon: Assets.icNoData,
+        title: 'timeOffJourney_timeOffScreen_title'.tr(),
+        message: 'timeOffJourney_timeOffScreen_noData'.tr(),
+      );
+    }
+
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: <Widget>[

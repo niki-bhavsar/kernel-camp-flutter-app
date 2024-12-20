@@ -1,3 +1,5 @@
+import 'package:kernel_camp/data/entity/model/base_entity.dart';
+import 'package:kernel_camp/data/entity/model/manager.dart';
 import 'package:kernel_camp/data/entity/time_off_request_list_entity.dart';
 import 'package:kernel_camp/data/entity/time_off_tracker_entity.dart';
 import 'package:kernel_camp/data/service/model/call_result.dart';
@@ -19,6 +21,20 @@ class TimeOffService extends BaseService {
     return safeGetApiCall<TimeOffListEntity>(
       uri: uri,
       jsonParser: timeOffListEntityFromJson,
+    );
+  }
+
+  Future<CallResult<ManagerEntity>> getManager(String userId) {
+    final uri = toApiUri(
+      "api/dev/getManagers",
+      params: {
+        "user_id": userId,
+      },
+    );
+
+    return safeGetApiCall<ManagerEntity>(
+      uri: uri,
+      jsonParser: managerEntityFromJson,
     );
   }
 
@@ -77,6 +93,32 @@ class TimeOffService extends BaseService {
     return safeGetApiCall<TimeOffRequestListEntity>(
       uri: uri,
       jsonParser: timeOffRequestListEntityFromJson,
+    );
+  }
+
+  Future<CallResult<BaseEntity>> approveDenyTimeOffRequest({
+    required String? tlHodId,
+    required String requestAction,
+    required String requestId,
+    required String details,
+    required String requestedUserId,
+  }) {
+    final uri = toApiUri("apiv2/timeoff/approveDenyTimeOffRequest");
+    final Map<String, dynamic> params = {
+      "request_action": requestAction,
+      "request_id": requestId,
+      "details": details,
+      "requsted_user_id": requestedUserId,
+    };
+
+    if (tlHodId != null) {
+      params["tl_hod"] = tlHodId;
+    }
+
+    return safePostApiCall(
+      uri: uri,
+      params: params,
+      jsonParser: baseEntityFromJson,
     );
   }
 }

@@ -66,7 +66,7 @@ class TimeOffTrackerBloc extends Bloc<TimeOffTrackerEvent, TimeOffTrackerState> 
       if (event.filter["type"] == "Full Day") {
         newFilteredList = newFilteredList?.where((timeOff) => timeOff.hours == 8).toList();
       } else {
-        newFilteredList = newFilteredList?.where((timeOff) => timeOff.hours! < 8).toList();
+        newFilteredList = newFilteredList?.where((timeOff) => timeOff.hours < 8).toList();
       }
     }
     if (kDebugMode) {

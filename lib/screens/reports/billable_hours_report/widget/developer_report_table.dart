@@ -116,7 +116,7 @@ class _DeveloperReportTableviewState extends State<DeveloperReportTableview> {
         taskWidgets.add(
           TextButton(
             child: Text(
-              "${task.taskNo}: ${task.taskName}",
+              task.taskNo,
               maxLines: 1,
             ),
             onPressed: () {
@@ -127,8 +127,7 @@ class _DeveloperReportTableviewState extends State<DeveloperReportTableview> {
         );
       }
 
-      cells.add(DataCell(Column(
-        mainAxisAlignment: MainAxisAlignment.center,
+      cells.add(DataCell(Wrap(
         children: taskWidgets,
       )));
 

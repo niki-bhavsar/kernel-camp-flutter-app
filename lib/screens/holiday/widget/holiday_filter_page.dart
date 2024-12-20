@@ -19,7 +19,6 @@ Map<String, String> locationMap = {
   '1': 'holidayJourney_holiday_filter_nashville'.tr(),
   '2': 'holidayJourney_holiday_filter_baroda'.tr()
 };
-List<String> yearArray = List.generate(4, (i) => (DateTime.now().year - i).toString());
 
 String getLocationName(String id) {
   return locationMap[id] ?? "";
@@ -30,8 +29,16 @@ String getLocationId(String location) {
 }
 
 class _HolidayFilterPageState extends State<HolidayFilterPage> {
+  List<String> getHolidayYears() {
+    DateTime dateTime = DateTime.now();
+    bool isDecember = dateTime.month == 12;
+    int year = dateTime.year + (isDecember ? 1 : 0);
+    return List.generate(4, (i) => (year - i).toString());
+  }
+
   @override
   Widget build(BuildContext context) {
+    final yearArray = getHolidayYears();
     final locationArray = locationMap.values.toList();
     return Column(mainAxisSize: MainAxisSize.min, children: <Widget>[
       Container(

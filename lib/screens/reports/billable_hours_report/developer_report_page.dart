@@ -9,6 +9,7 @@ import 'package:kernel_camp/firebase/analytics.dart';
 import 'package:kernel_camp/widget/scaffold_body.dart';
 
 import '../common/date_range_picker.dart';
+import '../common/responsive_data_column.dart';
 import 'bloc/developer_report_state.dart';
 import 'developer_report_bloc.dart';
 import 'widget/developer_report_state_view.dart';
@@ -80,14 +81,8 @@ class _DeveloperReportScaffold extends StatelessWidget {
                 },
                 builder: (context, state) {
                   if (state is DeveloperReportResultState && state.reports.isNotEmpty) {
-                    return Flexible(
-                      child: SingleChildScrollView(
-                        scrollDirection: Axis.vertical,
-                        child: SingleChildScrollView(
-                          scrollDirection: Axis.horizontal,
-                          child: DeveloperReportTableview(state.reports),
-                        ),
-                      ),
+                    return ResponsiveDataColumn(
+                      child: DeveloperReportTableview(state.reports),
                     );
                   } else {
                     return DeveloperReportStateView(state: state);

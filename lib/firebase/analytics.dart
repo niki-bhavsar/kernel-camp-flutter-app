@@ -69,6 +69,7 @@ enum AnalyticsScreen {
   timeOffFilter("TimeOff Filter", "TimeOffFilterScreen"),
   addTimeOff("Add TimeOff", "TimeOffAddScreen"),
   timeOffRequest("TimeOff Request", "TimeOffRequestScreen"),
+  timeOffRequestDetail("TimeOff Request Detail", "TimeOffRequestDetailsScreen"),
 
   // Articles
   articles("Articles", "ArticleScreen"),

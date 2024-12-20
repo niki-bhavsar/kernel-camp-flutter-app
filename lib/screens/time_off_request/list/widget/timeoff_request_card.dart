@@ -1,11 +1,20 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:kernel_camp/data/entity/model/time_off_request.dart';
+import 'package:kernel_camp/screens/time_off_request/details/time_off_request_details_page.dart';
+import 'package:kernel_camp/screens/time_off_tracker/list/widget/time_off_leave_helper.dart';
 import 'package:kernel_camp/util/intl_util.dart';
 
-class TimeOffRequestCard extends StatelessWidget {
-  final TimeOffRequest? timeOffRequest;
+import '../bloc/timeoffrequest_event.dart';
+import '../timeoffrequest_bloc.dart';
 
-  const TimeOffRequestCard({super.key, required this.timeOffRequest});
+class TimeOffRequestCard extends StatelessWidget {
+  final TimeOffRequest timeOffRequest;
+
+  const TimeOffRequestCard({
+    super.key,
+    required this.timeOffRequest,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -15,7 +24,7 @@ class TimeOffRequestCard extends StatelessWidget {
         visualDensity: const VisualDensity(vertical: 3),
         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
         title: Text(
-          timeOffRequest?.userName ?? "",
+          timeOffRequest.userName ?? "",
           style: Theme.of(context).textTheme.labelMedium?.copyWith(
                 fontWeight: FontWeight.w600,
                 color: Theme.of(context).colorScheme.shadow,
@@ -26,9 +35,10 @@ class TimeOffRequestCard extends StatelessWidget {
           children: [
             Row(children: <Widget>[
               Text(
-                (timeOffRequest?.leaveDay ?? 0) > 1
-                    ? "${timeOffRequest?.leaveDay} days"
-                    : "${timeOffRequest?.hours} Hours",
+                TimeOffLeaveHelper.leaveDayString(
+                  timeOffRequest.leaveDay,
+                  timeOffRequest.hours,
+                ),
                 style: Theme.of(context).textTheme.labelSmall?.copyWith(
                       fontWeight: FontWeight.w500,
                       color: Theme.of(context).colorScheme.shadow,
@@ -42,7 +52,7 @@ class TimeOffRequestCard extends StatelessWidget {
                 ),
               ),
               Text(
-                timeOffRequest?.leaveTypeString() ?? "",
+                TimeOffLeaveHelper.leaveTypeString(timeOffRequest.leaveType),
                 style: Theme.of(context).textTheme.labelSmall?.copyWith(
                       fontWeight: FontWeight.w500,
                       color: Theme.of(context).colorScheme.outline,
@@ -58,11 +68,11 @@ class TimeOffRequestCard extends StatelessWidget {
                     color: Theme.of(context).colorScheme.surface,
                     width: 1,
                   ),
-                  color: timeOffRequest?.statusColor(),
+                  color: TimeOffLeaveHelper.leaveStatusColor(timeOffRequest.status),
                   borderRadius: BorderRadius.circular(100),
                 ),
                 child: Text(
-                  timeOffRequest?.status ?? "",
+                  timeOffRequest.status ?? "",
                   style: Theme.of(context).textTheme.labelSmall?.copyWith(
                         fontWeight: FontWeight.w500,
                         color: Theme.of(context).colorScheme.surface,
@@ -73,7 +83,7 @@ class TimeOffRequestCard extends StatelessWidget {
             Text(
               overflow: TextOverflow.ellipsis,
               maxLines: 3,
-              timeOffRequest?.details ?? "",
+              timeOffRequest.details ?? "",
               style: Theme.of(context).textTheme.labelMedium?.copyWith(
                     fontWeight: FontWeight.w400,
                     color: Theme.of(context).colorScheme.shadow,
@@ -94,7 +104,7 @@ class TimeOffRequestCard extends StatelessWidget {
                     alignment: Alignment.center,
                     color: Theme.of(context).colorScheme.secondary,
                     child: Text(
-                      "${IntlUtil.getMonth(timeOffRequest?.startDate)}",
+                      "${IntlUtil.getMonth(timeOffRequest.startDate)}",
                       textAlign: TextAlign.center,
                       style: Theme.of(context).textTheme.labelMedium?.copyWith(
                             fontWeight: FontWeight.w600,
@@ -106,7 +116,7 @@ class TimeOffRequestCard extends StatelessWidget {
                 const SizedBox(height: 2),
                 Expanded(
                   child: Text(
-                    "${timeOffRequest?.startDate.day}",
+                    "${timeOffRequest.startDate.day}",
                     textAlign: TextAlign.center,
                     style: Theme.of(context).textTheme.titleMedium?.copyWith(
                           fontWeight: FontWeight.w600,
@@ -118,8 +128,16 @@ class TimeOffRequestCard extends StatelessWidget {
             ),
           ),
         ),
-        onTap: () {
-          // context.navigateAndPush(AppRoute.timeOffDetails);
+        onTap: () async {
+          final result = await Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => TimeOffRequestDetailsPage(timeOffRequest: timeOffRequest),
+            ),
+          );
+          if (result != null && context.mounted) {
+            context.read<TimeOffRequestBloc>().add(TimeOffRequestFetchEvent());
+          }
         },
       ),
     );

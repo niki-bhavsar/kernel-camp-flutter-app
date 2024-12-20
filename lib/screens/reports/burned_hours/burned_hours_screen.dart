@@ -9,6 +9,7 @@ import 'package:kernel_camp/firebase/analytics.dart';
 import 'package:kernel_camp/screens/reports/burned_hours/burned_hours_bloc.dart';
 import 'package:kernel_camp/screens/reports/burned_hours/widget/burned_hours_table.dart';
 import 'package:kernel_camp/screens/reports/common/date_range_picker.dart';
+import 'package:kernel_camp/screens/reports/common/responsive_data_column.dart';
 import 'package:kernel_camp/widget/scaffold_body.dart';
 
 import 'bloc/burned_hours_state.dart';
@@ -90,14 +91,8 @@ class _BurnedHoursScaffoldState extends State<_BurnedHoursScaffold> {
                   },
                   builder: (context, state) {
                     if (state is BurnedHoursResultState && state.reports.isNotEmpty) {
-                      return Flexible(
-                        child: SingleChildScrollView(
-                          scrollDirection: Axis.vertical,
-                          child: SingleChildScrollView(
-                            scrollDirection: Axis.horizontal,
-                            child: BurnedHoursTableview(state.reports),
-                          ),
-                        ),
+                      return ResponsiveDataColumn(
+                        child: BurnedHoursTableview(state.reports),
                       );
                     } else {
                       return BurnedHoursStateView(state: state);

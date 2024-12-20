@@ -6,6 +6,7 @@ import 'package:kernel_camp/app/routes.dart';
 import 'package:kernel_camp/data/entity/model/active_project.dart';
 import 'package:kernel_camp/firebase/analytics.dart';
 import 'package:kernel_camp/screens/reports/common/date_range_picker.dart';
+import 'package:kernel_camp/screens/reports/common/responsive_data_column.dart';
 import 'package:kernel_camp/widget/scaffold_body.dart';
 
 import '../../../data/repository/report_repository.dart';
@@ -89,14 +90,8 @@ class _ProjectReportScaffold extends StatelessWidget {
                 },
                 builder: (context, state) {
                   if (state is ProjectReportResultState && state.reports.isNotEmpty) {
-                    return Flexible(
-                      child: SingleChildScrollView(
-                        scrollDirection: Axis.vertical,
-                        child: SingleChildScrollView(
-                          scrollDirection: Axis.horizontal,
-                          child: ProjectReportTableview(state.reports),
-                        ),
-                      ),
+                    return ResponsiveDataColumn(
+                      child: ProjectReportTableview(state.reports),
                     );
                   } else {
                     return ProjectReportStateView(state: state);

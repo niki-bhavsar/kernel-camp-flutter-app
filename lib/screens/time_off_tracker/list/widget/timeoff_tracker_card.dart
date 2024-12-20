@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../data/entity/model/time_off.dart';
 import '../../../../util/intl_util.dart';
+import 'time_off_leave_helper.dart';
 
 class TimeOffTrackerCard extends StatelessWidget {
   final TimeOff? timeOff;
@@ -18,9 +19,10 @@ class TimeOffTrackerCard extends StatelessWidget {
         title: Row(
           children: <Widget>[
             Text(
-              (timeOff?.leaveDay ?? 0) > 1
-                  ? "${timeOff?.leaveDay} days"
-                  : "${timeOff?.hours} Hours",
+              TimeOffLeaveHelper.leaveDayString(
+                timeOff?.leaveDay,
+                timeOff?.hours ?? 0,
+              ),
               style: Theme.of(context).textTheme.labelSmall?.copyWith(
                     fontWeight: FontWeight.w500,
                     color: Theme.of(context).colorScheme.shadow,
@@ -34,7 +36,7 @@ class TimeOffTrackerCard extends StatelessWidget {
               ),
             ),
             Text(
-              timeOff?.leaveTypeString() ?? "",
+              TimeOffLeaveHelper.leaveTypeString(timeOff?.leaveType),
               style: Theme.of(context).textTheme.labelSmall?.copyWith(
                     fontWeight: FontWeight.w500,
                     color: Theme.of(context).colorScheme.outline,
@@ -50,7 +52,7 @@ class TimeOffTrackerCard extends StatelessWidget {
                   color: Theme.of(context).colorScheme.surface,
                   width: 1,
                 ),
-                color: timeOff?.statusColor(),
+                color: TimeOffLeaveHelper.leaveStatusColor(timeOff?.status),
                 borderRadius: BorderRadius.circular(100),
               ),
               child: Text(

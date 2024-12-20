@@ -81,7 +81,7 @@ class _HomeMenuScreenState extends State<HomeMenuScreen> {
           selectedIcon: const _NavigationIcon(icon: SvgIcons.personFilled),
           label: 'dashboardJourney_tabEmployee_title'.tr(),
         ),
-        if (context.read<SessionPref>().isAdmin())
+        if (context.read<SessionPref>().isManager())
           NavigationDestination(
             icon: const _NavigationIcon(icon: SvgIcons.monitoring),
             selectedIcon: const _NavigationIcon(icon: SvgIcons.monitoring),
@@ -104,7 +104,7 @@ class _HomeMenuScreenState extends State<HomeMenuScreen> {
   }
 
   Widget _selectedPage() {
-    bool admin = context.read<SessionPref>().isAdmin();
+    bool admin = context.read<SessionPref>().isManager();
 
     if (_selectedTab == 1) {
       return const EmployeePage();

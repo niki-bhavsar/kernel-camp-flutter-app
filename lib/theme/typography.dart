@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 class AppTypography {
   static const String defaultFont = "GoogleSans";
+  static const String baskerVilleFont = "BaskerVille";
 
   static TextTheme textTheme = TextTheme(
     displayLarge: TextStyle(

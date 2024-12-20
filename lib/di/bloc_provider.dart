@@ -70,6 +70,7 @@ class AppBlocProvider extends StatelessWidget {
         RepositoryProvider<TimeOffRepository>(
           create: (context) => TimeOffRepositoryImpl(
             timeOffService: TimeOffService(),
+            sessionPref: context.read<SessionPref>(),
           ),
         ),
         RepositoryProvider<ProfileRepository>(

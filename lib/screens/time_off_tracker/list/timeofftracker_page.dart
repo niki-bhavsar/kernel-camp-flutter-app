@@ -76,7 +76,7 @@ class _TimeOffTrackerScaffold extends StatelessWidget {
           }
         },
         builder: (context, state) {
-          if (state is TimeOffTrackerResultState && state.timeOffList.timeOffList.isNotEmpty) {
+          if (state is TimeOffTrackerResultState) {
             managerArray = state.timeOffList.managers;
             return TimeOffTrackerLeaveBalanceView(
               filter: filter,
@@ -89,7 +89,6 @@ class _TimeOffTrackerScaffold extends StatelessWidget {
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: () async {
-          // context.navigateAndPush(AppRoute.addTimeOff);
           await Navigator.push(
             context,
             MaterialPageRoute(
