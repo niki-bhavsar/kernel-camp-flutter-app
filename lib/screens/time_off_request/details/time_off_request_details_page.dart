@@ -49,7 +49,8 @@ class _TimeOffRequestDetailsScaffold extends StatelessWidget {
   bool shouldDisplayTimeOffAction(BuildContext context) {
     var userId = context.read<SessionPref>().getUserId();
     return TimeOffLeaveHelper.isPendingLeave(timeOffRequest.status) &&
-        timeOffRequest.workflow.firstOrNull?.userId == userId;
+        (timeOffRequest.workflow.firstOrNull?.userId == userId ||
+            context.read<SessionPref>().isAdmin());
   }
 
   @override

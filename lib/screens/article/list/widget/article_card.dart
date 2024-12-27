@@ -27,6 +27,26 @@ class ArticleCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return AnyLinkPreview.builder(
       link: article.link,
+      errorWidget: Card(
+        color: Colors.grey[300],
+        child: GestureDetector(
+          onTap: () {
+            UrlLauncherUtil.openUrl(article.link);
+          },
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: 16, vertical: 24),
+            child: Center(
+              child: Text(
+                article.link,
+                style: Theme.of(context)
+                    .textTheme
+                    .bodyMedium
+                    ?.copyWith(color: Theme.of(context).colorScheme.primary),
+              ),
+            ),
+          ),
+        ),
+      ),
       itemBuilder: (context, metadata, imageProvider, _) {
         return Card(
           color: Theme.of(context).colorScheme.onInverseSurface,
