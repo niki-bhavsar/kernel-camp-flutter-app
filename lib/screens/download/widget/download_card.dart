@@ -4,23 +4,22 @@ import 'package:flutter_svg/flutter_svg.dart';
 class DownloadCard extends StatelessWidget {
   final String downloadIcon;
   final VoidCallback? onTap;
+  final double height;
 
   const DownloadCard({
     super.key,
     required this.downloadIcon,
     this.onTap,
+    this.height = 76,
   });
 
   @override
   Widget build(BuildContext context) {
     return InkWell(
       onTap: onTap,
-      child: SizedBox(
-        width: 240,
-        child: SvgPicture.asset(
-          downloadIcon,
-          height: 76,
-        ),
+      child: SvgPicture.asset(
+        downloadIcon,
+        height: height,
       ),
     );
   }

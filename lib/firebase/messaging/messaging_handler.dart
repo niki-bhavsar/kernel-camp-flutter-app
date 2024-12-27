@@ -70,10 +70,13 @@ class MessagingHandler {
     );
   }
 
-  showGeneralAlert() {
+  showGeneralAlert({
+    String positiveAction = "Okay",
+  }) {
     _showAlert(
       title,
       message,
+      positiveAction: positiveAction,
       positiveClick: () {
         Navigator.of(context).pop();
       },

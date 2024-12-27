@@ -70,6 +70,10 @@ class Messaging {
       case workAnniversaryNotificationOthers:
         handler.showOthersWorkAnniversaryAlert();
         return;
+      case birthdayNotificationSelf:
+      case workAnniversaryNotificationSelf:
+        handler.showGeneralAlert(positiveAction: "Thank You");
+        return;
       case appUpdateNotification:
         handler.showAppUpdateAlert();
         return;
