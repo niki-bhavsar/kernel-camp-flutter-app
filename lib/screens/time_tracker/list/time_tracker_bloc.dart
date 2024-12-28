@@ -16,12 +16,12 @@ import 'bloc/time_tracker_state.dart';
 class TimeTrackerBloc extends Bloc<TimeTrackerEvent, TimeTrackerState> {
   final TimeCardRepository timeCardRepository;
   final ContactRepository contactRepository;
-  final formKey = GlobalKey<FormState>();
 
   List<Project> projects = [];
   Map<String, List<TimeCard>> timeCards = {};
 
   late TimeTrackerFilter filter;
+  final formKey = GlobalKey<FormState>();
   AutovalidateMode autoValidateMode = AutovalidateMode.disabled;
 
   TimeTrackerBloc({

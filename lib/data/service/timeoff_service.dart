@@ -79,14 +79,17 @@ class TimeOffService extends BaseService {
     );
   }
 
-  Future<CallResult<TimeOffRequestListEntity>> getTimeOffRequestList() {
-    final currentYear = DateTime.now().year.toString();
+  Future<CallResult<TimeOffRequestListEntity>> getTimeOffRequestList({
+    required String startDate,
+    required String endDate,
+    required List<String> statusList,
+  }) {
     final uri = toApiUri(
       "apiv2/timeoff_tracker/getTimeOffRequests",
       params: {
-        "start_date": "$currentYear-01-01",
-        "end_date": "$currentYear-12-31",
-        "status": "Approved,Pending,Cancelled,Denied",
+        "start_date": startDate,
+        "end_date": endDate,
+        "status": statusList.join(","),
       },
     );
 

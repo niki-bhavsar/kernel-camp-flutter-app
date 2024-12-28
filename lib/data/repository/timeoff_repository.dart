@@ -32,7 +32,11 @@ abstract interface class TimeOffRepository {
     required String requestedUserId,
   });
 
-  Future<CallResult<TimeOffRequestListEntity>> getTimeOffRequestList();
+  Future<CallResult<TimeOffRequestListEntity>> getTimeOffRequestList({
+    required String startDate,
+    required String endDate,
+    required List<String> statusList,
+  });
 }
 
 base class TimeOffRepositoryImpl implements TimeOffRepository {
@@ -75,8 +79,16 @@ base class TimeOffRepositoryImpl implements TimeOffRepository {
   }
 
   @override
-  Future<CallResult<TimeOffRequestListEntity>> getTimeOffRequestList() async {
-    return await timeOffService.getTimeOffRequestList();
+  Future<CallResult<TimeOffRequestListEntity>> getTimeOffRequestList({
+    required String startDate,
+    required String endDate,
+    required List<String> statusList,
+  }) async {
+    return await timeOffService.getTimeOffRequestList(
+      startDate: startDate,
+      endDate: endDate,
+      statusList: statusList,
+    );
   }
 
   @override

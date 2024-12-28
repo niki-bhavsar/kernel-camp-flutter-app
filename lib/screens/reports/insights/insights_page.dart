@@ -6,6 +6,7 @@ import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:kernel_camp/app/routes.dart';
 import 'package:kernel_camp/data/repository/report_repository.dart';
 import 'package:kernel_camp/firebase/analytics.dart';
+import 'package:kernel_camp/screens/reports/common/date_range_picker.dart';
 import 'package:kernel_camp/screens/reports/insights/insights_bloc.dart';
 import 'package:kernel_camp/screens/reports/insights/state/insights_report.dart';
 import 'package:kernel_camp/screens/reports/insights/state/insights_state.dart';
@@ -71,84 +72,106 @@ class _InsightsScaffold extends StatelessWidget {
         forceMaterialTransparency: true,
         automaticallyImplyLeading: false,
       ),
-      body: BlocConsumer<InsightsBloc, InsightsState>(
-        listener: (context, state) {
-          if (state is InsightsErrorState && state.error?.isAuthError() == true) {
-            context.navigateAndReplace(AppRoute.login);
-          }
-        },
-        builder: (context, state) {
-          if (state is InsightsResultState && state.reports.isNotEmpty) {
-            return AlignedGridView.count(
-              crossAxisCount: getCrossAxisCount(context),
-              mainAxisSpacing: 16.0,
-              crossAxisSpacing: 16.0,
-              itemCount: state.reports.length,
-              padding: EdgeInsets.symmetric(horizontal: 16),
-              itemBuilder: (context, index) {
-                final color = list[index];
-                var report = state.reports[index];
-                return _ReportCard(
-                  title: report.value,
-                  emoji: report.icon,
-                  subtitle: report.label,
-                  color: color,
-                  onTap: () {
-                    switch (report.type) {
-                      case InsightsReportType.missingHours:
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) =>
-                                MissingHoursByDeveloperReportScreen(dateRange: report.dateRange),
-                          ),
-                        );
-                        break;
-                      case InsightsReportType.billableHours:
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => BillableHoursByDeveloperReportScreen(
-                              dateRange: report.dateRange,
-                            ),
-                          ),
-                        );
-                        break;
-                      case InsightsReportType.deepDiveHours:
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => DeepDiveReportScreen(dateRange: report.dateRange),
-                          ),
-                        );
-                        break;
-                      case InsightsReportType.projectHours:
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => DeepDiveReportScreen(dateRange: report.dateRange),
-                          ),
-                        );
-                        break;
-                      case InsightsReportType.burnedHours:
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => BurnedHoursScreen(dateRange: report.dateRange),
-                          ),
-                        );
-                        break;
-                    }
-                  },
-                );
+      body: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16.0),
+            child: Opacity(
+              opacity: 0.7,
+              child: AbsorbPointer(
+                absorbing: true,
+                child: DateRangePicker(
+                  selectedDateRange: context.read<InsightsBloc>().dateRange,
+                ),
+              ),
+            ),
+          ),
+          SizedBox(height: 16),
+          Expanded(
+            child: BlocConsumer<InsightsBloc, InsightsState>(
+              listener: (context, state) {
+                if (state is InsightsErrorState && state.error?.isAuthError() == true) {
+                  context.navigateAndReplace(AppRoute.login);
+                }
               },
-            );
-          } else {
-            return InsightStateView(state: state);
-          }
-        },
+              builder: (context, state) {
+                if (state is InsightsResultState && state.reports.isNotEmpty) {
+                  return AlignedGridView.count(
+                    crossAxisCount: getCrossAxisCount(context),
+                    mainAxisSpacing: 16.0,
+                    crossAxisSpacing: 16.0,
+                    itemCount: state.reports.length,
+                    padding: EdgeInsets.symmetric(horizontal: 16),
+                    itemBuilder: (context, index) {
+                      final color = list[index];
+                      var report = state.reports[index];
+                      return _ReportCard(
+                        title: report.value,
+                        emoji: report.icon,
+                        subtitle: report.label,
+                        color: color,
+                        onTap: () {
+                          _onTap(context, report);
+                        },
+                      );
+                    },
+                  );
+                } else {
+                  return InsightStateView(state: state);
+                }
+              },
+            ),
+          ),
+        ],
       ),
     );
+  }
+
+  _onTap(BuildContext context, InsightsReport report) {
+    switch (report.type) {
+      case InsightsReportType.missingHours:
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => MissingHoursByDeveloperReportScreen(dateRange: report.dateRange),
+          ),
+        );
+        break;
+      case InsightsReportType.billableHours:
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => BillableHoursByDeveloperReportScreen(
+              dateRange: report.dateRange,
+            ),
+          ),
+        );
+        break;
+      case InsightsReportType.deepDiveHours:
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => DeepDiveReportScreen(dateRange: report.dateRange),
+          ),
+        );
+        break;
+      case InsightsReportType.projectHours:
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => DeepDiveReportScreen(dateRange: report.dateRange),
+          ),
+        );
+        break;
+      case InsightsReportType.burnedHours:
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => BurnedHoursScreen(dateRange: report.dateRange),
+          ),
+        );
+        break;
+    }
   }
 }
 
