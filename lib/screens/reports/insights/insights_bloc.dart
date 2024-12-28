@@ -12,8 +12,14 @@ import 'state/insights_state.dart';
 
 class InsightsBloc extends Cubit<InsightsState> {
   final ReportRepository reportRepository;
+  late DateRange dateRange;
 
-  InsightsBloc({required this.reportRepository}) : super(InsightsInitialState());
+  InsightsBloc({required this.reportRepository}) : super(InsightsInitialState()) {
+    DateTime now = DateTime.now();
+    DateTime monthStart = DateTime(now.year, now.month, 1);
+    DateTime end = now.subtract(const Duration(days: 1));
+    dateRange = DateRange(monthStart, end);
+  }
 
   // title: "1200/1500",
   // subtitle: "Billable Hours Report",
@@ -25,21 +31,21 @@ class InsightsBloc extends Cubit<InsightsState> {
   fetchReports() async {
     emit(InsightsLoadingState());
 
-    DateTime now = DateTime.now();
-    DateTime monthStart = DateTime(now.year, now.month, 1);
-    DateTime end = now.subtract(const Duration(days: 1));
+    DateTime startDate = dateRange.start;
+    DateTime endDate = dateRange.end;
 
     final reports = <InsightsReport>[];
-    final missingHoursReport = await _fetchMissingHours(monthStart, end);
+    final missingHoursReport = await _fetchMissingHours(startDate, endDate);
     if (missingHoursReport != null) {
       reports.add(missingHoursReport);
     }
 
-    final billableHoursReport = await _fetchBillableHours(monthStart, now);
+    final billableHoursReport = await _fetchBillableHours(startDate, endDate);
     if (billableHoursReport != null) {
       reports.add(billableHoursReport);
     }
 
+    DateTime now = DateTime.now();
     DateTime lastWeekStart = now.subtract(Duration(days: now.weekday + 6));
     DateTime lastWeekEnd = lastWeekStart.add(Duration(days: 6));
     final deepDiverHours = await _fetchProjectReport(
@@ -52,18 +58,15 @@ class InsightsBloc extends Cubit<InsightsState> {
     }
 
     final projectHours = await _fetchProjectReport(
-      monthStart,
-      now,
+      startDate,
+      endDate,
       InsightsReportType.projectHours,
     );
     if (projectHours != null) {
       reports.add(projectHours);
     }
 
-    final burnedHours = await _fetchBurnedHours(
-      monthStart,
-      now,
-    );
+    final burnedHours = await _fetchBurnedHours(startDate, endDate);
     if (burnedHours != null) {
       reports.add(burnedHours);
     }
@@ -76,7 +79,7 @@ class InsightsBloc extends Cubit<InsightsState> {
     final end = IntlUtil.formatTimeReport(endDate) ?? "";
     final result = await reportRepository.getMissingHoursByDeveloper(start, end);
     if (result is Success<MissingHoursByDeveloperEntity>) {
-      final reportList = result.data.values;
+      final reportList = result.data.values.where((e) => e.empRole != "25");
 
       final missingHoursSum = reportList.isEmpty
           ? "0.00"
@@ -98,7 +101,7 @@ class InsightsBloc extends Cubit<InsightsState> {
     final end = IntlUtil.formatTimeReport(endDate) ?? "";
     final result = await reportRepository.getBillableHoursByDeveloper(start, end);
     if (result is Success<BillableHoursByDeveloperEntity>) {
-      final reportList = result.data.values;
+      final reportList = result.data.values.where((e) => e.empRole != "25");
 
       final billableHours = reportList.isEmpty
           ? "0.00"

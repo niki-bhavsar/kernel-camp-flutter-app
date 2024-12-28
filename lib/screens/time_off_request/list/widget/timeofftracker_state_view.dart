@@ -37,7 +37,7 @@ class TimeOffRequestStateView extends StatelessWidget {
     return StateView(
       icon: Assets.icNoData,
       title: 'timeOffRequestJourney_timeOffRequestScreen_title'.tr(),
-      message: 'timeOffRequestJourney_timeOffRequestScreen_noData'.tr(),
+      message: 'No Time Off requests found',
     );
   }
 }

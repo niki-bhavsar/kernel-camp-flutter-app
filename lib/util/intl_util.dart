@@ -161,6 +161,14 @@ extension DateHelpers on DateTime {
     return now.day == day && now.month == month;
   }
 
+  DateTime get startOfYear {
+    return DateTime(year);
+  }
+
+  DateTime get endOfYear {
+    return DateTime(year, 12, 31);
+  }
+
   String get relativeTime {
     DateTime now = DateTime.now();
     Duration difference = now.difference(this);
@@ -183,5 +191,9 @@ extension DateHelpers on DateTime {
       int years = (difference.inDays / 365).floor();
       return '$years year${years > 1 ? 's' : ''} ago';
     }
+  }
+
+  DateTime addDays(int days) {
+    return add(Duration(days: days));
   }
 }
