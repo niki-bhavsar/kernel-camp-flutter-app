@@ -20,8 +20,8 @@ class ProjectReportBloc extends Cubit<ProjectReportState> {
 
   fetchReport() async {
     emit(ProjectReportLoadingState());
-    final startDate = IntlUtil.formatTimeReport(dateRange.start) ?? "";
-    final endDate = IntlUtil.formatTimeReport(dateRange.end) ?? "";
+    final startDate = IntlUtil.convertDateToSting(dateRange.start) ?? "";
+    final endDate = IntlUtil.convertDateToSting(dateRange.end) ?? "";
 
     final result = await reportRepository.getTimeSheetByProjectHours(
       startDate,

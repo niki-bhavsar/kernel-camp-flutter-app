@@ -45,6 +45,20 @@ class InsightsBloc extends Cubit<InsightsState> {
       reports.add(billableHoursReport);
     }
 
+    final burnedHours = await _fetchBurnedHours(startDate, endDate);
+    if (burnedHours != null) {
+      reports.add(burnedHours);
+    }
+
+    final projectHours = await _fetchProjectReport(
+      startDate,
+      endDate,
+      InsightsReportType.projectHours,
+    );
+    if (projectHours != null) {
+      reports.add(projectHours);
+    }
+
     DateTime now = DateTime.now();
     DateTime lastWeekStart = now.subtract(Duration(days: now.weekday + 6));
     DateTime lastWeekEnd = lastWeekStart.add(Duration(days: 6));
@@ -57,26 +71,12 @@ class InsightsBloc extends Cubit<InsightsState> {
       reports.add(deepDiverHours);
     }
 
-    final projectHours = await _fetchProjectReport(
-      startDate,
-      endDate,
-      InsightsReportType.projectHours,
-    );
-    if (projectHours != null) {
-      reports.add(projectHours);
-    }
-
-    final burnedHours = await _fetchBurnedHours(startDate, endDate);
-    if (burnedHours != null) {
-      reports.add(burnedHours);
-    }
-
     emit(InsightsResultState(reports: reports));
   }
 
   Future<InsightsReport?> _fetchMissingHours(DateTime startDate, DateTime endDate) async {
-    final start = IntlUtil.formatTimeReport(startDate) ?? "";
-    final end = IntlUtil.formatTimeReport(endDate) ?? "";
+    final start = IntlUtil.convertDateToSting(startDate) ?? "";
+    final end = IntlUtil.convertDateToSting(endDate) ?? "";
     final result = await reportRepository.getMissingHoursByDeveloper(start, end);
     if (result is Success<MissingHoursByDeveloperEntity>) {
       final reportList = result.data.values.where((e) => e.empRole != "25");
@@ -97,8 +97,8 @@ class InsightsBloc extends Cubit<InsightsState> {
   }
 
   Future<InsightsReport?> _fetchBillableHours(DateTime startDate, DateTime endDate) async {
-    final start = IntlUtil.formatTimeReport(startDate) ?? "";
-    final end = IntlUtil.formatTimeReport(endDate) ?? "";
+    final start = IntlUtil.convertDateToSting(startDate) ?? "";
+    final end = IntlUtil.convertDateToSting(endDate) ?? "";
     final result = await reportRepository.getBillableHoursByDeveloper(start, end);
     if (result is Success<BillableHoursByDeveloperEntity>) {
       final reportList = result.data.values.where((e) => e.empRole != "25");
@@ -123,8 +123,8 @@ class InsightsBloc extends Cubit<InsightsState> {
     DateTime endDate,
     InsightsReportType type,
   ) async {
-    final start = IntlUtil.formatTimeReport(startDate) ?? "";
-    final end = IntlUtil.formatTimeReport(endDate) ?? "";
+    final start = IntlUtil.convertDateToSting(startDate) ?? "";
+    final end = IntlUtil.convertDateToSting(endDate) ?? "";
     final result = await reportRepository.getTimeSheetByActiveProjects(start, end);
     if (result is Success<ActiveProjectTimesheetListEntity>) {
       final reportList = result.data.values;
@@ -149,8 +149,8 @@ class InsightsBloc extends Cubit<InsightsState> {
     DateTime startDate,
     DateTime endDate,
   ) async {
-    final start = IntlUtil.formatTimeReport(startDate) ?? "";
-    final end = IntlUtil.formatTimeReport(endDate) ?? "";
+    final start = IntlUtil.convertDateToSting(startDate) ?? "";
+    final end = IntlUtil.convertDateToSting(endDate) ?? "";
     final result = await reportRepository.getTimeSheetByActiveProjects(start, end);
     if (result is Success<ActiveProjectTimesheetListEntity>) {
       final reportList = result.data.values.where((e) => !e.project.projectName.contains("Kernel"));

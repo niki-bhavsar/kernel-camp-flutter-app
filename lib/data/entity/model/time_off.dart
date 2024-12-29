@@ -2,7 +2,6 @@ import 'dart:convert';
 
 import 'package:kernel_camp/data/entity/model/workflow.dart';
 import 'package:kernel_camp/extension/collections_extension.dart';
-import 'package:kernel_camp/util/intl_util.dart';
 
 TimeOff timeOffFromJson(String str) => TimeOff.fromJson(json.decode(str));
 
@@ -50,14 +49,14 @@ class TimeOff {
       details: json["details"],
       documentFile: json["document_file"],
       empId: json["emp_id"],
-      endDate: IntlUtil.parseWorkAnniversary(json["end_date"]),
+      startDate: json.parseDateTime("start_date"),
+      endDate: json.parseDateTime("end_date"),
       hours: json.parseDouble("hours"),
       leaveDay: json["leave_day"],
       leaveType: json["leave_type"],
       officeLocation: json["office_location"],
       outlookEventId: json["outlook_event_id"],
       requestedBy: json["requested_by"],
-      startDate: IntlUtil.parseWorkAnniversary(json["start_date"]),
       status: json["status"],
       timeoffId: json["timeoff_id"],
       tskIds: json["tsk_ids"],

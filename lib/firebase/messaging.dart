@@ -77,6 +77,10 @@ class Messaging {
       case appUpdateNotification:
         handler.showAppUpdateAlert();
         return;
+      case newAlbumNotification:
+      case albumAnniversaryNotification:
+        handler.showAlbumAlert();
+        return;
       default:
         handler.showGeneralAlert();
         return;

@@ -38,7 +38,12 @@ class LinkedDevicesBloc extends Bloc<LinkedDevicesEvent, LinkedDevicesState> {
     } else if (result is Success<DeviceListEntity>) {
       deviceInfoList.clear();
       deviceInfoList.addAll(result.data.deviceList);
-      deviceInfoList.sort((a, b) => b.lastAccessTime.compareTo(a.lastAccessTime));
+      deviceInfoList.sort((a, b) {
+        var lastAccessTimeA = a.lastAccessTime;
+        var lastAccessTimeB = b.lastAccessTime;
+        if (lastAccessTimeA == null || lastAccessTimeB == null) return 0;
+        return lastAccessTimeB.compareTo(lastAccessTimeA);
+      });
       emit(LinkedDevicesResultState());
     }
   }

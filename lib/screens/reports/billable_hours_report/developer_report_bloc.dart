@@ -17,8 +17,8 @@ class DeveloperReportBloc extends Cubit<DeveloperReportState> {
   }) : super(DeveloperReportInitialState());
 
   fetchReport() async {
-    final startDate = IntlUtil.formatTimeReport(dateRange.start) ?? "";
-    final endDate = IntlUtil.formatTimeReport(dateRange.end) ?? "";
+    final startDate = IntlUtil.convertDateToSting(dateRange.start) ?? "";
+    final endDate = IntlUtil.convertDateToSting(dateRange.end) ?? "";
 
     emit(DeveloperReportLoadingState());
 

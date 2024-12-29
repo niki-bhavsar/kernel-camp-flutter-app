@@ -55,8 +55,8 @@ class CalendarEventListEntity {
       eventValues.add(dict);
     }
     for (var leave in leaves) {
-      DateTime startDate = IntlUtil.parseWorkAnniversary(leave["start"]) as DateTime;
-      DateTime endDate = IntlUtil.parseWorkAnniversary(leave["end"]) as DateTime;
+      DateTime startDate = IntlUtil.parseDate(leave["start"]) as DateTime;
+      DateTime endDate = IntlUtil.parseDate(leave["end"]) as DateTime;
       if (startDate != endDate) {
         final difference = endDate.difference(startDate).inDays;
         for (var i = 0; i <= difference; i++) {

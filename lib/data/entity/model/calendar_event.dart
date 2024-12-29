@@ -16,7 +16,7 @@ class CalendarEvent {
   });
 
   factory CalendarEvent.fromJson(Map<String, dynamic> json) => CalendarEvent(
-        eventDate: IntlUtil.parseWorkAnniversary(json["start_date"]) as DateTime,
+        eventDate: IntlUtil.parseDate(json["start_date"]) as DateTime,
         eventType: json["event_type"],
         title: json["title"],
       );

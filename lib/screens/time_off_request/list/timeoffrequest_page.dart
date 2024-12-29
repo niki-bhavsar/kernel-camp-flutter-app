@@ -153,6 +153,17 @@ class _SelectedFilter extends StatelessWidget {
     required String value,
     VoidCallback? onDeleted,
   }) {
+    if (onDeleted == null) {
+      return ActionChip(
+        label: Text(TextUtil.unescape(value)),
+        labelStyle: Theme.of(context).textTheme.titleSmall?.copyWith(
+              fontWeight: FontWeight.w400,
+              color: Theme.of(context).colorScheme.primary,
+            ),
+        onPressed: () {},
+      );
+    }
+
     return InputChip(
       label: Text(TextUtil.unescape(value)),
       labelStyle: Theme.of(context).textTheme.titleSmall?.copyWith(

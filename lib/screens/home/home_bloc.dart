@@ -20,7 +20,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
   HomeBloc({
     required this.dashboardRepository,
     required this.contactRepository,
-  }) : super(HomeInitialState()) {
+  }) : super(HomeLoadingState()) {
     on<HomeFetchDashboardDataEvent>(_handleHomeFetchEvent);
     on<HomeFetchCalendarEvent>(_handleHomeCalendarFetchEvent);
   }

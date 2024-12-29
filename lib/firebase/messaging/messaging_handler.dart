@@ -70,6 +70,22 @@ class MessagingHandler {
     );
   }
 
+  showAlbumAlert() {
+    String? albumLink = data['album_link'];
+    _showAlert(
+      title,
+      message,
+      positiveAction: "Go to Album",
+      positiveClick: () {
+        if (albumLink != null) UrlLauncherUtil.openUrl(albumLink);
+      },
+      negativeAction: "Cancel",
+      negativeClick: () {
+        Navigator.of(context).pop();
+      },
+    );
+  }
+
   showGeneralAlert({
     String positiveAction = "Okay",
   }) {

@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:kernel_camp/util/intl_util.dart';
+import 'package:kernel_camp/extension/collections_extension.dart';
 
 WorkFlow workFlowFromJson(String str) => WorkFlow.fromJson(json.decode(str));
 
@@ -29,7 +29,7 @@ class WorkFlow {
         userId: json["user_id"],
         userImage: json["user_image"],
         userName: json["user_name"],
-        createdOn: IntlUtil.parseWorkAnniversary(json["created_on"]) as DateTime,
-        updatedOn: IntlUtil.parseWorkAnniversary(json["updated_on"]) as DateTime,
+        createdOn: json.parseDateTime("created_on"),
+        updatedOn: json.parseDateTime("updated_on"),
       );
 }

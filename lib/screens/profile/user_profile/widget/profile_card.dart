@@ -236,14 +236,14 @@ class _ProfileCompanyInfo extends StatelessWidget {
               _ProfileListTile(
                 title: 'profileJourney_profileScreen_sinceOnEarth'.tr(),
                 subtitle: showBirthDate == true
-                    ? IntlUtil.formatBirthDateWithYear(contact.birthDate) ?? ""
+                    ? IntlUtil.calendarToSting(contact.birthDate) ?? ""
                     : IntlUtil.formatBirthDate(contact.birthDate) ?? "",
                 icon: Assets.icCake,
               ),
             if (contact.hireDate != null)
               _ProfileListTile(
                 title: 'profileJourney_profileScreen_sinceAtKernel'.tr(),
-                subtitle: IntlUtil.formatWorkAnniversary(contact.hireDate) ?? "",
+                subtitle: IntlUtil.calendarToSting(contact.hireDate) ?? "",
                 icon: Assets.icEvent,
               ),
             _ProfileListTile(

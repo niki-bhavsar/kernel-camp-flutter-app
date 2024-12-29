@@ -6,10 +6,10 @@ import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:kernel_camp/app/routes.dart';
 import 'package:kernel_camp/data/repository/report_repository.dart';
 import 'package:kernel_camp/firebase/analytics.dart';
-import 'package:kernel_camp/screens/reports/common/date_range_picker.dart';
 import 'package:kernel_camp/screens/reports/insights/insights_bloc.dart';
 import 'package:kernel_camp/screens/reports/insights/state/insights_report.dart';
 import 'package:kernel_camp/screens/reports/insights/state/insights_state.dart';
+import 'package:kernel_camp/util/intl_util.dart';
 
 import '../billable_hours_report/developer_report_page.dart';
 import '../burned_hours/burned_hours_screen.dart';
@@ -72,57 +72,36 @@ class _InsightsScaffold extends StatelessWidget {
         forceMaterialTransparency: true,
         automaticallyImplyLeading: false,
       ),
-      body: Column(
-        children: [
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16.0),
-            child: Opacity(
-              opacity: 0.7,
-              child: AbsorbPointer(
-                absorbing: true,
-                child: DateRangePicker(
-                  selectedDateRange: context.read<InsightsBloc>().dateRange,
-                ),
-              ),
-            ),
-          ),
-          SizedBox(height: 16),
-          Expanded(
-            child: BlocConsumer<InsightsBloc, InsightsState>(
-              listener: (context, state) {
-                if (state is InsightsErrorState && state.error?.isAuthError() == true) {
-                  context.navigateAndReplace(AppRoute.login);
-                }
+      body: BlocConsumer<InsightsBloc, InsightsState>(
+        listener: (context, state) {
+          if (state is InsightsErrorState && state.error?.isAuthError() == true) {
+            context.navigateAndReplace(AppRoute.login);
+          }
+        },
+        builder: (context, state) {
+          if (state is InsightsResultState && state.reports.isNotEmpty) {
+            return AlignedGridView.count(
+              crossAxisCount: getCrossAxisCount(context),
+              mainAxisSpacing: 16.0,
+              crossAxisSpacing: 16.0,
+              itemCount: state.reports.length,
+              padding: EdgeInsets.symmetric(horizontal: 16),
+              itemBuilder: (context, index) {
+                final color = list[index];
+                var report = state.reports[index];
+                return _ReportCard(
+                  report: report,
+                  color: color,
+                  onTap: () {
+                    _onTap(context, report);
+                  },
+                );
               },
-              builder: (context, state) {
-                if (state is InsightsResultState && state.reports.isNotEmpty) {
-                  return AlignedGridView.count(
-                    crossAxisCount: getCrossAxisCount(context),
-                    mainAxisSpacing: 16.0,
-                    crossAxisSpacing: 16.0,
-                    itemCount: state.reports.length,
-                    padding: EdgeInsets.symmetric(horizontal: 16),
-                    itemBuilder: (context, index) {
-                      final color = list[index];
-                      var report = state.reports[index];
-                      return _ReportCard(
-                        title: report.value,
-                        emoji: report.icon,
-                        subtitle: report.label,
-                        color: color,
-                        onTap: () {
-                          _onTap(context, report);
-                        },
-                      );
-                    },
-                  );
-                } else {
-                  return InsightStateView(state: state);
-                }
-              },
-            ),
-          ),
-        ],
+            );
+          } else {
+            return InsightStateView(state: state);
+          }
+        },
       ),
     );
   }
@@ -176,16 +155,12 @@ class _InsightsScaffold extends StatelessWidget {
 }
 
 class _ReportCard extends StatelessWidget {
-  final String title;
-  final String subtitle;
-  final String emoji;
+  final InsightsReport report;
   final VoidCallback? onTap;
   final Color color;
 
   const _ReportCard({
-    required this.title,
-    required this.emoji,
-    required this.subtitle,
+    required this.report,
     required this.color,
     this.onTap,
   });
@@ -205,19 +180,26 @@ class _ReportCard extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
               Text(
-                emoji,
+                report.icon,
                 style: Theme.of(context).textTheme.displayMedium,
               ),
-              // const SizedBox(height: 8),
+              const SizedBox(height: 8),
               Text(
-                title,
+                report.value,
                 style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.w400,
+                      fontWeight: FontWeight.w600,
                       color: color,
                     ),
               ),
               Text(
-                subtitle,
+                report.label,
+                style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                      fontWeight: FontWeight.w500,
+                    ),
+              ),
+              const SizedBox(height: 2),
+              Text(
+                getDateRange(),
                 style: Theme.of(context).textTheme.labelMedium,
               ),
             ],
@@ -225,5 +207,11 @@ class _ReportCard extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  String getDateRange() {
+    final startDate = IntlUtil.format(report.dateRange.start, pattern: "dd MMM") ?? "";
+    final endDate = IntlUtil.format(report.dateRange.end, pattern: "dd MMM, yyyy") ?? "";
+    return "$startDate - $endDate";
   }
 }

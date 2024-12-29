@@ -31,8 +31,8 @@ class DeveloperReport {
   factory DeveloperReport.fromJson(Map<String, dynamic> json) => DeveloperReport(
         empId: json["emp_id"],
         empName: json["emp_name"],
-        endDate: IntlUtil.parseWorkAnniversary(json["end_date"]) as DateTime,
-        startDate: IntlUtil.parseWorkAnniversary(json["start_date"]) as DateTime,
+        endDate: IntlUtil.parseDate(json["end_date"]) as DateTime,
+        startDate: IntlUtil.parseDate(json["start_date"]) as DateTime,
         empRole: json["emp_role"],
         missingHours: json.parseDouble("missing_hours"),
         submittedHours: json.parseDouble("submitted_hours"),

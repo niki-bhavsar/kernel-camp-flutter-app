@@ -43,55 +43,11 @@ class IntlUtil {
     return format.format(date);
   }
 
-  /// date format =  April
-  static String? getMonth(DateTime? datetime) {
-    if (datetime == null) return null;
-    DateFormat format = DateFormat("MMM");
-    return format.format(datetime);
-  }
-
-  static String? getWeekDay(DateTime? datetime) {
-    if (datetime == null) return null;
-    DateFormat format = DateFormat("EEEE");
-    return format.format(datetime);
-  }
-
   /// date format = 24 April
   static String? formatBirthDate(DateTime? datetime) {
     if (datetime == null) return null;
     DateFormat format = DateFormat("dd MMMM");
     return format.format(datetime);
-  }
-
-  static String? formatBirthDateWithYear(DateTime? datetime) {
-    if (datetime == null) return null;
-    DateFormat format = DateFormat("dd MMMM yyyy");
-    return format.format(datetime);
-  }
-
-  /// date format = 24 April
-  static String? timetrackerFormat(DateTime? datetime) {
-    if (datetime == null) return null;
-    DateFormat format = DateFormat("MMMM dd yyyy");
-    return format.format(datetime);
-  }
-
-  static int? getAge(DateTime? birthDate) {
-    if (birthDate == null) return 0;
-    DateTime now = DateTime.now();
-    int age = (now.year - birthDate.year);
-    return age;
-  }
-
-  /// Work Anniversary format = 2023-10-2023
-  static DateTime? parseWorkAnniversary(String? date) {
-    if (date == null || date.isEmpty) return null;
-    DateFormat format = DateFormat("yyyy-MM-dd");
-    try {
-      return format.parse(date);
-    } catch (ex) {
-      return null;
-    }
   }
 
   /// Work Anniversary format = 2024-07-19 00:00:00
@@ -105,24 +61,48 @@ class IntlUtil {
     }
   }
 
-  /// Work Anniversary format = 2024-07-19 00:00:00
-  static DateTime? parseToLocalDateTime(String? date) {
+  /// Work Anniversary format = 2023-10-2023
+  static DateTime? parseDate(String? date) {
     if (date == null || date.isEmpty) return null;
-    DateFormat format = DateFormat("yyyy-MM-dd HH:mm:ss");
+    DateFormat format = DateFormat("yyyy-MM-dd");
     try {
-      return format.parse(date, true).toLocal();
+      return format.parse(date);
     } catch (ex) {
       return null;
     }
   }
 
-  /// date format =  2020
-  static String? getYear(String? date) {
+  static DateTime? parse(String? date, {String pattern = "yyyy-MM-dd"}) {
     if (date == null || date.isEmpty) return null;
-    DateFormat format = DateFormat("yyyy-MM-dd");
-    DateTime datetime = format.parse(date);
-    DateFormat newFormat = DateFormat("yyyy");
-    return newFormat.format(datetime);
+    try {
+      DateFormat format = DateFormat(pattern);
+      return format.parse(date);
+    } catch (ex) {
+      return null;
+    }
+  }
+
+  static String? format(DateTime? date, {String pattern = "yyyy-MM-dd"}) {
+    if (date == null) return null;
+    try {
+      DateFormat format = DateFormat(pattern);
+      return format.format(date);
+    } catch (ex) {
+      return null;
+    }
+  }
+
+  /// date format =  April
+  static String? getMonth(DateTime? datetime) {
+    if (datetime == null) return null;
+    DateFormat format = DateFormat("MMM");
+    return format.format(datetime);
+  }
+
+  static String? getWeekDay(DateTime? datetime) {
+    if (datetime == null) return null;
+    DateFormat format = DateFormat("EEEE");
+    return format.format(datetime);
   }
 
   static int daysBetween(DateTime from, DateTime to) {
@@ -131,17 +111,11 @@ class IntlUtil {
     return (to.difference(from).inHours / 24).round();
   }
 
-  /// Work Anniversary format = 2023-10-2023
-  static String? formatWorkAnniversary(DateTime? datetime) {
-    if (datetime == null) return null;
-    DateFormat format = DateFormat("dd MMMM yyyy");
-    return format.format(datetime);
-  }
-
-  static String? formatTimeReport(DateTime? datetime) {
-    if (datetime == null) return null;
-    DateFormat format = DateFormat("yyyy-MM-dd");
-    return format.format(datetime);
+  static int? getAge(DateTime? birthDate) {
+    if (birthDate == null) return 0;
+    DateTime now = DateTime.now();
+    int age = (now.year - birthDate.year);
+    return age;
   }
 }
 

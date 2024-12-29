@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:kernel_camp/util/intl_util.dart';
+import 'package:kernel_camp/extension/collections_extension.dart';
 
 Device deviceFromJson(String str) => Device.fromJson(json.decode(str));
 
@@ -16,7 +16,7 @@ class Device {
   final String? devPlatformType;
   final String? fcmToken;
   final String? isDeleted;
-  final DateTime lastAccessTime;
+  final DateTime? lastAccessTime;
   final String? timezoneOffset;
   final DateTime updatedOn;
   final String? id;
@@ -34,7 +34,7 @@ class Device {
     this.devPlatformType,
     this.fcmToken,
     this.isDeleted,
-    required this.lastAccessTime,
+    this.lastAccessTime,
     this.timezoneOffset,
     required this.updatedOn,
     this.id,
@@ -44,7 +44,6 @@ class Device {
   factory Device.fromJson(Map<String, dynamic> json) => Device(
         appVersion: json["app_version"],
         authToken: json["auth_token"],
-        createdOn: IntlUtil.parseDateTime(json["created_on"]) as DateTime,
         deviceHardware: json["device_hardware"],
         deviceId: json["device_id"],
         deviceSoftware: json["device_software"],
@@ -53,11 +52,10 @@ class Device {
         devPlatformType: json["dev_platform_type"],
         fcmToken: json["fcm_token"],
         isDeleted: json["is_deleted"],
-        lastAccessTime: json["last_access_time"] == null
-            ? DateTime.now()
-            : IntlUtil.parseToLocalDateTime(json["last_access_time"]) as DateTime,
+        createdOn: json.parseDateTime("created_on")!,
+        updatedOn: json.parseDateTime("updated_on")!,
+        lastAccessTime: json.parseDateTime("last_access_time")?.toLocal() ?? DateTime.now(),
         timezoneOffset: json["timezone_offset"],
-        updatedOn: IntlUtil.parseDateTime(json["updated_on"]) as DateTime,
         id: json["user_device_info_id"],
         userId: json["user_id"],
       );

@@ -19,8 +19,8 @@ class BurnedHoursBloc extends Cubit<BurnedHoursState> {
   fetchReport() async {
     emit(BurnedHoursLoadingState());
 
-    final startDate = IntlUtil.formatTimeReport(dateRange.start) ?? "";
-    final endDate = IntlUtil.formatTimeReport(dateRange.end) ?? "";
+    final startDate = IntlUtil.convertDateToSting(dateRange.start) ?? "";
+    final endDate = IntlUtil.convertDateToSting(dateRange.end) ?? "";
     final result = await reportRepository.getTimeSheetByActiveProjects(startDate, endDate);
     if (result is Failure<ActiveProjectTimesheetListEntity>) {
       final error = BurnedHoursErrorState(

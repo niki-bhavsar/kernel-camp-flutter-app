@@ -85,7 +85,7 @@ class TimeTrackerBloc extends Bloc<TimeTrackerEvent, TimeTrackerState> {
       });
 
       for (final timeCard in timeCardList) {
-        final date = IntlUtil.timetrackerFormat(timeCard.taskDate);
+        final date = IntlUtil.convertToString(timeCard.taskDate);
         var list = data[date ?? ""];
         if (list == null) {
           list = <TimeCard>[];

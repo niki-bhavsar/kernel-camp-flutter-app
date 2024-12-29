@@ -13,7 +13,7 @@ class EmployeeBloc extends Bloc<EmployeeEvent, EmployeeState> {
 
   List<Contact> contacts = [];
 
-  EmployeeBloc({required this.contactRepository}) : super(EmployeeInitialState()) {
+  EmployeeBloc({required this.contactRepository}) : super(EmployeeLoadingState()) {
     on<EmployeeFetchEvent>(_handleEmployeeFetchEvent);
     on<EmployeeFilterEvent>(_handleFilterEvent);
   }

@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:kernel_camp/util/intl_util.dart';
+import 'package:kernel_camp/extension/collections_extension.dart';
 
 TimeCard timeCardFromJson(String str) => TimeCard.fromJson(json.decode(str));
 
@@ -60,7 +60,7 @@ class TimeCard {
         prjName: json["prjname"],
         prjStatus: json["prjstatus"],
         projectId: json["project_id"],
-        taskDate: IntlUtil.parseWorkAnniversary(json["taskDate"]),
+        taskDate: json.parseDateTime("taskDate"),
         taskDescription: json["taskDescription"],
         taskHours: json["taskHours"] == null ? 0.0 : double.parse(json["taskHours"]),
         taskIssue: json["taskIssue"],
