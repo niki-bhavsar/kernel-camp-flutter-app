@@ -212,6 +212,10 @@ class _ReportCard extends StatelessWidget {
   String getDateRange() {
     final startDate = IntlUtil.format(report.dateRange.start, pattern: "dd MMM") ?? "";
     final endDate = IntlUtil.format(report.dateRange.end, pattern: "dd MMM, yyyy") ?? "";
-    return "$startDate - $endDate";
+    final dateRange = "$startDate - $endDate";
+    if (report.type == InsightsReportType.deepDiveHours) {
+      return "$dateRange (Last week)";
+    }
+    return dateRange;
   }
 }

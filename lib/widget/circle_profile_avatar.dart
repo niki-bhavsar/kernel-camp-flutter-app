@@ -1,6 +1,8 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:image_network/image_network.dart';
 import 'package:kernel_camp/theme/assets.dart';
 
 class CircleProfileAvatar extends StatelessWidget {
@@ -30,9 +32,32 @@ class CircleProfileAvatar extends StatelessWidget {
         child: SizedBox(
           width: size,
           height: size,
-          child: imageUrl == null ? _defaultImage : _profileLogo(),
+          child: Builder(
+            builder: (context) {
+              if (kIsWeb) {
+                return _profileLogo2(context);
+              } else {
+                return _profileLogo();
+              }
+            },
+          ),
         ),
       ),
+    );
+  }
+
+  Widget _profileLogo2(BuildContext context) {
+    return ImageNetwork(
+      image: imageUrl ?? "",
+      height: size,
+      width: size,
+      curve: Curves.easeIn,
+      fitAndroidIos: BoxFit.cover,
+      fitWeb: BoxFitWeb.cover,
+      onLoading: CircularProgressIndicator(
+        color: Theme.of(context).colorScheme.primary,
+      ),
+      onError: _defaultImage,
     );
   }
 

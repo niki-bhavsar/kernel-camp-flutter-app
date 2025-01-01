@@ -5,7 +5,6 @@ import 'package:kernel_camp/theme/assets.dart';
 
 import '../../../../widget/progress.dart';
 import '../../../../widget/state_view.dart';
-import '../bloc/timeoffrequest_event.dart';
 import '../bloc/timeoffrequest_state.dart';
 import '../timeoffrequest_bloc.dart';
 
@@ -29,7 +28,7 @@ class TimeOffRequestStateView extends StatelessWidget {
         message: st.error,
         action: 'tryAgain_button_title'.tr(),
         onAction: () {
-          context.read<TimeOffRequestBloc>().add(TimeOffRequestFetchEvent());
+          context.read<TimeOffRequestBloc>().fetchTimeOffRequests();
         },
       );
     }

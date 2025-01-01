@@ -5,7 +5,6 @@ import 'package:kernel_camp/screens/time_off_request/details/time_off_request_de
 import 'package:kernel_camp/screens/time_off_tracker/list/widget/time_off_leave_helper.dart';
 import 'package:kernel_camp/util/intl_util.dart';
 
-import '../bloc/timeoffrequest_event.dart';
 import '../timeoffrequest_bloc.dart';
 
 class TimeOffRequestCard extends StatelessWidget {
@@ -136,7 +135,7 @@ class TimeOffRequestCard extends StatelessWidget {
             ),
           );
           if (result != null && context.mounted) {
-            context.read<TimeOffRequestBloc>().add(TimeOffRequestFetchEvent());
+            context.read<TimeOffRequestBloc>().fetchTimeOffRequests();
           }
         },
       ),

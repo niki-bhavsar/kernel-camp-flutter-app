@@ -1,7 +1,7 @@
 name: kernel_camp
 description: "Kernel Camp"
 publish_to: 'none'
-version: 1.5.1+11
+version: 1.5.2+13
 
 environment:
   sdk: '>=3.3.1 <4.0.0'
@@ -30,6 +30,7 @@ dependencies:
   device_info_plus: ^11.2.0
   package_info_plus: ^8.1.2
   cached_network_image: ^3.4.1
+  image_network: ^2.5.6
   dio: ^5.4.3+1
   uuid: ^4.5.1
   # endregion

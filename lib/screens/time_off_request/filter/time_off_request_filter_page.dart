@@ -262,7 +262,7 @@ class _TimeTrackerFilterPageViewState extends State<TimeTrackerFilterPageView> {
     showDatePicker(
       context: context,
       firstDate: DateTime(2023),
-      lastDate: DateTime.now(),
+      lastDate: DateTime.now().addDays(180),
       initialDate: DateTime.now(),
     ).then((pickedDate) {
       if (pickedDate == null) {

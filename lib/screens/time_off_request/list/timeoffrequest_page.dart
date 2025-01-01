@@ -13,7 +13,6 @@ import 'package:kernel_camp/util/text_util.dart';
 import 'package:kernel_camp/widget/app_icon_button.dart';
 import 'package:kernel_camp/widget/scaffold_body.dart';
 
-import 'bloc/timeoffrequest_event.dart';
 import 'bloc/timeoffrequest_state.dart';
 import 'timeoffrequest_bloc.dart';
 import 'widget/timeoff_request_list.dart';
@@ -31,7 +30,7 @@ class TimeOffRequestPage extends StatelessWidget {
     return BlocProvider(
       create: (_) => TimeOffRequestBloc(
         timeOffRepository: context.read<TimeOffRepository>(),
-      )..add(TimeOffRequestFetchEvent()),
+      )..fetchTimeOffRequests(),
       child: ScaffoldBody(
         child: _TimeOffRequestScaffold(),
       ),

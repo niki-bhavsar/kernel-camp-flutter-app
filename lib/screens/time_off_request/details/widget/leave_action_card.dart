@@ -23,9 +23,9 @@ class LeaveActionCard extends StatelessWidget {
       listener: (context, state) {
         if (state is TimeOffRequestDetailsResultState) {
           if (state.isApproved) {
-            context.showSnackBar("TimeOff Request Approved!");
+            context.showSnackBar("Time Off Request Approved!");
           } else {
-            context.showSnackBar("TimeOff Request Denied!");
+            context.showSnackBar("Time Off Request Denied!");
           }
           Future.delayed(Duration(milliseconds: 1500), () {
             if (context.mounted) Navigator.pop(context, true);

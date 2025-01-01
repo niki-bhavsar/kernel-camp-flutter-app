@@ -1,6 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:get_it/get_it.dart';
 import 'package:kernel_camp/app/env.dart';
 import 'package:kernel_camp/app/routes.dart';
@@ -142,14 +143,11 @@ class _AlbumsList extends StatelessWidget {
                     fontWeight: FontWeight.w600,
                   ),
             ),
-            GridView.builder(
-              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                childAspectRatio: 6 / 5,
-                crossAxisCount: getCrossAxisCount(context),
-                crossAxisSpacing: 16,
-                mainAxisSpacing: 16,
-              ),
+            AlignedGridView.count(
               itemCount: yearAlbums.length,
+              crossAxisCount: getCrossAxisCount(context),
+              mainAxisSpacing: 16.0,
+              crossAxisSpacing: 16.0,
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
               itemBuilder: (context, index) {

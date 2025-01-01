@@ -7,8 +7,8 @@ class LeaveInfo {
   final String? employeeId;
   final String? tskUserId;
   final String? year;
-  final String? paidLeave;
-  final String? usedPaidLeave;
+  final double? paidLeave;
+  final double? usedPaidLeave;
   final String? balance;
   final String? usedBalance;
   final String? lwp;
@@ -74,8 +74,8 @@ class LeaveInfo {
         employeeId: convertToString(json["employee_id"]),
         tskUserId: convertToString(json["tsk_user_id"]),
         year: convertToString(json["year"]),
-        paidLeave: convertToString(json["paid_leave"]),
-        usedPaidLeave: convertToString(json["used_paid_leaves"]),
+        paidLeave: parseValue(json["paid_leave"]),
+        usedPaidLeave: parseValue(json["used_paid_leaves"]),
         balance: convertToString(json["balance"]),
         usedBalance: convertToString(json["used_balance"]),
         lwp: convertToString(json["lwp"]),
