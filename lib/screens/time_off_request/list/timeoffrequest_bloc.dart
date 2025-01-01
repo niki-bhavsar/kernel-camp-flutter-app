@@ -28,6 +28,7 @@ class TimeOffRequestBloc extends Cubit<TimeOffRequestState> {
       startDate: IntlUtil.convertDateToSting(filter.startDate) ?? "",
       endDate: IntlUtil.convertDateToSting(filter.endDate) ?? "",
       statusList: filter.statusList,
+      employeeId: filter.contact?.id,
     );
 
     if (result is Failure<TimeOffRequestListEntity>) {

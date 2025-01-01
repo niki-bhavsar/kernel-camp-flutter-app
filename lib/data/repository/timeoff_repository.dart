@@ -36,6 +36,7 @@ abstract interface class TimeOffRepository {
     required String startDate,
     required String endDate,
     required List<String> statusList,
+    String? employeeId,
   });
 }
 
@@ -83,11 +84,13 @@ base class TimeOffRepositoryImpl implements TimeOffRepository {
     required String startDate,
     required String endDate,
     required List<String> statusList,
+    String? employeeId,
   }) async {
     return await timeOffService.getTimeOffRequestList(
       startDate: startDate,
       endDate: endDate,
       statusList: statusList,
+      employeeId: employeeId,
     );
   }
 

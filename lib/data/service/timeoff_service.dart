@@ -83,14 +83,20 @@ class TimeOffService extends BaseService {
     required String startDate,
     required String endDate,
     required List<String> statusList,
+    String? employeeId,
   }) {
+    var params = <String, String>{
+      "start_date": startDate,
+      "end_date": endDate,
+      "employee": endDate,
+      "status": statusList.join(","),
+    };
+    if (employeeId != null) {
+      params["employee"] = employeeId;
+    }
     final uri = toApiUri(
       "apiv2/timeoff_tracker/getTimeOffRequests",
-      params: {
-        "start_date": startDate,
-        "end_date": endDate,
-        "status": statusList.join(","),
-      },
+      params: params,
     );
 
     return safeGetApiCall<TimeOffRequestListEntity>(
