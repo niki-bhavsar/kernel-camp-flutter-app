@@ -1,4 +1,3 @@
-import 'package:dropdown_search/dropdown_search.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -7,7 +6,7 @@ import 'package:kernel_camp/data/repository/contact_repository.dart';
 import 'package:kernel_camp/firebase/analytics.dart';
 import 'package:kernel_camp/screens/time_off_request/filter/model/time_off_request_filter.dart';
 import 'package:kernel_camp/util/intl_util.dart';
-import 'package:kernel_camp/util/text_util.dart';
+import 'package:searchfield/searchfield.dart';
 
 class TimeOffRequestFilterPage {
   static Future show(BuildContext ctx, TimeOffRequestFilter filter) async {
@@ -86,46 +85,53 @@ class _TimeTrackerFilterPageViewState extends State<TimeTrackerFilterPageView> {
               ),
             ),
             const SizedBox(height: 24),
-            DropdownSearch<Contact>(
-              key: UniqueKey(),
-              compareFn: (item1, item2) => item1.id == item2.id,
-              items: (f, cs) => context.read<ContactRepository>().getCacheVadodaraOfficeContacts(),
-              itemAsString: (Contact contact) => TextUtil.unescape(contact.fullName()),
-              decoratorProps: DropDownDecoratorProps(
-                decoration: InputDecoration(
-                  labelText: 'Contact'.tr(),
-                ),
-              ),
-              dropdownBuilder: (context, selectedItem) {
-                return Text(
-                  TextUtil.unescape(selectedItem?.fullName() ?? ""),
-                  maxLines: 1,
-                  style: TextStyle(
-                    fontWeight: FontWeight.w600,
-                    fontSize: 16,
-                  ),
-                );
-              },
-              popupProps: PopupProps.dialog(
-                showSearchBox: true,
-                showSelectedItems: true,
-                searchFieldProps: TextFieldProps(
-                  decoration: InputDecoration(
-                    hintText: 'Search Contact'.tr(),
-                    prefixIcon: const Icon(Icons.search),
-                  ),
-                  padding: const EdgeInsets.fromLTRB(16.0, 30.0, 16.0, 0.0),
-                  style: const TextStyle(
-                    fontSize: 16,
-                    letterSpacing: 0,
-                    fontWeight: FontWeight.w600,
+            SearchField<Contact>(
+              hint: "Contact",
+              searchInputDecoration: SearchInputDecoration(
+                label: Text("Contact"),
+                searchStyle: Theme.of(context).textTheme.titleMedium,
+                suffixIcon: _filter.contact == null
+                    ? null
+                    : IconButton(
+                  onPressed: () {
+                    setState(() {
+                      nameController.text = "";
+                      _filter.contact = null;
+                    });
+                  },
+                  icon: Icon(
+                    Icons.highlight_remove_rounded,
                   ),
                 ),
               ),
-              onChanged: (Contact? contact) async {
-                _filter.contact = contact;
+              suggestionState: Suggestion.expand,
+              maxSuggestionsInViewPort: 5,
+              controller: nameController,
+              selectedValue: _filter.contact == null
+                  ? null
+                  : SearchFieldListItem(
+                      _filter.contact!.fullName(),
+                    ),
+              onSuggestionTap: (widget) {
+                nameController.text = widget.item?.fullName() ?? "";
+                _filter.contact = widget.item;
               },
-              selectedItem: _filter.contact,
+              suggestions: context
+                  .read<ContactRepository>()
+                  .getCacheVadodaraOfficeContacts()
+                  .map(
+                    (contact) => SearchFieldListItem<Contact>(
+                      contact.fullName(),
+                      item: contact,
+                      child: Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: Text(
+                          contact.fullName(),
+                        ),
+                      ),
+                    ),
+                  )
+                  .toList(),
             ),
             const SizedBox(height: 16),
             Row(

@@ -1,4 +1,3 @@
-import 'package:dropdown_search/dropdown_search.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -10,9 +9,9 @@ import 'package:kernel_camp/data/repository/timecard_repository.dart';
 import 'package:kernel_camp/firebase/analytics.dart';
 import 'package:kernel_camp/theme/assets.dart';
 import 'package:kernel_camp/util/intl_util.dart';
-import 'package:kernel_camp/util/text_util.dart';
 import 'package:kernel_camp/widget/progress.dart';
 import 'package:kernel_camp/widget/state_view.dart';
+import 'package:searchfield/searchfield.dart';
 
 import '../list/bloc/time_tracker_event.dart';
 import '../list/bloc/time_tracker_state.dart';
@@ -92,18 +91,22 @@ class TimeTrackerFilterPageView extends StatefulWidget {
 }
 
 class _TimeTrackerFilterPageViewState extends State<TimeTrackerFilterPageView> {
+  TextEditingController projectController = TextEditingController();
   TextEditingController nameController = TextEditingController();
   TextEditingController startDatePickerController = TextEditingController();
   TextEditingController endDatePickerController = TextEditingController();
 
   //
   late TimeTrackerFilter _filter;
+  final _contactSearchKey = UniqueKey();
+  final _projectSearchKey = UniqueKey();
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     _filter = widget.filter.copy();
     nameController.text = _filter.contact?.fullName() ?? "";
+    projectController.text = _filter.project?.projectName ?? "";
     startDatePickerController.text = IntlUtil.convertDateToSting(_filter.startDate) ?? "";
     endDatePickerController.text = IntlUtil.convertDateToSting(_filter.endDate) ?? "";
   }
@@ -131,47 +134,54 @@ class _TimeTrackerFilterPageViewState extends State<TimeTrackerFilterPageView> {
               ),
             ),
             const SizedBox(height: 24),
-            DropdownSearch<Contact>(
-              key: UniqueKey(),
-              enabled: _filter.shouldEnableContactFilter(),
-              compareFn: (item1, item2) => item1.id == item2.id,
-              items: (f, cs) => context.read<ContactRepository>().getCacheVadodaraOfficeContacts(),
-              itemAsString: (Contact contact) => TextUtil.unescape(contact.fullName()),
-              decoratorProps: DropDownDecoratorProps(
-                decoration: InputDecoration(
-                  labelText: 'timeTrackerJourney_addTimeCard_contactName'.tr(),
-                ),
+            SearchField<Contact>(
+              key: _contactSearchKey,
+              hint: 'timeTrackerJourney_addTimeCard_contactName'.tr(),
+              searchInputDecoration: SearchInputDecoration(
+                label: Text('timeTrackerJourney_addTimeCard_contactName'.tr()),
+                searchStyle: Theme.of(context).textTheme.titleMedium,
+                suffixIcon: _filter.contact == null
+                    ? null
+                    : IconButton(
+                        onPressed: () {
+                          setState(() {
+                            nameController.text = "";
+                            _filter.contact = null;
+                          });
+                        },
+                        icon: Icon(
+                          Icons.highlight_remove_rounded,
+                        ),
+                      ),
               ),
-              dropdownBuilder: (context, selectedItem) {
-                return Text(
-                  TextUtil.unescape(selectedItem?.fullName() ?? ""),
-                  maxLines: 1,
-                  style: TextStyle(
-                    fontWeight: FontWeight.w600,
-                    fontSize: 16,
-                  ),
-                );
+              suggestionState: Suggestion.expand,
+              maxSuggestionsInViewPort: 5,
+              controller: nameController,
+              selectedValue: _filter.contact == null
+                  ? null
+                  : SearchFieldListItem(
+                      _filter.contact!.fullName(),
+                    ),
+              onSuggestionTap: (widget) {
+                nameController.text = widget.item?.fullName() ?? "";
+                _filter.contact = widget.item;
               },
-              popupProps: PopupProps.dialog(
-                showSearchBox: true,
-                showSelectedItems: true,
-                searchFieldProps: TextFieldProps(
-                  decoration: InputDecoration(
-                    hintText: 'timeTrackerJourney_addTimeCard_contactName'.tr(),
-                    prefixIcon: const Icon(Icons.search),
-                  ),
-                  padding: const EdgeInsets.fromLTRB(16.0, 30.0, 16.0, 0.0),
-                  style: const TextStyle(
-                    fontSize: 16,
-                    letterSpacing: 0,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              ),
-              onChanged: (Contact? contact) async {
-                _filter.contact = contact;
-              },
-              selectedItem: _filter.contact,
+              suggestions: context
+                  .read<ContactRepository>()
+                  .getCacheVadodaraOfficeContacts()
+                  .map(
+                    (contact) => SearchFieldListItem<Contact>(
+                      contact.fullName(),
+                      item: contact,
+                      child: Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: Text(
+                          contact.fullName(),
+                        ),
+                      ),
+                    ),
+                  )
+                  .toList(),
             ),
             const SizedBox(height: 16),
             TextFormField(
@@ -202,47 +212,47 @@ class _TimeTrackerFilterPageViewState extends State<TimeTrackerFilterPageView> {
               },
             ),
             const SizedBox(height: 16),
-            DropdownSearch<Project>(
-              key: UniqueKey(),
-              items: (f, cs) => bloc.projects,
-              selectedItem: _filter.project,
-              itemAsString: (Project project) => TextUtil.unescape(project.projectName ?? ""),
-              compareFn: (item1, item2) => item1.projectId == item2.projectId,
-              onChanged: (Project? project) async {
-                _filter.project = project;
-              },
-              decoratorProps: DropDownDecoratorProps(
-                decoration: InputDecoration(
-                  labelText: 'timeTrackerJourney_addTimeCard_projectName'.tr(),
-                  contentPadding: EdgeInsets.all(16),
-                ),
+            SearchField<Project>(
+              key: _projectSearchKey,
+              hint: 'timeTrackerJourney_addTimeCard_projectName'.tr(),
+              searchInputDecoration: SearchInputDecoration(
+                label: Text('timeTrackerJourney_addTimeCard_projectName'.tr()),
+                searchStyle: Theme.of(context).textTheme.titleMedium,
+                suffixIcon: _filter.project == null
+                    ? null
+                    : IconButton(
+                        onPressed: () {
+                          projectController.text = "";
+                          _filter.project = null;
+                        },
+                        icon: Icon(
+                          Icons.highlight_remove_rounded,
+                        ),
+                      ),
               ),
-              dropdownBuilder: (context, selectedItem) {
-                return Text(
-                  TextUtil.unescape(selectedItem?.projectName ?? ""),
-                  maxLines: 1,
-                  style: TextStyle(
-                    fontWeight: FontWeight.w600,
-                    fontSize: 16,
-                  ),
-                );
-              },
-              popupProps: PopupProps.dialog(
-                showSearchBox: true,
-                showSelectedItems: true,
-                searchFieldProps: TextFieldProps(
-                  decoration: InputDecoration(
-                    hintText: 'timeTrackerJourney_addTimeCard_searchProjects'.tr(),
-                    prefixIcon: const Icon(Icons.search),
-                  ),
-                  padding: const EdgeInsets.fromLTRB(16.0, 30.0, 16.0, 0.0),
-                  style: const TextStyle(
-                    fontSize: 16,
-                    letterSpacing: 0,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
+              suggestionState: Suggestion.expand,
+              maxSuggestionsInViewPort: 5,
+              controller: projectController,
+              selectedValue: SearchFieldListItem(
+                _filter.project?.projectName ?? "",
               ),
+              onSuggestionTap: (widget) {
+                projectController.text = widget.item?.projectName ?? "";
+                _filter.project = widget.item;
+              },
+              suggestions: bloc.projects.map(
+                    (project) => SearchFieldListItem<Project>(
+                      project.projectName ?? "",
+                      item: project,
+                      child: Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: Text(
+                          project.projectName ?? "",
+                        ),
+                      ),
+                    ),
+                  )
+                  .toList(),
             ),
             const SizedBox(height: 16),
             Divider(

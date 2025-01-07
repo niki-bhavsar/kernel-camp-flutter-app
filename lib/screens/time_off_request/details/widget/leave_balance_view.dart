@@ -60,7 +60,7 @@ class LeaveBalanceView extends StatelessWidget {
               totalLeave: leaveInfo.paidLeave ?? 0.0,
               cardText: 'timeOffJourney_timeOffScreen_paid'.tr(),
               cardColor: !isDarkMode(context) ? const Color(0xFF40A578) : const Color(0xFFC8F0D7),
-              cardImage: Assets.icSick,
+              cardImage: Assets.icBeachAccess,
               textColor: Theme.of(context).colorScheme.onInverseSurface,
             ),
             TimeOffBalanceCard(
@@ -68,7 +68,7 @@ class LeaveBalanceView extends StatelessWidget {
               totalLeave: leaveInfo.totalLeaves ?? 0.0,
               cardText: 'timeOffJourney_timeOffScreen_total'.tr(),
               cardColor: !isDarkMode(context) ? const Color(0xFF0D92F4) : const Color(0xFFBFDAFF),
-              cardImage: Assets.icCasual,
+              cardImage: Assets.icTimeCard,
               textColor: Theme.of(context).colorScheme.onInverseSurface,
             ),
           ],
