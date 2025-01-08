@@ -13,15 +13,11 @@ class ResponsiveDataColumn extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, constrains) {
         if (constrains.maxWidth >= 600) {
-          return Flexible(
+          return SingleChildScrollView(
+            scrollDirection: Axis.vertical,
             child: SingleChildScrollView(
-              scrollDirection: Axis.vertical,
-              child: SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
-                child: FittedBox(
-                  child: child,
-                ),
-              ),
+              scrollDirection: Axis.horizontal,
+              child: child,
             ),
           );
         } else {
