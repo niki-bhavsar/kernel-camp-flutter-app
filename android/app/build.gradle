@@ -28,6 +28,9 @@ android {
 
     defaultConfig {
         applicationId "com.kernelequity"
+        versionCode = flutter.versionCode
+        versionName = flutter.versionName
+
         minSdkVersion flutter.minSdkVersion
         targetSdkVersion flutter.targetSdkVersion
     }
@@ -57,17 +60,11 @@ android {
     productFlavors {
         dev {
             applicationId "com.kernelequity.camp.debug"
-            versionCode 1
-            versionName "0.0.1"
-
             manifestPlaceholders = [appName: "[DEV] Kernel Camp"]
         }
 
         production {
             applicationId "com.kernelequity.camp"
-            versionCode 12
-            versionName "1.5.2"
-
             manifestPlaceholders = [appName: "Kernel Camp"]
         }
     }
