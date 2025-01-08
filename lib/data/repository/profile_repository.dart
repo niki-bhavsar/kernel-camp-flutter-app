@@ -7,6 +7,7 @@ import 'package:kernel_camp/data/repository/contact_repository.dart';
 import 'package:kernel_camp/data/service/profile_service.dart';
 
 import '../entity/device_list_entity.dart';
+import '../entity/leave_info_entity.dart';
 import '../service/model/call_result.dart';
 
 abstract interface class ProfileRepository {
@@ -32,6 +33,8 @@ abstract interface class ProfileRepository {
   Future<CallResult<BaseEntity>> updateProfile(Map<String, dynamic> param);
 
   Future<CallResult<BaseEntity>> updateProfileImage(String imagePath);
+
+  Future<CallResult<LeaveInfoEntity>> getEmployeeLeaveInfo(String contactId);
 }
 
 base class ProfileRepositoryImpl implements ProfileRepository {
@@ -107,5 +110,10 @@ base class ProfileRepositoryImpl implements ProfileRepository {
       await contactRepository.getProfile();
     }
     return response;
+  }
+
+  @override
+  Future<CallResult<LeaveInfoEntity>> getEmployeeLeaveInfo(String contactId) {
+    return profileService.getEmployeeLeaveInfo(contactId);
   }
 }

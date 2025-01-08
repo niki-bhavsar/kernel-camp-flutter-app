@@ -1,5 +1,4 @@
 import 'dart:convert';
-
 import 'package:kernel_camp/util/intl_util.dart';
 
 Contact contactFromJson(String str) => Contact.fromJson(json.decode(str));
@@ -67,6 +66,10 @@ class Contact {
 
   String designation() {
     return "$userRole | $department";
+  }
+
+  bool isAdmin() {
+    return userRole == "Admin";
   }
 
   factory Contact.fromJson(Map<String, dynamic> json) => Contact(

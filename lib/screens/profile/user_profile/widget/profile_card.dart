@@ -5,9 +5,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:kernel_camp/data/entity/model/contact.dart';
 import 'package:kernel_camp/data/entity/model/expertise.dart';
+import 'package:kernel_camp/data/entity/model/leave_info.dart';
 import 'package:kernel_camp/data/preference/session_pref.dart';
 import 'package:kernel_camp/extension/build_context_extension.dart';
 import 'package:kernel_camp/firebase/analytics.dart';
+import 'package:kernel_camp/screens/profile/user_profile/profile_cubit.dart';
+import 'package:kernel_camp/screens/time_off_request/details/widget/leave_balance_view.dart';
 import 'package:kernel_camp/theme/assets.dart';
 import 'package:kernel_camp/util/intl_util.dart';
 import 'package:kernel_camp/widget/circle_profile_avatar.dart';
@@ -29,6 +32,8 @@ class ProfileView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isAdmin = context.read<SessionPref>().isAdmin();
+    final leaveInfo = context.read<ProfileCubit>().leaveInfo;
     return ListView(
       children: [
         _ProfileHeader(
@@ -37,6 +42,10 @@ class ProfileView extends StatelessWidget {
         _ProfileContactInfo(
           contact: contact,
         ),
+        if (isAdmin && !contact.isAdmin() && leaveInfo != null)
+          _ProfileLeaveInfo(
+            leaveInfo: leaveInfo,
+          ),
         if (_hasEmergenceInfo(contact))
           _ProfileEmergencyContactInfo(
             contact: contact,
@@ -164,6 +173,25 @@ class _ProfileContactInfo extends StatelessWidget {
     final sessionPref = context.read<SessionPref>();
     return contact.address?.isNotEmpty == true &&
         (contact.id == sessionPref.getUserId() || sessionPref.isAdmin());
+  }
+}
+
+class _ProfileLeaveInfo extends StatelessWidget {
+  final LeaveInfo leaveInfo;
+
+  const _ProfileLeaveInfo({
+    required this.leaveInfo,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      child: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: LeaveBalanceView(leaveInfo: leaveInfo),
+      ),
+    );
   }
 }
 

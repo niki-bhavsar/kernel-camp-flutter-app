@@ -6,6 +6,7 @@ import 'package:kernel_camp/data/entity/model/base_entity.dart';
 
 import '../entity/change_password_entity.dart';
 import '../entity/device_list_entity.dart';
+import '../entity/leave_info_entity.dart';
 import '../preference/session_pref.dart';
 import 'base_service.dart';
 import 'model/call_result.dart';
@@ -111,10 +112,28 @@ class ProfileService extends BaseService {
   }
 
   Future<CallResult<ExpertiseListEntity>> getExpertise(String contactId) {
-    final uri = toApiUri("apiv2/profile/expertise", params: {'user_id': contactId});
+    final uri = toApiUri(
+      "apiv2/profile/expertise",
+      params: {
+        'user_id': contactId,
+      },
+    );
     return safeGetApiCall(
       uri: uri,
       jsonParser: expertiseListEntityFromJson,
+    );
+  }
+
+  Future<CallResult<LeaveInfoEntity>> getEmployeeLeaveInfo(String contactId) {
+    final uri = toApiUri(
+      "apiv2/timeoff_tracker/getEmployeeLeaveInfo",
+      params: {
+        'user_id': contactId,
+      },
+    );
+    return safeGetApiCall(
+      uri: uri,
+      jsonParser: leaveInfoEntityFromJson,
     );
   }
 }

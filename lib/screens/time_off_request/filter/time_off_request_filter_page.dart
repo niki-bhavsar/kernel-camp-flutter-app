@@ -93,16 +93,16 @@ class _TimeTrackerFilterPageViewState extends State<TimeTrackerFilterPageView> {
                 suffixIcon: _filter.contact == null
                     ? null
                     : IconButton(
-                  onPressed: () {
-                    setState(() {
-                      nameController.text = "";
-                      _filter.contact = null;
-                    });
-                  },
-                  icon: Icon(
-                    Icons.highlight_remove_rounded,
-                  ),
-                ),
+                        onPressed: () {
+                          setState(() {
+                            nameController.text = "";
+                            _filter.contact = null;
+                          });
+                        },
+                        icon: Icon(
+                          Icons.highlight_remove_rounded,
+                        ),
+                      ),
               ),
               suggestionState: Suggestion.expand,
               maxSuggestionsInViewPort: 5,

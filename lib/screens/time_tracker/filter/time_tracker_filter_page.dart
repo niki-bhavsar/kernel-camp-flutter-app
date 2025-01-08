@@ -240,7 +240,8 @@ class _TimeTrackerFilterPageViewState extends State<TimeTrackerFilterPageView> {
                 projectController.text = widget.item?.projectName ?? "";
                 _filter.project = widget.item;
               },
-              suggestions: bloc.projects.map(
+              suggestions: bloc.projects
+                  .map(
                     (project) => SearchFieldListItem<Project>(
                       project.projectName ?? "",
                       item: project,

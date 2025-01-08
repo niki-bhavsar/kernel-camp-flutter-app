@@ -2,59 +2,72 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
 import 'package:kernel_camp/data/entity/model/contact.dart';
 import 'package:kernel_camp/data/entity/model/expertise.dart';
+import 'package:kernel_camp/data/entity/model/leave_info.dart';
 import 'package:kernel_camp/data/preference/session_pref.dart';
 import 'package:kernel_camp/data/repository/contact_repository.dart';
 import 'package:kernel_camp/data/repository/profile_repository.dart';
 
 import '../../../data/entity/expertise_list_entity.dart';
+import '../../../data/entity/leave_info_entity.dart';
 import '../../../data/service/model/call_result.dart';
-import 'bloc/profile_event.dart';
 import 'bloc/profile_state.dart';
 
-class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
+class ProfileCubit extends Cubit<ProfileState> {
   final ProfileRepository profileRepository;
   final ContactRepository contactRepository;
   final SessionPref sessionPref;
-  bool showBirthDate = false;
+  final String contactId;
 
-  ProfileBloc({
+  bool showBirthDate = false;
+  LeaveInfo? leaveInfo;
+
+  ProfileCubit({
     required this.contactRepository,
     required this.profileRepository,
     required this.sessionPref,
-  }) : super(ProfileInitialState()) {
-    on<ProfileFetchEvent>(_handleProfileFetchEvent);
-  }
+    required this.contactId,
+  }) : super(ProfileInitialState());
 
   String getUserDepartment() => sessionPref.getUserDepartment();
 
   String getUserName() => sessionPref.getUserName();
 
-  _handleProfileFetchEvent(
-    ProfileFetchEvent event,
-    Emitter<ProfileState> emit,
-  ) async {
+  fetchProfileData() async {
     emit(ProfileLoadingState());
-
-    final result = await contactRepository.getContactById(event.contactId);
+    final result = await contactRepository.getContactById(contactId);
     if (result is Failure<Contact>) {
-      emit(ProfileErrorState(error: result.message));
+      emit(ProfileErrorState(
+        error: result.message,
+      ));
     } else if (result is Success<Contact>) {
-      _getUserPreference(event.contactId);
+      _getUserPreference(contactId);
+      final isAdmin = sessionPref.isAdmin();
+      if (isAdmin) {
+        await _fetchEmployeeLeaveInfo(contactId);
+      }
       emit(ProfileResultState(
         contact: result.data,
-        expertise: await _fetchExpertise(event.contactId),
+        expertise: await _fetchExpertise(contactId),
       ));
     }
   }
 
   Future<List<Expertise>> _fetchExpertise(String contactId) async {
     final result = await profileRepository.getExpertise(contactId);
+
     if (result is Success<ExpertiseListEntity>) {
       final list = result.data.expertise.where((element) => element.hasExpertise).toList();
       list.sort((e1, e2) => Comparable.compare(e2.expertiseLevel, e1.expertiseLevel));
       return list;
     }
     return [];
+  }
+
+  Future _fetchEmployeeLeaveInfo(String contactId) async {
+    final result = await profileRepository.getEmployeeLeaveInfo(contactId);
+    if (result is Success<LeaveInfoEntity>) {
+      leaveInfo = result.data.leaveInfo;
+    }
   }
 
   Future _getUserPreference(String contactId) async {

@@ -14,16 +14,14 @@ import 'package:kernel_camp/extension/build_context_extension.dart';
 import 'package:kernel_camp/extension/platform_extension.dart';
 import 'package:kernel_camp/firebase/analytics.dart';
 import 'package:kernel_camp/firebase/messaging/messaging_handler.dart';
+import 'package:kernel_camp/screens/profile/user_profile/profile_cubit.dart';
 import 'package:kernel_camp/theme/assets.dart';
 import 'package:kernel_camp/util/intl_util.dart';
 import 'package:kernel_camp/widget/app_icon_button.dart';
 import 'package:kernel_camp/widget/scaffold_body.dart';
 import 'package:lottie/lottie.dart';
 import 'package:share_plus/share_plus.dart';
-
-import 'bloc/profile_event.dart';
 import 'bloc/profile_state.dart';
-import 'profile_bloc.dart';
 import 'widget/profile_card.dart';
 import 'widget/profile_state_view.dart';
 
@@ -38,27 +36,25 @@ class ProfilePage extends StatelessWidget {
     AnalyticsScreen.employeeProfile.logScreenView();
 
     // UI Widgets
+
     return BlocProvider(
-      create: (_) => ProfileBloc(
+      create: (_) => ProfileCubit(
         profileRepository: context.read<ProfileRepository>(),
         contactRepository: context.read<ContactRepository>(),
         sessionPref: GetIt.instance.get<SessionPref>(),
-      )..add(ProfileFetchEvent(contactId: profileId)),
+        contactId: profileId,
+      )..fetchProfileData(),
       child: ScaffoldBody(
-        child: _ProfileScaffold(profileId),
+        child: _ProfileScaffold(),
       ),
     );
   }
 }
 
 class _ProfileScaffold extends StatelessWidget {
-  final String profileId;
-
-  const _ProfileScaffold(this.profileId);
-
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<ProfileBloc, ProfileState>(
+    return BlocBuilder<ProfileCubit, ProfileState>(
       builder: (context, state) {
         return Stack(
           children: [
@@ -107,14 +103,14 @@ class _ProfileScaffold extends StatelessWidget {
               ),
               body: Builder(
                 builder: (con) {
+                  var cubit = context.read<ProfileCubit>();
                   if (state is ProfileResultState) {
-                    var bloc = context.read<ProfileBloc>();
                     return Stack(
                       children: [
                         ProfileView(
                           contact: state.contact,
                           expertise: state.expertise,
-                          showBirthDate: bloc.showBirthDate,
+                          showBirthDate: cubit.showBirthDate,
                         ),
                         if (_isBirthdayToday(state.contact))
                           IgnorePointer(child: Lottie.asset(Assets.animBalloons)),
@@ -123,7 +119,9 @@ class _ProfileScaffold extends StatelessWidget {
                       ],
                     );
                   } else {
-                    return ProfileStateView(state: state, profileId: profileId);
+                    return ProfileStateView(
+                      state: state,
+                    );
                   }
                 },
               ),

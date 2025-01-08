@@ -95,6 +95,7 @@
   "profileJourney_profileScreen_expert":"Expert",
   "profileJourney_profileScreen_novice":"Novice",
   "profileJourney_profileScreen_learning":"Learning",
+  "profileJourney_profileScreen_disable_employee":"Disable Employee",
   "profileJourney_profileScreen_copyText":"Copied to your clipboard!",
   "profileJourney_profileEditForm_fNameInput_hint":"First Name",
   "profileJourney_profileEditForm_lNameInput_hint":"Last Name",

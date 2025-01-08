@@ -4,15 +4,13 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../widget/progress.dart';
 import '../../../../widget/state_view.dart';
-import '../bloc/profile_event.dart';
 import '../bloc/profile_state.dart';
-import '../profile_bloc.dart';
+import '../profile_cubit.dart';
 
 class ProfileStateView extends StatelessWidget {
   final ProfileState state;
-  final String profileId;
 
-  const ProfileStateView({super.key, required this.state, required this.profileId});
+  const ProfileStateView({super.key, required this.state});
 
   @override
   Widget build(BuildContext context) {
@@ -28,7 +26,7 @@ class ProfileStateView extends StatelessWidget {
         message: st.error,
         action: 'tryAgain_button_title'.tr(),
         onAction: () {
-          context.read<ProfileBloc>().add(ProfileFetchEvent(contactId: profileId));
+          context.read<ProfileCubit>().fetchProfileData();
         },
       );
     }
@@ -38,7 +36,7 @@ class ProfileStateView extends StatelessWidget {
       message: 'noData_message'.tr(),
       action: 'action_try_again'.tr(),
       onAction: () {
-        context.read<ProfileBloc>().add(ProfileFetchEvent(contactId: profileId));
+        context.read<ProfileCubit>().fetchProfileData();
       },
     );
   }
