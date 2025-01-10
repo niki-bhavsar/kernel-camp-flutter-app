@@ -26,13 +26,33 @@
 
 ##### 3. Run iOS App
   ```sh
-  flutter run --flavor KernelCamp[PRD]
+  flutter run --flavor 'KernelCamp[PRD]'
   ```
 
 ##### 4. Run Web App
   ```sh
   flutter run
   ```
+
+##### 4. MacOS Desktop
+
+1. Install [appdmg](https://www.npmjs.com/package/appdmg). This is one time setup
+    ```sh
+    npm install -g appdmg
+    ```
+
+2. Build macos app
+    ```sh
+    flutter build macos
+    ```
+4. Generate Icns from app logo
+   https://cloudconvert.com/png-to-icns
+
+3. Generate dmg installer file
+    ```sh
+    appdmg "installer/macos/config.json" "Kernel Camp.dmg"
+    ```
+
 
 ## Code Guidelines
 
@@ -77,7 +97,7 @@
 
 - Build macos app
     ```sh
-    flutter build ios --flavor KernelCamp[PRD]
+    flutter build ios --flavor 'KernelCamp[PRD]'
     ```
 
 - Retrieve iOS Staging App Version

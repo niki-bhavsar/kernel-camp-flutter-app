@@ -32,7 +32,7 @@ class ProfileView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isAdmin = context.read<SessionPref>().isAdmin();
+    final isManager = context.read<SessionPref>().isManager();
     final leaveInfo = context.read<ProfileCubit>().leaveInfo;
     return ListView(
       children: [
@@ -42,10 +42,6 @@ class ProfileView extends StatelessWidget {
         _ProfileContactInfo(
           contact: contact,
         ),
-        if (isAdmin && !contact.isAdmin() && leaveInfo != null)
-          _ProfileLeaveInfo(
-            leaveInfo: leaveInfo,
-          ),
         if (_hasEmergenceInfo(contact))
           _ProfileEmergencyContactInfo(
             contact: contact,
@@ -54,6 +50,10 @@ class ProfileView extends StatelessWidget {
           contact: contact,
           showBirthDate: showBirthDate,
         ),
+        if (isManager && !contact.isAdmin() && leaveInfo != null)
+          _ProfileLeaveInfo(
+            leaveInfo: leaveInfo,
+          ),
         if (expertise.isNotEmpty)
           _ProfileExpertise(
             expertise: expertise,

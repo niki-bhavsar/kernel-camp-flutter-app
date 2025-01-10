@@ -41,7 +41,7 @@ class ProfileCubit extends Cubit<ProfileState> {
       ));
     } else if (result is Success<Contact>) {
       _getUserPreference(contactId);
-      final isAdmin = sessionPref.isAdmin();
+      final isAdmin = sessionPref.isManager();
       if (isAdmin) {
         await _fetchEmployeeLeaveInfo(contactId);
       }
