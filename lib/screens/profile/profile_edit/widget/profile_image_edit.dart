@@ -17,27 +17,31 @@ class ProfileImageEdit extends StatelessWidget {
     return Stack(
       alignment: const AlignmentDirectional(1.0, 0.86),
       children: <Widget>[
-        Card(
-          elevation: 2,
-          clipBehavior: Clip.antiAlias,
-          shape: RoundedRectangleBorder(
-            side: BorderSide(
-              width: 3,
-              color: Colors.grey[400]!,
+        SizedBox(
+          width: 127,
+          height: 127,
+          child: Card(
+            elevation: 2,
+            clipBehavior: Clip.antiAlias,
+            shape: RoundedRectangleBorder(
+              side: BorderSide(
+                width: 3,
+                color: Colors.grey[400]!,
+              ),
+              borderRadius: BorderRadius.circular(121 / 2),
             ),
-            borderRadius: BorderRadius.circular(121 / 2),
-          ),
-          child: BlocBuilder<ProfileEditBloc, ProfileEditState>(
-            builder: (context, state) {
-              final bloc = context.read<ProfileEditBloc>();
-              return ImageView(
-                width: 121,
-                height: 121,
-                defaultImage: Assets.icPerson,
-                isLocal: bloc.profileImagePath != null,
-                imageUrl: bloc.profileImagePath ?? bloc.profileImageUrl,
-              );
-            },
+            child: BlocBuilder<ProfileEditBloc, ProfileEditState>(
+              builder: (context, state) {
+                final bloc = context.read<ProfileEditBloc>();
+                return ImageView(
+                  width: 121,
+                  height: 121,
+                  defaultImage: Assets.icPerson,
+                  isLocal: bloc.profileImagePath != null,
+                  imageUrl: bloc.profileImagePath ?? bloc.profileImageUrl,
+                );
+              },
+            ),
           ),
         ),
         Card(

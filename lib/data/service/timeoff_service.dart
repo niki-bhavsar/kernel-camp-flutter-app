@@ -88,10 +88,9 @@ class TimeOffService extends BaseService {
     var params = <String, String>{
       "start_date": startDate,
       "end_date": endDate,
-      "employee": endDate,
       "status": statusList.join(","),
     };
-    if (employeeId != null) {
+    if (employeeId != null && employeeId.isNotEmpty) {
       params["employee"] = employeeId;
     }
     final uri = toApiUri(
