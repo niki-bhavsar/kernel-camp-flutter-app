@@ -9,7 +9,7 @@ class CalendarEventEntity {
   final String? message;
   final int? status;
   final String? method;
-  final CalendarEvent eventList;
+  final CalendarEventData eventList;
 
   CalendarEventEntity({
     required this.message,
@@ -25,6 +25,6 @@ class CalendarEventEntity {
         message: json["message"],
         status: json["status"],
         method: json["method"],
-        eventList: CalendarEvent.fromJson(json["values"]),
+        eventList: CalendarEventData.fromJson(json["values"]),
       );
 }

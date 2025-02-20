@@ -43,6 +43,11 @@
   "calendarScreen_title":"Calendar",
   "calendarScreen_emptyError_title" : "No calendar events found",
   "calendarScreen_emptyError_message" : "No events for Today",
+  "calendarScreen_calendarFilter_title":"Filters",
+  "calendarScreen_anniversary":"Anniversary",
+  "calendarScreen_birthday":"Birthday",
+  "calendarScreen_holiday":"Holiday",
+  "calendarScreen_leave":"Leave",
 
   "settingsJourney_settingsScreen_title":"Settings",
   "settingsJourney_settingsScreen_menuManageProfile":"Manage Profile",

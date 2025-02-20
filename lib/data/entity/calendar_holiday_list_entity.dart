@@ -11,7 +11,7 @@ class CalendarEventListEntity {
   final String? message;
   final int? status;
   final String? method;
-  final List<CalendarEvent> eventList;
+  final List<CalendarEventData> eventList;
 
   CalendarEventListEntity({
     required this.message,
@@ -38,6 +38,9 @@ class CalendarEventListEntity {
       dict["title"] = ann["title"];
       dict["event_type"] = "anniversary";
       dict["start_date"] = ann["start"];
+      dict["backgroundColor"] = ann["backgroundColor"];
+      dict["appColor"] = ann["appColor"];
+      dict["textColor"] = ann["textColor"];
       eventValues.add(dict);
     }
     for (var birth in birthdays) {
@@ -45,6 +48,9 @@ class CalendarEventListEntity {
       dict["title"] = birth["title"];
       dict["event_type"] = "birthday";
       dict["start_date"] = birth["start"];
+      dict["backgroundColor"] = birth["backgroundColor"];
+      dict["appColor"] = birth["appColor"];
+      dict["textColor"] = birth["textColor"];
       eventValues.add(dict);
     }
     for (var holi in holidays) {
@@ -52,6 +58,9 @@ class CalendarEventListEntity {
       dict["title"] = holi["title"];
       dict["event_type"] = "holiday";
       dict["start_date"] = holi["start"];
+      dict["backgroundColor"] = holi["backgroundColor"];
+      dict["appColor"] = holi["appColor"];
+      dict["textColor"] = holi["textColor"];
       eventValues.add(dict);
     }
     for (var leave in leaves) {
@@ -66,6 +75,9 @@ class CalendarEventListEntity {
           dict["title"] = leave["title"];
           dict["event_type"] = "Leave";
           dict["start_date"] = startDateString;
+          dict["backgroundColor"] = leave["backgroundColor"];
+          dict["appColor"] = leave["appColor"];
+          dict["textColor"] = leave["textColor"];
           eventValues.add(dict);
         }
       } else {
@@ -73,6 +85,9 @@ class CalendarEventListEntity {
         dict["title"] = leave["title"];
         dict["event_type"] = "Leave";
         dict["start_date"] = leave["start"];
+        dict["backgroundColor"] = leave["backgroundColor"];
+        dict["appColor"] = leave["appColor"];
+        dict["textColor"] = leave["textColor"];
         eventValues.add(dict);
       }
     }
@@ -86,7 +101,8 @@ class CalendarEventListEntity {
       method: json["method"],
       eventList: newResponse["values"] == null
           ? []
-          : List<CalendarEvent>.from(newResponse["values"].map((x) => CalendarEvent.fromJson(x))),
+          : List<CalendarEventData>.from(
+              newResponse["values"].map((x) => CalendarEventData.fromJson(x))),
     );
   }
 }

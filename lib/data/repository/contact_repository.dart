@@ -48,7 +48,10 @@ base class ContactRepositoryImpl implements ContactRepository {
 
   @override
   List<Contact> getCacheVadodaraOfficeContacts() {
-    return getCacheContacts().where((emp) => emp.officeLocation == "2").toList();
+    List<Contact> contactList =
+        getCacheContacts().where((emp) => emp.officeLocation == "2").toList();
+    contactList.sort((a, b) => a.firstName!.compareTo(b.firstName ?? ""));
+    return contactList;
   }
 
   @override

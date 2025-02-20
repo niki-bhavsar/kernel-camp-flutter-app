@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:kernel_camp/data/entity/model/calendar_event.dart';
 
 class CalendarCard extends StatelessWidget {
-  final CalendarEvent event;
+  final CalendarEventData event;
   final VoidCallback? onPressed;
 
   const CalendarCard({

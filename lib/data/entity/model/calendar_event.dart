@@ -2,22 +2,31 @@ import 'dart:convert';
 
 import '../../../util/intl_util.dart';
 
-CalendarEvent calendarHolidayFromJson(String str) => CalendarEvent.fromJson(json.decode(str));
+CalendarEventData calendarHolidayFromJson(String str) =>
+    CalendarEventData.fromJson(json.decode(str));
 
-class CalendarEvent {
+class CalendarEventData {
   final DateTime eventDate;
   final String? eventType;
   final String? title;
+  final String? backgroundColor;
+  final String? textColor;
+  final String? appColor;
 
-  CalendarEvent({
-    required this.eventDate,
-    this.eventType,
-    this.title,
-  });
+  CalendarEventData(
+      {required this.eventDate,
+      this.eventType,
+      this.title,
+      this.backgroundColor,
+      this.textColor,
+      this.appColor});
 
-  factory CalendarEvent.fromJson(Map<String, dynamic> json) => CalendarEvent(
+  factory CalendarEventData.fromJson(Map<String, dynamic> json) => CalendarEventData(
         eventDate: IntlUtil.parseDate(json["start_date"]) as DateTime,
         eventType: json["event_type"],
         title: json["title"],
+        backgroundColor: json["backgroundColor"],
+        textColor: json["textColor"],
+        appColor: json["appColor"],
       );
 }

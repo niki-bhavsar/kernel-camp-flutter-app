@@ -2,13 +2,15 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:kernel_camp/app/routes.dart';
-import 'package:kernel_camp/data/entity/model/calendar_event.dart';
 import 'package:kernel_camp/data/repository/dashboard_repository.dart';
 import 'package:kernel_camp/firebase/analytics.dart';
+import 'package:kernel_camp/screens/calendar/widget/calendar_filter_input_chip.dart';
+import 'package:kernel_camp/screens/calendar/widget/calendar_filter_page.dart';
 import 'package:kernel_camp/widget/scaffold_body.dart';
 import 'package:table_calendar/table_calendar.dart';
-
+import '../../widget/app_icon_button.dart';
 import 'calendar_bloc.dart';
+import 'calendar_view_web.dart';
 import 'state/calendar_state.dart';
 import 'widget/calendar_card.dart';
 import 'widget/calendar_state_view.dart';
@@ -27,7 +29,15 @@ class CalendarScreen extends StatelessWidget {
         dashboardRepository: context.read<DashboardRepository>(),
       )..fetchCalendarEvent(),
       child: ScaffoldBody(
-        child: _CalendarPageScaffold(),
+        child: LayoutBuilder(
+          builder: (context, constrains) {
+            if (constrains.maxWidth >= 720) {
+              return CalendarViewWeb();
+            } else {
+              return _CalendarPageScaffold();
+            }
+          },
+        ),
       ),
     );
   }
@@ -36,12 +46,29 @@ class CalendarScreen extends StatelessWidget {
 class _CalendarPageScaffold extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
+    final bloc = context.read<CalendarBloc>();
     return Scaffold(
       backgroundColor: Colors.transparent,
       appBar: AppBar(
         title: Text('calendarScreen_title'.tr()),
         centerTitle: false,
         forceMaterialTransparency: true,
+        actions: [
+          AppIconButton(
+            onPressed: () async {
+              final result = await CalendarFilterPage.show(context, bloc.appliedFilter);
+              if (result != null) {
+                final newFilter = result as Map<String, bool>;
+                if (!context.mounted) return;
+                bloc.appliedFilter.clear();
+                bloc.appliedFilter.addAll(newFilter);
+                bloc.filterCalendarData();
+              }
+            },
+            icon: Icons.tune,
+          ),
+          SizedBox(width: 16),
+        ],
       ),
       body: BlocConsumer<CalendarBloc, CalendarState>(
         listener: (context, state) {
@@ -51,7 +78,7 @@ class _CalendarPageScaffold extends StatelessWidget {
         },
         builder: (context, state) {
           if (state is CalendarResultState) {
-            return _CalendarView(state.events, state);
+            return _CalendarView(state);
           } else {
             return CalendarStateView(state: state, selectedDay: DateTime.now());
           }
@@ -61,47 +88,26 @@ class _CalendarPageScaffold extends StatelessWidget {
   }
 }
 
-class _CalendarView extends StatefulWidget {
-  final List<CalendarEvent> events;
+class _CalendarView extends StatelessWidget {
   final CalendarState state;
-
-  const _CalendarView(this.events, this.state);
-
-  @override
-  State<_CalendarView> createState() => _CalendarViewState();
-}
-
-class _CalendarViewState extends State<_CalendarView> {
-  CalendarFormat _calendarFormat = CalendarFormat.month;
-  DateTime _focusedDay = DateTime.now();
-  DateTime? _selectedDay;
-  DateTime currentDate = DateTime.now();
-  List<CalendarEvent> _selectedEvents = [];
-
-  @override
-  void initState() {
-    super.initState();
-    _selectedDay = _focusedDay;
-    _selectedEvents = _getEventsForDay(_focusedDay);
-  }
-
-  List<CalendarEvent> _getEventsForDay(DateTime day) {
-    return widget.events.where((event) => isSameDay(event.eventDate, day)).toList();
-  }
+  const _CalendarView(this.state);
 
   @override
   Widget build(BuildContext context) {
+    var bloc = context.read<CalendarBloc>();
+    DateTime currentDate = DateTime.now();
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
+          if (context.read<CalendarBloc>().appliedFilter.isNotEmpty) CalendarFilterInputChip(),
           TableCalendar(
             firstDay: DateTime(currentDate.year - 3, currentDate.month, currentDate.day),
             lastDay: DateTime(currentDate.year + 1, currentDate.month, currentDate.day),
-            focusedDay: _focusedDay,
-            calendarFormat: _calendarFormat,
+            focusedDay: bloc.focusedDay,
+            calendarFormat: bloc.calendarFormat,
             daysOfWeekStyle: DaysOfWeekStyle(
               dowTextFormatter: (date, locale) => DateFormat.E(locale).format(date),
               weekendStyle: TextStyle(
@@ -137,7 +143,7 @@ class _CalendarViewState extends State<_CalendarView> {
                 shape: BoxShape.circle,
               ),
             ),
-            eventLoader: _getEventsForDay,
+            eventLoader: bloc.getEventsForDay,
             calendarBuilders: CalendarBuilders(
               markerBuilder: (BuildContext context, date, events) {
                 if (events.isEmpty) return const SizedBox();
@@ -162,46 +168,43 @@ class _CalendarViewState extends State<_CalendarView> {
               },
             ),
             selectedDayPredicate: (day) {
-              return isSameDay(_selectedDay, day);
+              return isSameDay(bloc.selectedDay, day);
             },
             onDaySelected: (selectedDay, focusedDay) {
-              if (!isSameDay(_selectedDay, selectedDay)) {
-                setState(() {
-                  _selectedDay = selectedDay;
-                  _focusedDay = focusedDay;
-                  _selectedEvents = _getEventsForDay(selectedDay);
-                });
+              if (!isSameDay(bloc.selectedDay, selectedDay)) {
+                bloc.selectedDay = selectedDay;
+                bloc.focusedDay = focusedDay;
+                bloc.getSelectedDayEvents(selectedDay);
               }
             },
             onFormatChanged: (format) {
-              if (_calendarFormat != format) {
-                setState(() {
-                  _calendarFormat = format;
-                });
+              if (bloc.calendarFormat != format) {
+                bloc.calendarFormat = format;
               }
             },
             onPageChanged: (focusedDay) {
-              _focusedDay = focusedDay;
+              bloc.focusedDay = focusedDay;
             },
           ),
           const SizedBox(height: 24.0),
-          if (_selectedEvents.isNotEmpty)
+          if (bloc.selectedEvents.isNotEmpty)
             Expanded(
+              flex: 2,
               child: ListView.separated(
                 padding: const EdgeInsets.symmetric(horizontal: 1),
-                itemCount: _selectedEvents.length,
+                itemCount: bloc.selectedEvents.length,
                 itemBuilder: (BuildContext context, int index) {
-                  return CalendarCard(event: _selectedEvents[index]);
+                  return CalendarCard(event: bloc.selectedEvents[index]);
                 },
                 separatorBuilder: (context, index) {
                   return const SizedBox(height: 8);
                 },
               ),
             ),
-          if (_selectedEvents.isEmpty)
+          if (bloc.selectedEvents.isEmpty)
             CalendarStateView(
-              state: widget.state,
-              selectedDay: _focusedDay,
+              state: state,
+              selectedDay: bloc.focusedDay,
             )
         ],
       ),

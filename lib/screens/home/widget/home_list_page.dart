@@ -10,7 +10,7 @@ import '../bloc/home_event.dart';
 import '../home_bloc.dart';
 
 class HomeListPage extends StatelessWidget {
-  final List<CalendarEvent> events;
+  final List<CalendarEventData> events;
 
   const HomeListPage({super.key, required this.events});
 

@@ -116,7 +116,7 @@ class AppRouter {
     GoRoute(
       name: AppRoute.calendar.route,
       path: AppRoute.calendar.route,
-      builder: (context, state) => const CalendarScreen(),
+      builder: (context, state) => CalendarScreen(),
     ),
     GoRoute(
       name: AppRoute.manageProfile.route,

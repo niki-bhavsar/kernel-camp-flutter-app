@@ -15,7 +15,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
   final DashboardRepository dashboardRepository;
   final ContactRepository contactRepository;
   Dashboard? dashboardData;
-  List<CalendarEvent> eventsList = [];
+  List<CalendarEventData> eventsList = [];
 
   HomeBloc({
     required this.dashboardRepository,
@@ -39,11 +39,11 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
       );
       emit(error);
     } else if (result is Success<CalendarEventListEntity>) {
-      List<CalendarEvent> eventsListNew = [];
+      List<CalendarEventData> eventsListNew = [];
       eventsList.clear();
       eventsList.addAll(result.data.eventList.toList());
 
-      for (CalendarEvent eve in eventsList) {
+      for (CalendarEventData eve in eventsList) {
         if (IntlUtil.convertDateToSting(eve.eventDate) ==
             IntlUtil.convertDateToSting(DateTime.now())) {
           eventsListNew.add(eve);

@@ -1,5 +1,5 @@
 class AppConstant {
-  static const String copyright = "© 2024 Kernel - An Equity Firm.";
+  static const String copyright = "© 2024-2025 Kernel - An Equity Firm.";
   static const String supportEmail = "support@kernelequity.com";
   static const String webLink = "https://camp.kernelequity.com/";
   static const String appStoreLink = "https://testflight.apple.com/join/SdBFscu7";

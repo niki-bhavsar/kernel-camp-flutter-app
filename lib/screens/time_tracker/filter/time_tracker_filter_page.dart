@@ -233,9 +233,11 @@ class _TimeTrackerFilterPageViewState extends State<TimeTrackerFilterPageView> {
               suggestionState: Suggestion.expand,
               maxSuggestionsInViewPort: 5,
               controller: projectController,
-              selectedValue: SearchFieldListItem(
-                _filter.project?.projectName ?? "",
-              ),
+              selectedValue: _filter.project == null
+                  ? null
+                  : SearchFieldListItem(
+                      _filter.project?.projectName ?? "",
+                    ),
               onSuggestionTap: (widget) {
                 projectController.text = widget.item?.projectName ?? "";
                 _filter.project = widget.item;

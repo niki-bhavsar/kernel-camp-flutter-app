@@ -57,6 +57,7 @@ enum AnalyticsScreen {
   dashboard("Dashboard", "DashboardScreen"),
   notification("Notifications", "NotificationScreen"),
   calendar("Calendar", "CalendarScreen"),
+  calendarFilter("Calendar Filter", "CalendarFilterScreen"),
   settings("Settings", "SettingScreen"),
 
   // TimeCard Management
