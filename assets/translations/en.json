@@ -236,5 +236,7 @@
   "reportJourney_deepDiveReport_endDateValidation":"Please select end date",
   "reportJourney_deepDiveReport_dateValidation":"End date cannot be before the start date.",
   "reportJourney_projectReport_title":"Project Report",
-  "reportJourney_projectReport_noData":"No project report Found"
+  "reportJourney_projectReport_noData":"No project report Found",
+  "reportJourney_burnedReport_burned_hours":"Burned Hours",
+  "reportJourney_burnedReport_include_interns":"Include Interns"
 }

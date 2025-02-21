@@ -5,8 +5,9 @@ import 'package:kernel_camp/data/repository/contact_repository.dart';
 
 class BurnedHoursTableview extends StatefulWidget {
   final List<ActiveProjectTimeSheet> reports;
+  final bool isInternIncluded;
 
-  const BurnedHoursTableview(this.reports, {super.key});
+  const BurnedHoursTableview(this.reports, {super.key, required this.isInternIncluded});
 
   @override
   State<BurnedHoursTableview> createState() => _BurnedHoursTableviewState();
@@ -61,13 +62,11 @@ class _BurnedHoursTableviewState extends State<BurnedHoursTableview> {
 
     final projectNames = reports.map((e) => getProjectName(e.project.projectName)).toSet().toList();
     for (var contact in contacts) {
-      // if (contact.userRole == "Intern") continue;
+      if (contact.userRole == "Intern" && !widget.isInternIncluded) continue;
       List<DataCell> cells = [];
       cells.add(DataCell(
-        Center(
-          child: Text(
-            contact.fullName(),
-          ),
+        Text(
+          contact.fullName(),
         ),
       ));
 
@@ -134,10 +133,18 @@ class _BurnedHoursTableviewState extends State<BurnedHoursTableview> {
     for (var project in projectNames) {
       final totalHours =
           reports.where((e) => getProjectName(e.project.projectName) == project).map((element) {
-        var totalHours = element.reports
-            .map((e) => (e.billableHours + e.nonBillableHours))
-            .fold(0.0, (a, b) => a + b);
-        return totalHours;
+        if (!widget.isInternIncluded) {
+          var totalHours = element.reports
+              .where((repo) => repo.empRole != "25")
+              .map((e) => (e.billableHours + e.nonBillableHours))
+              .fold(0.0, (a, b) => a + b);
+          return totalHours;
+        } else {
+          var totalHours = element.reports
+              .map((e) => (e.billableHours + e.nonBillableHours))
+              .fold(0.0, (a, b) => a + b);
+          return totalHours;
+        }
       }).fold(0.0, (a, b) => a + b);
 
       grandTotal += totalHours;

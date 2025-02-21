@@ -1,4 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_date_range_picker/flutter_date_range_picker.dart';
@@ -49,6 +50,7 @@ class _BurnedHoursScaffold extends StatefulWidget {
 }
 
 class _BurnedHoursScaffoldState extends State<_BurnedHoursScaffold> {
+  bool isInternIncluded = true;
   @override
   Widget build(BuildContext context) {
     final bloc = context.read<BurnedHoursBloc>();
@@ -58,7 +60,7 @@ class _BurnedHoursScaffoldState extends State<_BurnedHoursScaffold> {
         backgroundColor: Colors.transparent,
         appBar: AppBar(
           forceMaterialTransparency: true,
-          title: Text('Burned Hours'.tr()),
+          title: Text('reportJourney_burnedReport_burned_hours'.tr()),
         ),
         body: Padding(
           padding: const EdgeInsets.all(16.0),
@@ -81,7 +83,28 @@ class _BurnedHoursScaffoldState extends State<_BurnedHoursScaffold> {
                   );
                 },
               ),
-              SizedBox(height: 16),
+              SizedBox(height: 8),
+              if (kIsWeb)
+                Row(
+                  children: [
+                    Checkbox(
+                      value: isInternIncluded,
+                      onChanged: (bool? value) {
+                        setState(() {
+                          isInternIncluded = value!;
+                        });
+                      },
+                    ),
+                    Text(
+                      'reportJourney_burnedReport_include_interns'.tr(),
+                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                            fontWeight: FontWeight.w500,
+                            color: Theme.of(context).colorScheme.onSurfaceVariant,
+                          ),
+                    ),
+                  ],
+                ),
+              SizedBox(height: 8),
               Expanded(
                 child: BlocConsumer<BurnedHoursBloc, BurnedHoursState>(
                   listener: (context, state) {
@@ -92,7 +115,8 @@ class _BurnedHoursScaffoldState extends State<_BurnedHoursScaffold> {
                   builder: (context, state) {
                     if (state is BurnedHoursResultState && state.reports.isNotEmpty) {
                       return ResponsiveDataColumn(
-                        child: BurnedHoursTableview(state.reports),
+                        child:
+                            BurnedHoursTableview(state.reports, isInternIncluded: isInternIncluded),
                       );
                     } else {
                       return BurnedHoursStateView(state: state);
