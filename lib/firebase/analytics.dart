@@ -109,7 +109,8 @@ enum AnalyticsScreen {
   reportBillableHours("Billable Hours Report", "BillableHoursReportScreen"),
   reportDeepDiveHours("DeepDive Report", "DeepDiveReportScreen"),
   reportProjectHours("Project Report", "ProjectReportScreen"),
-  reportBurnedHours("Burned Hours Report", "BurnedHoursReportScreen");
+  reportBurnedHours("Burned Hours Report", "BurnedHoursReportScreen"),
+  reportClientHours("Client Report", "ClientReportScreen");
 
   final String name;
   final String screen;

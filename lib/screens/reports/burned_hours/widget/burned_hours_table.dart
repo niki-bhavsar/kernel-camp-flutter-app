@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:kernel_camp/data/entity/model/active_project_timesheet.dart';
+import 'package:kernel_camp/data/entity/model/active_client_timesheet.dart';
 import 'package:kernel_camp/data/repository/contact_repository.dart';
 
 class BurnedHoursTableview extends StatefulWidget {
-  final List<ActiveProjectTimeSheet> reports;
+  final List<ActiveClientTimesheet> reports;
   final bool isInternIncluded;
 
   const BurnedHoursTableview(this.reports, {super.key, required this.isInternIncluded});
@@ -29,12 +29,12 @@ class _BurnedHoursTableviewState extends State<BurnedHoursTableview> {
     );
   }
 
-  List<DataColumn> _createHeaders(List<ActiveProjectTimeSheet> reports) {
+  List<DataColumn> _createHeaders(List<ActiveClientTimesheet> reports) {
     final headers = <DataColumn>[];
     headers.add(DataColumn(label: Text('Employee')));
     headers.add(DataColumn(label: Text('Department')));
 
-    final projectNames = reports.map((e) => getProjectName(e.project.projectName)).toSet().toList();
+    final projectNames = reports.map((e) => e.client.clientName).toSet().toList();
     for (var projectName in projectNames) {
       headers.add(
         DataColumn(
@@ -54,13 +54,13 @@ class _BurnedHoursTableviewState extends State<BurnedHoursTableview> {
     return headers;
   }
 
-  List<DataRow> _createRows(List<ActiveProjectTimeSheet> reports) {
+  List<DataRow> _createRows(List<ActiveClientTimesheet> reports) {
     List<DataRow> dataRowList = [];
 
     var contacts = context.read<ContactRepository>().getCacheVadodaraOfficeContacts().toList();
     contacts.sort((a, b) => a.fullName().compareTo(b.fullName()));
 
-    final projectNames = reports.map((e) => getProjectName(e.project.projectName)).toSet().toList();
+    final clientNames = reports.map((e) => e.client.clientName).toSet().toList();
     for (var contact in contacts) {
       if (contact.userRole == "Intern" && !widget.isInternIncluded) continue;
       List<DataCell> cells = [];
@@ -79,9 +79,8 @@ class _BurnedHoursTableviewState extends State<BurnedHoursTableview> {
       ));
 
       double grandTotal = 0.0;
-      for (var project in projectNames) {
-        final totalHours =
-            reports.where((e) => getProjectName(e.project.projectName) == project).map((element) {
+      for (var client in clientNames) {
+        final totalHours = reports.where((e) => e.client.clientName == client).map((element) {
           var filterReports = element.reports.where((e) => e.empId == contact.id);
           var totalHours = filterReports
               .map((e) => (e.billableHours + e.nonBillableHours))
@@ -130,9 +129,8 @@ class _BurnedHoursTableviewState extends State<BurnedHoursTableview> {
     ));
 
     double grandTotal = 0.0;
-    for (var project in projectNames) {
-      final totalHours =
-          reports.where((e) => getProjectName(e.project.projectName) == project).map((element) {
+    for (var client in clientNames) {
+      final totalHours = reports.where((e) => e.client.clientName == client).map((element) {
         if (!widget.isInternIncluded) {
           var totalHours = element.reports
               .where((repo) => repo.empRole != "25")
@@ -172,18 +170,5 @@ class _BurnedHoursTableviewState extends State<BurnedHoursTableview> {
     );
 
     return dataRowList;
-  }
-
-  String getProjectName(String projectName) {
-    if (projectName.toLowerCase().contains("kernel")) {
-      projectName = "Internal";
-    } else if (projectName.toLowerCase().contains("tempo") ||
-        projectName.toLowerCase().contains("pro")) {
-      projectName = "Your Tempo";
-    }
-
-    final regex = RegExp(r'^[^(]+');
-    final match = regex.firstMatch(projectName);
-    return match?.group(0)?.trim() ?? "";
   }
 }

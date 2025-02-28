@@ -1,6 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_date_range_picker/flutter_date_range_picker.dart';
-import 'package:kernel_camp/data/entity/active_project_timesheet_list_entity.dart';
+import 'package:kernel_camp/data/entity/active_client_timesheet_list_entity.dart';
 import 'package:kernel_camp/data/repository/report_repository.dart';
 import 'package:kernel_camp/data/service/model/call_result.dart';
 import 'package:kernel_camp/util/intl_util.dart';
@@ -21,16 +21,16 @@ class BurnedHoursBloc extends Cubit<BurnedHoursState> {
 
     final startDate = IntlUtil.convertDateToSting(dateRange.start) ?? "";
     final endDate = IntlUtil.convertDateToSting(dateRange.end) ?? "";
-    final result = await reportRepository.getTimeSheetByActiveProjects(startDate, endDate);
-    if (result is Failure<ActiveProjectTimesheetListEntity>) {
+    final result = await reportRepository.getTimeSheetByActiveClients(startDate, endDate);
+    if (result is Failure<ActiveClientTimesheetListEntity>) {
       final error = BurnedHoursErrorState(
         message: result.message,
         error: result.error,
       );
       emit(error);
-    } else if (result is Success<ActiveProjectTimesheetListEntity>) {
+    } else if (result is Success<ActiveClientTimesheetListEntity>) {
       final reportList = result.data.values.toList();
-      reportList.sort((a, b) => b.project.loggedHours.compareTo(a.project.loggedHours));
+      reportList.sort((a, b) => b.client.loggedHours.compareTo(a.client.loggedHours));
       emit(BurnedHoursResultState(reports: reportList));
     }
   }

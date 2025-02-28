@@ -8,6 +8,7 @@ import 'package:kernel_camp/data/service/model/call_result.dart';
 import 'package:kernel_camp/screens/reports/insights/state/insights_report.dart';
 import 'package:kernel_camp/util/intl_util.dart';
 
+import '../../../data/entity/active_client_timesheet_list_entity.dart';
 import 'state/insights_state.dart';
 
 class InsightsBloc extends Cubit<InsightsState> {
@@ -48,6 +49,15 @@ class InsightsBloc extends Cubit<InsightsState> {
     final burnedHours = await _fetchBurnedHours(startDate, endDate);
     if (burnedHours != null) {
       reports.add(burnedHours);
+    }
+
+    final clientHours = await _fetchClientReport(
+      startDate,
+      endDate,
+      InsightsReportType.clientHours,
+    );
+    if (clientHours != null) {
+      reports.add(clientHours);
     }
 
     final projectHours = await _fetchProjectReport(
@@ -170,6 +180,33 @@ class InsightsBloc extends Cubit<InsightsState> {
         label: "Burned Hours",
         value: loggedHours,
         type: InsightsReportType.burnedHours,
+        dateRange: DateRange(startDate, endDate),
+      );
+    }
+
+    return null;
+  }
+
+  Future<InsightsReport?> _fetchClientReport(
+    DateTime startDate,
+    DateTime endDate,
+    InsightsReportType type,
+  ) async {
+    final start = IntlUtil.convertDateToSting(startDate) ?? "";
+    final end = IntlUtil.convertDateToSting(endDate) ?? "";
+    final result = await reportRepository.getTimeSheetByActiveClients(start, end);
+    if (result is Success<ActiveClientTimesheetListEntity>) {
+      final reportList = result.data.values;
+
+      final loggedHours = reportList.isNotEmpty
+          ? reportList.map((e) => e.client.loggedHours).reduce((a, b) => a + b).toStringAsFixed(2)
+          : "0.00";
+
+      return InsightsReport(
+        icon: "🧑‍💻",
+        label: "Client Report",
+        value: loggedHours,
+        type: type,
         dateRange: DateRange(startDate, endDate),
       );
     }

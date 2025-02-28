@@ -52,8 +52,8 @@ class _DeepDiveReportTableviewState extends State<DeepDiveReportTableview> {
           var bHours = getDepartmentBillableHours(b.reports, "QA");
           return ascending ? aHours.compareTo(bHours) : bHours.compareTo(aHours);
         case 7:
-          var aHours = getDepartmentBillableHours(a.reports, "Design");
-          var bHours = getDepartmentBillableHours(b.reports, "Design");
+          var aHours = getDepartmentBillableHours(a.reports, "UI/UX");
+          var bHours = getDepartmentBillableHours(b.reports, "UI/UX");
           return ascending ? aHours.compareTo(bHours) : bHours.compareTo(aHours);
         case 8:
           var aHours = getDepartmentBillableHours(a.reports, "DevOps");
@@ -119,7 +119,7 @@ class _DeepDiveReportTableviewState extends State<DeepDiveReportTableview> {
       double webHours = getDepartmentBillableHours(report.reports, "Web Dev");
       double appHours = getDepartmentBillableHours(report.reports, "App");
       double qaHours = getDepartmentBillableHours(report.reports, "QA");
-      double designHours = getDepartmentBillableHours(report.reports, "Design");
+      double designHours = getDepartmentBillableHours(report.reports, "UI/UX");
       double devOpsHours = getDepartmentBillableHours(report.reports, "DevOps");
       double kernelHours = getDepartmentBillableHours(report.reports, "Kernel");
 
@@ -253,7 +253,7 @@ class _DeepDiveReportTableviewState extends State<DeepDiveReportTableview> {
           Align(
             alignment: Alignment.centerRight,
             child: Text(
-              getTotalDepartmentBillableHours(reports, "Design"),
+              getTotalDepartmentBillableHours(reports, "UI/UX"),
             ),
           ),
         ),

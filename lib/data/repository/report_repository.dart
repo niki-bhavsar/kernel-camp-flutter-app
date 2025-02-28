@@ -4,6 +4,7 @@ import 'package:kernel_camp/data/preference/session_pref.dart';
 import 'package:kernel_camp/data/service/model/call_result.dart';
 import 'package:kernel_camp/data/service/report_service.dart';
 
+import '../entity/active_client_timesheet_list_entity.dart';
 import '../entity/active_project_timesheet_list_entity.dart';
 import '../entity/project_timesheet_entity.dart';
 
@@ -28,6 +29,14 @@ abstract interface class ReportRepository {
     String endDate,
     String projectId,
   );
+
+  Future<CallResult<ActiveClientTimesheetListEntity>> getTimeSheetByActiveClients(
+    String startDate,
+    String endDate,
+  );
+
+  Future<CallResult<ActiveProjectTimesheetListEntity>> getTimeSheetByClientProjectHours(
+      String startDate, String endDate, String clientId);
 }
 
 base class ReportRepositoryImpl implements ReportRepository {
@@ -64,5 +73,19 @@ base class ReportRepositoryImpl implements ReportRepository {
   Future<CallResult<ProjectTimesheetEntity>> getTimeSheetByProjectHours(
       String startDate, String endDate, String projectId) {
     return reportService.getTimeSheetByProjectHours(startDate, endDate, projectId);
+  }
+
+  @override
+  Future<CallResult<ActiveClientTimesheetListEntity>> getTimeSheetByActiveClients(
+    String startDate,
+    String endDate,
+  ) {
+    return reportService.getTimeSheetByActiveClients(startDate, endDate);
+  }
+
+  @override
+  Future<CallResult<ActiveProjectTimesheetListEntity>> getTimeSheetByClientProjectHours(
+      String startDate, String endDate, String clientId) {
+    return reportService.getTimeSheetByClientProjectHours(startDate, endDate, clientId);
   }
 }

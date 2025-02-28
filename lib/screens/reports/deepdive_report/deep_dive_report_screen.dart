@@ -17,10 +17,12 @@ import 'widget/deep_dive_report_table.dart';
 
 class DeepDiveReportScreen extends StatelessWidget {
   final DateRange dateRange;
+  final String? clientId;
 
   const DeepDiveReportScreen({
     super.key,
     required this.dateRange,
+    this.clientId,
   });
 
   @override
@@ -33,6 +35,7 @@ class DeepDiveReportScreen extends StatelessWidget {
       create: (_) => DeepDiveReportBloc(
         dateRange: dateRange,
         reportRepository: GetIt.instance.get<ReportRepository>(),
+        clientId: clientId,
       )..fetchReport(),
       child: const ScaffoldBody(
         child: _DeepDiveReportScaffold(),

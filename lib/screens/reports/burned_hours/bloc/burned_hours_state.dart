@@ -1,6 +1,5 @@
+import 'package:kernel_camp/data/entity/model/active_client_timesheet.dart';
 import 'package:kernel_camp/data/service/model/call_result.dart';
-
-import '../../../../data/entity/model/active_project_timesheet.dart';
 
 sealed class BurnedHoursState {}
 
@@ -9,7 +8,7 @@ class BurnedHoursInitialState extends BurnedHoursState {}
 class BurnedHoursLoadingState extends BurnedHoursState {}
 
 class BurnedHoursResultState extends BurnedHoursState {
-  final List<ActiveProjectTimeSheet> reports;
+  final List<ActiveClientTimesheet> reports;
 
   BurnedHoursResultState({required this.reports});
 }

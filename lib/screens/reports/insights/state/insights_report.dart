@@ -22,4 +22,5 @@ enum InsightsReportType {
   burnedHours,
   deepDiveHours,
   projectHours,
+  clientHours,
 }

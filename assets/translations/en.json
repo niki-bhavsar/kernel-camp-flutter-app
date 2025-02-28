@@ -238,5 +238,7 @@
   "reportJourney_projectReport_title":"Project Report",
   "reportJourney_projectReport_noData":"No project report Found",
   "reportJourney_burnedReport_burned_hours":"Burned Hours",
-  "reportJourney_burnedReport_include_interns":"Include Interns"
+  "reportJourney_burnedReport_include_interns":"Include Interns",
+  "reportJourney_clientReport_title":"Client Report",
+  "reportJourney_clientReport_noData":"No client report Found"
 }

@@ -6,6 +6,7 @@ import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:kernel_camp/app/routes.dart';
 import 'package:kernel_camp/data/repository/report_repository.dart';
 import 'package:kernel_camp/firebase/analytics.dart';
+import 'package:kernel_camp/screens/reports/client_report/client_report_screen.dart';
 import 'package:kernel_camp/screens/reports/insights/insights_bloc.dart';
 import 'package:kernel_camp/screens/reports/insights/state/insights_report.dart';
 import 'package:kernel_camp/screens/reports/insights/state/insights_state.dart';
@@ -147,6 +148,14 @@ class _InsightsScaffold extends StatelessWidget {
           context,
           MaterialPageRoute(
             builder: (context) => BurnedHoursScreen(dateRange: report.dateRange),
+          ),
+        );
+        break;
+      case InsightsReportType.clientHours:
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => ClientReportScreen(dateRange: report.dateRange),
           ),
         );
         break;
