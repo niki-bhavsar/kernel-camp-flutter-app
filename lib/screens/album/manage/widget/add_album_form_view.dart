@@ -9,15 +9,10 @@ import '../../../../util/text_util.dart';
 import '../add_albums_bloc.dart';
 import '../bloc/add_albums_event.dart';
 
-class AddAlbumsView extends StatefulWidget {
+class AddAlbumsView extends StatelessWidget {
   final Album? album;
   const AddAlbumsView({super.key, required this.album});
 
-  @override
-  State<AddAlbumsView> createState() => _AddAlbumsViewState();
-}
-
-class _AddAlbumsViewState extends State<AddAlbumsView> {
   @override
   Widget build(BuildContext context) {
     var bloc = context.read<AddAlbumsBloc>();
@@ -36,9 +31,6 @@ class _AddAlbumsViewState extends State<AddAlbumsView> {
                   decoration: InputDecoration(
                     labelText: 'albumsJourney_addAlbums_albumTitle'.tr(),
                   ),
-                  onChanged: (String? value) {
-                    bloc.titleController.text = value ?? "";
-                  },
                   style: Theme.of(context).textTheme.titleMedium,
                   textInputAction: TextInputAction.next,
                   autovalidateMode: bloc.autoValidateMode,
@@ -96,9 +88,6 @@ class _AddAlbumsViewState extends State<AddAlbumsView> {
                   decoration: InputDecoration(
                     labelText: 'albumsJourney_addAlbums_link'.tr(),
                   ),
-                  onChanged: (String? value) {
-                    bloc.linkController.text = value ?? "";
-                  },
                   style: Theme.of(context).textTheme.titleMedium,
                   textInputAction: TextInputAction.next,
                   autovalidateMode: bloc.autoValidateMode,
@@ -112,9 +101,6 @@ class _AddAlbumsViewState extends State<AddAlbumsView> {
                   decoration: InputDecoration(
                     labelText: 'albumsJourney_addAlbums_coverImage'.tr(),
                   ),
-                  onChanged: (String? value) {
-                    bloc.coverImageController.text = value ?? "";
-                  },
                   style: Theme.of(context).textTheme.titleMedium,
                   textInputAction: TextInputAction.next,
                   autovalidateMode: bloc.autoValidateMode,
@@ -129,9 +115,6 @@ class _AddAlbumsViewState extends State<AddAlbumsView> {
                   decoration: InputDecoration(
                     labelText: 'albumsJourney_addAlbums_venueName'.tr(),
                   ),
-                  onChanged: (String? value) {
-                    bloc.venueNameController.text = value ?? "";
-                  },
                   style: Theme.of(context).textTheme.titleMedium,
                   textInputAction: TextInputAction.next,
                   autovalidateMode: bloc.autoValidateMode,
@@ -146,9 +129,6 @@ class _AddAlbumsViewState extends State<AddAlbumsView> {
                   decoration: InputDecoration(
                     labelText: 'albumsJourney_addAlbums_venueLocation'.tr(),
                   ),
-                  onChanged: (String? value) {
-                    bloc.venueLocationController.text = value ?? "";
-                  },
                   style: Theme.of(context).textTheme.titleMedium,
                   textInputAction: TextInputAction.next,
                   autovalidateMode: bloc.autoValidateMode,
@@ -163,9 +143,6 @@ class _AddAlbumsViewState extends State<AddAlbumsView> {
                   decoration: InputDecoration(
                     labelText: 'albumsJourney_addAlbums_description'.tr(),
                   ),
-                  onChanged: (String? value) {
-                    bloc.descController.text = value ?? "";
-                  },
                   maxLines: 5,
                   minLines: 3,
                   style: Theme.of(context).textTheme.titleMedium,
@@ -186,7 +163,7 @@ class _AddAlbumsViewState extends State<AddAlbumsView> {
             child: FilledButton(
               onPressed: () {
                 KeyboardUtil.hideKeyboard(context);
-                if (widget.album == null) {
+                if (album == null) {
                   context.read<AddAlbumsBloc>().add(AddAlbumsEntryEvent(
                       title: bloc.titleController.text,
                       startDate: bloc.startDatePickerController.text,
