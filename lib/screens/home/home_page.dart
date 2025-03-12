@@ -1,6 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get_it/get_it.dart';
 import 'package:kernel_camp/app/routes.dart';
 import 'package:kernel_camp/data/entity/model/dashboard.dart';
@@ -63,6 +64,21 @@ class _HomeScaffold extends StatelessWidget {
               }
             },
             icon: Icons.notifications_active_outlined,
+          ),
+          SizedBox(width: 16),
+          AppIconButton(
+            onPressed: () async {
+              context.navigateAndPush(AppRoute.employeeOfTheMonth);
+            },
+            child: SvgPicture.asset(
+              Assets.icEditorChoice,
+              width: 23,
+              height: 23,
+              colorFilter: ColorFilter.mode(
+                Theme.of(context).colorScheme.primary,
+                BlendMode.srcIn,
+              ),
+            ),
           ),
           SizedBox(width: 16),
         ],

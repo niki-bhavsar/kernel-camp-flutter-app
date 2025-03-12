@@ -5,6 +5,7 @@ import 'package:kernel_camp/screens/article/list/article_screen.dart';
 import 'package:kernel_camp/screens/calendar/calendar_screen.dart';
 import 'package:kernel_camp/screens/company_policy/company_policy_page.dart';
 import 'package:kernel_camp/screens/employee/search/employee_search_page.dart';
+import 'package:kernel_camp/screens/employee_of_the_month/employee_of_the_month_page.dart';
 import 'package:kernel_camp/screens/holiday/holiday_page.dart';
 import 'package:kernel_camp/screens/home_menu/home_menu_screen.dart';
 import 'package:kernel_camp/screens/kernel_bookmark/kernel_bookmark_page.dart';
@@ -44,7 +45,8 @@ enum AppRoute {
   searchEmployee(route: "search-employee"),
   kernelBookmark(route: "kernel-bookmark"),
   companyPolicy(route: "company-policy"),
-  articles(route: "articles");
+  articles(route: "articles"),
+  employeeOfTheMonth(route: "employee_of_the_month");
 
   final String route;
 
@@ -172,6 +174,11 @@ class AppRouter {
       name: AppRoute.articles.route,
       path: AppRoute.articles.route,
       builder: (context, state) => const ArticleScreen(),
+    ),
+    GoRoute(
+      name: AppRoute.employeeOfTheMonth.route,
+      path: AppRoute.employeeOfTheMonth.route,
+      builder: (context, state) => EmployeeOfTheMonthPage(),
     ),
   ];
 }

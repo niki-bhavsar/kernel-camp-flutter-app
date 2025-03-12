@@ -62,4 +62,6 @@ class Assets {
   static const String _baseLottiePath = 'assets/lottie';
   static const String animBalloons = '$_baseLottiePath/ballons.json';
   static const String animCelebration = '$_baseLottiePath/celebration.json';
+
+  static const String icEditorChoice = '$_baseImagePath/ic_editor_choice.svg';
 }

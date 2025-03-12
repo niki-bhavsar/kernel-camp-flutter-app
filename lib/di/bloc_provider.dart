@@ -7,6 +7,7 @@ import 'package:kernel_camp/data/repository/article_repository.dart';
 import 'package:kernel_camp/data/repository/auth_repository.dart';
 import 'package:kernel_camp/data/repository/contact_repository.dart';
 import 'package:kernel_camp/data/repository/dashboard_repository.dart';
+import 'package:kernel_camp/data/repository/employee_of_the_month_repository.dart';
 import 'package:kernel_camp/data/repository/notification_repository.dart';
 import 'package:kernel_camp/data/repository/profile_repository.dart';
 import 'package:kernel_camp/data/repository/report_repository.dart';
@@ -17,6 +18,7 @@ import 'package:kernel_camp/data/service/article_services.dart';
 import 'package:kernel_camp/data/service/auth_service.dart';
 import 'package:kernel_camp/data/service/contact_service.dart';
 import 'package:kernel_camp/data/service/dashboard_service.dart';
+import 'package:kernel_camp/data/service/employee_of_the_month_services.dart';
 import 'package:kernel_camp/data/service/notification_services.dart';
 import 'package:kernel_camp/data/service/profile_service.dart';
 import 'package:kernel_camp/data/service/timecard_service.dart';
@@ -92,8 +94,16 @@ class AppBlocProvider extends StatelessWidget {
           ),
         ),
         RepositoryProvider<ReportRepository>(
-            create: (context) => ReportRepositoryImpl(
-                reportService: ReportService(), sessionPref: context.read<SessionPref>())),
+          create: (context) => ReportRepositoryImpl(
+            reportService: ReportService(),
+            sessionPref: context.read<SessionPref>(),
+          ),
+        ),
+        RepositoryProvider<EmployeeOfTheMonthRepository>(
+          create: (context) => EmployeeOfTheMonthRepositoryImpl(
+            employeeOfTheMonthServices: EmployeeOfTheMonthServices(),
+          ),
+        ),
       ],
       child: child,
     );

@@ -248,6 +248,29 @@ class BaseService {
     return null;
   }
 
+  Future<bool> safeDownloadFile({
+    required Uri fileUrl,
+    required String pathname,
+  }) async {
+    try {
+      await dio?.download(
+        fileUrl.toString(),
+        pathname,
+        onReceiveProgress: (received, total) {
+          if (total != -1) {}
+        },
+      );
+      return true;
+    } on Exception {
+      return false;
+    } catch (error) {
+      if (kDebugMode) {
+        print("Exception catch $error.");
+      }
+      return false;
+    }
+  }
+
   CallResult<T> _genericFailure<T>(Response? response) => Failure(
         response?.statusMessage ?? "Something went wrong!",
         code: response?.statusCode ?? 0,

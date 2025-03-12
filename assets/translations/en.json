@@ -240,5 +240,9 @@
   "reportJourney_burnedReport_burned_hours":"Burned Hours",
   "reportJourney_burnedReport_include_interns":"Include Interns",
   "reportJourney_clientReport_title":"Client Report",
-  "reportJourney_clientReport_noData":"No client report Found"
+  "reportJourney_clientReport_noData":"No client report Found",
+   "employeeOfTheMonthScreen_title":"Employee of the Month",
+  "employeeOfTheMonthScreen_emptyError_title" : "No Data found",
+  "employeeOfTheMonthScreenScreen_emptyError_message" : "No data are available at the moment. They will appear once an event occurs."
+  
 }

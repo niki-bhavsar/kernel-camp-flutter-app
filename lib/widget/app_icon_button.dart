@@ -1,18 +1,14 @@
 import 'package:flutter/material.dart';
 
 class AppIconButton extends StatelessWidget {
-  final IconData icon;
   final VoidCallback? onPressed;
   final Color? color;
   final String? semanticLabel;
+  final IconData? icon;
+  final Widget? child;
 
-  const AppIconButton({
-    super.key,
-    required this.icon,
-    required this.onPressed,
-    this.color,
-    this.semanticLabel,
-  });
+  const AppIconButton(
+      {super.key, this.icon, required this.onPressed, this.color, this.semanticLabel, this.child});
 
   @override
   Widget build(BuildContext context) {
@@ -28,12 +24,13 @@ class AppIconButton extends StatelessWidget {
         ),
         margin: const EdgeInsets.symmetric(horizontal: 4),
         padding: const EdgeInsets.all(12),
-        child: Icon(
-          icon,
-          size: 20,
-          color: newColor,
-          semanticLabel: semanticLabel,
-        ),
+        child: child ??
+            Icon(
+              icon,
+              size: 20,
+              color: newColor,
+              semanticLabel: semanticLabel,
+            ),
       ),
       onPressed: onPressed,
     );

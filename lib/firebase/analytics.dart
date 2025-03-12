@@ -60,6 +60,8 @@ enum AnalyticsScreen {
   calendarFilter("Calendar Filter", "CalendarFilterScreen"),
   settings("Settings", "SettingScreen"),
 
+  employeeOfTheMonth("Employee Of TheMonth", "EmployeeOfTheMonthScreen"),
+
   // TimeCard Management
   timeCard("TimeCard", "TimeCardScreen"),
   timeCardFilter("TimeCard Filter", "TimeCardFilterScreen"),
@@ -110,7 +112,8 @@ enum AnalyticsScreen {
   reportDeepDiveHours("DeepDive Report", "DeepDiveReportScreen"),
   reportProjectHours("Project Report", "ProjectReportScreen"),
   reportBurnedHours("Burned Hours Report", "BurnedHoursReportScreen"),
-  reportClientHours("Client Report", "ClientReportScreen");
+  reportClientHours("Client Report", "ClientReportScreen"),
+  employeeofTheMonth("Employee Of The Month", "EmployeeOfTheMonthScreen");
 
   final String name;
   final String screen;
