@@ -49,7 +49,7 @@ class _BurnedHoursScaffold extends StatefulWidget {
 }
 
 class _BurnedHoursScaffoldState extends State<_BurnedHoursScaffold> {
-  bool isInternIncluded = true;
+  bool isInternIncluded = false;
 
   @override
   Widget build(BuildContext context) {

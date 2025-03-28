@@ -105,22 +105,22 @@ class _LeaveAction extends StatelessWidget {
             Row(
               children: [
                 Expanded(
-                  child: FilledButton(
-                    onPressed: () {
-                      KeyboardUtil.hideKeyboard(context);
-                      cubit.takeAction(isApproved: true);
-                    },
-                    child: Text("Approve"),
-                  ),
-                ),
-                SizedBox(width: 16),
-                Expanded(
                   child: OutlinedButton(
                     onPressed: () {
                       KeyboardUtil.hideKeyboard(context);
                       cubit.takeAction(isApproved: false);
                     },
                     child: Text("Deny"),
+                  ),
+                ),
+                SizedBox(width: 16),
+                Expanded(
+                  child: FilledButton(
+                    onPressed: () {
+                      KeyboardUtil.hideKeyboard(context);
+                      cubit.takeAction(isApproved: true);
+                    },
+                    child: Text("Approve"),
                   ),
                 ),
               ],

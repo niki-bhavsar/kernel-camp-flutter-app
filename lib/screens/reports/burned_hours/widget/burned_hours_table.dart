@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:kernel_camp/data/entity/model/active_client_timesheet.dart';
 import 'package:kernel_camp/data/repository/contact_repository.dart';
-import '../../../../data/entity/model/active_project_report.dart';
+
 import '../../../../data/entity/model/contact.dart';
 
 class BurnedHoursTableview extends StatefulWidget {
@@ -30,17 +30,15 @@ class _BurnedHoursTableviewState extends State<BurnedHoursTableview> {
 
   _sortColum(int columnIndex, bool ascending) {
     contactList.sort((a, b) {
+      int compareValues(dynamic aValue, dynamic bValue) {
+        return ascending ? aValue.compareTo(bValue) : bValue.compareTo(aValue);
+      }
+
       switch (columnIndex) {
         case 0:
-          var aName = a.fullName();
-          var bName = b.fullName();
-          return ascending ? aName.compareTo(bName) : bName.compareTo(aName);
+          return compareValues(a.fullName(), b.fullName());
         case 1:
-          var aDepartment = a.department ?? "";
-          var bDepartment = b.department ?? "";
-          return ascending
-              ? aDepartment.compareTo(bDepartment)
-              : bDepartment.compareTo(aDepartment);
+          return compareValues(a.department ?? "", b.department ?? "");
         default:
           if (columnIndex == widget.reports.length + 2) {
             double grandTotal1 = 0.0;
@@ -56,20 +54,15 @@ class _BurnedHoursTableviewState extends State<BurnedHoursTableview> {
                   filterReports2.map((e) => (e.totalHours())).fold(0.0, (a, b) => a + b);
               grandTotal2 += total2;
             }
-            return ascending
-                ? grandTotal1.compareTo(grandTotal2)
-                : grandTotal2.compareTo(grandTotal1);
+            return compareValues(grandTotal1, grandTotal2);
           } else {
             var clientData = widget.reports[columnIndex - 2];
-
-            final ActiveProjectReport? reportData1 =
-                clientData.reports.firstWhereOrNull((e) => e.empId == a.id);
-            final ActiveProjectReport? reportData2 =
-                clientData.reports.firstWhereOrNull((e) => e.empId == b.id);
-
-            return ascending
-                ? (reportData1?.totalHours() ?? 0.0).compareTo((reportData2?.totalHours() ?? 0.0))
-                : (reportData2?.totalHours() ?? 0.0).compareTo((reportData1?.totalHours() ?? 0.0));
+            final reportData1 = clientData.reports.firstWhereOrNull((e) => e.empId == a.id);
+            final reportData2 = clientData.reports.firstWhereOrNull((e) => e.empId == b.id);
+            return compareValues(
+              reportData1?.totalHours() ?? 0.0,
+              reportData2?.totalHours() ?? 0.0,
+            );
           }
       }
     });
