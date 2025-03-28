@@ -29,6 +29,12 @@ class ActiveProjectReport {
     required this.nonBillableTasks,
   });
 
+  double totalHours() {
+    return billableHours + nonBillableHours + ptoHours;
+  }
+
+  // String fullName() => "$firstName $lastName".trim();
+
   factory ActiveProjectReport.fromJson(Map<String, dynamic> json) => ActiveProjectReport(
         empDepartment: json["emp_department"],
         empId: json["emp_id"],

@@ -1,7 +1,10 @@
+import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:kernel_camp/data/entity/model/active_client_timesheet.dart';
 import 'package:kernel_camp/data/repository/contact_repository.dart';
+import '../../../../data/entity/model/active_project_report.dart';
+import '../../../../data/entity/model/contact.dart';
 
 class BurnedHoursTableview extends StatefulWidget {
   final List<ActiveClientTimesheet> reports;
@@ -14,9 +17,74 @@ class BurnedHoursTableview extends StatefulWidget {
 }
 
 class _BurnedHoursTableviewState extends State<BurnedHoursTableview> {
+  bool _sortAscending = true;
+  int _sortColumnIndex = 0;
+  List<Contact> contactList = [];
+
+  @override
+  void initState() {
+    super.initState();
+    contactList = context.read<ContactRepository>().getCacheVadodaraOfficeContacts().toList();
+    contactList.sort((a, b) => a.fullName().compareTo(b.fullName()));
+  }
+
+  _sortColum(int columnIndex, bool ascending) {
+    contactList.sort((a, b) {
+      switch (columnIndex) {
+        case 0:
+          var aName = a.fullName();
+          var bName = b.fullName();
+          return ascending ? aName.compareTo(bName) : bName.compareTo(aName);
+        case 1:
+          var aDepartment = a.department ?? "";
+          var bDepartment = b.department ?? "";
+          return ascending
+              ? aDepartment.compareTo(bDepartment)
+              : bDepartment.compareTo(aDepartment);
+        default:
+          if (columnIndex == widget.reports.length + 2) {
+            double grandTotal1 = 0.0;
+            double grandTotal2 = 0.0;
+            for (ActiveClientTimesheet report in widget.reports) {
+              var filterReports1 = report.reports.where((e) => e.empId == a.id);
+              double total1 =
+                  filterReports1.map((e) => (e.totalHours())).fold(0.0, (a, b) => a + b);
+              grandTotal1 += total1;
+
+              var filterReports2 = report.reports.where((e) => e.empId == b.id);
+              double total2 =
+                  filterReports2.map((e) => (e.totalHours())).fold(0.0, (a, b) => a + b);
+              grandTotal2 += total2;
+            }
+            return ascending
+                ? grandTotal1.compareTo(grandTotal2)
+                : grandTotal2.compareTo(grandTotal1);
+          } else {
+            var clientData = widget.reports[columnIndex - 2];
+
+            final ActiveProjectReport? reportData1 =
+                clientData.reports.firstWhereOrNull((e) => e.empId == a.id);
+            final ActiveProjectReport? reportData2 =
+                clientData.reports.firstWhereOrNull((e) => e.empId == b.id);
+
+            return ascending
+                ? (reportData1?.totalHours() ?? 0.0).compareTo((reportData2?.totalHours() ?? 0.0))
+                : (reportData2?.totalHours() ?? 0.0).compareTo((reportData1?.totalHours() ?? 0.0));
+          }
+      }
+    });
+
+    setState(() {
+      _sortAscending = ascending;
+      _sortColumnIndex = columnIndex;
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return DataTable(
+      sortAscending: _sortAscending,
+      sortColumnIndex: _sortColumnIndex,
       columns: _createHeaders(widget.reports),
       rows: _createRows(widget.reports),
       decoration: BoxDecoration(
@@ -31,37 +99,44 @@ class _BurnedHoursTableviewState extends State<BurnedHoursTableview> {
 
   List<DataColumn> _createHeaders(List<ActiveClientTimesheet> reports) {
     final headers = <DataColumn>[];
-    headers.add(DataColumn(label: Text('Employee')));
-    headers.add(DataColumn(label: Text('Department')));
+    headers.add(DataColumn(
+      label: Text('Employee'),
+      onSort: _sortColum,
+    ));
+    headers.add(DataColumn(
+      label: Text('Department'),
+      onSort: _sortColum,
+    ));
 
-    final projectNames = reports.map((e) => e.client.clientName).toSet().toList();
-    for (var projectName in projectNames) {
+    final clientNames = reports.map((e) => e.client.clientName).toSet().toList();
+    for (var clientName in clientNames) {
       headers.add(
         DataColumn(
           label: SizedBox(
             width: 64,
             child: Text(
-              projectName,
+              clientName,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
             ),
           ),
+          onSort: _sortColum,
         ),
       );
     }
 
-    headers.add(DataColumn(label: Text('Grand Total')));
+    headers.add(DataColumn(
+      label: Text('Grand Total'),
+      onSort: _sortColum,
+    ));
     return headers;
   }
 
   List<DataRow> _createRows(List<ActiveClientTimesheet> reports) {
     List<DataRow> dataRowList = [];
 
-    var contacts = context.read<ContactRepository>().getCacheVadodaraOfficeContacts().toList();
-    contacts.sort((a, b) => a.fullName().compareTo(b.fullName()));
-
     final clientNames = reports.map((e) => e.client.clientName).toSet().toList();
-    for (var contact in contacts) {
+    for (var contact in contactList) {
       if (contact.userRole == "Intern" && !widget.isInternIncluded) continue;
       List<DataCell> cells = [];
       cells.add(DataCell(
