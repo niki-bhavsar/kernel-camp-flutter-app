@@ -1,7 +1,7 @@
 name: kernel_camp
 description: "Kernel Camp"
 publish_to: 'none'
-version: 1.5.4+16
+version: 1.6.0+17
 
 environment:
   sdk: '>=3.3.1 <4.0.0'
@@ -58,7 +58,6 @@ dependencies:
   table_calendar: ^3.1.3
   html_unescape: ^2.0.0
   cell_calendar: ^0.8.0
-#  flutter_widget_from_html_core: ^0.16.0
   ## endregion
 
   image_picker: ^1.1.2
