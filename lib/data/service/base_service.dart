@@ -76,7 +76,8 @@ class BaseService {
         data: FormData.fromMap(formParam),
       );
 
-      _handleResponse(response);
+      final failure = _checkErrorResponse<T>(response);
+      if (failure != null) return failure;
 
       return Success(jsonParser.call(response?.data.toString() ?? ""));
     } on Exception catch (exception, stacktrace) {
@@ -102,7 +103,8 @@ class BaseService {
         data: params,
       );
 
-      _handleResponse(response);
+      final failure = _checkErrorResponse<T>(response);
+      if (failure != null) return failure;
 
       return Success(jsonParser.call(response?.data.toString() ?? ""));
     } on Exception catch (exception, stacktrace) {
@@ -127,7 +129,8 @@ class BaseService {
         data: params,
       );
 
-      _handleResponse(response);
+      final failure = _checkErrorResponse<T>(response);
+      if (failure != null) return failure;
 
       return Success(jsonParser.call(response?.data.toString() ?? ""));
     } on Exception catch (exception, stacktrace) {
@@ -145,7 +148,8 @@ class BaseService {
     try {
       Response? response = await dio?.get(uri.toString());
 
-      _handleResponse(response);
+      final failure = _checkErrorResponse<T>(response);
+      if (failure != null) return failure;
 
       return Success(jsonParser.call(response?.data.toString() ?? ""));
     } on Exception catch (exception, stacktrace) {
@@ -207,6 +211,19 @@ class BaseService {
         error: ErrorCause.unknownError,
       );
     }
+  }
+
+  CallResult<T>? _checkErrorResponse<T>(Response? response) {
+    HttpException? exception = _handleResponse(response);
+    if (exception != null) {
+      return Failure(
+        exception.cause,
+        code: exception.code,
+        entity: exception.entity,
+        error: exception.error,
+      );
+    }
+    return null;
   }
 
   HttpException? _handleResponse(Response? response) {
