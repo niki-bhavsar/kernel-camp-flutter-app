@@ -45,10 +45,10 @@
     ```sh
     flutter build macos
     ```
-4. Generate Icns from app logo
+3. Generate Icns from app logo
    https://cloudconvert.com/png-to-icns
 
-3. Generate dmg installer file
+4. Generate dmg installer file
     ```sh
     appdmg "installer/macos/config.json" "Kernel Camp.dmg"
     ```
