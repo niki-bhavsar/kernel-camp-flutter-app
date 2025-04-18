@@ -1,11 +1,14 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:kernel_camp/app/app_constant.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:kernel_camp/app/routes.dart';
+import 'package:kernel_camp/data/preference/session_pref.dart';
 import 'package:kernel_camp/screens/download/widget/download_page_large.dart';
 import 'package:kernel_camp/screens/download/widget/download_page_small.dart';
 import 'package:kernel_camp/theme/assets.dart';
-import 'widget/download_hyper_link.dart';
+import 'package:kernel_camp/widget/circle_profile_avatar.dart';
+
+import 'widget/download_footer.dart';
 
 class DownloadPage extends StatelessWidget {
   const DownloadPage({super.key});
@@ -38,6 +41,9 @@ class _DownloadScaffold extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    var pref = context.read<SessionPref>();
+    var isLoggedIn = pref.isLoggedIn();
+
     return Scaffold(
       backgroundColor: Colors.transparent,
       appBar: AppBar(
@@ -48,15 +54,37 @@ class _DownloadScaffold extends StatelessWidget {
         ),
         toolbarHeight: 96,
         actions: [
-          SizedBox(
-            width: 144,
-            child: FilledButton(
-              onPressed: () {
-                context.navigateAndReplace(AppRoute.login);
-              },
-              child: Text('downloadScreen_button_labelLogin'.tr()),
+          if (!isLoggedIn)
+            SizedBox(
+              width: 144,
+              child: FilledButton(
+                onPressed: () {
+                  context.navigateAndReplace(AppRoute.login);
+                },
+                child: Text('downloadScreen_button_labelLogin'.tr()),
+              ),
             ),
-          ),
+          if (isLoggedIn)
+            OutlinedButton(
+              onPressed: () {
+                context.navigateAndReplace(AppRoute.dashboard);
+              },
+              style: ButtonStyle(
+                padding: WidgetStateProperty.all(
+                  EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                ),
+              ),
+              child: Row(
+                children: [
+                  CircleProfileAvatar(
+                    size: 36,
+                    imageUrl: pref.getUserImage(),
+                  ),
+                  SizedBox(width: 8),
+                  Text('downloadScreen_button_labelMyAccount'.tr()),
+                ],
+              ),
+            ),
           SizedBox(width: 16),
         ],
       ),
@@ -77,43 +105,11 @@ class _DownloadScaffold extends StatelessWidget {
             alignment: Alignment.center,
             padding: EdgeInsets.symmetric(horizontal: 48, vertical: 28),
             child: LayoutBuilder(builder: (context, constrains) {
-              if (constrains.maxWidth < 600) {
-                return Column(
-                  children: buildFooter(context, isMobile: true),
-                );
-              }
-              return Row(
-                children: buildFooter(context),
-              );
+              return DownloadFooter(isMobile: constrains.maxWidth < 600);
             }),
           )
         ],
       ),
     );
-  }
-
-  List<Widget> buildFooter(BuildContext context, {bool isMobile = false}) {
-    return [
-      DownloadHyperLink(
-        title: AppConstant.copyright,
-        link: "https://www.kernelequity.com/",
-      ),
-      SizedBox(width: 16, height: 16),
-      if (!isMobile) Spacer(),
-      DownloadHyperLink(
-        title: AppConstant.supportEmail,
-        link: "mailto:${AppConstant.supportEmail}",
-      ),
-      SizedBox(width: 16, height: 16),
-      DownloadHyperLink(
-        title: "privacy",
-        link: "${AppConstant.webLink}/privacy-policy",
-      ),
-      SizedBox(width: 16, height: 16),
-      DownloadHyperLink(
-        title: "terms",
-        link: "${AppConstant.webLink}/terms-of-service",
-      ),
-    ];
   }
 }

@@ -35,6 +35,7 @@
   "downloadScreen_subtitle":"Kernel Camp is a versatile workforce management tool designed for on-the-go use, offering features such as time cards, leave requests, events, policies, reports, push notifications, celebrations, and much more.",
   "downloadScreen_tagline":"Your daily companion, built for enhanced productivity!",
   "downloadScreen_button_labelLogin":"Login",
+  "downloadScreen_button_labelMyAccount":"My Account",
 
   "notificationScreen_title":"Notifications",
   "notificationScreen_emptyError_title" : "No notifications found",
