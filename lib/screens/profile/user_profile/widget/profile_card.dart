@@ -2,6 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:kernel_camp/data/entity/model/contact.dart';
 import 'package:kernel_camp/data/entity/model/expertise.dart';
@@ -34,29 +35,37 @@ class ProfileView extends StatelessWidget {
   Widget build(BuildContext context) {
     final isManager = context.read<SessionPref>().isManager();
     final leaveInfo = context.read<ProfileCubit>().leaveInfo;
+
     return ListView(
       children: [
         _ProfileHeader(
           contact: contact,
         ),
-        _ProfileContactInfo(
-          contact: contact,
-        ),
-        if (_hasEmergenceInfo(contact))
-          _ProfileEmergencyContactInfo(
-            contact: contact,
-          ),
-        _ProfileCompanyInfo(
-          contact: contact,
-          showBirthDate: showBirthDate,
+        StaggeredGrid.count(
+          crossAxisCount: MediaQuery.of(context).size.width > 600 ? 2 : 1,
+          mainAxisSpacing: 4,
+          crossAxisSpacing: 4,
+          children: [
+            _ProfileContactInfo(
+              contact: contact,
+            ),
+            if (_hasEmergenceInfo(contact))
+              _ProfileEmergencyContactInfo(
+                contact: contact,
+              ),
+            _ProfileCompanyInfo(
+              contact: contact,
+              showBirthDate: showBirthDate,
+            ),
+            if (expertise.isNotEmpty)
+              _ProfileExpertise(
+                expertise: expertise,
+              ),
+          ],
         ),
         if (isManager && !contact.isAdmin() && leaveInfo != null)
           _ProfileLeaveInfo(
             leaveInfo: leaveInfo,
-          ),
-        if (expertise.isNotEmpty)
-          _ProfileExpertise(
-            expertise: expertise,
           ),
         const SizedBox(height: 96),
       ],
@@ -307,6 +316,7 @@ class _ProfileExpertise extends StatelessWidget {
             const SizedBox(height: 8),
             Wrap(
               spacing: 8,
+              runSpacing: 8,
               children: expertise.map((e) {
                 return ActionChip(
                   onPressed: () {
@@ -401,7 +411,6 @@ class _ProfileListTile extends StatelessWidget {
   Widget build(BuildContext context) {
     return ListTile(
       onTap: onTap,
-      contentPadding: EdgeInsets.zero,
       leading: CircleAvatar(
         backgroundColor: Theme.of(context).colorScheme.primaryContainer,
         child: SvgPicture.asset(
