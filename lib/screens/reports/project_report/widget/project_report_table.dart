@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:kernel_camp/app/routes.dart';
 import 'package:kernel_camp/util/url_launcher_util.dart';
 
 import '../../../../data/entity/model/active_project_report.dart';
@@ -16,6 +17,7 @@ class _ProjectReportTableviewState extends State<ProjectReportTableview> {
   @override
   Widget build(BuildContext context) {
     return DataTable(
+      showCheckboxColumn: false,
       columns: _createColumns(),
       rows: _createRows(widget.projectTimeSheetReport),
       decoration: BoxDecoration(
@@ -61,17 +63,24 @@ class _ProjectReportTableviewState extends State<ProjectReportTableview> {
 
       double billableHours = report.billableHours;
       double nonBillableHours = report.nonBillableHours;
-      final row = DataRow(cells: [
-        DataCell(Text(report.empName)),
-        DataCell(Center(
-            child: Text((report.billableHours + report.nonBillableHours).toStringAsFixed(2)))),
-        DataCell(Center(child: Text(billableHours != 0 ? billableHours.toStringAsFixed(2) : ""))),
-        DataCell(
-            Center(child: Text(nonBillableHours != 0 ? nonBillableHours.toStringAsFixed(2) : ""))),
-        DataCell(Wrap(
-          children: taskWidgets,
-        )),
-      ]);
+      final row = DataRow(
+        cells: [
+          DataCell(Text(report.empName)),
+          DataCell(Center(
+              child: Text((report.billableHours + report.nonBillableHours).toStringAsFixed(2)))),
+          DataCell(Center(child: Text(billableHours != 0 ? billableHours.toStringAsFixed(2) : ""))),
+          DataCell(Center(
+              child: Text(nonBillableHours != 0 ? nonBillableHours.toStringAsFixed(2) : ""))),
+          DataCell(
+            Wrap(
+              children: taskWidgets,
+            ),
+          ),
+        ],
+        onSelectChanged: (selected) {
+          context.navigateAndPush2(AppRoute.profile, report.empId.toString());
+        },
+      );
       rowList.add(row);
     }
 

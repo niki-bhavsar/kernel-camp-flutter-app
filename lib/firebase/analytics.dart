@@ -111,6 +111,7 @@ enum AnalyticsScreen {
   reportBillableHours("Billable Hours Report", "BillableHoursReportScreen"),
   reportDeepDiveHours("DeepDive Report", "DeepDiveReportScreen"),
   reportProjectHours("Project Report", "ProjectReportScreen"),
+  reportMasterLeave("Master Leave Report", "LeaveReportScreen"),
   reportBurnedHours("Burned Hours Report", "BurnedHoursReportScreen"),
   reportClientHours("Client Report", "ClientReportScreen"),
   employeeofTheMonth("Employee Of The Month", "EmployeeOfTheMonthScreen");

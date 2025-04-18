@@ -2,7 +2,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_date_range_picker/flutter_date_range_picker.dart';
 import 'package:kernel_camp/data/entity/active_project_timesheet_list_entity.dart';
 import 'package:kernel_camp/data/entity/billable_hours_by_developer.dart';
+import 'package:kernel_camp/data/entity/leave_report_entity.dart';
 import 'package:kernel_camp/data/entity/missing_hours_by_developer.dart';
+import 'package:kernel_camp/data/repository/contact_repository.dart';
 import 'package:kernel_camp/data/repository/report_repository.dart';
 import 'package:kernel_camp/data/service/model/call_result.dart';
 import 'package:kernel_camp/screens/reports/insights/state/insights_report.dart';
@@ -13,9 +15,11 @@ import 'state/insights_state.dart';
 
 class InsightsBloc extends Cubit<InsightsState> {
   final ReportRepository reportRepository;
+  final ContactRepository contactRepository;
   late DateRange dateRange;
 
-  InsightsBloc({required this.reportRepository}) : super(InsightsInitialState()) {
+  InsightsBloc({required this.reportRepository, required this.contactRepository})
+      : super(InsightsInitialState()) {
     DateTime now = DateTime.now();
     DateTime monthStart = DateTime(now.year, now.month, 1);
     DateTime end = now.subtract(const Duration(days: 1));
@@ -36,49 +40,55 @@ class InsightsBloc extends Cubit<InsightsState> {
     DateTime endDate = dateRange.end;
 
     final reports = <InsightsReport>[];
-    final missingHoursReport = await _fetchMissingHours(startDate, endDate);
-    if (missingHoursReport != null) {
-      reports.add(missingHoursReport);
-    }
+    final missingHoursReportAwait = _fetchMissingHours(startDate, endDate);
 
-    final billableHoursReport = await _fetchBillableHours(startDate, endDate);
-    if (billableHoursReport != null) {
-      reports.add(billableHoursReport);
-    }
+    final billableHoursReportAwait = _fetchBillableHours(startDate, endDate);
 
-    final burnedHours = await _fetchBurnedHours(startDate, endDate);
-    if (burnedHours != null) {
-      reports.add(burnedHours);
-    }
+    final burnedHoursReportAwait = _fetchBurnedHours(startDate, endDate);
 
-    final clientHours = await _fetchClientReport(
+    final clientHoursReportAwait = _fetchClientReport(
       startDate,
       endDate,
       InsightsReportType.clientHours,
     );
-    if (clientHours != null) {
-      reports.add(clientHours);
-    }
 
-    final projectHours = await _fetchProjectReport(
+    final projectHoursReportAwait = _fetchProjectReport(
       startDate,
       endDate,
       InsightsReportType.projectHours,
     );
-    if (projectHours != null) {
-      reports.add(projectHours);
-    }
 
     DateTime now = DateTime.now();
     DateTime lastWeekStart = now.subtract(Duration(days: now.weekday + 6));
     DateTime lastWeekEnd = lastWeekStart.add(Duration(days: 6));
-    final deepDiverHours = await _fetchProjectReport(
+    final deepDiverHoursAwait = _fetchProjectReport(
       lastWeekStart,
       lastWeekEnd,
       InsightsReportType.deepDiveHours,
     );
-    if (deepDiverHours != null) {
-      reports.add(deepDiverHours);
+
+    final startOfYear = DateTime(now.year, 1, 1);
+    final endOfYear = DateTime(now.year, 12, 31);
+    final leaveReportAwait = _fetchLeaveReport(
+      startOfYear,
+      endOfYear,
+      InsightsReportType.leaveReport,
+    );
+
+    final results = await Future.wait([
+      missingHoursReportAwait,
+      billableHoursReportAwait,
+      burnedHoursReportAwait,
+      clientHoursReportAwait,
+      projectHoursReportAwait,
+      deepDiverHoursAwait,
+      leaveReportAwait,
+    ]);
+
+    for (var result in results) {
+      if (result != null) {
+        reports.add(result);
+      }
     }
 
     emit(InsightsResultState(reports: reports));
@@ -206,6 +216,45 @@ class InsightsBloc extends Cubit<InsightsState> {
         icon: "🧑‍💻",
         label: "Client Report",
         value: loggedHours,
+        type: type,
+        dateRange: DateRange(startDate, endDate),
+      );
+    }
+
+    return null;
+  }
+
+  Future<InsightsReport?> _fetchLeaveReport(
+    DateTime startDate,
+    DateTime endDate,
+    InsightsReportType type,
+  ) async {
+    final result = await reportRepository.getEmployeeLeaveReport();
+
+    if (result is Success<LeaveReportEntity>) {
+      final reportList1 = result.data.values;
+
+      var empIds =
+          contactRepository.getCacheVadodaraOfficeContacts().map((e) => e.employeeId).toList();
+      var reportList = reportList1
+          .where((e) => empIds.contains(e.employeeId) && e.employeeRoleId != "25")
+          .toList();
+
+      final availableLeave = reportList.isNotEmpty
+          ? reportList
+              .map((e) => (e.totalAvailable ?? 0))
+              .reduce((a, b) => a + b)
+              .toStringAsFixed(2)
+          : "0.0";
+
+      final totalLeave = reportList.isNotEmpty
+          ? reportList.map((e) => (e.totalLeaves ?? 0)).reduce((a, b) => a + b).toStringAsFixed(2)
+          : "0.0";
+
+      return InsightsReport(
+        icon: "🏖️",
+        label: "Leave Report",
+        value: "$availableLeave/$totalLeave",
         type: type,
         dateRange: DateRange(startDate, endDate),
       );

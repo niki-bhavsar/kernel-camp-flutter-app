@@ -77,6 +77,7 @@ class _DeepDiveReportTableviewState extends State<DeepDiveReportTableview> {
   @override
   Widget build(BuildContext context) {
     return DataTable(
+      showCheckboxColumn: false,
       sortAscending: _sortAscending,
       sortColumnIndex: _sortColumnIndex,
       columns: _createHeaders(widget.reports),
@@ -145,15 +146,7 @@ class _DeepDiveReportTableviewState extends State<DeepDiveReportTableview> {
           DataCell(TextButton(
             child: Text(report.project.projectName),
             onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => ProjectReportScreen(
-                    project: report.project,
-                    dateRange: this.context.read<DeepDiveReportBloc>().dateRange,
-                  ),
-                ),
-              );
+              _onRowCLick(report);
             },
           )),
           DataCell(
@@ -215,6 +208,9 @@ class _DeepDiveReportTableviewState extends State<DeepDiveReportTableview> {
             ),
           ),
         ],
+        onSelectChanged: (selected) {
+          _onRowCLick(report);
+        },
       );
       dataRowList.add(row);
     }
@@ -279,6 +275,18 @@ class _DeepDiveReportTableviewState extends State<DeepDiveReportTableview> {
     dataRowList.add(lastRow);
 
     return dataRowList;
+  }
+
+  void _onRowCLick(ActiveProjectTimeSheet report) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => ProjectReportScreen(
+          project: report.project,
+          dateRange: this.context.read<DeepDiveReportBloc>().dateRange,
+        ),
+      ),
+    );
   }
 
   String getTotalLoggedHours(List<ActiveProjectTimeSheet> reports) {

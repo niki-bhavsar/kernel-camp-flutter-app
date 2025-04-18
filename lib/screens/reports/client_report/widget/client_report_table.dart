@@ -77,6 +77,7 @@ class _ClientReportTableViewState extends State<ClientReportTableView> {
   @override
   Widget build(BuildContext context) {
     return DataTable(
+      showCheckboxColumn: false,
       sortAscending: _sortAscending,
       sortColumnIndex: _sortColumnIndex,
       columns: _createHeaders(widget.reports),
@@ -141,81 +142,75 @@ class _ClientReportTableViewState extends State<ClientReportTableView> {
       }
 
       final row = DataRow(
-        cells: [
-          DataCell(TextButton(
-            child: Text(report.client.clientName),
-            onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => DeepDiveReportScreen(
-                    dateRange: this.context.read<ClientReportBloc>().dateRange,
-                    clientId: report.client.clientId,
-                  ),
+          cells: [
+            DataCell(TextButton(
+              child: Text(report.client.clientName),
+              onPressed: () {
+                _onRowClick(report.client.clientId);
+              },
+            )),
+            DataCell(
+              Center(
+                child: Text(
+                  report.client.loggedHours.toStringAsFixed(2),
                 ),
-              );
-            },
-          )),
-          DataCell(
-            Center(
-              child: Text(
-                report.client.loggedHours.toStringAsFixed(2),
               ),
             ),
-          ),
-          DataCell(
-            Center(
-              child: Text(billableHours != 0 ? billableHours.toStringAsFixed(2) : ""),
+            DataCell(
+              Center(
+                child: Text(billableHours != 0 ? billableHours.toStringAsFixed(2) : ""),
+              ),
             ),
-          ),
-          DataCell(
-            Center(
-              child: Text(nonBillableHours != 0 ? nonBillableHours.toStringAsFixed(2) : ""),
+            DataCell(
+              Center(
+                child: Text(nonBillableHours != 0 ? nonBillableHours.toStringAsFixed(2) : ""),
+              ),
             ),
-          ),
-          DataCell(
-            Align(
-              alignment: Alignment.centerRight,
-              child: Text(webHours != 0 ? webHours.toStringAsFixed(2) : ""),
+            DataCell(
+              Align(
+                alignment: Alignment.centerRight,
+                child: Text(webHours != 0 ? webHours.toStringAsFixed(2) : ""),
+              ),
             ),
-          ),
-          DataCell(
-            Align(
-              alignment: Alignment.centerRight,
-              child: Text(appHours != 0 ? appHours.toStringAsFixed(2) : ""),
+            DataCell(
+              Align(
+                alignment: Alignment.centerRight,
+                child: Text(appHours != 0 ? appHours.toStringAsFixed(2) : ""),
+              ),
             ),
-          ),
-          DataCell(
-            Align(
-              alignment: Alignment.centerRight,
-              child: Text(qaHours != 0 ? qaHours.toStringAsFixed(2) : ""),
+            DataCell(
+              Align(
+                alignment: Alignment.centerRight,
+                child: Text(qaHours != 0 ? qaHours.toStringAsFixed(2) : ""),
+              ),
             ),
-          ),
-          DataCell(
-            Align(
-              alignment: Alignment.centerRight,
-              child: Text(designHours != 0 ? designHours.toStringAsFixed(2) : ""),
+            DataCell(
+              Align(
+                alignment: Alignment.centerRight,
+                child: Text(designHours != 0 ? designHours.toStringAsFixed(2) : ""),
+              ),
             ),
-          ),
-          DataCell(
-            Align(
-              alignment: Alignment.centerRight,
-              child: Text(devOpsHours != 0 ? devOpsHours.toStringAsFixed(2) : ""),
+            DataCell(
+              Align(
+                alignment: Alignment.centerRight,
+                child: Text(devOpsHours != 0 ? devOpsHours.toStringAsFixed(2) : ""),
+              ),
             ),
-          ),
-          DataCell(
-            Align(
-              alignment: Alignment.centerRight,
-              child: Text(kernelHours != 0 ? kernelHours.toStringAsFixed(2) : ""),
+            DataCell(
+              Align(
+                alignment: Alignment.centerRight,
+                child: Text(kernelHours != 0 ? kernelHours.toStringAsFixed(2) : ""),
+              ),
             ),
-          ),
-          DataCell(
-            Wrap(
-              children: taskWidgets,
+            DataCell(
+              Wrap(
+                children: taskWidgets,
+              ),
             ),
-          ),
-        ],
-      );
+          ],
+          onSelectChanged: (selected) {
+            _onRowClick(report.client.clientId);
+          });
       dataRowList.add(row);
     }
 
@@ -326,5 +321,17 @@ class _ClientReportTableViewState extends State<ClientReportTableView> {
       }
     }
     return total;
+  }
+
+  _onRowClick(String? clientId) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => DeepDiveReportScreen(
+          dateRange: this.context.read<ClientReportBloc>().dateRange,
+          clientId: clientId,
+        ),
+      ),
+    );
   }
 }

@@ -4,12 +4,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:kernel_camp/app/routes.dart';
+import 'package:kernel_camp/data/repository/contact_repository.dart';
 import 'package:kernel_camp/data/repository/report_repository.dart';
 import 'package:kernel_camp/firebase/analytics.dart';
 import 'package:kernel_camp/screens/reports/client_report/client_report_screen.dart';
 import 'package:kernel_camp/screens/reports/insights/insights_bloc.dart';
 import 'package:kernel_camp/screens/reports/insights/state/insights_report.dart';
 import 'package:kernel_camp/screens/reports/insights/state/insights_state.dart';
+import 'package:kernel_camp/screens/reports/leave_report/leave_report_screen.dart';
 import 'package:kernel_camp/util/intl_util.dart';
 
 import '../billable_hours_report/developer_report_page.dart';
@@ -29,6 +31,7 @@ class InsightsPage extends StatelessWidget {
     // UI Widgets
     return BlocProvider(
       create: (_) => InsightsBloc(
+        contactRepository: context.read<ContactRepository>(),
         reportRepository: context.read<ReportRepository>(),
       )..fetchReports(),
       child: _InsightsScaffold(),
@@ -156,6 +159,14 @@ class _InsightsScaffold extends StatelessWidget {
           context,
           MaterialPageRoute(
             builder: (context) => ClientReportScreen(dateRange: report.dateRange),
+          ),
+        );
+        break;
+      case InsightsReportType.leaveReport:
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => LeaveReportScreen(dateRange: report.dateRange),
           ),
         );
         break;
