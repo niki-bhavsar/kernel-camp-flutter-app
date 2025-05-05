@@ -66,32 +66,36 @@ class _LeaveReportScaffoldState extends State<_LeaveReportScaffold> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row(
-              children: [
-                YearDropdown(
-                  // Pre-select the current year (or customize)
-                  initialYear: context.read<LeaveReportBloc>().year,
-                  firstYear: 2024,
-                  lastYear: DateTime.now().year,
-                  hintText: "Select year",
-                  onChanged: (int? year) {
-                    // Update your form's state when the year changes
-                    setState(() {
-                      context.read<LeaveReportBloc>().year = year ?? DateTime.now().year;
-                    });
-                  },
-                ),
-                SizedBox(width: 16),
-                if (bloc.reports.isNotEmpty)
-                  FilledButton(
-                    onPressed: () {
-                      LeaveReportDownload().download(bloc.reports, bloc.year);
-                    },
-                    child: Text(
-                      'action_export_excel'.tr().toUpperCase(),
+            BlocBuilder<LeaveReportBloc, LeaveReportState>(
+              builder: (context, state) {
+                return Row(
+                  children: [
+                    YearDropdown(
+                      // Pre-select the current year (or customize)
+                      initialYear: context.read<LeaveReportBloc>().year,
+                      firstYear: 2025,
+                      lastYear: DateTime.now().year,
+                      hintText: "Select year",
+                      onChanged: (int? year) {
+                        // Update your form's state when the year changes
+                        setState(() {
+                          context.read<LeaveReportBloc>().year = year ?? DateTime.now().year;
+                        });
+                      },
                     ),
-                  ),
-              ],
+                    SizedBox(width: 16),
+                    if (bloc.reports.isNotEmpty)
+                      FilledButton(
+                        onPressed: () {
+                          LeaveReportDownload().download(bloc.reports, bloc.year);
+                        },
+                        child: Text(
+                          'action_export_excel'.tr().toUpperCase(),
+                        ),
+                      ),
+                  ],
+                );
+              },
             ),
             SizedBox(height: 16),
             Expanded(

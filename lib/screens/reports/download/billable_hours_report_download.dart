@@ -75,7 +75,7 @@ class BillableHoursReportDownload extends BaseReportDownload {
 
       setCell(
         sheetObject,
-        "E$index",
+        "F$index",
         report.nonBillableTasks.map((e) => "${e.taskNo}: ${e.taskName}").join("\n"),
       );
 

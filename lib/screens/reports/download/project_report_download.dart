@@ -90,40 +90,54 @@ class ProjectReportDownload extends BaseReportDownload {
         "C$index",
         getBillableHours(report.reports).toStringAsFixed(2),
       );
+
+      var nonBillableHours = getNonBillableHours(report.reports);
       setCell(
         sheetObject,
         "D$index",
-        getNonBillableHours(report.reports).toStringAsFixed(2),
+        nonBillableHours != 0 ? nonBillableHours.toStringAsFixed(2) : "",
       );
+
+      final webDev = getDepartmentBillableHours(report.reports, "Web Dev");
       setCell(
         sheetObject,
         "E$index",
-        getDepartmentBillableHours(report.reports, "Web Dev").toStringAsFixed(2),
+        webDev != 0 ? webDev.toStringAsFixed(2) : "",
       );
+
+      final app = getDepartmentBillableHours(report.reports, "App");
       setCell(
         sheetObject,
         "F$index",
-        getDepartmentBillableHours(report.reports, "App").toStringAsFixed(2),
+        app != 0 ? app.toStringAsFixed(2) : "",
       );
+
+      final qa = getDepartmentBillableHours(report.reports, "QA");
       setCell(
         sheetObject,
         "G$index",
-        getDepartmentBillableHours(report.reports, "QA").toStringAsFixed(2),
+        qa != 0 ? qa.toStringAsFixed(2) : "",
       );
+
+      final design = getDepartmentBillableHours(report.reports, "UI/UX");
       setCell(
         sheetObject,
         "H$index",
-        getDepartmentBillableHours(report.reports, "UI/UX").toStringAsFixed(2),
+        design != 0 ? design.toStringAsFixed(2) : "",
       );
+
+      final devops = getDepartmentBillableHours(report.reports, "DevOps");
       setCell(
         sheetObject,
         "I$index",
-        getDepartmentBillableHours(report.reports, "DevOps").toStringAsFixed(2),
+        devops != 0 ? devops.toStringAsFixed(2) : "",
       );
+
+      final kernel = getDepartmentBillableHours(report.reports, "Kernel");
       setCell(
         sheetObject,
         "J$index",
-        getDepartmentBillableHours(report.reports, "Kernel").toStringAsFixed(2),
+        kernel != 0 ? kernel.toStringAsFixed(2) : "",
       );
 
       final nonBillableTasks = report.reports.expand((e) => e.nonBillableTasks).toSet().toList();

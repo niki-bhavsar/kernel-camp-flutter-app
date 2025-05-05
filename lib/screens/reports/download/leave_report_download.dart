@@ -27,7 +27,7 @@ class LeaveReportDownload extends BaseReportDownload {
 
     // Add headers
     setCell(sheetObject, "A1", "Purpose");
-    setCell(sheetObject, "B1", "To track developer leaves during the current year");
+    setCell(sheetObject, "B1", "To track developer leaves during the year");
 
     setCell(sheetObject, "A2", "Duration");
     setCell(sheetObject, "B2", getYearDuration(year));

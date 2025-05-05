@@ -78,45 +78,60 @@ class ClientReportDownload extends BaseReportDownload {
         report.client.loggedHours != 0 ? report.client.loggedHours.toStringAsFixed(2) : "",
       );
 
+      final billableHours = getBillableHours(report.reports);
       setCell(
         sheetObject,
         "C$index",
-        getBillableHours(report.reports).toStringAsFixed(2),
+        billableHours != 0 ? billableHours.toStringAsFixed(2) : "",
       );
+
+      final nonBillableHours = getNonBillableHours(report.reports);
       setCell(
         sheetObject,
         "D$index",
-        getNonBillableHours(report.reports).toStringAsFixed(2),
+        nonBillableHours != 0 ? nonBillableHours.toStringAsFixed(2) : "",
       );
+
+      final webHours = getDepartmentBillableHours(report.reports, "Web Dev");
       setCell(
         sheetObject,
         "E$index",
-        getDepartmentBillableHours(report.reports, "Web Dev").toStringAsFixed(2),
+        webHours != 0 ? webHours.toStringAsFixed(2) : "",
       );
+
+      final appHours = getDepartmentBillableHours(report.reports, "App");
       setCell(
         sheetObject,
         "F$index",
-        getDepartmentBillableHours(report.reports, "App").toStringAsFixed(2),
+        appHours != 0 ? appHours.toStringAsFixed(2) : "",
       );
+
+      final qaHours = getDepartmentBillableHours(report.reports, "QA");
       setCell(
         sheetObject,
         "G$index",
-        getDepartmentBillableHours(report.reports, "QA").toStringAsFixed(2),
+        qaHours != 0 ? qaHours.toStringAsFixed(2) : "",
       );
+
+      final designHours = getDepartmentBillableHours(report.reports, "UI/UX");
       setCell(
         sheetObject,
         "H$index",
-        getDepartmentBillableHours(report.reports, "UI/UX").toStringAsFixed(2),
+        designHours != 0 ? designHours.toStringAsFixed(2) : "",
       );
+
+      final devopsHours = getDepartmentBillableHours(report.reports, "DevOps");
       setCell(
         sheetObject,
         "I$index",
-        getDepartmentBillableHours(report.reports, "DevOps").toStringAsFixed(2),
+        devopsHours != 0 ? devopsHours.toStringAsFixed(2) : "",
       );
+
+      final pmHours = getDepartmentBillableHours(report.reports, "Kernel");
       setCell(
         sheetObject,
         "J$index",
-        getDepartmentBillableHours(report.reports, "Kernel").toStringAsFixed(2),
+        pmHours != 0 ? pmHours.toStringAsFixed(2) : "",
       );
 
       final nonBillableTasks = report.reports.expand((e) => e.nonBillableTasks).toSet().toList();
