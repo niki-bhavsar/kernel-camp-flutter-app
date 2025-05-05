@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_date_range_picker/flutter_date_range_picker.dart';
+import 'package:kernel_camp/data/entity/model/active_client_timesheet.dart';
 import 'package:kernel_camp/data/service/model/call_result.dart';
 import 'package:kernel_camp/util/intl_util.dart';
 import '../../../data/entity/active_client_timesheet_list_entity.dart';
@@ -9,6 +10,7 @@ import 'bloc/client_report_state.dart';
 class ClientReportBloc extends Cubit<ClientReportState> {
   final ReportRepository reportRepository;
   DateRange dateRange;
+  List<ActiveClientTimesheet> reports = [];
 
   ClientReportBloc({
     required this.reportRepository,
@@ -30,6 +32,7 @@ class ClientReportBloc extends Cubit<ClientReportState> {
     } else if (result is Success<ActiveClientTimesheetListEntity>) {
       final reportList = result.data.values.toList();
       reportList.sort((a, b) => b.client.loggedHours.compareTo(a.client.loggedHours));
+      reports = reportList;
       emit(ClientReportResultState(reports: reportList));
     }
   }

@@ -35,8 +35,8 @@ class _ProjectReportTableviewState extends State<ProjectReportTableview> {
       DataColumn(label: Text('Developer Name')),
       DataColumn(label: Text('Total Hours')),
       DataColumn(label: Text('Billable Hours')),
-      DataColumn(label: Text('NonBillable Hours')),
-      DataColumn(label: Text('Notes for NonBillable Hours')),
+      DataColumn(label: Text('Non-Billable Hours')),
+      DataColumn(label: Text('Notes for Non-Billable Hours')),
     ];
   }
 

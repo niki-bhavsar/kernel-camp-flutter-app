@@ -80,7 +80,7 @@ class _LeaveReportTableviewState extends State<LeaveReportTableview> {
         onSort: _sortColum,
       ),
       DataColumn(
-        label: Text('Hire Date '),
+        label: Text('Hire Date'),
         onSort: _sortColum,
       ),
       DataColumn(
@@ -96,7 +96,7 @@ class _LeaveReportTableviewState extends State<LeaveReportTableview> {
         onSort: _sortColum,
       ),
       DataColumn(
-        label: Text('Leave without Pay '),
+        label: Text('Leave without Pay'),
         onSort: _sortColum,
       ),
       DataColumn(

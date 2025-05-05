@@ -7,6 +7,7 @@ import 'package:kernel_camp/app/routes.dart';
 import 'package:kernel_camp/screens/reports/client_report/widget/client_report_state_view.dart';
 import 'package:kernel_camp/screens/reports/client_report/widget/client_report_table.dart';
 import 'package:kernel_camp/screens/reports/common/date_range_picker.dart';
+import 'package:kernel_camp/screens/reports/download/client_report_download.dart';
 import 'package:kernel_camp/widget/scaffold_body.dart';
 import '../../../data/repository/report_repository.dart';
 import '../../../firebase/analytics.dart';
@@ -66,17 +67,31 @@ class _ClientReportScaffoldState extends State<_ClientReportScaffold> {
             children: [
               BlocBuilder<ClientReportBloc, ClientReportState>(
                 builder: (context, state) {
-                  return SizedBox(
-                    width: 320,
-                    child: DateRangePicker(
-                      onDateRangeSelected: (DateRange? value) {
-                        if (value != null) {
-                          bloc.dateRange = value;
-                          bloc.fetchReport();
-                        }
-                      },
-                      selectedDateRange: bloc.dateRange,
-                    ),
+                  return Row(
+                    children: [
+                      SizedBox(
+                        width: 320,
+                        child: DateRangePicker(
+                          onDateRangeSelected: (DateRange? value) {
+                            if (value != null) {
+                              bloc.dateRange = value;
+                              bloc.fetchReport();
+                            }
+                          },
+                          selectedDateRange: bloc.dateRange,
+                        ),
+                      ),
+                      SizedBox(width: 16),
+                      if (bloc.reports.isNotEmpty)
+                        FilledButton(
+                          onPressed: () {
+                            ClientReportDownload().download(bloc.reports, bloc.dateRange);
+                          },
+                          child: Text(
+                            'action_export_excel'.tr().toUpperCase(),
+                          ),
+                        ),
+                    ],
                   );
                 },
               ),

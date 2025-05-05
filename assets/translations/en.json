@@ -3,6 +3,7 @@
   "action_open_settings" : "Open settings",
   "action_ok":"Okay",
   "action_cancel":"Cancel",
+  "action_export_excel":"Export As Excel",
 
   "imagePicker_cameraPermissionDenied_title" : "Camera access needed",
   "imagePicker_captureImagePermissionDenied_message" : "To capture profile photo, allow access to your camera",

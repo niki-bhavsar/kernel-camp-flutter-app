@@ -1,6 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_date_range_picker/flutter_date_range_picker.dart';
 import 'package:kernel_camp/data/entity/leave_report_entity.dart';
+import 'package:kernel_camp/data/entity/model/leave_info.dart';
 import 'package:kernel_camp/data/repository/contact_repository.dart';
 import 'package:kernel_camp/data/repository/report_repository.dart';
 import 'package:kernel_camp/data/service/model/call_result.dart';
@@ -9,12 +9,13 @@ import 'package:kernel_camp/screens/reports/leave_report/bloc/leave_report_state
 class LeaveReportBloc extends Cubit<LeaveReportState> {
   final ReportRepository reportRepository;
   final ContactRepository contactRepository;
-  DateRange dateRange;
+  int year;
+  List<LeaveInfo> reports = [];
 
   LeaveReportBloc({
     required this.reportRepository,
     required this.contactRepository,
-    required this.dateRange,
+    required this.year,
   }) : super(LeaveReportInitialState());
 
   fetchReport() async {
@@ -34,6 +35,7 @@ class LeaveReportBloc extends Cubit<LeaveReportState> {
       var reportList = result.data.values
           .where((e) => empIds.contains(e.tskUserId) && e.employeeRoleId != "25")
           .toList();
+      reports = reportList;
       emit(LeaveReportResultState(reports: reportList));
     }
   }

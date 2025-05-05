@@ -71,7 +71,7 @@ dependencies:
   searchfield: ^1.1.1
   carousel_slider: ^5.0.0
   flutter_widget_from_html_core: ^0.16.0
-
+  excel: ^4.0.6
 
 dev_dependencies:
   flutter_test:

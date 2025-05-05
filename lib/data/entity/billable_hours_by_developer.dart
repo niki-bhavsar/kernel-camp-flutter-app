@@ -49,6 +49,8 @@ class BillableHoursByDeveloper {
     required this.nonBillableTasks,
   });
 
+  double get loggedHours => billableHours + nonBillableHours + ptoHours;
+
   factory BillableHoursByDeveloper.fromJson(Map<String, dynamic> json) => BillableHoursByDeveloper(
         empId: json["emp_id"],
         empName: json["emp_name"],
