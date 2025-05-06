@@ -4,11 +4,14 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_date_range_picker/flutter_date_range_picker.dart';
 import 'package:get_it/get_it.dart';
 import 'package:kernel_camp/app/routes.dart';
+import 'package:kernel_camp/extension/build_context_extension.dart';
 import 'package:kernel_camp/screens/reports/client_report/widget/client_report_state_view.dart';
 import 'package:kernel_camp/screens/reports/client_report/widget/client_report_table.dart';
 import 'package:kernel_camp/screens/reports/common/date_range_picker.dart';
 import 'package:kernel_camp/screens/reports/download/client_report_download.dart';
+import 'package:kernel_camp/widget/app_icon_button.dart';
 import 'package:kernel_camp/widget/scaffold_body.dart';
+
 import '../../../data/repository/report_repository.dart';
 import '../../../firebase/analytics.dart';
 import '../common/responsive_data_column.dart';
@@ -59,6 +62,22 @@ class _ClientReportScaffoldState extends State<_ClientReportScaffold> {
         appBar: AppBar(
           forceMaterialTransparency: true,
           title: Text('reportJourney_clientReport_title'.tr()),
+          actions: [
+            BlocBuilder<ClientReportBloc, ClientReportState>(
+              builder: (context, state) {
+                if (context.isSmallScreen() && bloc.reports.isNotEmpty) {
+                  return AppIconButton(
+                    onPressed: () async {
+                      ClientReportDownload().download(bloc.reports, bloc.dateRange);
+                    },
+                    icon: Icons.print_outlined,
+                  );
+                } else {
+                  return SizedBox();
+                }
+              },
+            ),
+          ],
         ),
         body: Padding(
           padding: const EdgeInsets.all(16.0),
@@ -82,7 +101,7 @@ class _ClientReportScaffoldState extends State<_ClientReportScaffold> {
                         ),
                       ),
                       SizedBox(width: 16),
-                      if (bloc.reports.isNotEmpty)
+                      if (!context.isSmallScreen() && bloc.reports.isNotEmpty)
                         FilledButton(
                           onPressed: () {
                             ClientReportDownload().download(bloc.reports, bloc.dateRange);

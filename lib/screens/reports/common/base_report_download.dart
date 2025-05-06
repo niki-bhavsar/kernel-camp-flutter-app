@@ -37,10 +37,9 @@ class BaseReportDownload {
     final fileBytes = excel.save(fileName: fileName);
     // Save the Excel file
     if (!kIsWeb && fileBytes != null) {
-      var directory = await getDownloadsDirectory();
-
-      final path = '$directory/$fileName';
-      File(join('$directory/$fileName'))
+      final directory = await getApplicationDocumentsDirectory();
+      final path = '${directory.path}/$fileName';
+      File(join(path))
         ..createSync(recursive: true)
         ..writeAsBytesSync(fileBytes);
 

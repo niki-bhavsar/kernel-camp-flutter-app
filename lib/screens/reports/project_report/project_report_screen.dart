@@ -5,14 +5,15 @@ import 'package:flutter_date_range_picker/flutter_date_range_picker.dart';
 import 'package:get_it/get_it.dart';
 import 'package:kernel_camp/app/routes.dart';
 import 'package:kernel_camp/data/entity/model/active_project.dart';
+import 'package:kernel_camp/extension/build_context_extension.dart';
 import 'package:kernel_camp/firebase/analytics.dart';
 import 'package:kernel_camp/screens/reports/common/date_range_picker.dart';
 import 'package:kernel_camp/screens/reports/common/responsive_data_column.dart';
 import 'package:kernel_camp/screens/reports/download/project_report_download.dart';
+import 'package:kernel_camp/widget/app_icon_button.dart';
 import 'package:kernel_camp/widget/scaffold_body.dart';
 
 import '../../../data/repository/report_repository.dart';
-
 import 'bloc/project_report_state.dart';
 import 'project_report_bloc.dart';
 import 'widget/project_report_state_view.dart';
@@ -60,6 +61,22 @@ class _ProjectReportScaffold extends StatelessWidget {
       appBar: AppBar(
         forceMaterialTransparency: true,
         title: Text(project.projectName),
+        actions: [
+          BlocBuilder<ProjectReportBloc, ProjectReportState>(
+            builder: (context, state) {
+              if (context.isSmallScreen() && bloc.reports.isNotEmpty) {
+                return AppIconButton(
+                  onPressed: () async {
+                    ProjectReportDownload().download2(bloc.reports, project, bloc.dateRange);
+                  },
+                  icon: Icons.print_outlined,
+                );
+              } else {
+                return const SizedBox();
+              }
+            },
+          ),
+        ],
       ),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
@@ -83,7 +100,7 @@ class _ProjectReportScaffold extends StatelessWidget {
                       ),
                     ),
                     SizedBox(width: 16),
-                    if (bloc.reports.isNotEmpty)
+                    if (!context.isSmallScreen() && bloc.reports.isNotEmpty)
                       FilledButton(
                         onPressed: () {
                           ProjectReportDownload().download2(bloc.reports, project, bloc.dateRange);

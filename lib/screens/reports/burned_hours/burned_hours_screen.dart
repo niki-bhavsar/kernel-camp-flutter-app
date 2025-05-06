@@ -6,12 +6,14 @@ import 'package:get_it/get_it.dart';
 import 'package:kernel_camp/app/routes.dart';
 import 'package:kernel_camp/data/repository/contact_repository.dart';
 import 'package:kernel_camp/data/repository/report_repository.dart';
+import 'package:kernel_camp/extension/build_context_extension.dart';
 import 'package:kernel_camp/firebase/analytics.dart';
 import 'package:kernel_camp/screens/reports/burned_hours/burned_hours_bloc.dart';
 import 'package:kernel_camp/screens/reports/burned_hours/widget/burned_hours_table.dart';
 import 'package:kernel_camp/screens/reports/common/date_range_picker.dart';
 import 'package:kernel_camp/screens/reports/common/responsive_data_column.dart';
 import 'package:kernel_camp/screens/reports/download/burned_hours_report_download.dart';
+import 'package:kernel_camp/widget/app_icon_button.dart';
 import 'package:kernel_camp/widget/scaffold_body.dart';
 
 import 'bloc/burned_hours_state.dart';
@@ -63,6 +65,22 @@ class _BurnedHoursScaffoldState extends State<_BurnedHoursScaffold> {
         appBar: AppBar(
           forceMaterialTransparency: true,
           title: Text('reportJourney_burnedReport_burned_hours'.tr()),
+          actions: [
+            BlocBuilder<BurnedHoursBloc, BurnedHoursState>(
+              builder: (context, state) {
+                if (context.isSmallScreen() && bloc.reports.isNotEmpty) {
+                  return AppIconButton(
+                    onPressed: () async {
+                      _download(context, bloc);
+                    },
+                    icon: Icons.print_outlined,
+                  );
+                } else {
+                  return SizedBox();
+                }
+              },
+            ),
+          ],
         ),
         body: Padding(
           padding: const EdgeInsets.all(16.0),
@@ -86,25 +104,10 @@ class _BurnedHoursScaffoldState extends State<_BurnedHoursScaffold> {
                         ),
                       ),
                       SizedBox(width: 16),
-                      if (bloc.reports.isNotEmpty)
+                      if (!context.isSmallScreen() && bloc.reports.isNotEmpty)
                         FilledButton(
                           onPressed: () {
-                            var contactList = context
-                                .read<ContactRepository>()
-                                .getCacheVadodaraOfficeContacts()
-                                .toList();
-
-                            if (!isInternIncluded) {
-                              contactList = contactList
-                                  .where((element) => element.userRole != "Intern")
-                                  .toList();
-                            }
-                            BurnedHoursReportDownload().download(
-                              bloc.reports,
-                              contactList,
-                              bloc.dateRange,
-                              isInternIncluded,
-                            );
+                            _download(context, bloc);
                           },
                           child: Text(
                             'action_export_excel'.tr().toUpperCase(),
@@ -160,6 +163,20 @@ class _BurnedHoursScaffoldState extends State<_BurnedHoursScaffold> {
           ),
         ),
       ),
+    );
+  }
+
+  _download(BuildContext context, BurnedHoursBloc bloc) {
+    var contactList = context.read<ContactRepository>().getCacheVadodaraOfficeContacts().toList();
+
+    if (!isInternIncluded) {
+      contactList = contactList.where((element) => element.userRole != "Intern").toList();
+    }
+    BurnedHoursReportDownload().download(
+      bloc.reports,
+      contactList,
+      bloc.dateRange,
+      isInternIncluded,
     );
   }
 }

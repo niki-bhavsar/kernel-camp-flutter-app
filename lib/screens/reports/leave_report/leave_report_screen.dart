@@ -6,10 +6,12 @@ import 'package:get_it/get_it.dart';
 import 'package:kernel_camp/app/routes.dart';
 import 'package:kernel_camp/data/repository/contact_repository.dart';
 import 'package:kernel_camp/data/repository/report_repository.dart';
+import 'package:kernel_camp/extension/build_context_extension.dart';
 import 'package:kernel_camp/firebase/analytics.dart';
 import 'package:kernel_camp/screens/reports/common/responsive_data_column.dart';
 import 'package:kernel_camp/screens/reports/download/leave_report_download.dart';
 import 'package:kernel_camp/screens/reports/leave_report/leave_report_bloc.dart';
+import 'package:kernel_camp/widget/app_icon_button.dart';
 import 'package:kernel_camp/widget/scaffold_body.dart';
 import 'package:kernel_camp/widget/year_dropdown.dart';
 
@@ -60,6 +62,22 @@ class _LeaveReportScaffoldState extends State<_LeaveReportScaffold> {
       appBar: AppBar(
         forceMaterialTransparency: true,
         title: Text("Leave Report"),
+        actions: [
+          BlocBuilder<LeaveReportBloc, LeaveReportState>(
+            builder: (context, state) {
+              if (context.isSmallScreen() && bloc.reports.isNotEmpty) {
+                return AppIconButton(
+                  onPressed: () async {
+                    LeaveReportDownload().download(bloc.reports, bloc.year);
+                  },
+                  icon: Icons.print_outlined,
+                );
+              } else {
+                return SizedBox();
+              }
+            },
+          ),
+        ],
       ),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
@@ -86,7 +104,7 @@ class _LeaveReportScaffoldState extends State<_LeaveReportScaffold> {
                       },
                     ),
                     SizedBox(width: 16),
-                    if (bloc.reports.isNotEmpty)
+                    if (!context.isSmallScreen() && bloc.reports.isNotEmpty)
                       FilledButton(
                         onPressed: () {
                           LeaveReportDownload().download(bloc.reports, bloc.year);

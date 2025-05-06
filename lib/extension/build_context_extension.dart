@@ -15,4 +15,8 @@ extension BuidcontextExtension on BuildContext {
       ..hideCurrentSnackBar()
       ..showSnackBar(snackBar);
   }
+
+  bool isSmallScreen() {
+    return MediaQuery.of(this).size.width < 600;
+  }
 }
