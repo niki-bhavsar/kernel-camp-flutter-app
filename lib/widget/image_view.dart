@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:image_network/image_network.dart';
+import 'package:kernel_camp/data/service/base_service.dart';
 import 'package:kernel_camp/theme/assets.dart';
 
 class ImageView extends StatelessWidget {
@@ -40,17 +41,19 @@ class ImageView extends StatelessWidget {
       );
     } else {
       if (kIsWeb) {
-        child = ImageNetwork(
-          image: imageUrl ?? "",
-          width: width,
-          height: height,
-          curve: Curves.easeIn,
-          fitAndroidIos: BoxFit.cover,
-          fitWeb: BoxFitWeb.cover,
-          onLoading: CircularProgressIndicator(
-            color: Theme.of(context).colorScheme.primary,
+        child = IgnorePointer(
+          child: ImageNetwork(
+            image: imageUrl ?? "",
+            width: width,
+            height: height,
+            curve: Curves.easeIn,
+            fitAndroidIos: BoxFit.cover,
+            fitWeb: BoxFitWeb.cover,
+            onLoading: CircularProgressIndicator(
+              color: Theme.of(context).colorScheme.primary,
+            ),
+            onError: _defaultImage,
           ),
-          onError: _defaultImage,
         );
       } else {
         child = CachedNetworkImage(
@@ -68,6 +71,80 @@ class ImageView extends StatelessWidget {
           fit: BoxFit.cover,
         );
       }
+    }
+
+    return SizedBox(
+      width: width,
+      height: height,
+      child: child,
+    );
+  }
+
+  Widget get _defaultImage => Opacity(
+        opacity: 0.5,
+        child: SvgPicture.asset(
+          defaultImage,
+          fit: BoxFit.contain,
+        ),
+      );
+}
+
+class ProxyImageView extends StatelessWidget {
+  final String? imageUrl;
+  final Widget? placeholder;
+  final String defaultImage;
+  final double width;
+  final double height;
+
+  const ProxyImageView({
+    this.imageUrl,
+    this.placeholder,
+    this.defaultImage = Assets.appLogoSquare,
+    required this.width,
+    required this.height,
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    if (imageUrl == null || imageUrl!.isEmpty) {
+      return placeholder ?? _defaultImage;
+    }
+
+    Widget child;
+    if (kIsWeb) {
+      child = Image.network(
+        BaseService.getProxyUrl(imageUrl ?? ""),
+        headers: BaseService.getHeader(),
+        fit: BoxFit.cover,
+        errorBuilder: (context, error, stackTrace) {
+          return placeholder ?? _defaultImage;
+        },
+        loadingBuilder: (context, child, loadingProgress) {
+          if (loadingProgress == null) {
+            return child;
+          } else {
+            return Center(
+              child: CircularProgressIndicator(),
+            );
+          }
+        },
+      );
+    } else {
+      child = CachedNetworkImage(
+        imageUrl: imageUrl ?? "",
+        errorWidget: (context, url, error) {
+          return placeholder ?? _defaultImage;
+        },
+        progressIndicatorBuilder: (context, url, downloadProgress) {
+          return Center(
+            child: CircularProgressIndicator(
+              value: downloadProgress.progress,
+            ),
+          );
+        },
+        fit: BoxFit.cover,
+      );
     }
 
     return SizedBox(
