@@ -6,6 +6,7 @@ import 'package:get_it/get_it.dart';
 import 'package:kernel_camp/app/routes.dart';
 import 'package:kernel_camp/data/repository/report_repository.dart';
 import 'package:kernel_camp/firebase/analytics.dart';
+import 'package:kernel_camp/screens/reports/download/missing_hours_report_download.dart';
 import 'package:kernel_camp/widget/scaffold_body.dart';
 
 import '../common/date_range_picker.dart';
@@ -57,17 +58,31 @@ class _DeveloperReportScaffold extends StatelessWidget {
           children: [
             BlocBuilder<DeveloperReportBloc, DeveloperReportState>(
               builder: (context, state) {
-                return SizedBox(
-                  width: 320,
-                  child: DateRangePicker(
-                    onDateRangeSelected: (DateRange? value) {
-                      if (value != null) {
-                        bloc.dateRange = value;
-                        bloc.fetchReport();
-                      }
-                    },
-                    selectedDateRange: bloc.dateRange,
-                  ),
+                return Row(
+                  children: [
+                    SizedBox(
+                      width: 320,
+                      child: DateRangePicker(
+                        onDateRangeSelected: (DateRange? value) {
+                          if (value != null) {
+                            bloc.dateRange = value;
+                            bloc.fetchReport();
+                          }
+                        },
+                        selectedDateRange: bloc.dateRange,
+                      ),
+                    ),
+                    SizedBox(width: 16),
+                    if (bloc.reports.isNotEmpty)
+                      FilledButton(
+                        onPressed: () {
+                          MissingHoursReportDownload().download(bloc.reports, bloc.dateRange);
+                        },
+                        child: Text(
+                          'action_export_excel'.tr().toUpperCase(),
+                        ),
+                      ),
+                  ],
                 );
               },
             ),

@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_date_range_picker/flutter_date_range_picker.dart';
@@ -7,6 +8,7 @@ import 'package:kernel_camp/data/entity/model/active_project.dart';
 import 'package:kernel_camp/firebase/analytics.dart';
 import 'package:kernel_camp/screens/reports/common/date_range_picker.dart';
 import 'package:kernel_camp/screens/reports/common/responsive_data_column.dart';
+import 'package:kernel_camp/screens/reports/download/project_report_download.dart';
 import 'package:kernel_camp/widget/scaffold_body.dart';
 
 import '../../../data/repository/report_repository.dart';
@@ -66,17 +68,31 @@ class _ProjectReportScaffold extends StatelessWidget {
           children: [
             BlocBuilder<ProjectReportBloc, ProjectReportState>(
               builder: (context, state) {
-                return SizedBox(
-                  width: 320,
-                  child: DateRangePicker(
-                    onDateRangeSelected: (DateRange? value) {
-                      if (value != null) {
-                        bloc.dateRange = value;
-                        bloc.fetchReport();
-                      }
-                    },
-                    selectedDateRange: bloc.dateRange,
-                  ),
+                return Row(
+                  children: [
+                    SizedBox(
+                      width: 320,
+                      child: DateRangePicker(
+                        onDateRangeSelected: (DateRange? value) {
+                          if (value != null) {
+                            bloc.dateRange = value;
+                            bloc.fetchReport();
+                          }
+                        },
+                        selectedDateRange: bloc.dateRange,
+                      ),
+                    ),
+                    SizedBox(width: 16),
+                    if (bloc.reports.isNotEmpty)
+                      FilledButton(
+                        onPressed: () {
+                          ProjectReportDownload().download2(bloc.reports, project, bloc.dateRange);
+                        },
+                        child: Text(
+                          'action_export_excel'.tr().toUpperCase(),
+                        ),
+                      ),
+                  ],
                 );
               },
             ),

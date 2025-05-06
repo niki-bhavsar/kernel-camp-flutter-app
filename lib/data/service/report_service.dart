@@ -1,4 +1,5 @@
 import 'package:kernel_camp/data/entity/billable_hours_by_developer.dart';
+import 'package:kernel_camp/data/entity/leave_report_entity.dart';
 import 'package:kernel_camp/data/entity/missing_hours_by_developer.dart';
 
 import '../entity/active_client_timesheet_list_entity.dart';
@@ -88,5 +89,15 @@ class ReportService extends BaseService {
     });
 
     return safeGetApiCall(uri: uri, jsonParser: activeProjectTimesheetListEntityFromJson);
+  }
+
+  Future<CallResult<LeaveReportEntity>> getEmployeeLeaveReport(int year) {
+    final uri = toApiUri("apiv2/timeoff_tracker/getEmployeeLeaveReport", params: {
+      "year": year.toString(),
+    });
+    return safeGetApiCall(
+      uri: uri,
+      jsonParser: leaveReportEntityFromJson,
+    );
   }
 }

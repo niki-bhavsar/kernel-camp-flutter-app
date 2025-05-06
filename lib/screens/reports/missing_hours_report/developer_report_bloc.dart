@@ -10,6 +10,7 @@ import 'bloc/developer_report_state.dart';
 class DeveloperReportBloc extends Cubit<DeveloperReportState> {
   final ReportRepository reportRepository;
   DateRange dateRange;
+  List<MissingHoursByDeveloper> reports = [];
 
   DeveloperReportBloc({
     required this.reportRepository,
@@ -35,6 +36,7 @@ class DeveloperReportBloc extends Cubit<DeveloperReportState> {
         return e.empRole != "25";
       }).toList(growable: true);
       newList.sort((a, b) => a.empName.compareTo(b.empName));
+      reports = newList;
       emit(DeveloperReportResultState(reports: newList));
     }
   }

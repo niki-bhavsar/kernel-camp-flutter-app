@@ -4,12 +4,14 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_date_range_picker/flutter_date_range_picker.dart';
 import 'package:get_it/get_it.dart';
 import 'package:kernel_camp/app/routes.dart';
+import 'package:kernel_camp/data/repository/contact_repository.dart';
 import 'package:kernel_camp/data/repository/report_repository.dart';
 import 'package:kernel_camp/firebase/analytics.dart';
 import 'package:kernel_camp/screens/reports/burned_hours/burned_hours_bloc.dart';
 import 'package:kernel_camp/screens/reports/burned_hours/widget/burned_hours_table.dart';
 import 'package:kernel_camp/screens/reports/common/date_range_picker.dart';
 import 'package:kernel_camp/screens/reports/common/responsive_data_column.dart';
+import 'package:kernel_camp/screens/reports/download/burned_hours_report_download.dart';
 import 'package:kernel_camp/widget/scaffold_body.dart';
 
 import 'bloc/burned_hours_state.dart';
@@ -69,17 +71,46 @@ class _BurnedHoursScaffoldState extends State<_BurnedHoursScaffold> {
             children: [
               BlocBuilder<BurnedHoursBloc, BurnedHoursState>(
                 builder: (context, state) {
-                  return SizedBox(
-                    width: 320,
-                    child: DateRangePicker(
-                      onDateRangeSelected: (DateRange? value) {
-                        if (value != null) {
-                          bloc.dateRange = value;
-                          bloc.fetchReport();
-                        }
-                      },
-                      selectedDateRange: bloc.dateRange,
-                    ),
+                  return Row(
+                    children: [
+                      SizedBox(
+                        width: 320,
+                        child: DateRangePicker(
+                          onDateRangeSelected: (DateRange? value) {
+                            if (value != null) {
+                              bloc.dateRange = value;
+                              bloc.fetchReport();
+                            }
+                          },
+                          selectedDateRange: bloc.dateRange,
+                        ),
+                      ),
+                      SizedBox(width: 16),
+                      if (bloc.reports.isNotEmpty)
+                        FilledButton(
+                          onPressed: () {
+                            var contactList = context
+                                .read<ContactRepository>()
+                                .getCacheVadodaraOfficeContacts()
+                                .toList();
+
+                            if (!isInternIncluded) {
+                              contactList = contactList
+                                  .where((element) => element.userRole != "Intern")
+                                  .toList();
+                            }
+                            BurnedHoursReportDownload().download(
+                              bloc.reports,
+                              contactList,
+                              bloc.dateRange,
+                              isInternIncluded,
+                            );
+                          },
+                          child: Text(
+                            'action_export_excel'.tr().toUpperCase(),
+                          ),
+                        ),
+                    ],
                   );
                 },
               ),

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:kernel_camp/data/entity/model/album.dart';
 import 'package:kernel_camp/theme/assets.dart';
 import 'package:kernel_camp/util/intl_util.dart';
+import 'package:kernel_camp/util/text_util.dart';
 import 'package:kernel_camp/widget/image_view.dart';
 
 class AlbumCard extends StatelessWidget {
@@ -17,7 +18,7 @@ class AlbumCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 210,
+      height: 240,
       child: GestureDetector(
         onTap: onTap,
         child: Column(
@@ -34,11 +35,11 @@ class AlbumCard extends StatelessWidget {
                   onTap: onTap,
                   child: SizedBox(
                     width: MediaQuery.of(context).size.width,
-                    child: ImageView(
+                    child: ProxyImageView(
                       imageUrl: album.coverImage,
                       defaultImage: Assets.appLogoRectangle,
-                      width: 240 * 1.5,
-                      height: 240,
+                      width: double.infinity,
+                      height: double.infinity,
                     ),
                   ),
                 ),
@@ -51,7 +52,7 @@ class AlbumCard extends StatelessWidget {
               children: [
                 const SizedBox(height: 4),
                 Text(
-                  album.title ?? "",
+                  TextUtil.unescape(album.title ?? ""),
                   style: Theme.of(context).textTheme.titleSmall?.copyWith(
                         fontWeight: FontWeight.w500,
                       ),

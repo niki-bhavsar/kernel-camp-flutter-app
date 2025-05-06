@@ -1,18 +1,23 @@
 import 'dart:convert';
 
+import 'package:kernel_camp/extension/collections_extension.dart';
+
 LeaveInfo leaveInfoFromJson(String str) => LeaveInfo.fromJson(json.decode(str));
 
 class LeaveInfo {
   final String? id;
   final String? employeeId;
+  final String? employeeName;
+  final String? employeeRoleId;
+  final DateTime? employeeHireDate;
   final String? tskUserId;
   final String? year;
   final double? paidLeave;
   final double? usedPaidLeave;
   final String? balance;
   final String? usedBalance;
-  final String? lwp;
-  final String? usedCasualLeave;
+  final double? lwp;
+  final double? usedCasualLeave;
   final double? casualLeave;
   final double? sickLeave;
   final double? usedSickLeave;
@@ -31,6 +36,9 @@ class LeaveInfo {
   LeaveInfo({
     this.id,
     this.employeeId,
+    this.employeeName,
+    this.employeeRoleId,
+    this.employeeHireDate,
     this.tskUserId,
     this.year,
     this.paidLeave,
@@ -55,6 +63,18 @@ class LeaveInfo {
     this.totalAvailable,
   });
 
+  double getTotalPaidLeave() {
+    return (availablePaidLeaves ?? 0) + (usedPaidLeave ?? 0) + (pendingPaidLeaves ?? 0);
+  }
+
+  double getTotalCasualLeave() {
+    return (availableCasualLeave ?? 0) + (usedCasualLeave ?? 0) + (pendingCasualLeave ?? 0);
+  }
+
+  double getTotalSickLeave() {
+    return (availableSickLeaves ?? 0) + (usedSickLeave ?? 0) + (pendingSickLeaves ?? 0);
+  }
+
   static double parseValue(dynamic value) {
     return double.tryParse(value.toString()) ?? 0.0;
   }
@@ -72,14 +92,17 @@ class LeaveInfo {
   factory LeaveInfo.fromJson(Map<String, dynamic> json) => LeaveInfo(
         id: convertToString(json["id"]),
         employeeId: convertToString(json["employee_id"]),
+        employeeName: convertToString(json["name"]),
+        employeeRoleId: convertToString(json["role_id"]),
+        employeeHireDate: json.parseDateTime("hire_date"),
         tskUserId: convertToString(json["tsk_user_id"]),
         year: convertToString(json["year"]),
         paidLeave: parseValue(json["paid_leave"]),
         usedPaidLeave: parseValue(json["used_paid_leaves"]),
         balance: convertToString(json["balance"]),
         usedBalance: convertToString(json["used_balance"]),
-        lwp: convertToString(json["lwp"]),
-        usedCasualLeave: convertToString(json["used_casual_leaves"]),
+        lwp: parseValue(json["lwp"]),
+        usedCasualLeave: parseValue(json["used_casual_leaves"]),
         casualLeave: parseValue(json["casual_leave"]),
         sickLeave: parseValue(json["sick_leave"]),
         usedSickLeave: parseValue(json["used_sick_leaves"]),

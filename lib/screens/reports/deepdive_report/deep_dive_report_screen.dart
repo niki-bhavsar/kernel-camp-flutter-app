@@ -6,6 +6,7 @@ import 'package:get_it/get_it.dart';
 import 'package:kernel_camp/app/routes.dart';
 import 'package:kernel_camp/screens/reports/common/date_range_picker.dart';
 import 'package:kernel_camp/screens/reports/deepdive_report/widget/deep_dive_report_state_view.dart';
+import 'package:kernel_camp/screens/reports/download/project_report_download.dart';
 import 'package:kernel_camp/widget/scaffold_body.dart';
 
 import '../../../data/repository/report_repository.dart';
@@ -70,17 +71,31 @@ class _DeepDiveReportScaffoldState extends State<_DeepDiveReportScaffold> {
             children: [
               BlocBuilder<DeepDiveReportBloc, DeepDiveReportState>(
                 builder: (context, state) {
-                  return SizedBox(
-                    width: 320,
-                    child: DateRangePicker(
-                      onDateRangeSelected: (DateRange? value) {
-                        if (value != null) {
-                          bloc.dateRange = value;
-                          bloc.fetchReport();
-                        }
-                      },
-                      selectedDateRange: bloc.dateRange,
-                    ),
+                  return Row(
+                    children: [
+                      SizedBox(
+                        width: 320,
+                        child: DateRangePicker(
+                          onDateRangeSelected: (DateRange? value) {
+                            if (value != null) {
+                              bloc.dateRange = value;
+                              bloc.fetchReport();
+                            }
+                          },
+                          selectedDateRange: bloc.dateRange,
+                        ),
+                      ),
+                      SizedBox(width: 16),
+                      if (bloc.reports.isNotEmpty)
+                        FilledButton(
+                          onPressed: () {
+                            ProjectReportDownload().download(bloc.reports, bloc.dateRange);
+                          },
+                          child: Text(
+                            'action_export_excel'.tr().toUpperCase(),
+                          ),
+                        ),
+                    ],
                   );
                 },
               ),

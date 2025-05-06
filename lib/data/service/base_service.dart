@@ -51,6 +51,17 @@ class BaseService {
     return Uri.parse(Environment.baseUrl).replace(queryParameters: params);
   }
 
+  static String getProxyUrl(String url) {
+    Map<String, String> params = {"url": url, "route": "apiv2/common/getProxyImage"};
+    return Uri.parse(Environment.baseUrl).replace(queryParameters: params).toString();
+  }
+
+  static Map<String, String> getHeader() {
+    return {
+      "Authorization": "Basic ${Environment.authCredential}",
+    };
+  }
+
   Future<CallResult<T>> safeMultipartApiCall<T>({
     required Uri uri,
     Map<String, dynamic>? params,

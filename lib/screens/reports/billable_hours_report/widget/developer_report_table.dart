@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:kernel_camp/app/routes.dart';
 import 'package:kernel_camp/data/entity/billable_hours_by_developer.dart';
 import 'package:kernel_camp/util/url_launcher_util.dart';
 
@@ -50,6 +51,7 @@ class _DeveloperReportTableviewState extends State<DeveloperReportTableview> {
   @override
   Widget build(BuildContext context) {
     return DataTable(
+      showCheckboxColumn: false,
       sortAscending: _sortAscending,
       sortColumnIndex: _sortColumnIndex,
       columns: _createColumns(),
@@ -131,7 +133,14 @@ class _DeveloperReportTableviewState extends State<DeveloperReportTableview> {
         children: taskWidgets,
       )));
 
-      rows.add(DataRow(cells: cells));
+      rows.add(
+        DataRow(
+          cells: cells,
+          onSelectChanged: (selected) {
+            context.navigateAndPush2(AppRoute.profile, e.empId.toString());
+          },
+        ),
+      );
     }
 
     DataRow lastRow = DataRow(

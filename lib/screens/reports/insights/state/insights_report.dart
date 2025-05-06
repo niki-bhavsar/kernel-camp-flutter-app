@@ -23,4 +23,5 @@ enum InsightsReportType {
   deepDiveHours,
   projectHours,
   clientHours,
+  leaveReport,
 }

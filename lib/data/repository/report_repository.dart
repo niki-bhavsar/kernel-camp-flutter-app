@@ -1,4 +1,5 @@
 import 'package:kernel_camp/data/entity/billable_hours_by_developer.dart';
+import 'package:kernel_camp/data/entity/leave_report_entity.dart';
 import 'package:kernel_camp/data/entity/missing_hours_by_developer.dart';
 import 'package:kernel_camp/data/preference/session_pref.dart';
 import 'package:kernel_camp/data/service/model/call_result.dart';
@@ -36,7 +37,12 @@ abstract interface class ReportRepository {
   );
 
   Future<CallResult<ActiveProjectTimesheetListEntity>> getTimeSheetByClientProjectHours(
-      String startDate, String endDate, String clientId);
+    String startDate,
+    String endDate,
+    String clientId,
+  );
+
+  Future<CallResult<LeaveReportEntity>> getEmployeeLeaveReport(int year);
 }
 
 base class ReportRepositoryImpl implements ReportRepository {
@@ -87,5 +93,10 @@ base class ReportRepositoryImpl implements ReportRepository {
   Future<CallResult<ActiveProjectTimesheetListEntity>> getTimeSheetByClientProjectHours(
       String startDate, String endDate, String clientId) {
     return reportService.getTimeSheetByClientProjectHours(startDate, endDate, clientId);
+  }
+
+  @override
+  Future<CallResult<LeaveReportEntity>> getEmployeeLeaveReport(int year) {
+    return reportService.getEmployeeLeaveReport(year);
   }
 }

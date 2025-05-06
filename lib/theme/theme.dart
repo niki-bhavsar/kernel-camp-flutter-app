@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import 'colors.dart';
@@ -64,7 +65,7 @@ class AppTheme {
         const RoundedRectangleBorder(borderRadius: _defaultBorderRadius),
       ),
       padding: WidgetStateProperty.all<EdgeInsetsGeometry>(
-        const EdgeInsets.all(16), //28
+        const EdgeInsets.symmetric(horizontal: 16, vertical: kIsWeb ? 20 : 16),
       ),
       textStyle: WidgetStateProperty.all<TextStyle>(
         const TextStyle(
