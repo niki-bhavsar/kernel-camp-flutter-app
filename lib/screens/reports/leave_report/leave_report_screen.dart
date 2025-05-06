@@ -73,13 +73,15 @@ class _LeaveReportScaffoldState extends State<_LeaveReportScaffold> {
                     YearDropdown(
                       // Pre-select the current year (or customize)
                       initialYear: context.read<LeaveReportBloc>().year,
-                      firstYear: 2025,
+                      firstYear: 2024,
                       lastYear: DateTime.now().year,
                       hintText: "Select year",
                       onChanged: (int? year) {
                         // Update your form's state when the year changes
                         setState(() {
-                          context.read<LeaveReportBloc>().year = year ?? DateTime.now().year;
+                          var bloc = context.read<LeaveReportBloc>();
+                          bloc.year = year ?? DateTime.now().year;
+                          bloc.fetchReport();
                         });
                       },
                     ),

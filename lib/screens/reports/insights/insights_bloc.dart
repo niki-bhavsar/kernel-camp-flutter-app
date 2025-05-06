@@ -229,7 +229,7 @@ class InsightsBloc extends Cubit<InsightsState> {
     DateTime endDate,
     InsightsReportType type,
   ) async {
-    final result = await reportRepository.getEmployeeLeaveReport();
+    final result = await reportRepository.getEmployeeLeaveReport(startDate.year);
 
     if (result is Success<LeaveReportEntity>) {
       final reportList1 = result.data.values;

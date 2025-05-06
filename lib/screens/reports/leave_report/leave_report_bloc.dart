@@ -21,7 +21,7 @@ class LeaveReportBloc extends Cubit<LeaveReportState> {
   fetchReport() async {
     emit(LeaveReportLoadingState());
 
-    final result = await reportRepository.getEmployeeLeaveReport();
+    final result = await reportRepository.getEmployeeLeaveReport(year);
 
     if (result is Failure<LeaveReportEntity>) {
       final error = LeaveReportErrorState(

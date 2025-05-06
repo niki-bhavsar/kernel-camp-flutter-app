@@ -91,8 +91,10 @@ class ReportService extends BaseService {
     return safeGetApiCall(uri: uri, jsonParser: activeProjectTimesheetListEntityFromJson);
   }
 
-  Future<CallResult<LeaveReportEntity>> getEmployeeLeaveReport() {
-    final uri = toApiUri("apiv2/timeoff_tracker/getEmployeeLeaveReport");
+  Future<CallResult<LeaveReportEntity>> getEmployeeLeaveReport(int year) {
+    final uri = toApiUri("apiv2/timeoff_tracker/getEmployeeLeaveReport", params: {
+      "year": year.toString(),
+    });
     return safeGetApiCall(
       uri: uri,
       jsonParser: leaveReportEntityFromJson,

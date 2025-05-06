@@ -42,7 +42,7 @@ abstract interface class ReportRepository {
     String clientId,
   );
 
-  Future<CallResult<LeaveReportEntity>> getEmployeeLeaveReport();
+  Future<CallResult<LeaveReportEntity>> getEmployeeLeaveReport(int year);
 }
 
 base class ReportRepositoryImpl implements ReportRepository {
@@ -96,7 +96,7 @@ base class ReportRepositoryImpl implements ReportRepository {
   }
 
   @override
-  Future<CallResult<LeaveReportEntity>> getEmployeeLeaveReport() {
-    return reportService.getEmployeeLeaveReport();
+  Future<CallResult<LeaveReportEntity>> getEmployeeLeaveReport(int year) {
+    return reportService.getEmployeeLeaveReport(year);
   }
 }
