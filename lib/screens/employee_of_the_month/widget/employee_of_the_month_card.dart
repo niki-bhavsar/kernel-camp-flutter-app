@@ -4,6 +4,7 @@ import 'package:kernel_camp/app/routes.dart';
 import 'package:kernel_camp/data/entity/model/employee_of_the_month.dart';
 import 'package:kernel_camp/theme/assets.dart';
 import 'package:kernel_camp/util/url_launcher_util.dart';
+import 'package:kernel_camp/widget/app_icon_button.dart';
 import 'package:kernel_camp/widget/circle_profile_avatar.dart';
 
 class EmployeeOfTheMonthCard extends StatelessWidget {
@@ -38,30 +39,42 @@ class EmployeeOfTheMonthCard extends StatelessWidget {
                       SizedBox(
                         width: 8,
                       ),
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            employeeOfTheMonth.employeeName ?? "",
-                            style: Theme.of(context).textTheme.titleSmall,
-                          ),
-                          Row(
-                            children: [
-                              Text(
-                                "${employeeOfTheMonth.userRole ?? ""}\t",
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .bodySmall
-                                    ?.copyWith(fontWeight: FontWeight.w500),
-                              ),
-                              Text(
-                                "|\t${employeeOfTheMonth.department ?? ""}",
-                                style: Theme.of(context).textTheme.bodySmall,
-                              ),
-                            ],
-                          ),
-                        ],
+                      Flexible(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              employeeOfTheMonth.employeeName ?? "",
+                              style: Theme.of(context).textTheme.titleSmall,
+                            ),
+                            Row(
+                              children: [
+                                Text(
+                                  "${employeeOfTheMonth.userRole ?? ""}\t",
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .bodySmall
+                                      ?.copyWith(fontWeight: FontWeight.w500),
+                                ),
+                                Text(
+                                  "|\t${employeeOfTheMonth.department ?? ""}",
+                                  style: Theme.of(context).textTheme.bodySmall,
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
                       ),
+                      if (employeeOfTheMonth.certificateLink != null)
+                        AppIconButton(
+                          onPressed: () async {
+                            downloadCertificate(
+                              context,
+                              employeeOfTheMonth.certificateLink!,
+                            );
+                          },
+                          icon: Icons.workspace_premium,
+                        ),
                     ],
                   ),
                 ),

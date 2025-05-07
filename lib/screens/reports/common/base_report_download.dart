@@ -43,7 +43,11 @@ class BaseReportDownload {
         ..createSync(recursive: true)
         ..writeAsBytesSync(fileBytes);
 
-      Share.shareXFiles([XFile(path)], text: title);
+      final params = ShareParams(
+        text: title,
+        files: [XFile(path)],
+      );
+      SharePlus.instance.share(params);
     }
   }
 }

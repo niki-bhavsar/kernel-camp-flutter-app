@@ -1,14 +1,8 @@
-import 'dart:io';
-
 import 'package:excel/excel.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter_date_range_picker/flutter_date_range_picker.dart';
 import 'package:kernel_camp/data/entity/model/active_project.dart';
 import 'package:kernel_camp/data/entity/model/active_project_report.dart';
 import 'package:kernel_camp/data/entity/model/active_project_timesheet.dart';
-import 'package:path/path.dart';
-import 'package:path_provider/path_provider.dart';
-import 'package:share_plus/share_plus.dart';
 
 import '../common/base_report_download.dart';
 
@@ -206,19 +200,7 @@ class ProjectReportDownload extends BaseReportDownload {
       style: boldStyle,
     );
 
-    final fileName = '$title.xlsx';
-    final fileBytes = excel.save(fileName: fileName);
-    // Save the Excel file
-    if (!kIsWeb && fileBytes != null) {
-      var directory = await getApplicationDocumentsDirectory();
-
-      final path = '$directory/$fileName';
-      File(join('$directory/$fileName'))
-        ..createSync(recursive: true)
-        ..writeAsBytesSync(fileBytes);
-
-      Share.shareXFiles([XFile(path)], text: title);
-    }
+    save(title, excel);
   }
 
   download2(List<ActiveProjectReport> reports, ActiveProject project, DateRange dateRange) async {

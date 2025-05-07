@@ -21,6 +21,7 @@ import 'package:kernel_camp/widget/app_icon_button.dart';
 import 'package:kernel_camp/widget/scaffold_body.dart';
 import 'package:lottie/lottie.dart';
 import 'package:share_plus/share_plus.dart';
+
 import 'bloc/profile_state.dart';
 import 'widget/profile_card.dart';
 import 'widget/profile_state_view.dart';
@@ -72,7 +73,11 @@ class _ProfileScaffold extends StatelessWidget {
                         // Log event
                         AnalyticsEvent.contactSendWishes.logEvent();
 
-                        Share.share(MessagingHandler.getMessage(state.contact, isBirthday: true));
+                        final message = MessagingHandler.getMessage(
+                          state.contact,
+                          isBirthday: true,
+                        );
+                        SharePlus.instance.share(ShareParams(text: message));
                       },
                     ),
                   if (state is ProfileResultState && _isWorkAnniversaryToday(state.contact))
@@ -82,7 +87,11 @@ class _ProfileScaffold extends StatelessWidget {
                         // Log event
                         AnalyticsEvent.contactSendWishes.logEvent();
 
-                        Share.share(MessagingHandler.getMessage(state.contact, isBirthday: false));
+                        final message = MessagingHandler.getMessage(
+                          state.contact,
+                          isBirthday: false,
+                        );
+                        SharePlus.instance.share(ShareParams(text: message));
                       },
                     ),
                   if (state is ProfileResultState)
@@ -95,7 +104,7 @@ class _ProfileScaffold extends StatelessWidget {
                         var contact = state.contact;
                         final info =
                             "${contact.fullName()}\nDesignation: ${contact.designation()}\nMobile: ${contact.phone}\nEmail: ${contact.email}";
-                        Share.share(info);
+                        SharePlus.instance.share(ShareParams(text: info));
                       },
                     ),
                   SizedBox(width: 16),

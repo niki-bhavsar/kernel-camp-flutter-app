@@ -1,7 +1,7 @@
 name: kernel_camp
 description: "Kernel Camp"
 publish_to: 'none'
-version: 1.7.1+19
+version: 1.7.2+20
 
 environment:
   sdk: '>=3.3.1 <4.0.0'
@@ -15,20 +15,20 @@ dependencies:
   ## region architecture packages
   collection: ^1.19.0
   easy_localization: ^3.0.7
-  flutter_bloc: ^9.1.0
+  flutter_bloc: ^9.1.1
   get_it: ^8.0.3
-  go_router: ^14.6.2
+  go_router: ^15.1.1
   logging: ^1.3.0
   shared_preferences: ^2.3.3
   url_launcher: ^6.3.1
   intl: ^0.19.0
-  file_picker: ^10.1.0
+  file_picker: ^10.1.2
   hive_flutter: ^1.0.0
   path: ^1.9.0
   path_provider: ^2.1.4
-  share_plus: ^10.1.3
-  connectivity_plus: ^6.1.1
-  device_info_plus: ^11.2.0
+  share_plus: ^11.0.0
+  connectivity_plus: ^6.1.4
+  device_info_plus: ^11.4.0
   package_info_plus: ^8.1.2
   cached_network_image: ^3.4.1
   image_network: ^2.5.6
@@ -45,15 +45,15 @@ dependencies:
   firebase_app_check: ^0.3.2+5
   firebase_app_installations: ^0.3.2+5
   firebase_performance: ^0.10.1+5
-  cloud_firestore: ^5.6.6
+  cloud_firestore: ^5.6.7
 
   # endregion
 
   ## region UI packages
   lottie: ^3.3.0
   sticky_headers: ^0.3.0
-  flutter_svg: ^2.0.16
-  flutter_adaptive_scaffold: ^0.3.1
+  flutter_svg: ^2.1.0
+  flutter_adaptive_scaffold: ^0.3.3+1
   dropdown_search: ^6.0.1 # Migration require code change
   table_calendar: ^3.1.3
   html_unescape: ^2.0.0
@@ -61,10 +61,10 @@ dependencies:
   ## endregion
 
   image_picker: ^1.1.2
-  permission_handler: ^12.0.0
+  permission_handler: ^12.0.0+1
   image_cropper: ^9.1.0
   mask_text_input_formatter: ^2.9.0
-  any_link_preview: ^3.0.2
+  any_link_preview: ^3.0.3
   flutter_staggered_grid_view: ^0.7.0
   flutter_date_range_picker: ^0.1.1
   timelines_plus: ^1.0.4

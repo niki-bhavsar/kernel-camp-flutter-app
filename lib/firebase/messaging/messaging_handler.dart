@@ -158,7 +158,7 @@ class MessagingHandler {
         result.data,
         isBirthday: isBirthday,
       );
-      Share.share(message);
+      SharePlus.instance.share(ShareParams(text: message));
     }
   }
 
