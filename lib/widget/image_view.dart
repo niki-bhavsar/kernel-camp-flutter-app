@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:cached_network_image_platform_interface/cached_network_image_platform_interface.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -113,22 +114,21 @@ class ProxyImageView extends StatelessWidget {
 
     Widget child;
     if (kIsWeb) {
-      child = Image.network(
-        BaseService.getProxyUrl(imageUrl ?? ""),
-        headers: BaseService.getHeader(),
-        fit: BoxFit.cover,
-        errorBuilder: (context, error, stackTrace) {
+      child = CachedNetworkImage(
+        imageUrl: BaseService.getProxyUrl(imageUrl ?? ""),
+        httpHeaders: BaseService.getHeader(),
+        errorWidget: (context, url, error) {
           return placeholder ?? _defaultImage;
         },
-        loadingBuilder: (context, child, loadingProgress) {
-          if (loadingProgress == null) {
-            return child;
-          } else {
-            return Center(
-              child: CircularProgressIndicator(),
-            );
-          }
+        progressIndicatorBuilder: (context, url, downloadProgress) {
+          return Center(
+            child: CircularProgressIndicator(
+              value: downloadProgress.progress,
+            ),
+          );
         },
+        fit: BoxFit.cover,
+        imageRenderMethodForWeb: ImageRenderMethodForWeb.HttpGet,
       );
     } else {
       child = CachedNetworkImage(
