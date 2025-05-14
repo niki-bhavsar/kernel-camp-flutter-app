@@ -19,6 +19,7 @@ import 'package:kernel_camp/firebase/remote_config.dart';
 import 'package:kernel_camp/theme/theme.dart';
 import 'package:logging/logging.dart';
 import 'package:path_provider/path_provider.dart';
+import 'package:window_manager/window_manager.dart';
 
 class KernelCampApp extends StatelessWidget {
   const KernelCampApp({super.key});
@@ -63,6 +64,8 @@ class App {
   Future preLaunchSetup() async {
     WidgetsFlutterBinding.ensureInitialized();
 
+    await _setupMacWindow();
+
     await EasyLocalization.ensureInitialized();
 
     await _setupHive();
@@ -77,6 +80,22 @@ class App {
   }
 
   postLaunchSetup() async {}
+
+  _setupMacWindow() async {
+    if (kIsWeb || !Platform.isMacOS) return;
+
+    await windowManager.ensureInitialized();
+    WindowOptions windowOptions = WindowOptions(
+      size: Size(1440, 1080),
+      center: true,
+      backgroundColor: Colors.transparent,
+    );
+
+    windowManager.waitUntilReadyToShow(windowOptions, () async {
+      await windowManager.show();
+      await windowManager.focus();
+    });
+  }
 
   // Set portrait mode only
   _setOrientations() {
