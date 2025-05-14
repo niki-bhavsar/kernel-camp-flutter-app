@@ -14,77 +14,79 @@ class EmployeeOfTheMonthCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        Card(
-          child: Padding(
-            padding: const EdgeInsets.all(12),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                GestureDetector(
-                  onTap: () {
-                    context.navigateAndPush2(
-                      AppRoute.profile,
-                      employeeOfTheMonth.employeeId.toString(),
-                    );
-                  },
-                  child: Row(
-                    children: [
-                      CircleProfileAvatar(
-                        size: 42,
-                        imageUrl: employeeOfTheMonth.icon,
-                        placeholderAsset: Assets.icGeneral,
-                      ),
-                      SizedBox(
-                        width: 8,
-                      ),
-                      Flexible(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              employeeOfTheMonth.employeeName ?? "",
-                              style: Theme.of(context).textTheme.titleSmall,
-                            ),
-                            Row(
-                              children: [
-                                Text(
-                                  "${employeeOfTheMonth.userRole ?? ""}\t",
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .bodySmall
-                                      ?.copyWith(fontWeight: FontWeight.w500),
-                                ),
-                                Text(
-                                  "|\t${employeeOfTheMonth.department ?? ""}",
-                                  style: Theme.of(context).textTheme.bodySmall,
-                                ),
-                              ],
-                            ),
-                          ],
+    return SingleChildScrollView(
+      child: Column(
+        children: [
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(12),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  GestureDetector(
+                    onTap: () {
+                      context.navigateAndPush2(
+                        AppRoute.profile,
+                        employeeOfTheMonth.employeeId.toString(),
+                      );
+                    },
+                    child: Row(
+                      children: [
+                        CircleProfileAvatar(
+                          size: 42,
+                          imageUrl: employeeOfTheMonth.icon,
+                          placeholderAsset: Assets.icGeneral,
                         ),
-                      ),
-                      if (employeeOfTheMonth.certificateLink != null)
-                        AppIconButton(
-                          onPressed: () async {
-                            downloadCertificate(
-                              context,
-                              employeeOfTheMonth.certificateLink!,
-                            );
-                          },
-                          icon: Icons.workspace_premium,
+                        SizedBox(
+                          width: 8,
                         ),
-                    ],
+                        Flexible(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                employeeOfTheMonth.employeeName ?? "",
+                                style: Theme.of(context).textTheme.titleSmall,
+                              ),
+                              Row(
+                                children: [
+                                  Text(
+                                    "${employeeOfTheMonth.userRole ?? ""}\t",
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .bodySmall
+                                        ?.copyWith(fontWeight: FontWeight.w500),
+                                  ),
+                                  Text(
+                                    "|\t${employeeOfTheMonth.department ?? ""}",
+                                    style: Theme.of(context).textTheme.bodySmall,
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ),
+                        ),
+                        if (employeeOfTheMonth.certificateLink != null)
+                          AppIconButton(
+                            onPressed: () async {
+                              downloadCertificate(
+                                context,
+                                employeeOfTheMonth.certificateLink!,
+                              );
+                            },
+                            icon: Icons.workspace_premium,
+                          ),
+                      ],
+                    ),
                   ),
-                ),
-                SizedBox(height: 8),
-                HtmlWidget(employeeOfTheMonth.message ?? "")
-              ],
+                  SizedBox(height: 8),
+                  HtmlWidget(employeeOfTheMonth.message ?? ""),
+                ],
+              ),
             ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 
